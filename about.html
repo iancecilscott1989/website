@@ -109,6 +109,9 @@
 .bio .l{grid-column:span 5;padding:32px;border-right:1px solid var(--line);background:var(--lowest);display:flex;flex-direction:column;gap:16px}
 .bio .portrait{flex:1;min-height:460px;display:grid;place-items:center;border:1px solid var(--line);background:repeating-linear-gradient(135deg,transparent 0 9px,var(--line) 9px 10px)}
 .bio .portrait span{background:var(--bg);padding:8px 12px;border:1px solid var(--line)}
+.bio .portrait:has(img){position:relative;overflow:hidden;background:var(--low)}
+.bio .portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:grayscale(1) contrast(1.06);transition:filter .3s cubic-bezier(.2,0,0,1)}
+.bio .portrait:hover img{filter:none}
 .bio .r{grid-column:span 7;padding:32px;display:flex;flex-direction:column;justify-content:space-between;gap:32px}
 .bio h1{font:700 64px/66px var(--disp);letter-spacing:-2px;margin:8px 0 0}
 .bio .lead{font-size:19px;line-height:29px;margin:0;max-width:60ch}
@@ -160,7 +163,7 @@
 <main id="about">
 <section class="bio"><div class="c"><div class="cell g">
  <div class="l"><div class="row1" style="border:0;padding:0"><span class="mono">Profile / Belfast</span><span class="plus" aria-hidden="true">+</span></div>
-  <div class="portrait"><span class="mono">Portrait to come</span></div>
+  <div class="portrait"><img src="img/portrait.jpg" alt="Portrait of Ian Cecil Scott" width="1000" height="1250"></div>
   <span class="mono">Ian Cecil Scott, PhD</span></div>
  <div class="r"><div class="txt"><div class="row1"><span class="mono">.01 / Biography</span><span class="plus" aria-hidden="true">+</span></div>
   <h1>About</h1>
