@@ -58,3 +58,11 @@ To make the player start where the segment begins, set `"start"` to that point i
 For a highlighted item at the top of the Podcast page (for example an RTÉ Brainstorm piece),
 set `"featured"` to:
 `{"label": "Featured", "outlet": "RTÉ Brainstorm", "date": "...", "title": "...", "summary": "...", "url": "...", "cta": "Read"}`
+
+## Listening excerpts, sharing and search
+
+- **Listen button in the works list (Music page):** add `preview="audio/<slug>.mp3"` to a work in `WORKS` (and, if needed, `preview_start=` in seconds). Put the mp3 in the `audio/` folder: 1–2 minutes, 128–192 kbps. A play button appears beside that work.
+- **Address of the site:** `SITE` at the top of `build.py`. When iancecilscott.com points to GitHub Pages, change it there: canonical links, share previews, sitemap and the 404 page follow.
+- **Share image:** `img/og.jpg` (1200 × 630), shown when a page is shared on LinkedIn, WhatsApp and similar. Icons: `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`.
+- **Search engines:** `sitemap.xml` and `robots.txt` are written by `build.py`; Home and About carry structured data (Person, location Belfast only).
+- **Contact address:** not written in the code. It comes from the repository variable `SITE_EMAIL` (Settings → Secrets and variables → Actions → Variables), which the daily build reads. Without it, About shows the contact form only.

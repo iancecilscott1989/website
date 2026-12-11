@@ -12,6 +12,10 @@ VER = _h.sha1(b"".join(_p.Path(__file__).with_name("assets").joinpath(f).read_by
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Red+Hat+Display:wght@500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">'
 AR = '<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>'
 BACK = '<svg class="ar bkar" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>'
+# Public address of the site. When iancecilscott.com points to GitHub Pages, change this line to "https://iancecilscott.com/"
+SITE = "https://iancecilscott1989.github.io/website/"
+BASE = "/" + SITE.split("/", 3)[3]  # path of the site on its host, for the 404 page
+SHARE = "img/og.jpg"  # image shown when a page is shared (1200 x 630)
 FORM = "https://docs.google.com/forms/d/e/1FAIpQLSdXKj0rUi1263i6_4mICHJiOPkB_OI9S_hbMTtZL4k-lpKZRg/viewform"
 
 NAV = [("home", "Home", "index.html"), ("about", "About", "about.html"), ("music", "Music", "music.html"),
@@ -117,7 +121,8 @@ MORE = [("Zapping", "Wind ensemble, after the experience of zapping through tele
         ("Après Avant", "Tenor, alto and ensemble", "2013")]
 
 # ---------------------------------------------------------------- shell
-def head(title, desc):
+def head(title, desc, fname="index.html", extra=""):
+    url = SITE + ("" if fname == "index.html" else fname)
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -126,9 +131,38 @@ def head(title, desc):
 <title>{E(title)}</title>
 <meta name="claude:search" content="{E(desc)}">
 <meta name="description" content="{E(desc)}">
-{FONTS}
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ian Cecil Scott">
+<meta property="og:title" content="{E(title)}">
+<meta property="og:description" content="{E(desc)}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{SITE}{SHARE}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ian Cecil Scott, composer and researcher in spatial audio, Belfast">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#F1EDE6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151311" media="(prefers-color-scheme: dark)">
+{extra}{FONTS}
 <link rel="stylesheet" href="assets/base.css?v={VER}">
 '''
+
+# Structured data for search engines. Location: Belfast only, never an address or phone number.
+PERSON = json.dumps({
+    "@context": "https://schema.org", "@type": "Person", "name": "Ian Cecil Scott",
+    "url": SITE, "image": SITE + "img/portrait.jpg",
+    "jobTitle": "Composer, orchestrator and researcher in spatial and immersive audio",
+    "description": "Composer, orchestrator and researcher in spatial and immersive audio, based in Belfast. PhD in Music Composition, Technological University Dublin.",
+    "homeLocation": {"@type": "Place", "name": "Belfast"},
+    "alumniOf": {"@type": "CollegeOrUniversity", "name": "Technological University Dublin"},
+    "knowsAbout": ["Music composition", "Orchestration", "Spatial audio", "Immersive audio", "Ambisonics", "Electroacoustic music", "Film music"],
+    "sameAs": ["https://www.linkedin.com/in/ian-cecil-scott-2663424b", "https://www.instagram.com/ianc.scott"],
+}, ensure_ascii=False)
+PERSON_LD = f'<script type="application/ld+json">{PERSON}</script>\n'
 
 def header(active):
     items = "".join(f'<li><a href="{h}"{" aria-current=\"page\"" if k == active else ""}>{t}</a></li>' for k, t, h in NAV)
@@ -154,8 +188,11 @@ FOOTER = f'''<footer class="sf" id="contact">
 </html>
 '''
 
-def page(fname, active, title, desc, style, body):
-    (ROOT / fname).write_text(head(title, desc) + (f"<style>\n{style}\n</style>\n" if style else "") + "</head>\n<body>\n" + header(active) + body + FOOTER)
+PAGES = []  # filled as pages are written, for the sitemap
+
+def page(fname, active, title, desc, style, body, extra=""):
+    PAGES.append(fname)
+    (ROOT / fname).write_text(head(title, desc, fname, extra) + (f"<style>\n{style}\n</style>\n" if style else "") + "</head>\n<body>\n" + header(active) + body + FOOTER)
 
 # ---------------------------------------------------------------- home (from the Stitch "Home" screen)
 def build_home():
@@ -165,8 +202,8 @@ def build_home():
     style += LATEST_CSS
     body = body.replace("<!--LATEST-->", re.sub(r"<style>.*?</style>", "", latest_html(), flags=re.S))
     page("index.html", "home", "Ian Cecil Scott, composer and researcher",
-         "Home page of a composer and researcher in spatial audio, in a Swiss gallery style: visible hairline grid, large grotesk headings, catalogue numbers in monospace, one vermilion accent. Sections for works, research, photography, a lab of software tools and a short biography.",
-         style, body)
+         "Ian Cecil Scott, composer, orchestrator and researcher in spatial and immersive audio, based in Belfast. PhD in composition, TU Dublin: concert works, music for film and advertising, research, a podcast on sound and photography.",
+         style, body, PERSON_LD)
 
 # ---------------------------------------------------------------- music & research (from the Stitch "Music & Research" screen)
 MUSIC_CSS = """
@@ -229,12 +266,39 @@ MUSIC_CSS = """
 .res canvas{position:absolute;inset:0;width:100%;height:100%}
 @media(max-width:1000px){.mast .l,.mast .r,.rep .l,.rep .r,.res .l,.res .r{grid-column:span 12;border-right:0}.mast .r,.rep .r,.res .r{border-top:1px solid var(--line)}}
 @media(max-width:760px){.mast .l,.mast .r,.rep .l,.res .l,.res .r{padding:24px 20px}.mast h1{font-size:32px;line-height:36px;letter-spacing:-1px}.wl a,.wl .x{padding:20px;align-items:flex-start}.wl .n{gap:16px;align-items:flex-start}.res .plate{height:280px}}
+.wl li.pv{display:flex;align-items:center;position:relative}
+.wl li.pv>a{flex:1;min-width:0;padding-left:20px}
+.pp{all:unset;box-sizing:border-box;flex:none;margin-left:32px;width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--outline);color:var(--ink);cursor:pointer;transition:background .12s,color .12s,border-color .12s}
+.pp svg{width:14px;height:14px;fill:currentColor}.pp .i2{display:none}
+.pp:hover{border-color:var(--prim)}.pp:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pv.on .pp{background:var(--accent);border-color:var(--accent);color:var(--onaccent)}.pv.on .pp .i1{display:none}.pv.on .pp .i2{display:block}
+.pv.on h3{color:var(--red)}
+.pv .pb{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left;pointer-events:none}
+@media(max-width:760px){.wl li.pv{display:block}.wl li.pv>a{padding:20px 20px 80px}.pp{position:absolute;left:20px;bottom:20px;margin:0;width:44px;height:44px;z-index:1}}
+"""
+
+# One shared player for the listen buttons in the works list: a second click pauses, another button switches excerpt
+MUSIC_JS = """
+<script>(function(){var au=null,cur=null,raf=0;
+function stop(){if(!cur)return;cur.classList.remove('on');cur.querySelector('.pb').style.transform='scaleX(0)';cur.querySelector('.pp').setAttribute('aria-pressed','false');cur=null;cancelAnimationFrame(raf)}
+function tick(){if(cur&&au&&au.duration){cur.querySelector('.pb').style.transform='scaleX('+(au.currentTime/au.duration)+')'}raf=requestAnimationFrame(tick)}
+document.querySelectorAll('.wl li.pv').forEach(function(li){var b=li.querySelector('.pp');var bar=document.createElement('span');bar.className='pb';li.appendChild(bar);
+ b.addEventListener('click',function(){
+  if(cur===li){if(au.paused){au.play();li.classList.add('on');b.setAttribute('aria-pressed','true')}else{au.pause();li.classList.remove('on');b.setAttribute('aria-pressed','false')}return}
+  if(au){au.pause()}stop();
+  au=new Audio(b.dataset.src);au.preload='auto';var t=parseFloat(b.dataset.t)||0;
+  au.addEventListener('loadedmetadata',function(){if(t)au.currentTime=t},{once:true});
+  au.addEventListener('ended',stop);
+  cur=li;li.classList.add('on');b.setAttribute('aria-pressed','true');au.play().catch(stop);raf=requestAnimationFrame(tick)})})})();</script>
 """
 
 def build_music():
     rows = []
     for w in WORKS:
-        rows.append(f'<li><a href="{w["slug"]}.html"><div class="n"><span class="mono">{w["no"]}</span><div><h3>{E(w["title"])}</h3><p>{E(w["instr"])}. {E(w["list_line"])}</p></div></div><div class="m"><span class="mono">{E(w["dur_short"])}</span><span class="ib">{AR}</span></div></a></li>')
+        pv = w.get("preview")  # optional: path of a short mp3 excerpt, e.g. "audio/grey-light.mp3"
+        btn = (f'<button class="pp" type="button" data-src="{E(pv)}" data-t="{w.get("preview_start", 0)}" aria-pressed="false" aria-label="Listen to an excerpt of {E(w["title"])}">'
+               f'<svg class="i1" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5l7.5 4.5L3 10.5z"/></svg><svg class="i2" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.5h2.5v9H2.5zM7 1.5h2.5v9H7z"/></svg></button>') if pv else ""
+        rows.append(f'<li{" class=\"pv\"" if pv else ""}>{btn}<a href="{w["slug"]}.html"><div class="n"><span class="mono">{w["no"]}</span><div><h3>{E(w["title"])}</h3><p>{E(w["instr"])}. {E(w["list_line"])}</p></div></div><div class="m"><span class="mono">{E(w["dur_short"])}</span><span class="ib">{AR}</span></div></a></li>')
     for i, (t, d, y) in enumerate(MORE, len(WORKS) + 1):
         rows.append(f'<li><div class="x"><div class="n"><span class="mono">{i:02d}</span><div><h3>{E(t)}</h3><p>{E(d)}</p></div></div><div class="m"><span class="tag">{E(y) if y else "Catalogue"}</span></div></div></li>')
     body = f'''<main id="music">
@@ -266,7 +330,7 @@ def build_music():
   <span class="mono">Screen work, 2012–2023</span></div>
 </div></div></section>
 </main>
-'''
+''' + MUSIC_JS
     page("music.html", "music", "Music — Ian Cecil Scott",
          "Catalogue of compositions and research by a composer in spatial audio: a numbered list of works with durations, each opening its own page, and research projects in VR spatialisation, pitch-class tools and sound separation.",
          MUSIC_CSS, body)
@@ -1217,7 +1281,10 @@ LAB_STK_CSS = """
 
 
 # ---------------------------------------------------------------- about & contact
-EMAIL = "iancecilscott@gmail.com"
+# The contact address is not written in this file: it comes from the SITE_EMAIL variable
+# (on GitHub: Settings → Secrets and variables → Actions → Variables). Without it the page uses the contact form.
+import os
+EMAIL = os.environ.get("SITE_EMAIL", "").strip()
 RECORD = [
     ("Education", "PhD in music composition", "Technological University Dublin. Thesis: Sculpting sound through space and tempo. Irish Research Council scholarship, 2021–2025. Conferred October 2026.", "2026"),
     ("Education", "Master’s degree in composition", "Conservatorio Luigi Cherubini, Florence. Contemporary classical composition, 10/10.", "2019"),
@@ -1278,9 +1345,10 @@ ABOUT_CSS = RESEARCH_CSS + """
 
 ABOUT_JS = """<script>
 (function(){var f=document.getElementById('mail');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();
+if(!f.dataset.to){window.open(f.getAttribute('action'),'_blank','noopener');return}
 var d=new FormData(f),s=d.get('subject')+' — '+(d.get('name')||'');
 var b=(d.get('message')||'')+'\\n\\n'+(d.get('name')||'')+(d.get('email')?' <'+d.get('email')+'>':'');
-location.href='mailto:""" + EMAIL + """?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent(b)})})();
+location.href='mailto:'+f.dataset.to+'?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent(b)})})();
 </script>"""
 
 
@@ -1308,11 +1376,11 @@ def build_about():
 <section class="con" id="contact-form"><div class="c"><div class="cell g">
  <div class="l"><div><span class="idx">.03</span><span class="mono">Contact</span><h2>Commissions &amp; enquiries</h2>
   <p style="margin-top:16px">For commissions, score requests, research collaboration, teaching, or photographic prints.</p></div>
-  <dl><div><dt class="mono">Email</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd></div>
+  <dl>{f'<div><dt class="mono">Email</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd></div>' if EMAIL else ''}
    <div><dt class="mono">Based in</dt><dd>Belfast, Northern Ireland</dd></div>
    <div><dt class="mono">LinkedIn</dt><dd><a href="https://www.linkedin.com/in/ian-cecil-scott-2663424b" target="_blank" rel="noopener">Ian Cecil Scott</a></dd></div>
    <div><dt class="mono">Instagram</dt><dd><a href="https://www.instagram.com/ianc.scott" target="_blank" rel="noopener">@ianc.scott</a></dd></div></dl></div>
- <form id="mail">
+ <form id="mail" data-to="{EMAIL}" action="{FORM}" target="_blank">
   <div class="two"><label><span class="mono">Name</span><input name="name" autocomplete="name" required></label>
    <label><span class="mono">Email</span><input name="email" type="email" autocomplete="email" required></label></div>
   <label><span class="mono">Subject</span><select name="subject"><option>Commission</option><option>Score request</option><option>Research collaboration</option><option>Teaching</option><option>Theory Lab</option><option>Photographic prints</option><option>Other</option></select></label>
@@ -1326,7 +1394,7 @@ def build_about():
 """
     page("about.html", "about", "About — Ian Cecil Scott",
          "About Ian Cecil Scott, composer, orchestrator and researcher in spatial audio based in Belfast: biography, education and appointments, contact.",
-         ABOUT_CSS, body)
+         ABOUT_CSS, body, PERSON_LD)
 
 
 # ---------------------------------------------------------------- photo
@@ -1699,7 +1767,42 @@ def latest_html():
 PODROW = ("2026–", "ScientificHi-Fi, podcast segment on Scientificast",
           f"Monthly segment on sound in the Italian science podcast Scientificast, with references for every episode. {len(EPS)} episodes so far.", "Podcast")
 
+# ---------------------------------------------------------------- 404, sitemap, robots
+NOTFOUND_CSS = """
+.nf{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+.nf .l{grid-column:span 8;padding:64px 32px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:20px}
+.nf .r{grid-column:span 4;padding:64px 32px;display:flex;align-items:flex-end}
+.nf h1{font:700 120px/1 var(--disp);letter-spacing:-4px;margin:0}
+.nf p{margin:0;max-width:52ch;color:var(--ink2)}
+.nf .lk{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:760px){.nf .l,.nf .r{grid-column:span 12;border-right:0;padding:40px 20px}.nf h1{font-size:72px}}
+"""
+
+def build_404():
+    links = "".join(f'<a class="btn" href="{h}">{t} {AR}</a>' for k, t, h in NAV if k != "home")
+    body = f'''<main id="notfound"><section><div class="c"><div class="cell nf">
+ <div class="l"><span class="mono">Error 404 / page not found</span><h1>404</h1>
+  <p>This page doesn’t exist, or it has moved. Everything is still reachable from the home page.</p>
+  <div><a class="btn p" href="index.html">Back to the home page {AR}</a></div></div>
+ <div class="r"><div class="lk">{links}</div></div>
+</div></div></section></main>
+'''
+    page("404.html", "", "Page not found — Ian Cecil Scott", "This page of Ian Cecil Scott’s website does not exist.", NOTFOUND_CSS, body)
+    PAGES.remove("404.html")
+    f = ROOT / "404.html"
+    # GitHub Pages serves this page at any wrong address, so its links must start from the site root
+    f.write_text(f.read_text().replace("<head>\n", f'<head>\n<base href="{BASE}">\n<meta name="robots" content="noindex">\n', 1))
+
+def build_sitemap():
+    import datetime
+    today = datetime.date.today().isoformat()
+    urls = "".join(f"<url><loc>{SITE}{'' if f == 'index.html' else f}</loc><lastmod>{today}</lastmod></url>\n" for f in sorted(set(PAGES), key=lambda f: (f != "index.html", f)))
+    labs = "".join(f"<url><loc>{SITE}lab/{f.name}</loc></url>\n" for f in sorted((ROOT / "lab").glob("*.html")))
+    (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}{labs}</urlset>\n')
+    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n")
+
 if __name__ == "__main__":
     build_home(); build_music(); build_research(); build_media(); build_lab(); build_about(); build_photo(); build_podcast()
     for i, w in enumerate(WORKS): build_work(i, w)
+    build_404(); build_sitemap()
     print("built:", sorted(p.name for p in ROOT.glob("*.html")))

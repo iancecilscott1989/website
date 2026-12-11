@@ -22,6 +22,8 @@ jobs:
       - name: Look for new episodes
         run: python tools/update_podcast.py
       - name: Rebuild pages
+        env:
+          SITE_EMAIL: ${{ vars.SITE_EMAIL }}
         run: python build.py
       - name: Publish if anything changed
         env:
