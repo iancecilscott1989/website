@@ -17,21 +17,15 @@ NAV = [("home", "Home", "index.html"), ("about", "About", "about.html"), ("music
 
 # ---------------------------------------------------------------- works
 WORKS = [
- dict(slug="interference", no="01", title="Interference", year="2023", kind="Chamber ensemble",
-      instr="Flute, bass clarinet in B♭, violin, cello", dur="c. 4′", dur_short="4′",
-      list_line="Extended techniques that imitate the distortion of radio waves and electrical devices, on acoustic instruments.",
-      context="Doctoral portfolio, TU Dublin (3.3 Alternative notation and instrumental research). Irish Research Council, Government of Ireland Postgraduate Scholarship.",
-      premiere="Concorde Ensemble, Recital Hall, TU Dublin, May 2023", performers="Concorde Ensemble",
-      p1="Interference uses extended techniques to recreate the distortions and interferences you hear when sound travels through radio waves or electrical devices — but with four acoustic instruments only.",
-      p2="The score is interactive: most of its extended-technique symbols link to an audio or video demonstration of the sound required. It also introduces a violin multiphonic played with the bow hair divided across both sides of the bridge, so the two sides produce a mix of unstable harmonics.",
-      form="A Delicate but with character · B Deep and metallic · C Deep and metallic · D Loud, static and distorted",
-      hero="img/int-hero.jpg", hero_alt="Detail of the score: flute flutter-tongue sextuplets rising from ppp to ff",
-      pages=[("img/int-p01.jpg", "Title page", "Title page of the full score."),
-             ("img/int-p02.jpg", "Notes", "Ensemble, notes and performance instructions."),
-             ("img/int-p04.jpg", "Bars 1–14", "A — Delicate but with character. Multiphonics in flute and bass clarinet, split tones in the cello."),
-             ("img/int-p07.jpg", "Bars 40–49", "C — Deep and metallic. Flutter-tongue sextuplets rising from ppp to ff."),
-             ("img/int-p09.jpg", "Bars 56–60", "D — Loud, static and distorted. The violin multiphonic across the bridge.")],
-      score_total=11, paper="A4", video="1V9OQ6RI7K4akvrAp797ZNdHE-wvP5JGr"),
+ dict(slug="millennium-sunset-concert", no="01", title="Millennium Sunset Concert", year="2018", kind="Orchestra",
+      instr="Orchestra", dur="", dur_short="Orchestra",
+      list_line="Four movements after the four elements, for the thousandth anniversary of the Abbey of San Miniato al Monte, Florence.",
+      context="Commissioned by Associazione Passignano for the millenary of the Abbey of San Miniato al Monte, founded in 1018, and conceived after conversations with Abbot Bernardo.",
+      premiere="Orchestra La Filharmonie, conducted by Nima Keshavarzi; Abbey of San Miniato al Monte, Florence, June 2018", performers="Orchestra La Filharmonie, cond. Nima Keshavarzi",
+      p1="A four-movement orchestral work written for the thousandth anniversary of the Abbey of San Miniato al Monte in Florence. The movements follow the four elements and the Benedictine tradition of the Abbey.",
+      p2="Each movement draws on a different sound culture — East Asian, Yiddish, Middle Eastern and North African, and Western — so that music becomes a shared language for dialogue between cultures.",
+      form="Four movements, after the four elements",
+      hero="", hero_alt="", pages=[], score_total=0, paper="", video="1_MCIEJ0Rk8kF5l_ygZHIizpBEhA_qxS_"),
  dict(slug="grey-light", no="02", title="Grey Light", year="2022–23", kind="Wind ensemble & choir",
       instr="Wind ensemble with timpani and three percussionists; SATB choir", dur="c. 4′", dur_short="4′",
       list_line="Long sustained clusters, “stripes of sound”, trading places between foreground and background.",
@@ -47,10 +41,77 @@ WORKS = [
              ("img/gl-p09.jpg", "Bars 18–22", "C — Mysteriously dangerous."),
              ("img/gl-p12.jpg", "Bars 35–41", "E — Furiously.")],
       score_total=15, paper="A3", video="1-ZD4kPP0Fs-n8-EbB81mx5uwBSFTI2o0"),
+ dict(slug="interference", no="03", title="Interference", year="2023", kind="Chamber ensemble",
+      instr="Flute, bass clarinet in B♭, violin, cello", dur="c. 4′", dur_short="4′",
+      list_line="Extended techniques that imitate the distortion of radio waves and electrical devices, on acoustic instruments.",
+      context="Doctoral portfolio, TU Dublin (3.3 Alternative notation and instrumental research). Irish Research Council, Government of Ireland Postgraduate Scholarship.",
+      premiere="Concorde Ensemble, Recital Hall, TU Dublin, May 2023", performers="Concorde Ensemble",
+      p1="Interference uses extended techniques to recreate the distortions and interferences you hear when sound travels through radio waves or electrical devices — but with four acoustic instruments only.",
+      p2="The score is interactive: most of its extended-technique symbols link to an audio or video demonstration of the sound required. It also introduces a violin multiphonic played with the bow hair divided across both sides of the bridge, so the two sides produce a mix of unstable harmonics.",
+      form="A Delicate but with character · B Deep and metallic · C Deep and metallic · D Loud, static and distorted",
+      hero="img/int-hero.jpg", hero_alt="Detail of the score: flute flutter-tongue sextuplets rising from ppp to ff",
+      pages=[("img/int-p01.jpg", "Title page", "Title page of the full score."),
+             ("img/int-p02.jpg", "Notes", "Ensemble, notes and performance instructions."),
+             ("img/int-p04.jpg", "Bars 1–14", "A — Delicate but with character. Multiphonics in flute and bass clarinet, split tones in the cello."),
+             ("img/int-p07.jpg", "Bars 40–49", "C — Deep and metallic. Flutter-tongue sextuplets rising from ppp to ff."),
+             ("img/int-p09.jpg", "Bars 56–60", "D — Loud, static and distorted. The violin multiphonic across the bridge.")],
+      score_total=11, paper="A4", video="1V9OQ6RI7K4akvrAp797ZNdHE-wvP5JGr"),
+ dict(slug="reverso", no="04", title="Reverso", year="2024", kind="Chamber ensemble",
+      instr="Flute, bass clarinet in B♭, violin, cello", dur="c. 7′", dur_short="7′",
+      list_line="The “rewind” sound of tape, written for acoustic instruments.",
+      context="Doctoral portfolio, TU Dublin (3.3 Alternative notation and instrumental research).",
+      premiere="Concorde Ensemble: Meadhbh O’Rourke, flute; Patrick Burke, bass clarinet; Larissa O’Grady, violin; Martin Johnson, cello. Recital Hall, TU Dublin, 2 May 2024", performers="Concorde Ensemble",
+      p1="Reverso mixes the traditional techniques of countermotion, retrograde and inversion with a new one: reverse. It explores the familiar sound of “rewind” on acoustic instruments, writing reversed audio processes and ADSR envelopes as playable notation.",
+      p2="Accents are used against their usual meaning: placed at the end of a crescendo, they punctuate the last sound, as a reversed note does. Written-out accelerandi and ritardandi, multiphonics, slap tongue and bowing that moves between sul ponticello and sul tasto complete the palette.",
+      form="",
+      hero="img/rev-hero.jpg", hero_alt="Detail of the score of Reverso: a flute multiphonic over bass clarinet, violin and cello",
+      pages=[("img/rev-p01.jpg", "Title page", "Title page of the full score."),
+             ("img/rev-p02.jpg", "Notes", "Ensemble, notes, interpretation and performance instructions."),
+             ("img/rev-p04.jpg", "Opening", "The opening page."),
+             ("img/rev-p08.jpg", "Bridge B–C", "The bridge between sections B and C, with slap tongue in the bass clarinet."),
+             ("img/rev-p14.jpg", "Middle", "A page from the middle of the work.")],
+      score_total=23, paper="A4", video="1aXQN1ic7GKQ5EjHkanrVkGdxS5vsU52S"),
+ dict(slug="all-day-i-hear-the-noise-of-waters", no="05", title="All Day I Hear the Noise of Waters", year="2021", kind="Soprano & piano",
+      instr="Soprano and piano", dur="c. 2′40″", dur_short="2′40″",
+      list_line="James Joyce’s poem set as waves: random, then ferocious, then calm again.",
+      context="Written for a composition workshop with Dr Rhona Clarke, TU Dublin. Doctoral portfolio (3.4 Conceptual and stochastic compositions). Setting of the poem from Joyce’s Chamber Music (1907).",
+      premiere="Elizabeth Hilliard, soprano; David Bremner, piano. East Quad Concert Hall, TU Dublin, April 2021", performers="Elizabeth Hilliard, soprano · David Bremner, piano",
+      p1="A setting of James Joyce’s poem from Chamber Music. The piano represents the endless, random waves of the sea — first calm, then ferocious, then calm again — through arpeggiated patterns that spread from a centre like a drop in a pond and come back as a wave.",
+      p2="Recordings of sea waves were translated into musical structure, with natural motion used as a stochastic generator. The singer is also an actor: markings such as “Frightened” or “Exhausted” ask for rough, extreme sounds — talking, heavy breathing, screaming — not shallow ones.",
+      form="",
+      hero="img/ad-hero.jpg", hero_alt="Detail of the score: a wave of piano arpeggios under the soprano line",
+      pages=[("img/ad-p02.jpg", "Poem & notes", "The poem and the composer’s notes for the musicians."),
+             ("img/ad-p03.jpg", "Pattern cells", "The pattern cells of the piano and the voice."),
+             ("img/ad-p04.jpg", "Wave representation", "How the waves are written."),
+             ("img/ad-p06.jpg", "Opening", "The first page of music."),
+             ("img/ad-p09.jpg", "Waves", "Arpeggio waves in the piano.")],
+      score_total=13, paper="A4 landscape", video="1vMxusXOHNhuE-L7wfJMRwbqq5Ns0O1C2"),
+ dict(slug="studio-n1", no="06", title="Studio N.1", year="2025", kind="Two bowed guitars",
+      instr="Two acoustic guitars played with a violin bow", dur="", dur_short="Study",
+      list_line="A violin bow on the acoustic guitar: cello, bagpipes, organ and hurdy-gurdy colours.",
+      context="Doctoral portfolio, TU Dublin (3.3 Alternative notation and instrumental research).",
+      premiere="", performers="",
+      p1="Studio N.1 explores what happens when a violin bow is drawn across an acoustic guitar. Through long experimentation the technique gave a range of unexpected timbres: the cello, bagpipes, organ tones, the viola da gamba and the drone of a hurdy-gurdy.",
+      p2="The guitar is held upright like a cello. Because its strings lie flat, the angle of the bow decides how many strings sound together, and harmonics appear so easily that lightly touching the strings while gliding along the fingerboard gives a “seagull” effect.",
+      form="",
+      hero="img/sn-hero.jpg", hero_alt="Detail of the score of Studio N.1: chords for two bowed guitars",
+      pages=[("img/sn-p01.jpg", "Title page", "Title page of the full score."),
+             ("img/sn-p02.jpg", "Technique", "Technique, precautions, playing guide and bowing areas."),
+             ("img/sn-p03.jpg", "Harmonics & legend", "Harmonics, the seagull effect and the legend of symbols."),
+             ("img/sn-p04.jpg", "Opening", "The first page of music."),
+             ("img/sn-p07.jpg", "Later page", "A later page of the score.")],
+      score_total=9, paper="A4", video=""),
 ]
-# Works listed on the Music page that do not have their own page yet
-MORE = [("Crystal Oxidation", "Notation and the instrument"), ("Reverso", "Notation and the instrument"),
-        ("Studio N.1", "For two bowed guitars"), ("All Day I Hear the Noise of Waters", "Conceptual and stochastic form")]
+# Further works in the catalogue (from the CV), without their own page yet
+MORE = [("Zapping", "Wind ensemble, after the experience of zapping through television channels", "2022"),
+        ("A Portrait of the Artist as a Young Man", "Music and immersive sound design for the stage, after Joyce", "2023"),
+        ("Crystal Oxidation", "Compositional study", ""),
+        ("Shell Shock", "Percussion ensemble and magnetic tape, for the centenary of the First World War, City of Florence", "2018"),
+        ("Chains", "Ensemble, in memory of Claudio José Boncompagni", "2016"),
+        ("Io ve ne priego", "Soprano and ensemble, on the Seikilos Epitaph and Poliziano", "2015"),
+        ("Tomorrow, and Tomorrow, and Tomorrow", "Baritone and ensemble, after Macbeth", "2015"),
+        ("Polifoneco", "Spatial chamber work for two trumpets, trombone and organ", "2014"),
+        ("Après Avant", "Tenor, alto and ensemble", "2013")]
 
 # ---------------------------------------------------------------- shell
 def head(title, desc):
@@ -132,7 +193,7 @@ MUSIC_CSS = """
 .wl .ib{padding:8px;border:1px solid var(--line);display:inline-flex;transition:color .12s,border-color .12s}
 .wl a:hover .ib{border-color:var(--prim);color:var(--accent)}
 .wl a:hover h3{color:var(--accent)}
-.wl .x{opacity:.62}
+.wl .x{opacity:.72}
 .wl .tag{font:400 12px/16px var(--mono);letter-spacing:.6px;text-transform:uppercase;padding:4px 8px;border:1px solid var(--line)}
 .res .g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
 .res .l{grid-column:span 7;padding:32px;border-right:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;gap:32px}
@@ -153,8 +214,8 @@ def build_music():
     rows = []
     for w in WORKS:
         rows.append(f'<li><a href="{w["slug"]}.html"><div class="n"><span class="mono">{w["no"]}</span><div><h3>{E(w["title"])}</h3><p>{E(w["instr"])}. {E(w["list_line"])}</p></div></div><div class="m"><span class="mono">{E(w["dur_short"])}</span><span class="ib">{AR}</span></div></a></li>')
-    for i, (t, d) in enumerate(MORE, len(WORKS) + 1):
-        rows.append(f'<li><div class="x"><div class="n"><span class="mono">{i:02d}</span><div><h3>{E(t)}</h3><p>{E(d)}</p></div></div><div class="m"><span class="tag">Page in preparation</span></div></div></li>')
+    for i, (t, d, y) in enumerate(MORE, len(WORKS) + 1):
+        rows.append(f'<li><div class="x"><div class="n"><span class="mono">{i:02d}</span><div><h3>{E(t)}</h3><p>{E(d)}</p></div></div><div class="m"><span class="tag">{E(y) if y else "Catalogue"}</span></div></div></li>')
     body = f'''<main id="music">
 <section><div class="c"><div class="cell mast">
  <div class="l"><div class="row1"><span class="mono">Archive / compositions</span><span class="plus" aria-hidden="true">+</span></div>
@@ -164,7 +225,7 @@ def build_music():
   <div class="stats"><div><span class="mono">Concert</span><span>Scores &amp; recordings</span></div><div><span class="mono">Screen</span><span>Film, spots, games</span></div></div></div>
 </div></div></section>
 <section class="rep"><div class="c"><div class="cell g">
- <div class="l"><div><span class="idx">.01</span><span class="mono">Selected repertoire</span><h2 class="h2">Compositions &amp; scores</h2><p>Works on interference and beating, sustained clusters, extended techniques and the instrument itself as material. Each title opens its page, with score excerpts and a performance video.</p></div>
+ <div class="l"><div><span class="idx">.01</span><span class="mono">Selected repertoire</span><h2 class="h2">Compositions &amp; scores</h2><p>From orchestra to two bowed guitars: works on space, interference and beating, sustained clusters, extended techniques and the instrument itself as material. The first six open their own page, with score excerpts and a performance video; the rest of the catalogue follows.</p></div>
   <div class="frame"><img src="img/int-hero.jpg" alt="Detail of the score of Interference" loading="lazy"></div></div>
  <div class="r"><ul class="wl">{"".join(rows)}</ul></div>
 </div></div></section>
@@ -198,6 +259,12 @@ WORK_CSS = """
 .sp .l{grid-column:span 6;padding-top:80px}
 .hero{position:relative;overflow:hidden;background:#000;height:460px}
 .hero img{width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
+.hero.hx{display:flex;flex-direction:column;justify-content:flex-start;gap:16px;padding:28px;color:#fff}
+.hero.hx .mono{color:#bbb}
+.hero.hx b{font:700 52px/54px var(--disp);letter-spacing:-1.8px;max-width:9ch;position:relative;z-index:1}
+.vid .vt{position:absolute;left:20px;top:18px;right:20px;color:#fff;font:700 26px/30px var(--disp);letter-spacing:-.5px}
+.vid.ph{display:grid;place-items:center;background:var(--lowest)}
+.vid.nos{aspect-ratio:auto;min-height:220px}
 .hero .gl{position:absolute;right:0;bottom:16px;font:700 200px/1 Georgia,"Times New Roman",serif;color:#fff;mix-blend-mode:difference;pointer-events:none;user-select:none}
 .sp .r{grid-column:span 6;border-left:1px solid var(--line);padding:0 0 24px 32px;display:flex;flex-direction:column;gap:24px}
 .sp h1{font:700 64px/66px var(--disp);letter-spacing:-2px;margin:4px 0 0;text-wrap:balance}
@@ -253,32 +320,52 @@ def dd(v, fallback="To add"):
 
 def build_work(i, w):
     prev_w, next_w = WORKS[(i - 1) % len(WORKS)], WORKS[(i + 1) % len(WORKS)]
-    tabs = "".join(f'<button type="button" data-i="{k}" aria-pressed="{str(k == 0).lower()}">{k + 1:02d}</button>' for k in range(len(w["pages"])))
-    pages_json = E(json.dumps([dict(src=s, label=l, cap=c) for s, l, c in w["pages"]]))
-    p0 = w["pages"][0]
     perf = E(w["performers"]) if w["performers"] else '<span class="todo">Performers to add</span>'
     vid = w["video"]
+    poster = w["pages"][2][0] if len(w["pages"]) > 2 else w["hero"]
+    poster_html = f'<img src="{poster}" alt="" loading="lazy">' if poster else f'<span class="vt">{E(w["title"])}</span>'
     video_html = f'''<div class="vid" data-video="https://drive.google.com/file/d/{vid}/preview">
-      <img src="{w["pages"][2][0]}" alt="" loading="lazy">
+      {poster_html}
       <button class="pl" type="button" aria-label="Play the performance video of {E(w["title"])}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>
-      <div class="bar"><span class="mono">Ready · {E(w["dur_short"])}</span><a class="mono" href="https://drive.google.com/file/d/{vid}/view" target="_blank" rel="noopener">Open in Google Drive ↗</a></div>
+      <div class="bar"><span class="mono">Ready</span><a class="mono" href="https://drive.google.com/file/d/{vid}/view" target="_blank" rel="noopener">Open in Google Drive ↗</a></div>
      </div>''' if vid else '<div class="vid ph"><span class="mono">Add a performance video</span></div>'
+    hero_html = (f'<div class="hero"><img src="{w["hero"]}" alt="{E(w["hero_alt"])}"><span class="gl" aria-hidden="true">{E(w["title"][0].lower())}</span></div>' if w["hero"]
+                 else f'<div class="hero hx"><span class="mono">{E(w["kind"])} · {E(w["year"])}</span><b>{E(w["title"])}</b><span class="gl" aria-hidden="true">{E(w["title"][0].lower())}</span></div>')
+    mats = []
+    if w["pages"]: mats.append(f'<a href="#score">Perusal score ({len(w["pages"])} of {w["score_total"]} pp.)</a>')
+    else: mats.append('<a href="#score">Score on request</a>')
+    if vid: mats.append('<a href="#video">Performance video</a>')
+    if w["pages"]:
+        tabs = "".join(f'<button type="button" data-i="{k}" aria-pressed="{str(k == 0).lower()}">{k + 1:02d}</button>' for k in range(len(w["pages"])))
+        pages_json = E(json.dumps([dict(src=s_, label=l, cap=c) for s_, l, c in w["pages"]]))
+        p0 = w["pages"][0]
+        score_html = f'''<div class="mh2"><span class="mono">01 / Perusal score</span><span class="mono">{w["score_total"]} pages · {w["paper"]}</span></div>
+   <h2>Full score, excerpts</h2>
+   <div class="folio" data-pages="{pages_json}">
+    <div class="mh2"><span class="mono fl">Folio 01 / {len(w["pages"]):02d} — {E(p0[1])}</span><div class="ftabs" role="group" aria-label="Score pages">{tabs}</div></div>
+    <button class="fview" type="button" aria-label="Enlarge this page of the score"><img src="{p0[0]}" alt="{E(w["title"])}, {E(p0[1])}"><span class="zm mono">Enlarge</span></button>
+    <p class="mono fc" style="text-transform:none;margin:0">{E(p0[2])}</p>
+   </div>'''
+    else:
+        score_html = f'''<div class="mh2"><span class="mono">01 / Score</span><span class="mono">On request</span></div>
+   <h2>Full score</h2>
+   <div class="vid ph nos"><span class="mono">The full score is available on request.</span></div>'''
     body = f'''<main id="composition-detail">
 <div class="bk"><a class="mono" href="music.html">{BACK}Music</a><span class="mono">Work no. {w["no"]} · {E(w["year"])}</span></div>
 <section class="sheet">
  <div class="mh"><b>Catalogue of compositions</b><span class="mono">Score &amp; performance archive</span></div>
  <div class="sp">
-  <div class="l"><div class="hero"><img src="{w["hero"]}" alt="{E(w["hero_alt"])}"><span class="gl" aria-hidden="true">{E(w["title"][0].lower())}</span></div></div>
+  <div class="l">{hero_html}</div>
   <div class="r">
    <div><span class="lab">{E(w["kind"])}</span><h1>{E(w["title"])}.</h1></div>
    <div class="txt"><p>{E(w["p1"])}</p><p>{E(w["p2"])}</p></div>
    <div class="det"><b>Work details</b><dl>
     <div><dt>Instrumentation:</dt><dd>{E(w["instr"])}</dd></div>
-    <div><dt>Duration &amp; year:</dt><dd>{E(w["dur"])} · {E(w["year"])}</dd></div>
-    <div><dt>Form:</dt><dd>{E(w["form"])}</dd></div>
+    <div><dt>Duration &amp; year:</dt><dd>{(E(w["dur"]) + " · ") if w["dur"] else ""}{E(w["year"])}</dd></div>
+    {f'<div><dt>Form:</dt><dd>{E(w["form"])}</dd></div>' if w["form"] else ""}
     <div><dt>Context:</dt><dd>{E(w["context"])}</dd></div>
     <div><dt>Premiere:</dt>{dd(E(w["premiere"]), "Performers, venue and date to add")}</div>
-    <div><dt>Materials:</dt><dd><a href="#score">Perusal score ({len(w["pages"])} of {w["score_total"]} pp.)</a> · <a href="#video">Performance video</a></dd></div>
+    <div><dt>Materials:</dt><dd>{" · ".join(mats)}</dd></div>
    </dl></div>
   </div>
  </div>
@@ -286,17 +373,11 @@ def build_work(i, w):
 </section>
 <section class="media"><div class="g">
  <div class="l" id="score"><div>
-   <div class="mh2"><span class="mono">01 / Perusal score</span><span class="mono">{w["score_total"]} pages · {w["paper"]}</span></div>
-   <h2>Full score, excerpts</h2>
-   <div class="folio" data-pages="{pages_json}">
-    <div class="mh2"><span class="mono fl">Folio 01 / {len(w["pages"]):02d} — {E(p0[1])}</span><div class="ftabs" role="group" aria-label="Score pages">{tabs}</div></div>
-    <button class="fview" type="button" aria-label="Enlarge this page of the score"><img src="{p0[0]}" alt="{E(w["title"])}, {E(p0[1])}"><span class="zm mono">Enlarge</span></button>
-    <p class="mono fc" style="text-transform:none;margin:0">{E(p0[2])}</p>
-   </div></div>
+   {score_html}</div>
   <div class="foot2"><a class="btn p" href="{FORM}" target="_blank" rel="noopener">Request the full score</a><span class="mono">Perusal copy</span></div>
  </div>
  <div class="r" id="video"><div>
-   <div class="mh2"><span class="mono">02 / Video performance</span><span class="mono" style="color:var(--accent)">{E(w["dur_short"])} · Live</span></div>
+   <div class="mh2"><span class="mono">02 / Video performance</span><span class="mono" style="color:var(--accent)">Live</span></div>
    <h2>Concert recording</h2>
    {video_html}
   </div>
@@ -326,9 +407,9 @@ PORTFOLIO = [
         ("3.2.3", "I Am Legend, scoring in 3D", ""), ("3.2.4", "Feathered Homes, videogame", "")]),
     ("3.3", "Alternative notation and instrumental research", SCORES, [
         ("3.3.1.3", "Crystal Oxidation", ""), ("3.3.1.4", "The Interactive Score", ""), ("3.3.2", "The Bow as Instrument", ""),
-        ("3.3.3", "Studio N.1 for two bowed guitars", ""), ("3.3.4", "Interference", "interference.html"), ("3.3.5", "Reverso", "")]),
+        ("3.3.3", "Studio N.1 for two bowed guitars", "studio-n1.html"), ("3.3.4", "Interference", "interference.html"), ("3.3.5", "Reverso", "reverso.html")]),
     ("3.4", "Conceptual and stochastic compositions", SCORES, [
-        ("3.4.2", "Pitch Class Set", ""), ("3.4.3", "All Day I Hear the Noise of Waters", ""), ("3.4.4", "Grey Light", "grey-light.html")]),
+        ("3.4.2", "Pitch Class Set", ""), ("3.4.3", "All Day I Hear the Noise of Waters", "all-day-i-hear-the-noise-of-waters.html"), ("3.4.4", "Grey Light", "grey-light.html")]),
 ]
 PUBS = [
     ("Under revision", "Reassessing Vector Integrity and Redundancy in Pitch-Class Set Theory", "Ian Cecil Scott. Journal of Music Theory.", "Article"),
@@ -428,6 +509,95 @@ def _stk(n, label, title, inner, extra="", sid=""):
             f'<h2>{title}</h2>{extra}</div><div class="sc">{inner}</div></div></div></section>')
 
 
+
+# ---------------------------------------------------------------- research studies (from the doctoral e-portfolio, the scores and Ian's Drive)
+STUDIES = [
+    dict(t="The violin bow on the acoustic guitar", y="2025", media=("img", "img/sn-p02.jpg", "The technique page of Studio N.1"),
+         q="What can an acoustic guitar sound like when it is bowed rather than plucked?",
+         m="Long experimentation with a violin bow on a guitar held upright like a cello, mapping bowing areas, string groups and harmonics, and writing a notation for them.",
+         o="Timbres close to the cello, bagpipes, organ, viola da gamba and hurdy-gurdy, and a “seagull” glissando of harmonics. The result is Studio N.1 for two bowed guitars.",
+         links=[("Studio N.1", "studio-n1.html")]),
+    dict(t="Multiphonics", y="2024", media=("drive", "1wf4bOPgyzxJYFcoQjKSdS1Ymho-HcIky", "audio", ""),
+         q="Which multiphonics can the ensemble rely on, and how do they combine?",
+         m="A recorded collection of multiphonics, played together in combinations, for the chamber works.",
+         o="Multiphonics are written into Interference and Reverso.",
+         links=[("Interference", "interference.html"), ("Reverso", "reverso.html")]),
+    dict(t="The interactive score", y="2023", media=("img", "img/int-p02.jpg", "Notes page of the score of Interference"),
+         q="How can a score teach a performer an unfamiliar sound?",
+         m="The full score and the parts are interactive PDFs: clicking most extended-technique symbols opens a recording of the sound, a video tutorial on how to play it, and further notes.",
+         o="The interactive score of Interference.",
+         links=[("Interactive score (PDF)", "https://drive.google.com/file/d/1eJrJuZtlZd80AVLmcDhITLSNTQ_nF2vF/view"), ("Interference", "interference.html")]),
+    dict(t="The immersive score layout", y="2023–25", media=("img", "img/legend-plan.jpg", "Stage plan of the immersive score of I Am Legend: orchestra and sixteen loudspeakers around the audience"),
+         q="Can the page show where the sound is in the room?",
+         m="Staves are reordered to follow the positions of the players around the audience. In Interference the four instruments sit in a circle, so the clockwise movement of the sound can be read on the page; I Am Legend applies the idea to an orchestra in the 16.1 loudspeaker room of the Black Box Theatre.",
+         o="The 3D score of Interference and the immersive score of I Am Legend.",
+         links=[("I Am Legend, immersive score (PDF)", "https://drive.google.com/file/d/1oS2Gi8NCV_slgVpkomMGzMTrbwGqlB_N/view"), ("Interference", "interference.html")]),
+    dict(t="Waves as a stochastic generator", y="2021–22", media=("drive", "1JclSZgE9WTm0IxyvlFecKO2OlWfoFgZV", "video", "img/ad-p04.jpg"),
+         q="Can the motion of the sea become musical structure?",
+         m="Recorded sea waves were translated into arpeggio patterns that spread from a centre like a drop in a pond and return as a wave, written partly in graphic notation.",
+         o="The piano writing of All Day I Hear the Noise of Waters.",
+         links=[("All Day I Hear the Noise of Waters", "all-day-i-hear-the-noise-of-waters.html")]),
+    dict(t="The video score", y="2022–24", media=("drive", "1ZzKHmb2ltPmdkbSVQDy6xNdATqX3LpJX", "video", ""),
+         q="What does a score look like when it moves with the music?",
+         m="A video version of the score of Zapping, a wind-ensemble piece that jumps between television idioms, from film logos to Western and blockbuster finales.",
+         o="The video score of Zapping.",
+         links=[("Zapping in the e-portfolio", "https://sites.google.com/view/iancecilscott/3-0-scores-sound-research/3-2-2-zapping")]),
+    dict(t="The bow as instrument", y="2022", media=("none", "Video studies on cello and violin, in the doctoral e-portfolio"),
+         q="What can the bow itself produce on the cello and the violin?",
+         m="Filmed research sessions on the cello and on the violin.",
+         o="A vocabulary of bowing sounds for the chamber works.",
+         links=[("Watch in the e-portfolio", "https://sites.google.com/view/iancecilscott/3-0-scores-sound-research/3-3-2-the-bow-as-instrument")]),
+    dict(t="Recording for surround", y="2023–24", media=("img", "img/ortf.jpg", "A double ORTF microphone array in front of a harp"),
+         q="How do you capture an ensemble so that it can be heard in surround?",
+         m="Stereo and surround recording, with double ORTF arrays and Dolby mixes of the ensemble works.",
+         o="Surround recordings for the doctoral portfolio.",
+         links=[("Stereo recording and surround, in the e-portfolio", "https://sites.google.com/view/iancecilscott/2-0-technology/2-3-stereo-recording-and-surround")]),
+]
+
+STUDY_CSS = """
+.stg{display:grid;grid-template-columns:1fr 1fr}
+.stu{display:flex;flex-direction:column;border-bottom:1px solid var(--line)}
+.stu:nth-child(odd){border-right:1px solid var(--line)}
+.stu .md{aspect-ratio:16/10;background:var(--low);border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.stu .md>img{width:100%;height:100%;object-fit:cover;object-position:top;filter:grayscale(1)}
+.stu .md .vid{position:absolute;inset:0;border:0;aspect-ratio:auto}
+.stu .md .vid .vt{position:absolute;left:20px;top:18px;right:20px;color:#fff;font:700 26px/30px var(--disp);letter-spacing:-.5px}
+.stu .md .nomedia{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;background:repeating-linear-gradient(135deg,transparent 0 9px,var(--line) 9px 10px)}
+.stu .md .nomedia span{background:var(--bg);padding:8px 12px;border:1px solid var(--line)}
+.stu .tx{padding:22px 24px 26px;display:flex;flex-direction:column;gap:12px}
+.stu h3{font:600 22px/28px var(--disp);letter-spacing:-.3px;margin:0}
+.stu dl{margin:0;display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:8px 12px;font-size:14px;line-height:21px}
+.stu dt{font:400 11px/21px var(--mono);letter-spacing:.6px;text-transform:uppercase;color:var(--ink2)}
+.stu dd{margin:0}
+.stu .lk{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:4px}
+@media(max-width:760px){.stg{grid-template-columns:1fr}.stu:nth-child(odd){border-right:0}.stu .tx{padding:20px}}
+"""
+RESEARCH_CSS = RESEARCH_CSS + STUDY_CSS
+
+
+def _study_media(md, title):
+    if md[0] == "img":
+        return f'<img src="{md[1]}" alt="{E(md[2])}" loading="lazy">'
+    if md[0] == "drive":
+        _, fid, kind, poster = md
+        pimg = f'<img src="{poster}" alt="" loading="lazy">' if poster else f'<span class="vt">{E(title)}</span>'
+        return (f'<div class="vid" data-video="https://drive.google.com/file/d/{fid}/preview">{pimg}'
+                f'<button class="pl" type="button" aria-label="Play {E(title)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>'
+                f'<div class="bar"><span class="mono">{"Audio" if kind == "audio" else "Video"}</span><a class="mono" href="https://drive.google.com/file/d/{fid}/view" target="_blank" rel="noopener">Open in Google Drive ↗</a></div></div>')
+    return f'<div class="nomedia"><span class="mono">{E(md[1])}</span></div>'
+
+
+def _studies_html():
+    out = []
+    for n, st in enumerate(STUDIES, 1):
+        links = "".join(f'<a class="more" href="{h}"{" target=_blank rel=noopener" if h.startswith("http") else ""}>{E(l)} {AR}</a>' for l, h in st["links"])
+        out.append(f'''<article class="stu"><div class="md">{_study_media(st["media"], st["t"])}</div>
+ <div class="tx"><span class="mono">Study {n:02d} · {E(st["y"])}</span><h3>{E(st["t"])}</h3>
+ <dl><dt>Question</dt><dd>{E(st["q"])}</dd><dt>Method</dt><dd>{E(st["m"])}</dd><dt>Outcome</dt><dd>{E(st["o"])}</dd></dl>
+ <div class="lk">{links}</div></div></article>''')
+    return '<div class="stg">' + "".join(out) + "</div>"
+
+
 def build_research():
     pf = []
     for no, title, url, items in PORTFOLIO:
@@ -457,9 +627,10 @@ def build_research():
 </div></div></section>
 {_stk(1, "Doctoral thesis", "The thesis", thesis, sid="thesis")}
 {_stk(2, "Portfolio of works", "The doctoral portfolio", '<div class="pfg">' + "".join(pf) + '</div>', f'<a class="more" href="{EPORT}" target="_blank" rel="noopener">Full e-portfolio {AR}</a>', "portfolio")}
-{_stk(3, "Publications &amp; conferences", "Writing and talks", '<div class="cat">' + _rows(PUBS) + '</div>', sid="publications")}
-{_stk(4, "Tools &amp; infrastructure", "Software and systems", '<div class="cat">' + _rows(TOOLS) + '</div>', f'<a class="more" href="lab.html">Open Theory Lab {AR}</a>', "software")}
-{_stk(5, "Teaching &amp; supervision", "Teaching", '<div class="cat">' + _rows([(y, t, d, "") for y, t, d in TEACH]) + '</div>', sid="teaching")}
+{_stk(3, "Research studies", "Studies", _studies_html(), '<p style="margin:10px 0 0;color:var(--ink2);font-size:14px;line-height:21px;max-width:34ch">Short notebooks from the doctorate: a question, a method, and the work that came out of it.</p>', "studies")}
+{_stk(4, "Publications &amp; conferences", "Writing and talks", '<div class="cat">' + _rows(PUBS) + '</div>', sid="publications")}
+{_stk(5, "Tools &amp; infrastructure", "Software and systems", '<div class="cat">' + _rows(TOOLS) + '</div>', f'<a class="more" href="lab.html">Open Theory Lab {AR}</a>', "software")}
+{_stk(6, "Teaching &amp; supervision", "Teaching", '<div class="cat">' + _rows([(y, t, d, "") for y, t, d in TEACH]) + '</div>', sid="teaching")}
 </main>
 """
     page("research.html", "research", "Research — Ian Cecil Scott",
@@ -727,6 +898,15 @@ CATS = [("film", "Film & documentary", FILMS), ("campaign", "Campaigns", CAMPAIG
         ("podcast", "Podcast & audiobooks", PODCAST)]
 
 MEDIA_CSS = RESEARCH_CSS + """
+.reel{border-top:1px solid var(--line)}
+.reelv{aspect-ratio:16/9;border:0;cursor:pointer}
+.reelv .rt{position:absolute;left:32px;top:28px;display:flex;flex-direction:column;gap:10px;color:#fff;pointer-events:none}
+.reelv .rt .mono{color:#ddd}
+.reelv .rt b{font:700 clamp(40px,6vw,88px)/.95 var(--disp);letter-spacing:-.04em}
+.reelv .pl{width:84px;height:84px;top:50%}
+.reelv .pl svg{width:30px;height:30px}
+.reelv:hover .pl{background:var(--accent);border-color:var(--accent);color:#fff}
+@media(max-width:760px){.reelv .rt{left:16px;top:14px}.reelv .pl{width:56px;height:56px}}
 .sel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--lowest)}
 .sel a{display:flex;flex-direction:column;gap:12px;padding:24px;border-bottom:1px solid var(--line)}
 .sel a:not(:nth-child(3n+1)){border-left:1px solid var(--line)}
@@ -810,6 +990,13 @@ def build_media():
  <div class="r"><div><span class="mono">Credits</span><span class="cnt">{total}</span></div>
   <div class="stats"><div><span class="mono">Videos</span><span>{len(VIDEOS)} online</span></div><div><span class="mono">Years</span><span>2012–2026</span></div></div></div>
 </div></div></section>
+<section class="reel" id="showreel"><div class="c"><div class="cell">
+ <div class="vid reelv" data-video="https://player.vimeo.com/video/925869479?autoplay=1&amp;title=0&amp;byline=0&amp;portrait=0">
+  <img data-fb src="https://vumbnail.com/925869479.jpg" alt="">
+  <div class="rt"><span class="mono">Showreel · 2024</span><b>Ian C. Scott<br>Showreel</b></div>
+  <button class="pl" type="button" aria-label="Play the showreel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>
+  <div class="bar"><span class="mono">Film, spots, campaigns</span><a class="mono" href="https://vimeo.com/925869479" target="_blank" rel="noopener">Open on Vimeo ↗</a></div>
+ </div></div></div></section>
 {_sec(".01", "Selected work", "Nine to start with", '<div class="sel">' + "".join(sel) + "</div>")}
 {_sec(".02", "Every video", f"The wall, {len(VIDEOS)} films and spots", '<div class="wall">' + "".join(wall) + "</div>")}
 {_sec(".03", "Complete credits", "Everything, by category", '<div class="flt" role="group" aria-label="Filter credits">' + "".join(btns) + '</div><div class="crd">' + "".join(rows) + "</div>")}

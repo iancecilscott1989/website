@@ -106,3 +106,16 @@ a:hover .ar.bkar{transform:translateX(-4px)}
 /* grain: a fine paper texture over the whole page, under the viewers and the cursor */
 body::after{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;background:url(../img/grain.png) repeat;background-size:180px;opacity:.065}
 @media (prefers-color-scheme:dark){body::after{opacity:.05}}
+
+/* video facade: a poster with a play button; the player loads on click */
+.vid .vt{position:absolute;inset:0;display:grid;place-items:center;color:#555;font:700 34px/38px var(--disp);text-align:center;padding:24px}
+.vid.ph{display:grid;place-items:center;background:var(--lowest)}
+.vid.nos{aspect-ratio:auto;min-height:220px}
+.vid{position:relative;border:1px solid var(--line);background:#000;aspect-ratio:16/10;overflow:hidden}
+.vid img{width:100%;height:100%;object-fit:cover;opacity:.55;filter:grayscale(1)}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .pl{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:56px;height:56px;background:var(--lowest);color:var(--ink);border:1px solid var(--prim);display:grid;place-items:center;cursor:pointer;transition:background .12s,color .12s}
+.vid .pl:hover{background:var(--prim);color:var(--onprim)}
+.vid .pl svg{width:22px;height:22px;fill:currentColor}
+.vid .bar{position:absolute;left:0;right:0;bottom:0;background:var(--lowest);border-top:1px solid var(--line);padding:8px 16px;display:flex;justify-content:space-between}
+.vid .bar .mono:first-child{color:var(--ink)}

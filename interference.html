@@ -19,6 +19,12 @@
 .sp .l{grid-column:span 6;padding-top:80px}
 .hero{position:relative;overflow:hidden;background:#000;height:460px}
 .hero img{width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
+.hero.hx{display:flex;flex-direction:column;justify-content:flex-start;gap:16px;padding:28px;color:#fff}
+.hero.hx .mono{color:#bbb}
+.hero.hx b{font:700 52px/54px var(--disp);letter-spacing:-1.8px;max-width:9ch;position:relative;z-index:1}
+.vid .vt{position:absolute;left:20px;top:18px;right:20px;color:#fff;font:700 26px/30px var(--disp);letter-spacing:-.5px}
+.vid.ph{display:grid;place-items:center;background:var(--lowest)}
+.vid.nos{aspect-ratio:auto;min-height:220px}
 .hero .gl{position:absolute;right:0;bottom:16px;font:700 200px/1 Georgia,"Times New Roman",serif;color:#fff;mix-blend-mode:difference;pointer-events:none;user-select:none}
 .sp .r{grid-column:span 6;border-left:1px solid var(--line);padding:0 0 24px 32px;display:flex;flex-direction:column;gap:24px}
 .sp h1{font:700 64px/66px var(--disp);letter-spacing:-2px;margin:4px 0 0;text-wrap:balance}
@@ -79,7 +85,7 @@
  </div>
 </header>
 <main id="composition-detail">
-<div class="bk"><a class="mono" href="music.html"><svg class="ar bkar" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Music</a><span class="mono">Work no. 01 · 2023</span></div>
+<div class="bk"><a class="mono" href="music.html"><svg class="ar bkar" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Music</a><span class="mono">Work no. 03 · 2023</span></div>
 <section class="sheet">
  <div class="mh"><b>Catalogue of compositions</b><span class="mono">Score &amp; performance archive</span></div>
  <div class="sp">
@@ -111,19 +117,19 @@
   <div class="foot2"><a class="btn p" href="https://docs.google.com/forms/d/e/1FAIpQLSdXKj0rUi1263i6_4mICHJiOPkB_OI9S_hbMTtZL4k-lpKZRg/viewform" target="_blank" rel="noopener">Request the full score</a><span class="mono">Perusal copy</span></div>
  </div>
  <div class="r" id="video"><div>
-   <div class="mh2"><span class="mono">02 / Video performance</span><span class="mono" style="color:var(--accent)">4′ · Live</span></div>
+   <div class="mh2"><span class="mono">02 / Video performance</span><span class="mono" style="color:var(--accent)">Live</span></div>
    <h2>Concert recording</h2>
    <div class="vid" data-video="https://drive.google.com/file/d/1V9OQ6RI7K4akvrAp797ZNdHE-wvP5JGr/preview">
       <img src="img/int-p04.jpg" alt="" loading="lazy">
       <button class="pl" type="button" aria-label="Play the performance video of Interference"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>
-      <div class="bar"><span class="mono">Ready · 4′</span><a class="mono" href="https://drive.google.com/file/d/1V9OQ6RI7K4akvrAp797ZNdHE-wvP5JGr/view" target="_blank" rel="noopener">Open in Google Drive ↗</a></div>
+      <div class="bar"><span class="mono">Ready</span><a class="mono" href="https://drive.google.com/file/d/1V9OQ6RI7K4akvrAp797ZNdHE-wvP5JGr/view" target="_blank" rel="noopener">Open in Google Drive ↗</a></div>
      </div>
   </div>
   <div class="foot2"><span>Concorde Ensemble</span><span class="mono">Video</span></div>
  </div>
 </div></section>
 <section style="border-top:1px solid var(--line)"><div class="c" style="display:flex;justify-content:space-between;gap:16px;padding-top:24px;padding-bottom:24px;flex-wrap:wrap">
- <a class="more" href="grey-light.html"><svg class="ar bkar" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Grey Light</a><a class="more" href="grey-light.html">Grey Light<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+ <a class="more" href="grey-light.html"><svg class="ar bkar" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Grey Light</a><a class="more" href="reverso.html">Reverso<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
 </div></section>
 <div class="zoom" id="zoom" role="dialog" aria-modal="true" aria-label="Score page"><div class="zb"><span class="mono zl"></span><div><button type="button" data-z="prev">Prev</button><button type="button" data-z="next">Next</button><button type="button" data-z="size">Actual size</button><button type="button" data-z="close">Close</button></div></div><div class="zs"><img alt=""></div></div>
 </main>
