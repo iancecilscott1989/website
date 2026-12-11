@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beat Frequency Calculator — Ian Cecil Scott</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Red+Hat+Display:wght@600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* Beat Frequency Calculator by Ian Cecil Scott: two close frequencies beat at a rate you can set as a tempo and a note value. */
+  :root{--bg:#FBF9F9;--low:#F5F3F3;--white:#fff;--ink:#1B1C1C;--ink2:#444748;--line:#C4C7C7;--prim:#000;--accent:#C81E1E;
+    --disp:"Red Hat Display",system-ui,sans-serif;--body:"Instrument Sans",system-ui,sans-serif;--mono:"Spline Sans Mono",ui-monospace,monospace}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/23px var(--body);-webkit-font-smoothing:antialiased}
+  .wrap{max-width:760px;margin:0 auto;padding:28px 24px 32px;display:flex;flex-direction:column;gap:22px}
+  h1{font:700 30px/34px var(--disp);letter-spacing:-.8px;margin:0}
+  .lead{margin:6px 0 0;color:var(--ink2);max-width:60ch}
+  .mono{font:400 12px/16px var(--mono);letter-spacing:.6px;text-transform:uppercase;color:var(--ink2)}
+  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);background:var(--white)}
+  .f{padding:16px;display:flex;flex-direction:column;gap:8px}
+  .f+.f{border-left:1px solid var(--line)}
+  input,select{font:500 18px/24px var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:0;padding:9px 12px;width:100%}
+  input:focus,select:focus{outline:0;border-color:var(--prim)}
+  .sub{font:400 13px/18px var(--mono);color:var(--ink2);min-height:18px}
+  .res{border:1px solid var(--line);background:var(--white)}
+  .res .top{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:18px 16px;border-bottom:1px solid var(--line)}
+  .big{font:700 44px/46px var(--disp);letter-spacing:-1.4px;font-variant-numeric:tabular-nums}
+  .big small{font:500 16px/20px var(--body);letter-spacing:0;color:var(--ink2);margin-left:6px}
+  .rows{display:grid;grid-template-columns:1fr 1fr}
+  .opt{all:unset;cursor:pointer;padding:16px;display:flex;flex-direction:column;gap:4px;border-top:0}
+  .opt+.opt{border-left:1px solid var(--line)}
+  .opt b{font:600 22px/28px var(--disp);font-variant-numeric:tabular-nums}
+  .opt[aria-pressed=true]{background:var(--prim);color:#fff}
+  .opt[aria-pressed=true] .mono,.opt[aria-pressed=true] .sub{color:#ddd}
+  .opt:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+  .play{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:12px;min-height:56px;background:var(--prim);color:#fff;font:600 14px/18px var(--body);letter-spacing:1.4px;text-transform:uppercase}
+  .play:hover{background:var(--accent)}
+  .play:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .play i{width:0;height:0;border-left:13px solid currentColor;border-top:8px solid transparent;border-bottom:8px solid transparent}
+  .play.on i{width:12px;height:12px;border:0;background:currentColor}
+  .pulse{width:12px;height:12px;background:var(--accent);opacity:.15}
+  .note{margin:0;font-size:13px;line-height:20px;color:var(--ink2)}
+  .err{color:var(--accent)}
+  @media(max-width:620px){.grid{grid-template-columns:1fr}.f+.f{border-left:0;border-top:1px solid var(--line)}.rows{grid-template-columns:1fr}.opt+.opt{border-left:0;border-top:1px solid var(--line)}.big{font-size:34px;line-height:38px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="mono">Theory Lab · Instrument 02</span>
+    <h1>Beat Frequency Calculator</h1>
+    <p class="lead">Two pitches a few hertz apart beat against each other. Choose a reference pitch and a tempo: the calculator gives the second pitch that makes the beats fall on that rhythm, and lets you hear it.</p>
+  </header>
+
+  <div class="grid">
+    <label class="f"><span class="mono">Reference frequency (Hz)</span>
+      <input type="number" id="frequency" value="440" step="0.01" min="1" inputmode="decimal">
+      <span class="sub" id="referenceNote"></span></label>
+    <label class="f"><span class="mono">Tempo (BPM, quarter note)</span>
+      <input type="number" id="bpm" value="120" step="1" min="1" inputmode="decimal">
+      <span class="sub" id="bpmNote"></span></label>
+    <label class="f"><span class="mono">Note value</span>
+      <select id="note">
+        <option value="0.25">Whole note</option>
+        <option value="0.5">Half note</option>
+        <option value="1" selected>Quarter note</option>
+        <option value="2">Eighth note</option>
+        <option value="4">Sixteenth note</option>
+        <option value="8">Thirty-second note</option>
+      </select>
+      <span class="sub" id="noteNote"></span></label>
+  </div>
+
+  <section class="res" aria-live="polite">
+    <div class="top"><div><span class="mono">Beat frequency</span><div class="big" id="beat">—</div></div><span class="pulse" id="pulse" aria-hidden="true"></span></div>
+    <div class="rows">
+      <button class="opt" type="button" data-side="-1" aria-pressed="false"><span class="mono">Second pitch, below</span><b id="lowF">—</b><span class="sub" id="lowN"></span></button>
+      <button class="opt" type="button" data-side="1" aria-pressed="true"><span class="mono">Second pitch, above</span><b id="highF">—</b><span class="sub" id="highN"></span></button>
+    </div>
+  </section>
+
+  <button class="play" id="playButton" type="button"><i></i><span id="playLabel">Play the beat</span></button>
+  <p class="note" id="msg">Play sounds the reference pitch together with the second pitch you selected above. The beats then fall exactly on the chosen rhythm. Changes are heard while it plays.</p>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const noteNames = ['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
+
+function getNoteNameAndCents(frequency) {
+  const A4 = 440;
+  const semitonesFromA4 = 12 * Math.log2(frequency / A4);
+  const rounded = Math.round(semitonesFromA4);
+  const nearestFreq = A4 * Math.pow(2, rounded / 12);
+  const cents = 1200 * Math.log2(frequency / nearestFreq);
+  const noteIndex = ((rounded + 9) % 12 + 12) % 12;
+  const octave = 4 + Math.floor((rounded + 9) / 12);
+  return { noteName: noteNames[noteIndex] + octave, centsStr: (cents >= 0 ? '+' : '') + cents.toFixed(2) + ' cents' };
+}
+
+let side = 1;   // which second pitch is played: 1 = above, -1 = below
+
+function read() {
+  const f1 = parseFloat($('frequency').value), bpm = parseFloat($('bpm').value), mult = parseFloat($('note').value);
+  if (!(f1 > 0) || !(bpm > 0) || !(mult > 0)) return null;
+  const beat = bpm * mult / 60;            // beats per second
+  return { f1, bpm, mult, beat, low: f1 - beat, high: f1 + beat };
+}
+
+function render() {
+  const v = read();
+  const fmt = (f) => { const n = getNoteNameAndCents(f); return `${n.noteName} (${n.centsStr})`; };
+  if (!v) { $('beat').textContent = '—'; $('msg').innerHTML = '<span class="err">Enter a frequency and a tempo greater than zero.</span>'; return null; }
+  $('referenceNote').textContent = '≈ ' + fmt(v.f1);
+  $('bpmNote').textContent = `${(60000 / v.bpm).toFixed(1)} ms per quarter`;
+  $('noteNote').textContent = `${v.mult} beat${v.mult === 1 ? '' : 's'} per quarter`;
+  $('beat').innerHTML = `${v.beat.toFixed(4)}<small>Hz · one beat every ${(1000 / v.beat).toFixed(1)} ms</small>`;
+  $('highF').textContent = v.high.toFixed(2) + ' Hz'; $('highN').textContent = fmt(v.high);
+  if (v.low > 0) { $('lowF').textContent = v.low.toFixed(2) + ' Hz'; $('lowN').textContent = fmt(v.low); }
+  else { $('lowF').textContent = '—'; $('lowN').textContent = 'below 0 Hz: use the pitch above'; if (side < 0) setSide(1); }
+  $('msg').textContent = 'Play sounds the reference pitch together with the second pitch you selected above. The beats then fall exactly on the chosen rhythm. Changes are heard while it plays.';
+  return v;
+}
+
+function setSide(s) {
+  side = s;
+  document.querySelectorAll('.opt').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.side) === s)));
+  update();
+}
+
+// ---- sound: the reference pitch plus ONE second pitch, so the beat rate equals the beat frequency
+let ctx = null, osc1 = null, osc2 = null, gain = null, playing = false, raf = 0, t0 = 0;
+
+function update() {
+  const v = render();
+  if (!playing || !v) return;
+  const f2 = side > 0 ? v.high : v.low, now = ctx.currentTime;
+  osc1.frequency.setTargetAtTime(v.f1, now, 0.02);
+  osc2.frequency.setTargetAtTime(f2, now, 0.02);
+}
+
+function startAudio() {
+  const v = read(); if (!v) return;
+  ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+  if (ctx.state === 'suspended') ctx.resume();
+  const now = ctx.currentTime;
+  gain = ctx.createGain(); gain.gain.setValueAtTime(0, now); gain.gain.linearRampToValueAtTime(0.25, now + 0.04);
+  osc1 = ctx.createOscillator(); osc2 = ctx.createOscillator();
+  osc1.type = osc2.type = 'sine';
+  osc1.frequency.setValueAtTime(v.f1, now);
+  osc2.frequency.setValueAtTime(side > 0 ? v.high : v.low, now);
+  osc1.connect(gain); osc2.connect(gain); gain.connect(ctx.destination);
+  osc1.start(now); osc2.start(now);
+  playing = true; t0 = performance.now();
+  $('playButton').classList.add('on'); $('playLabel').textContent = 'Stop';
+  pulse();
+}
+
+function stopAudio() {
+  if (!playing) return;
+  const now = ctx.currentTime, o1 = osc1, o2 = osc2, g = gain;
+  g.gain.cancelScheduledValues(now); g.gain.setValueAtTime(g.gain.value, now); g.gain.linearRampToValueAtTime(0, now + 0.04);
+  o1.stop(now + 0.06); o2.stop(now + 0.06);
+  setTimeout(() => g.disconnect(), 120);
+  playing = false; cancelAnimationFrame(raf); $('pulse').style.opacity = .15;
+  $('playButton').classList.remove('on'); $('playLabel').textContent = 'Play the beat';
+}
+
+// a red square that pulses with the beat, so it can be seen as well as heard
+function pulse() {
+  const v = read(); if (!playing || !v) return;
+  const ph = ((performance.now() - t0) / 1000 * v.beat) % 1;
+  $('pulse').style.opacity = (0.15 + 0.85 * Math.pow(Math.cos(Math.PI * ph), 2)).toFixed(3);
+  raf = requestAnimationFrame(pulse);
+}
+
+$('playButton').addEventListener('click', () => (playing ? stopAudio() : startAudio()));
+['frequency', 'bpm'].forEach((id) => $(id).addEventListener('input', update));
+$('note').addEventListener('change', update);
+document.querySelectorAll('.opt').forEach((b) => b.addEventListener('click', () => { if (!b.querySelector('b').textContent.startsWith('—')) setSide(Number(b.dataset.side)); }));
+render();
+</script>
+</body>
+</html>

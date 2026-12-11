@@ -831,8 +831,8 @@ LAB = [
     dict(id="beat-frequency", name="Beat Frequency Calculator", year="2025", status="Live",
          what="Calculates and plays the beating between two close frequencies, and turns it into tempo, pulse and rhythmic speed for use in a score.",
          steps=["Choose a reference pitch.", "Detune a second voice by a few cents or hertz.", "Read the beat rate as tempo and note value, and hear it."],
-         who="Ian Cecil Scott", links=[("Used in Interference", "interference.html")],
-         src="", note="The calculator will run here, in the page."),
+         who="Ian Cecil Scott", links=[("Open full screen", "lab/beat-frequency.html"), ("Used in Interference", "interference.html")],
+         src="beat", note=""),
     dict(id="3d-orchestration", name="3D Orchestration", year="2023", status="Download",
          what="Virtual-reality software for placing the instruments of an orchestra in space and moving them in real time, to try layouts that a concert hall cannot offer. Sources react to nearby surfaces and to the audience.",
          steps=["Open it on itch.io and press “Run tool” to try it in the browser, or download it for Windows or Mac.", "Place instruments as sound sources in the room, around the listener.", "Move them, change the room, and listen to how the sound responds."],
@@ -896,6 +896,8 @@ def build_lab():
             screen = '<div class="screen"><canvas id="sphere" aria-label="A field of points rotating in space, with one moving sound source"></canvas></div>'
         elif t["src"] == "pcs":
             screen = '<div class="screen app"><iframe src="lab/pcs-matrix.html" title="Pitch Class Set Matrix, interactive" loading="lazy"></iframe></div>'
+        elif t["src"] == "beat":
+            screen = '<div class="screen app mid"><iframe src="lab/beat-frequency.html" title="Beat Frequency Calculator, interactive" loading="lazy"></iframe></div>'
         elif t["src"] == "foto":
             screen = '<div class="screen app tall"><iframe src="lab/fotosintetizzatore.html" title="Il Fotosintetizzatore, interactive" loading="lazy" allow="autoplay"></iframe></div>'
         else:
@@ -944,6 +946,7 @@ LAB_STK_CSS = """
 .lbn .screen.app{display:block;min-height:0;height:860px;background:#F5F0E8}
 .lbn .screen.app iframe{display:block;width:100%;height:100%;border:0}
 .lbn .screen.app.tall{height:1180px;background:#fff}
+.lbn .screen.app.mid{height:760px;background:var(--bg)}
 .lbn .itchw{display:flex;flex-direction:column;gap:10px;align-items:flex-start;padding:20px 24px;border-bottom:1px solid var(--line);background:var(--low)}
 .lbn .itchw iframe{border:0;max-width:100%;display:block}
 .lbn .bx{display:grid;grid-template-columns:3fr 2fr;gap:32px;padding:28px 24px}
@@ -954,7 +957,7 @@ LAB_STK_CSS = """
 .lbn .who{margin:0;font-size:13px;line-height:19px;color:var(--ink2)}
 .lbn .lk{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
 @media(max-width:1000px){.lbn .sn .what{width:100%}.lbn .sn .st{display:none}}
-@media(max-width:760px){.lbn .screen{min-height:280px}.lbn .screen.app{height:720px}.lbn .screen.app.tall{height:1560px}.lbn .bx{grid-template-columns:1fr;padding:20px}.lbn .bar{padding:12px 20px}}
+@media(max-width:760px){.lbn .screen{min-height:280px}.lbn .screen.app{height:720px}.lbn .screen.app.tall{height:1560px}.lbn .screen.app.mid{height:1060px}.lbn .bx{grid-template-columns:1fr;padding:20px}.lbn .bar{padding:12px 20px}}
 """
 
 
