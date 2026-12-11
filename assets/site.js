@@ -79,6 +79,10 @@ if(fo){const pages=JSON.parse(fo.dataset.pages),img=$(".fview img",fo),fl=$(".fl
 /* video: loads only when asked */
 $$(".vid[data-video]").forEach(v=>{const b=$(".pl",v);if(!b)return;b.onclick=()=>{const f=document.createElement("iframe");f.src=v.dataset.video;f.allow="autoplay; fullscreen";f.allowFullscreen=true;f.title="Performance video";v.appendChild(f);b.remove();const s=$(".bar .mono",v);if(s)s.textContent="Playing"}});
 
+/* Music: the full list of works opens under the first three */
+$$(".wlbtn").forEach(b=>{const x=document.getElementById(b.getAttribute("aria-controls"));if(!x)return;document.documentElement.classList.add("js");const t=$(".t",b),n=$(".mono",b),t0=t.textContent,n0=n.textContent;
+ b.addEventListener("click",()=>{const o=b.getAttribute("aria-expanded")!=="true";b.setAttribute("aria-expanded",String(o));x.classList.toggle("open",o);t.textContent=o?"Show fewer works":t0;n.textContent=o?"":n0;if(!o)b.closest(".rep").scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})})});
+
 /* motion: image zoom, row fill, labelled cursor, scroll reveal (all off with reduced motion) */
 (()=>{const RM=matchMedia("(prefers-reduced-motion:reduce)").matches,FINE=matchMedia("(hover:hover) and (pointer:fine)").matches;
  const add=(sel,cls)=>$$(sel).forEach(e=>e.classList.add(cls));
@@ -92,7 +96,7 @@ $$(".vid[data-video]").forEach(v=>{const b=$(".pl",v);if(!b)return;b.onclick=()=
   rv.forEach(e=>{e.classList.add("rv");io.observe(e)})}
  /* labelled cursor over media */
  if(!FINE)return;
- const L=[[".fig button","View"],[".sel a","Play"],[".wall a","Play"],[".fview","Enlarge"],[".zcov","Read"],[".vid","Play"],[".ixg a","Go to"]];
+ const L=[[".fig button","View"],[".sel a","Play"],[".fview","Enlarge"],[".zcov","Read"],[".vid","Play"],[".ixg a","Go to"]];
  L.forEach(([s,t])=>$$(s).forEach(e=>e.dataset.cur=t));
  if(!$("[data-cur]"))return;
  const c=document.createElement("div");c.className="cur";c.setAttribute("aria-hidden","true");document.body.appendChild(c);

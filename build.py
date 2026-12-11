@@ -194,6 +194,22 @@ MUSIC_CSS = """
 .wl a:hover .ib{border-color:var(--prim);color:var(--accent)}
 .wl a:hover h3{color:var(--accent)}
 .wl .x{opacity:.72}
+.wlx{display:grid;grid-template-rows:1fr;transition:grid-template-rows .6s cubic-bezier(.2,0,0,1)}
+.wlx>div{overflow:hidden;min-height:0}
+.wlx>div>.wl{border-top:1px solid var(--line)}
+.js .wlx:not(.open){grid-template-rows:0fr}
+.wlbtn{display:none}
+.js .wlbtn{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto 40px;align-items:center;gap:16px;padding:22px 32px;border-top:1px solid var(--line);background:var(--prim);color:var(--onprim);transition:background .2s}
+.js .wlbtn:hover{background:var(--accent);color:#fff}
+.js .wlbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wlbtn .t{font:600 14px/18px var(--body);letter-spacing:1.6px;text-transform:uppercase}
+.wlbtn .mono{color:inherit;opacity:.75}
+.wlbtn .ic{width:40px;height:40px;border:1px solid currentColor;position:relative}
+.wlbtn .ic::before,.wlbtn .ic::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:1.5px;margin:-.75px 0 0 -7px;background:currentColor;transition:transform .3s cubic-bezier(.2,0,0,1)}
+.wlbtn .ic::after{transform:rotate(90deg)}
+.wlbtn[aria-expanded=true] .ic::after{transform:rotate(0)}
+@media(max-width:760px){.js .wlbtn{padding:18px 20px}}
+
 .wl .tag{font:400 12px/16px var(--mono);letter-spacing:.6px;text-transform:uppercase;padding:4px 8px;border:1px solid var(--line)}
 .res .g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
 .res .l{grid-column:span 7;padding:32px;border-right:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;gap:32px}
@@ -227,7 +243,9 @@ def build_music():
 <section class="rep"><div class="c"><div class="cell g">
  <div class="l"><div><span class="idx">.01</span><span class="mono">Selected repertoire</span><h2 class="h2">Compositions &amp; scores</h2><p>From orchestra to two bowed guitars: works on space, interference and beating, sustained clusters, extended techniques and the instrument itself as material. The first six open their own page, with score excerpts and a performance video; the rest of the catalogue follows.</p></div>
   <div class="frame"><img src="img/int-hero.jpg" alt="Detail of the score of Interference" loading="lazy"></div></div>
- <div class="r"><ul class="wl">{"".join(rows)}</ul></div>
+ <div class="r"><ul class="wl">{"".join(rows[:3])}</ul>
+  <div class="wlx" id="more-works"><div><ul class="wl">{"".join(rows[3:])}</ul></div></div>
+  <button class="wlbtn" type="button" aria-expanded="false" aria-controls="more-works"><span class="t">Show all {len(rows)} works</span><span class="mono">+{len(rows) - 3}</span><span class="ic" aria-hidden="true"></span></button></div>
 </div></div></section>
 <section class="res" id="media"><div class="c"><div class="cell g">
  <div class="l"><div><div class="t"><span class="idx">.02</span><div><span class="mono">Screen &amp; media</span><h2 class="h2">Film, advertising &amp; games</h2></div></div>
@@ -662,9 +680,12 @@ VIDEOS = [
     (_dr("1ZzKHmb2ltPmdkbSVQDy6xNdATqX3LpJX"), ""),
 ] + [(_yt(i), "") for i in ("tgrm9Pg4pko _-fymtbsSyI ljPaejWdobA u72KXPpSf0U yb71uZnABJ4 PNkQEcJF0i0 1rMPLIcCi8k "
                             "nSQDaW0xkz4 vp8tXsgQFyQ DPhQ_dghZ58 7iGOc6Vaw0E IxCks_D7KGk Nd1DruyjT2Q OcqElRKjIvo n87IQwyenlg "
-                            "CfLYdlm43o4 czxI__nFGpY pJw4v7sJZ7k wHQRDf4MbRM 8fVXp2YHEeQ VKI_2qMLk7w dhyGBxE4lHI vhZBg0qYMKE "
-                            "t-lC4RS2gW4 6EaYwfEnwaA GZsCw9aO0kU OXs6FU_n9t4 miWrdUDL1Go t9057aA9lWM N4uwFLhUj4k fBgrtIM8218 "
-                            "LuoqLuVSTKA 3eu11aofvMc").split()] + [
+                            "CfLYdlm43o4 czxI__nFGpY pJw4v7sJZ7k").split()] + [
+    (("fb", "379612662866818"), ""),
+] + [(_yt(i), "") for i in ("wHQRDf4MbRM 8fVXp2YHEeQ VKI_2qMLk7w dhyGBxE4lHI vhZBg0qYMKE "
+                            "t-lC4RS2gW4 6EaYwfEnwaA GZsCw9aO0kU OXs6FU_n9t4 miWrdUDL1Go t9057aA9lWM N4uwFLhUj4k fBgrtIM8218").split()] + [
+    (("fb", "476167909687127"), ""),
+] + [(_yt(i), "") for i in ("LuoqLuVSTKA 3eu11aofvMc").split()] + [
     (_vm("122116715"), ""),
 ] + [(_yt(i), "") for i in ("pctImMbXnL8 QinL4hQhgDs VzFemF42h3k CR4e7_7qbi8 gSGsh9EX3dc peiYUJ79bPk nWaiknHgaPA "
                             "kH9T8km45jY zOmkLnE4eZI QPjejCCLCqI WliMAvSsvMI").split()]
@@ -673,13 +694,13 @@ VIDEOS = [
 def vurl(src):
     k, i = src
     return {"yt": f"https://www.youtube.com/watch?v={i}", "drive": f"https://drive.google.com/file/d/{i}/view",
-            "vimeo": f"https://vimeo.com/{i}", "mp4": i}[k]
+            "vimeo": f"https://vimeo.com/{i}", "mp4": i, "fb": f"https://www.facebook.com/watch/?v={i}"}[k]
 
 
 def vthumb(src):
     k, i = src
     return {"yt": f"https://i.ytimg.com/vi/{i}/hqdefault.jpg", "drive": f"https://drive.google.com/thumbnail?id={i}&sz=w640",
-            "vimeo": f"https://vumbnail.com/{i}.jpg", "mp4": ""}[k]
+            "vimeo": f"https://vumbnail.com/{i}.jpg", "mp4": "", "fb": ""}[k]
 
 
 SELECTED = [  # (video, title, client, kind, year)
@@ -907,9 +928,23 @@ MEDIA_CSS = RESEARCH_CSS + """
 .reelv .pl svg{width:30px;height:30px}
 .reelv:hover .pl{background:var(--accent);border-color:var(--accent);color:#fff}
 @media(max-width:760px){.reelv .rt{left:16px;top:14px}.reelv .pl{width:56px;height:56px}}
-.sel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--lowest)}
+.sel{display:flex;flex-direction:column;background:var(--lowest)}
+.selrow{display:flex;border-bottom:1px solid var(--line)}
+.selrow:last-child{border-bottom:0}
+.selrow>a{flex:1 1 0;min-width:0;border-bottom:0!important;transition:flex-grow .55s cubic-bezier(.2,0,0,1)}
+.selrow>a+a{border-left:1px solid var(--line)!important}
+@media(hover:hover) and (min-width:1001px){.selrow .tile{aspect-ratio:auto;height:300px}.selrow:hover>a{flex-grow:.7}.selrow>a:hover{flex-grow:2.3}.selrow>a:hover .tile img{filter:none}.selrow>a:hover .pl{background:var(--accent);color:#fff}}
+.els{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--lowest)}
+.els a{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto;column-gap:12px;row-gap:4px;padding:20px 24px;border-bottom:1px solid var(--line)}
+.els a:not(:nth-child(3n+1)){border-left:1px solid var(--line)}
+.els a .mono{grid-column:1}.els a b{grid-column:1;font:600 17px/23px var(--disp)}.els a .d{grid-column:1;font-size:13px;color:var(--ink2)}
+.els a .ar{grid-column:2;grid-row:1 / span 3;align-self:center}
+.els a:hover b{color:var(--accent)}
+@media(max-width:1000px){.els{grid-template-columns:1fr 1fr}.els a:not(:nth-child(3n+1)){border-left:0}.els a:nth-child(even){border-left:1px solid var(--line)}}
+@media(max-width:760px){.els{grid-template-columns:1fr}.els a:nth-child(even){border-left:0}}
+.sel-old{display:none}
 .sel a{display:flex;flex-direction:column;gap:12px;padding:24px;border-bottom:1px solid var(--line)}
-.sel a:not(:nth-child(3n+1)){border-left:1px solid var(--line)}
+
 .tile{position:relative;aspect-ratio:16/9;background:var(--ink);overflow:hidden;color:var(--bg)}
 .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:filter .24s,transform .9s cubic-bezier(.2,0,0,1)}
 .tile .fb{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px}
@@ -928,7 +963,11 @@ MEDIA_CSS = RESEARCH_CSS + """
 .wall .n{position:absolute;left:8px;bottom:6px;font:400 11px/14px var(--mono);color:var(--ink2)}
 .wall a::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 6px,var(--line) 6px 7px);opacity:.5}
 .wall img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:filter .24s,transform .9s cubic-bezier(.2,0,0,1)}
-.wall a:hover{outline:2px solid var(--accent);outline-offset:-2px;z-index:1}
+.wall a{transition:transform .38s cubic-bezier(.2,0,0,1)}
+.wall .pw{position:absolute;left:50%;top:44%;width:26px;height:26px;margin:-13px 0 0 -13px;display:grid;place-items:center;background:var(--accent);color:#fff;opacity:0;transition:opacity .2s;z-index:2}
+.wall .pw svg{width:10px;height:10px;fill:currentColor}
+@media(hover:hover) and (min-width:761px){.wall a:hover{transform:scale(2.4);z-index:6;outline:1px solid var(--prim);outline-offset:0}.wall a:hover .pw{opacity:1}.wall a:hover .n{opacity:0}.wall a:hover .tt{transform:none;font-size:6px;line-height:9px;padding:3px 5px}}
+.wall a:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;z-index:1}
 .wall .tt{position:absolute;inset:auto 0 0 0;padding:6px 8px;background:var(--ink);color:var(--bg);font-size:12px;line-height:16px;transform:translateY(100%);transition:transform .16s}
 .wall a:hover .tt,.wall a:focus-visible .tt{transform:none}
 .flt{display:flex;flex-wrap:wrap;gap:8px;padding:20px 32px;border-bottom:1px solid var(--line)}
@@ -944,17 +983,37 @@ MEDIA_CSS = RESEARCH_CSS + """
 .crd .v{color:var(--accent);font:500 12px/16px var(--mono);text-decoration:underline;text-underline-offset:3px}
 .crd .rw[hidden]{display:none}
 .cnt{font:700 64px/64px var(--disp);letter-spacing:-2px}
-@media(max-width:1000px){.sel{grid-template-columns:1fr 1fr}.sel a:not(:nth-child(3n+1)){border-left:0}.sel a:nth-child(even){border-left:1px solid var(--line)}.wall{grid-template-columns:repeat(5,minmax(0,1fr))}.wall a:not(:nth-child(8n)){border-right:0}.wall a:not(:nth-child(5n)){border-right:1px solid var(--line)}.crd{columns:1}}
-@media(max-width:760px){.sel{grid-template-columns:1fr}.sel a:nth-child(even){border-left:0}.sel a{padding:20px}.wall{grid-template-columns:repeat(3,minmax(0,1fr))}.wall a:not(:nth-child(5n)){border-right:0}.wall a:not(:nth-child(3n)){border-right:1px solid var(--line)}.flt{padding:16px 20px}.crd .rw{padding:10px 20px;grid-template-columns:2.6em minmax(0,1fr)}.crd .y{grid-column:2}}
+@media(max-width:1000px){.selrow{flex-wrap:wrap}.selrow>a{flex:1 1 50%}.selrow>a+a{border-left:0!important}.selrow>a:nth-child(2){border-left:1px solid var(--line)!important}.selrow>a:nth-child(3){border-top:1px solid var(--line)}.wall{grid-template-columns:repeat(5,minmax(0,1fr))}.wall a:not(:nth-child(8n)){border-right:0}.wall a:not(:nth-child(5n)){border-right:1px solid var(--line)}.crd{columns:1}}
+@media(max-width:760px){.selrow>a{flex:1 1 100%}.selrow>a:nth-child(2){border-left:0!important;border-top:1px solid var(--line)}.sel a{padding:20px}.wall{grid-template-columns:repeat(3,minmax(0,1fr))}.wall a:not(:nth-child(5n)){border-right:0}.wall a:not(:nth-child(3n)){border-right:1px solid var(--line)}.flt{padding:16px 20px}.crd .rw{padding:10px 20px;grid-template-columns:2.6em minmax(0,1fr)}.crd .y{grid-column:2}}
 """
 
 MEDIA_JS = """<script>
+(function(){var w=document.querySelector('.wall');if(!w)return;function o(){var R=w.getBoundingClientRect();w.querySelectorAll('a').forEach(function(a){var r=a.getBoundingClientRect(),x=(r.left-R.left)/Math.max(1,R.width-r.width),y=(r.top-R.top)/Math.max(1,R.height-r.height);a.style.transformOrigin=Math.round(Math.min(1,Math.max(0,x))*100)+'% '+Math.round(Math.min(1,Math.max(0,y))*100)+'%'})}o();addEventListener('resize',o)})();
 document.querySelectorAll('img[data-fb]').forEach(function(i){function k(){i.remove()}if(i.complete&&!i.naturalWidth)k();else i.addEventListener('error',k)});
 (function(){var bs=document.querySelectorAll('.flt button'),rs=document.querySelectorAll('.crd .rw');
 bs.forEach(function(b){b.addEventListener('click',function(){bs.forEach(function(x){x.setAttribute('aria-pressed',x===b)});
 var c=b.dataset.c;rs.forEach(function(r){r.hidden=c!=='all'&&r.dataset.c!==c})})})})();
 </script>"""
 PLAY = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg>'
+
+
+CREDIT_LINKS = {  # credit title: (label, url) — links found on the old iancecilscott.com/music page
+    "One Less Breath": ("Watch", "https://www.ecoframes.net/one-less-breath-short-film-sub-ita/"),
+    "Ziggy": ("Play", "https://play.unity.com/en/games/a34da194-6a66-4141-9994-7971db457c0e/ziggy"),
+    "Drega, Da Perfetto Nessuno": ("Listen", "https://open.spotify.com/intl-it/album/0aGdIEgfHC9WGjlqj3IPc8"),
+    "L’Albero del Veleno, Tale of a Dark Fate": ("Listen", "https://alberodelveleno.bandcamp.com/album/tale-of-a-dark-fate"),
+}
+ELSEWHERE = [
+    ("Spotify", "Drega, Da perfetto nessuno", "EP, 2017 · producer", "https://open.spotify.com/intl-it/album/0aGdIEgfHC9WGjlqj3IPc8"),
+    ("Spotify", "Francesca Orlando, La rondine", "from Il mio passo, 2012 · production assistant and arranger", "https://open.spotify.com/intl-it/track/7CkgeXaqXbDh3E0VbNrh1k"),
+    ("Bandcamp", "L’Albero del Veleno, Tale of a Dark Fate", "Album, 2017 · assistant producer", "https://alberodelveleno.bandcamp.com/album/tale-of-a-dark-fate"),
+    ("Unity Play", "Ziggy", "Browser game · music and sound design", "https://play.unity.com/en/games/a34da194-6a66-4141-9994-7971db457c0e/ziggy"),
+    ("itch.io", "Game on itch.io", "Music and sound design", "https://itch.io/embed-upload/10541332?color=333333333"),
+    ("Ecoframes", "One Less Breath", "Short film, 2016 · original music", "https://www.ecoframes.net/one-less-breath-short-film-sub-ita/"),
+    ("IMDb", "Film credit", "IMDb", "https://www.imdb.com/title/tt5652992/"),
+    ("IMDb", "Film credit", "IMDb", "https://www.imdb.com/title/tt5648070/"),
+    ("Scientificast", "Scientificast specials", "Podcast · music, sound design and editing", "https://www.scientificast.it/speciali-scientificast/"),
+]
 
 
 def build_media():
@@ -969,9 +1028,9 @@ def build_media():
     for n, (src, t) in enumerate(VIDEOS, 1):
         th = vthumb(src)
         img = f'<img data-fb src="{th}" alt="" loading="lazy">' if th else ""
-        label = t or {"yt": "YouTube", "drive": "Google Drive", "vimeo": "Vimeo", "mp4": "Video"}[src[0]]
+        label = t or {"yt": "YouTube", "drive": "Google Drive", "vimeo": "Vimeo", "mp4": "Video", "fb": "Facebook"}[src[0]]
         wall.append(f'<a href="{vurl(src)}" target="_blank" rel="noopener" aria-label="Video {n:03d}: {E(label)}">'
-                    f'<span class="n">{n:03d}</span>{img}<span class="tt">{E(label)}</span></a>')
+                    f'<span class="n">{n:03d}</span>{img}<span class="pw">{PLAY}</span><span class="tt">{E(label)}</span></a>')
     total = sum(len(x[2]) for x in CATS)
     btns = [f'<button type="button" data-c="all" aria-pressed="true">All<sup>{total}</sup></button>']
     rows, i = [], 0
@@ -981,7 +1040,10 @@ def build_media():
             i += 1
             v = V.get(t) or (V["Paolo Rossi"] if t.startswith("Paolo Rossi") else None)
             vl = f' <a class="v" href="{vurl(v)}" target="_blank" rel="noopener">Watch</a>' if v else ""
+            if t in CREDIT_LINKS:
+                vl += f' <a class="v" href="{CREDIT_LINKS[t][1]}" target="_blank" rel="noopener">{CREDIT_LINKS[t][0]}</a>'
             rows.append(f'<div class="rw" data-c="{key}"><span class="mono">{i:03d}</span><div><b>{E(t)}</b>{vl}<p>{E(m)}</p></div><span class="y">{E(y)}</span></div>')
+    els = "".join(f'<a href="{u}" target="_blank" rel="noopener"><span class="mono">{E(p)}</span><b>{E(t)}</b><span class="d">{E(d)}</span>{AR}</a>' for p, t, d, u in ELSEWHERE)
     body = f"""<main id="media">
 <section><div class="c"><div class="cell mast">
  <div class="l"><div class="row1"><a class="mono" href="music.html">{BACK}Music</a><span class="plus" aria-hidden="true">+</span></div>
@@ -997,9 +1059,10 @@ def build_media():
   <button class="pl" type="button" aria-label="Play the showreel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>
   <div class="bar"><span class="mono">Film, spots, campaigns</span><a class="mono" href="https://vimeo.com/925869479" target="_blank" rel="noopener">Open on Vimeo ↗</a></div>
  </div></div></div></section>
-{_sec(".01", "Selected work", "Nine to start with", '<div class="sel">' + "".join(sel) + "</div>")}
+{_sec(".01", "Selected work", "Nine to start with", '<div class="sel">' + "".join('<div class="selrow">' + "".join(sel[k:k + 3]) + '</div>' for k in range(0, len(sel), 3)) + "</div>")}
 {_sec(".02", "Every video", f"The wall, {len(VIDEOS)} films and spots", '<div class="wall">' + "".join(wall) + "</div>")}
 {_sec(".03", "Complete credits", "Everything, by category", '<div class="flt" role="group" aria-label="Filter credits">' + "".join(btns) + '</div><div class="crd">' + "".join(rows) + "</div>")}
+{_sec(".04", "Elsewhere", "Listen and play", '<div class="els">' + els + '</div>')}
 </main>
 {MEDIA_JS}
 """
