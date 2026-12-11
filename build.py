@@ -1378,8 +1378,24 @@ PHOTO_CSS = RESEARCH_CSS + """
 .zine .cell{border-color:rgba(127,127,127,.35)}
 .zine .g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
 .zine .l{grid-column:span 6;display:grid;place-items:center;padding:72px 32px;border-right:1px solid rgba(127,127,127,.35)}
-.zcov{width:min(300px,70%);aspect-ratio:148/210;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;justify-content:space-between;padding:22px;outline:1px solid rgba(127,127,127,.5);outline-offset:14px;transition:transform .4s cubic-bezier(.2,0,0,1)}
-.zcov:hover{transform:rotate(-2deg) translateY(-6px)}
+.zcov{all:unset;box-sizing:border-box;position:relative;cursor:pointer;width:min(380px,78%);aspect-ratio:1;background:#0b0b0b;color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:22px;outline:1px solid rgba(127,127,127,.5);outline-offset:14px;box-shadow:0 0 0 var(--accent);transition:transform .4s cubic-bezier(.2,0,0,1),box-shadow .9s cubic-bezier(.2,0,0,1)}
+.zcov img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.zcov:focus-visible{outline:2px solid var(--accent)}
+.zcov:hover{transform:rotate(-2deg) translateY(-6px);box-shadow:18px 18px 0 var(--accent)}
+/* the book opens inside the page */
+.bk{width:min(1200px,100vw - 32px);height:min(860px,100vh - 32px);max-width:none;max-height:none;padding:0;border:0;background:#0b0b0b;color:#fff;display:none;grid-template-rows:auto 1fr}
+.bk[open]{display:grid}
+.bk::backdrop{background:rgba(11,11,11,.82)}
+.bk .tb{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 12px 10px 20px;border-bottom:1px solid rgba(255,255,255,.18)}
+.bk .tb .mono{color:#fff;opacity:.8}
+.bk .tb div{display:flex;align-items:center;gap:8px}
+.bk .tb a{font:500 11px/14px var(--mono);letter-spacing:.6px;text-transform:uppercase;padding:9px 12px;border:1px solid rgba(255,255,255,.3)}
+.bk .tb a:hover{border-color:#fff}
+.bk .x{all:unset;cursor:pointer;width:38px;height:38px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.3)}
+.bk .x:hover{background:var(--accent);border-color:var(--accent);color:var(--onaccent)}
+.bk .x:focus-visible{outline:2px solid #fff}
+.bk .x svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6}
+.bk iframe{width:100%;height:100%;border:0;display:block}
 .zcov b{font:700 38px/38px var(--disp);letter-spacing:-1.4px}
 .zcov span{font:400 11px/14px var(--mono);letter-spacing:.6px;text-transform:uppercase}
 .zine .r{grid-column:span 6;padding:48px 32px;display:flex;flex-direction:column;justify-content:center;gap:32px}
@@ -1457,12 +1473,24 @@ def build_photo():
 <section class="ix"><div class="c"><div class="cell"><div class="shd"><div class="t"><span class="idx">.02</span><div><span class="mono">Index</span><h2 class="h2">All plates</h2></div></div></div>
  <div class="ixg">{ix}</div><p class="ixn">Fine-art prints of these photographs are available. <a href="about.html#contact-form">Ask for sizes and prices</a>.</p></div></div></section>
 <section class="zine" id="zine"><div class="c"><div class="cell g">
- <div class="l"><a class="zcov" href="{ZINE}" target="_blank" rel="noopener" aria-label="Preview the zine Structured structures"><span>Ian Cecil Scott</span><b>Structured structures</b><span>Zine</span></a></div>
- <div class="r"><div><span class="idx">.03</span><span class="mono">Zine · self-published</span><h2>Structured structures</h2>
-  <p>A self-published photographic zine. Leaf through it online, then order your copy.</p></div>
-  <dl><div><dt class="mono">Edition</dt><dd>Self-published</dd></div><div><dt class="mono">Format</dt><dd>Printed zine</dd></div><div><dt class="mono">Preview</dt><dd>Online flipbook</dd></div></dl>
-  <div class="acts"><a class="btn p" href="{buy}"{' target="_blank" rel="noopener"' if ZINE_BUY else ''}>Buy the zine {AR}</a><a class="btn" href="{ZINE}" target="_blank" rel="noopener">Preview online</a></div></div>
+ <div class="l"><button class="zcov" type="button" data-book aria-haspopup="dialog" aria-label="Read the book Structured structures"><span>Ian Cecil Scott</span><b>Structured structures</b><span>Book</span><img data-fb src="https://cdnm.heyzine.com/files/uploaded/95f0a922d6bf1911d6c6c431524e007f61d9fb74.pdf-thumb.jpg" alt=""></button></div>
+ <div class="r"><div><span class="idx">.03</span><span class="mono">Book · self-published</span><h2>Structured structures</h2>
+  <p>A self-published photobook. Leaf through it here, then order your printed copy.</p></div>
+  <dl><div><dt class="mono">Edition</dt><dd>Self-published</dd></div><div><dt class="mono">Format</dt><dd>Square photobook</dd></div><div><dt class="mono">Read</dt><dd>Online flipbook</dd></div></dl>
+  <div class="acts"><a class="btn p" href="{buy}"{' target="_blank" rel="noopener"' if ZINE_BUY else ''}>Buy the book {AR}</a><button class="btn" type="button" data-book aria-haspopup="dialog">Read online</button></div></div>
 </div></div></section>
+<dialog class="bk" id="book" aria-label="Structured structures, flipbook">
+ <div class="tb"><span class="mono">Structured structures — Ian Cecil Scott</span><div><a href="{ZINE}" target="_blank" rel="noopener">Open full screen</a><button class="x" type="button" aria-label="Close the book"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div></div>
+ <iframe title="Structured structures, flipbook" allow="fullscreen" allowfullscreen></iframe>
+</dialog>
+<script>
+(function(){{var d=document.getElementById("book"),f=d&&d.querySelector("iframe");if(!d)return;
+ document.querySelectorAll("[data-book]").forEach(function(b){{b.addEventListener("click",function(){{if(!f.src)f.src="{ZINE}";if(d.showModal)d.showModal();else location.href="{ZINE}"}})}});
+ d.querySelector(".x").addEventListener("click",function(){{d.close()}});
+ d.addEventListener("click",function(e){{if(e.target===d)d.close()}});
+ document.querySelectorAll("img[data-fb]").forEach(function(i){{function k(){{i.remove()}}if(i.complete&&!i.naturalWidth)k();else i.addEventListener("error",k)}});
+}})();
+</script>
 </main>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
  <div class="tb"><span class="no"></span><button class="x" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
