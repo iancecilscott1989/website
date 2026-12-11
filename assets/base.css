@@ -153,3 +153,37 @@ body::after{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;bac
 .ply .mk[hidden]{display:none}
 .ply .tm{white-space:nowrap}
 @media(max-width:760px){.ply{grid-template-columns:44px minmax(0,1fr);gap:12px}.ply .pp{width:44px;height:44px}.ply .tm{grid-column:2}}
+
+/* follow-along media: the podcast dock and the floating video, bottom right, one at a time */
+.dock{position:fixed;right:16px;bottom:16px;z-index:70;width:min(360px,calc(100vw - 32px));display:grid;grid-template-columns:48px minmax(0,1fr) 40px;align-items:center;background:var(--prim);color:var(--onprim);box-shadow:8px 8px 0 var(--accent);transform:translateY(calc(100% + 32px));transition:transform .5s cubic-bezier(.2,0,0,1)}
+.dock.in{transform:none}
+.dock[hidden]{display:none}
+.dock button{all:unset;box-sizing:border-box;cursor:pointer;color:inherit}
+.dock button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.dock .dpp{width:48px;height:56px;display:grid;place-items:center;background:var(--accent);color:var(--onaccent)}
+.dock .dpp svg{width:18px;height:18px;fill:currentColor}
+.dock .ipa,.dock.on .ipl{display:none}
+.dock.on .ipa{display:block}
+.dock .dti{padding:8px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.dock .dti .mono{color:inherit;opacity:.7;font-size:10px;line-height:13px}
+.dock .dti b{font:600 14px/18px var(--disp);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dock .dti:hover b{text-decoration:underline;text-underline-offset:3px}
+.dock .dx{width:40px;height:56px;display:grid;place-items:center}
+.dock .dx:hover{background:rgba(127,127,127,.25)}
+.dock .dx svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6}
+.dock .dbar{grid-column:1 / -1;height:3px;background:rgba(127,127,127,.35)}
+.dock .dbar span{display:block;height:100%;width:0;background:var(--accent)}
+.vsp{height:0}
+.vid .pl[hidden]{display:none}
+.vid .vc{display:none}
+.vid.float{position:fixed;right:16px;bottom:16px;z-index:70;width:min(400px,calc(100vw - 32px));height:auto;aspect-ratio:16/10;min-height:0;overflow:visible;border:0;box-shadow:8px 8px 0 var(--accent);animation:vin .5s cubic-bezier(.2,0,0,1)}
+.vid.float .vc{display:flex;align-items:center;gap:0;position:absolute;left:0;right:0;bottom:100%;background:var(--prim);color:var(--onprim)}
+.vid.float .vc .mono{flex:1;color:inherit;opacity:.8;padding:0 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vid.float .vc button{all:unset;cursor:pointer;width:36px;height:34px;display:grid;place-items:center}
+.vid.float .vc button:hover{background:var(--accent);color:var(--onaccent)}
+.vid.float .vc button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.vid.float .vc svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6}
+.vid.float .bar,.vid.float>img,.vid.float .vt{display:none}
+@keyframes vin{from{transform:translateY(24px);opacity:0}}
+@media(max-width:760px){.dock{right:8px;left:8px;bottom:8px;width:auto}.vid.float{right:8px;bottom:8px;width:min(300px,calc(100vw - 16px))}}
+@media (prefers-reduced-motion:reduce){.dock{transition:none}.vid.float{animation:none}}

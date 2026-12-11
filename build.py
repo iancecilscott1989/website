@@ -347,7 +347,7 @@ def build_work(i, w):
     vid = w["video"]
     poster = w["pages"][2][0] if len(w["pages"]) > 2 else w["hero"]
     poster_html = f'<img src="{poster}" alt="" loading="lazy">' if poster else f'<span class="vt">{E(w["title"])}</span>'
-    video_html = f'''<div class="vid" data-video="https://drive.google.com/file/d/{vid}/preview">
+    video_html = f'''<div class="vid" data-title="{E(w["title"])}" data-video="https://drive.google.com/file/d/{vid}/preview">
       {poster_html}
       <button class="pl" type="button" aria-label="Play the performance video of {E(w["title"])}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>
       <div class="bar"><span class="mono">Ready</span><a class="mono" href="https://drive.google.com/file/d/{vid}/view" target="_blank" rel="noopener">Open in Google Drive ↗</a></div>
@@ -604,7 +604,7 @@ def _study_media(md, title):
     if md[0] == "drive":
         _, fid, kind, poster = md
         pimg = f'<img src="{poster}" alt="" loading="lazy">' if poster else f'<span class="vt">{E(title)}</span>'
-        return (f'<div class="vid" data-video="https://drive.google.com/file/d/{fid}/preview">{pimg}'
+        return (f'<div class="vid" data-title="{E(title)}" data-video="https://drive.google.com/file/d/{fid}/preview">{pimg}'
                 f'<button class="pl" type="button" aria-label="Play {E(title)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>'
                 f'<div class="bar"><span class="mono">{"Audio" if kind == "audio" else "Video"}</span><a class="mono" href="https://drive.google.com/file/d/{fid}/view" target="_blank" rel="noopener">Open in Google Drive ↗</a></div></div>')
     return f'<div class="nomedia"><span class="mono">{E(md[1])}</span></div>'
@@ -1058,7 +1058,7 @@ def build_media():
   <div class="stats"><div><span class="mono">Videos</span><span>{len(VIDEOS)} online</span></div><div><span class="mono">Years</span><span>2012–2026</span></div></div></div>
 </div></div></section>
 <section class="reel" id="showreel"><div class="c"><div class="cell">
- <div class="vid reelv" data-video="https://player.vimeo.com/video/925869479?autoplay=1&amp;title=0&amp;byline=0&amp;portrait=0">
+ <div class="vid reelv" data-title="Showreel" data-video="https://player.vimeo.com/video/925869479?autoplay=1&amp;title=0&amp;byline=0&amp;portrait=0">
   <img data-fb src="https://vumbnail.com/925869479.jpg" alt="">
   <div class="rt"><span class="mono">Showreel · 2024</span><b>Ian C. Scott<br>Showreel</b></div>
   <button class="pl" type="button" aria-label="Play the showreel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>
@@ -1541,7 +1541,7 @@ def _player(e):
     st = e.get("start") or 0
     tm = f"Segment at {_hms(st)}" if st else f"0:00 / {_hms(e['dur'])}"
     mk = '<span class="mk" title="ScientificHi-Fi starts here"></span>' if st else ""
-    return (f'<div class="ply" data-src="{E(e["mp3"])}" data-start="{st}" data-dur="{e["dur"]}">'
+    return (f'<div class="ply" data-src="{E(e["mp3"])}" data-start="{st}" data-dur="{e["dur"]}" data-label="ScientificHi-Fi {e["n"]:02d}" data-title="{E(e["topic"])}">'
             f'<button class="pp" type="button" aria-label="Play" aria-pressed="false">{PLAY_IC}</button>'
             f'<div class="trk" role="slider" tabindex="0" aria-label="Position in the episode" aria-valuemin="0" aria-valuemax="{e["dur"]}" aria-valuenow="{st}"><span class="fill"></span>{mk}</div>'
             f'<span class="tm mono">{tm}</span></div>')

@@ -76,28 +76,64 @@ if(fo){const pages=JSON.parse(fo.dataset.pages),img=$(".fview img",fo),fl=$(".fl
   else if(e.target===zi){zm.classList.toggle("full");$("[data-z=size]",zm).textContent=zm.classList.contains("full")?"Fit to screen":"Actual size"}});
  document.addEventListener("keydown",e=>{if(!zm.classList.contains("on"))return;if(e.key==="Escape")zclose();if(e.key==="ArrowRight")show(cur+1);if(e.key==="ArrowLeft")show(cur-1)})}
 
-/* video: loads only when asked */
-$$(".vid[data-video]").forEach(v=>{const b=$(".pl",v);if(!b)return;b.onclick=()=>{const f=document.createElement("iframe");f.src=v.dataset.video;f.allow="autoplay; fullscreen";f.allowFullscreen=true;f.title="Performance video";v.appendChild(f);b.remove();const s=$(".bar .mono",v);if(s)s.textContent="Playing"}});
 
 /* Music: the full list of works opens under the first three */
 $$(".wlbtn").forEach(b=>{const x=document.getElementById(b.getAttribute("aria-controls"));if(!x)return;document.documentElement.classList.add("js");const t=$(".t",b),n=$(".mono",b),t0=t.textContent,n0=n.textContent;
  b.addEventListener("click",()=>{const o=b.getAttribute("aria-expanded")!=="true";b.setAttribute("aria-expanded",String(o));x.classList.toggle("open",o);t.textContent=o?"Show fewer works":t0;n.textContent=o?"":n0;if(!o)b.closest(".rep").scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})})});
 
-/* podcast player: plays an episode from the start of the ScientificHi-Fi segment, one at a time */
+/* one thing plays at a time; when what is playing scrolls out of view it follows you in a small dock.
+   Audio (podcast): a dock with play/pause, title, progress and close.
+   Video: the player itself floats in the corner (never moved in the page, so it does not reload). */
+const MEDIA={stopAudio(){},stopVideo(){}};
+const IC_PLAY='<svg class="ipl" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg><svg class="ipa" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>';
+const IC_X='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+const IC_UP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>';
+const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const back=el=>el.scrollIntoView({block:"center",behavior:reduce?"auto":"smooth"});
+
+/* video: loads only when asked, floats when it scrolls away, × stops it */
+{let live=null;
+ const stop=v=>{const f=$("iframe",v);if(f)f.remove();const c=$(".vc",v);if(c)c.remove();v.classList.remove("live","float");v._sp.style.height="0";const b=$(".pl",v);if(b)b.hidden=false;const s=$(".bar .mono",v);if(s&&v._lab!=null)s.textContent=v._lab;if(live===v)live=null};
+ MEDIA.stopVideo=()=>{if(live)stop(live)};
+ const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{const v=e.target._v;if(!v||!v.classList.contains("live"))return;
+  if(!e.isIntersecting&&!v.classList.contains("float")){v._sp.style.height=v.offsetHeight+"px";v.classList.add("float")}
+  else if(e.isIntersecting&&v.classList.contains("float")){v.classList.remove("float");v._sp.style.height="0"}})):null;
+ $$(".vid[data-video]").forEach(v=>{const b=$(".pl",v);if(!b)return;
+  const sp=document.createElement("div");sp.className="vsp";sp.setAttribute("aria-hidden","true");sp._v=v;v._sp=sp;v.after(sp);if(io)io.observe(sp);
+  b.onclick=()=>{MEDIA.stopAudio();if(live&&live!==v)stop(live);
+   const f=document.createElement("iframe");f.src=v.dataset.video;f.allow="autoplay; fullscreen; picture-in-picture";f.allowFullscreen=true;f.title="Video";v.appendChild(f);
+   const c=document.createElement("div");c.className="vc";c.innerHTML=`<span class="mono"></span><button type="button" class="vb" aria-label="Back to the video">${IC_UP}</button><button type="button" class="vx" aria-label="Stop the video">${IC_X}</button>`;
+   $(".mono",c).textContent=v.dataset.title||"Now playing";$(".vb",c).onclick=()=>back(sp);$(".vx",c).onclick=()=>stop(v);v.appendChild(c);
+   b.hidden=true;v.classList.add("live");live=v;const s=$(".bar .mono",v);if(s){v._lab=s.textContent;s.textContent="Playing"}}})}
+
+/* podcast player: plays an episode from the start of the ScientificHi-Fi segment */
 {const fmt=s=>{s=Math.max(0,Math.floor(s||0));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=String(s%60).padStart(2,"0");return h?h+":"+String(m).padStart(2,"0")+":"+x:m+":"+x};
+ const PRE=3; /* start a few seconds before the segment so the first word is not cut */
  let cur=null;
- $$(".ply").forEach(p=>{const src=p.dataset.src,st=+p.dataset.start||0,du=+p.dataset.dur||0,b=$(".pp",p),tr=$(".trk",p),fl=$(".fill",p),tm=$(".tm",p);let a=null;
+ const dock=document.createElement("div");dock.className="dock";dock.hidden=true;dock.setAttribute("role","region");dock.setAttribute("aria-label","Now playing");
+ dock.innerHTML=`<button type="button" class="dpp" aria-label="Pause">${IC_PLAY}</button><button type="button" class="dti"><span class="mono"></span><b></b></button><button type="button" class="dx" aria-label="Close the player">${IC_X}</button><span class="dbar"><span></span></span>`;
+ const show=()=>{const c=cur;const on=!!(c&&c.a&&c.out&&!c.closed);if(on){$(".dti .mono",dock).textContent=c.p.dataset.label||"Now playing";$(".dti b",dock).textContent=c.p.dataset.title||"";const pl=!c.a.paused;dock.classList.toggle("on",pl);$(".dpp",dock).setAttribute("aria-label",pl?"Pause":"Play")}
+  if(on&&dock.hidden){dock.hidden=false;requestAnimationFrame(()=>dock.classList.add("in"))}else if(!on&&!dock.hidden){dock.classList.remove("in");dock.hidden=true}};
+ MEDIA.stopAudio=()=>{if(cur&&cur.a&&!cur.a.paused)cur.a.pause()};
+ $(".dpp",dock).onclick=()=>{if(cur&&cur.a)cur.a.paused?cur.a.play():cur.a.pause()};
+ $(".dti",dock).onclick=()=>{if(cur)back(cur.p)};
+ $(".dx",dock).onclick=()=>{if(cur){if(cur.a)cur.a.pause();cur.closed=true;show()}};
+ const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{const c=e.target._c;if(!c)return;c.out=!e.isIntersecting;if(!c.out)c.closed=false;if(c===cur)show()})):null;
+ const ps=$$(".ply");if(ps.length)document.body.appendChild(dock);
+ ps.forEach(p=>{const src=p.dataset.src,st=+p.dataset.start||0,go0=st?Math.max(0,st-PRE):0,du=+p.dataset.dur||0,b=$(".pp",p),tr=$(".trk",p),fl=$(".fill",p),tm=$(".tm",p);
+  const c={p,a:null,out:false,closed:false};p._c=c;if(io)io.observe(p);
   const mk=$(".mk",p);if(mk&&du&&st)mk.style.left=(st/du*100)+"%";
-  const upd=()=>{if(!a)return;const d=a.duration||du;fl.style.width=(a.currentTime/d*100)+"%";tm.textContent=fmt(a.currentTime)+" / "+fmt(d);tr.setAttribute("aria-valuenow",Math.floor(a.currentTime));tr.setAttribute("aria-valuetext",fmt(a.currentTime))};
-  const set=on=>{p.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on));b.setAttribute("aria-label",on?"Pause":"Play")};
-  const get=()=>{if(a)return a;a=new Audio();a.preload="none";a.src=src+(st?"#t="+st:"");
-   a.addEventListener("timeupdate",upd);a.addEventListener("play",()=>{if(cur&&cur!==a)cur.pause();cur=a;set(true)});
+  const upd=()=>{const a=c.a;if(!a)return;const d=a.duration||du,f=a.currentTime/d*100;fl.style.width=f+"%";tm.textContent=fmt(a.currentTime)+" / "+fmt(d);tr.setAttribute("aria-valuenow",Math.floor(a.currentTime));tr.setAttribute("aria-valuetext",fmt(a.currentTime));if(c===cur)$(".dbar span",dock).style.width=f+"%"};
+  const set=on=>{p.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on));b.setAttribute("aria-label",on?"Pause":"Play");if(c===cur)show()};
+  const get=()=>{if(c.a)return c.a;const a=c.a=new Audio();a.preload="none";a.src=src+(go0?"#t="+go0:"");
+   a.addEventListener("timeupdate",upd);
+   a.addEventListener("play",()=>{MEDIA.stopVideo();if(cur&&cur!==c&&cur.a)cur.a.pause();cur=c;c.closed=false;set(true)});
    a.addEventListener("pause",()=>set(false));a.addEventListener("ended",()=>set(false));
-   a.addEventListener("loadedmetadata",()=>{if(st&&a.currentTime<st-1)a.currentTime=st;upd()});return a};
+   a.addEventListener("loadedmetadata",()=>{if(go0&&a.currentTime<go0-1)a.currentTime=go0;upd()});return a};
   b.addEventListener("click",()=>{const x=get();x.paused?x.play():x.pause()});
   const seek=t=>{const x=get(),go=()=>{x.currentTime=Math.max(0,Math.min(t,(x.duration||du)-1));upd()};if(x.readyState>=1)go();else{x.addEventListener("loadedmetadata",go,{once:true});x.play()}};
-  tr.addEventListener("click",e=>{const r=tr.getBoundingClientRect();seek((e.clientX-r.left)/r.width*((a&&a.duration)||du))});
-  tr.addEventListener("keydown",e=>{const t=a?a.currentTime:st;if(e.key==="ArrowRight"){seek(t+10);e.preventDefault()}else if(e.key==="ArrowLeft"){seek(t-10);e.preventDefault()}else if(e.key===" "||e.key==="Enter"){b.click();e.preventDefault()}});
+  tr.addEventListener("click",e=>{const r=tr.getBoundingClientRect();seek((e.clientX-r.left)/r.width*((c.a&&c.a.duration)||du))});
+  tr.addEventListener("keydown",e=>{const t=c.a?c.a.currentTime:st;if(e.key==="ArrowRight"){seek(t+10);e.preventDefault()}else if(e.key==="ArrowLeft"){seek(t-10);e.preventDefault()}else if(e.key===" "||e.key==="Enter"){b.click();e.preventDefault()}});
  })}
 
 /* motion: image zoom, row fill, labelled cursor, scroll reveal (all off with reduced motion) */
