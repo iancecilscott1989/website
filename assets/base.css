@@ -78,6 +78,11 @@ a:hover .ar.bkar{transform:translateX(-4px)}
 .fx-row:hover,.fx-row:hover *{color:var(--onprim)!important}
 .fx-row:hover .ib,.fx-row:hover .tag{border-color:var(--onprim)!important}
 .fx-row:hover .st::before{background:var(--onprim)}
+/* every other row fills with red instead of black */
+.fx-red::before{background:var(--accent)}
+.fx-red:hover,.fx-red:hover *{color:#fff!important}
+.fx-red:hover .ib,.fx-red:hover .tag{border-color:#fff!important}
+.fx-red:hover .st::before{background:#fff}
 .tools li{position:relative}
 .tools .ib::after{content:"";position:absolute;inset:0}
 /* reveal: a curtain that opens once */

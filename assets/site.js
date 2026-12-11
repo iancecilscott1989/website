@@ -82,7 +82,7 @@ $$(".vid[data-video]").forEach(v=>{const b=$(".pl",v);if(!b)return;b.onclick=()=
 /* motion: image zoom, row fill, labelled cursor, scroll reveal (all off with reduced motion) */
 (()=>{const RM=matchMedia("(prefers-reduced-motion:reduce)").matches,FINE=matchMedia("(hover:hover) and (pointer:fine)").matches;
  const add=(sel,cls)=>$$(sel).forEach(e=>e.classList.add(cls));
- add(".wl a, .tools li, .lidx a, .pm .r ol a, .cards .card","fx-row");
+ [".wl a",".tools li",".lidx a",".pm .r ol a",".cards .card"].forEach(s=>$$(s).forEach((e,i)=>{e.classList.add("fx-row");if(i%2)e.classList.add("fx-red")}));
  add(".plate, .card .im, .hero, .fig button, .sel .tile, .wall a, .ixg .im","fx-zoom");
  if(RM)return;
  document.documentElement.classList.add("mo");
