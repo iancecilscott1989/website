@@ -160,7 +160,8 @@ PERSON = json.dumps({
     "homeLocation": {"@type": "Place", "name": "Belfast"},
     "alumniOf": {"@type": "CollegeOrUniversity", "name": "Technological University Dublin"},
     "knowsAbout": ["Music composition", "Orchestration", "Spatial audio", "Immersive audio", "Ambisonics", "Electroacoustic music", "Film music"],
-    "sameAs": ["https://www.linkedin.com/in/ian-cecil-scott-2663424b", "https://www.instagram.com/ianc.scott"],
+    "identifier": {"@type": "PropertyValue", "propertyID": "ORCID", "value": "0000-0003-2292-9382"},
+    "sameAs": ["https://orcid.org/0000-0003-2292-9382", "https://www.linkedin.com/in/ian-cecil-scott-2663424b", "https://www.instagram.com/ianc.scott"],
 }, ensure_ascii=False)
 PERSON_LD = f'<script type="application/ld+json">{PERSON}</script>\n'
 
@@ -179,7 +180,7 @@ FOOTER = f'''<footer class="sf" id="contact">
  <div class="c"><div class="cell fg">
   <div><b>Ian Cecil Scott</b><p>PhD, composer and researcher in spatial and immersive audio, and photographer. Archive of scores, lab instruments and photographs.</p></div>
   <div><span class="mono">Directory</span><ul class="two"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="music.html">Music</a></li><li><a href="research.html">Research</a></li><li><a href="lab.html">Theory Lab</a></li><li><a href="photo.html">Photo</a></li></ul></div>
-  <div><span class="mono">Connect</span><ul><li><a href="{FORM}" target="_blank" rel="noopener">Contact form</a></li><li><a href="https://www.linkedin.com/in/ian-cecil-scott-2663424b" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.instagram.com/ianc.scott" target="_blank" rel="noopener">Instagram @ianc.scott</a></li></ul></div>
+  <div><span class="mono">Connect</span><ul><li><a href="{FORM}" target="_blank" rel="noopener">Contact form</a></li><li><a href="https://orcid.org/0000-0003-2292-9382" target="_blank" rel="noopener me">ORCID</a></li><li><a href="https://www.linkedin.com/in/ian-cecil-scott-2663424b" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.instagram.com/ianc.scott" target="_blank" rel="noopener">Instagram @ianc.scott</a></li></ul></div>
  </div></div>
  <div class="fb"><div class="c"><span class="mono">© Ian Cecil Scott 2026</span><span class="mono">Swiss Galleria</span></div></div>
 </footer>
@@ -1378,6 +1379,7 @@ def build_about():
   <p style="margin-top:16px">For commissions, score requests, research collaboration, teaching, or photographic prints.</p></div>
   <dl>{f'<div><dt class="mono">Email</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd></div>' if EMAIL else ''}
    <div><dt class="mono">Based in</dt><dd>Belfast, Northern Ireland</dd></div>
+   <div><dt class="mono">ORCID</dt><dd><a href="https://orcid.org/0000-0003-2292-9382" target="_blank" rel="noopener me">0000-0003-2292-9382</a></dd></div>
    <div><dt class="mono">LinkedIn</dt><dd><a href="https://www.linkedin.com/in/ian-cecil-scott-2663424b" target="_blank" rel="noopener">Ian Cecil Scott</a></dd></div>
    <div><dt class="mono">Instagram</dt><dd><a href="https://www.instagram.com/ianc.scott" target="_blank" rel="noopener">@ianc.scott</a></dd></div></dl></div>
  <form id="mail" data-to="{EMAIL}" action="{FORM}" target="_blank">
