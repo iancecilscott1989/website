@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Home page of a composer and researcher in spatial audio, in a Swiss gallery style: visible hairline grid, large grotesk headings, catalogue numbers in monospace, one vermilion accent. Sections for works, research, photography, a lab of software tools and a short biography.">
 <meta name="description" content="Home page of a composer and researcher in spatial audio, in a Swiss gallery style: visible hairline grid, large grotesk headings, catalogue numbers in monospace, one vermilion accent. Sections for works, research, photography, a lab of software tools and a short biography.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Red+Hat+Display:wght@500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/base.css?v=7b66766a">
+<link rel="stylesheet" href="assets/base.css?v=b2713f7a">
 <style>
 
 .hero{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
@@ -91,6 +91,22 @@
 @media(max-width:900px){.about .l,.about .r{grid-column:span 12;border-right:0}.about .r{border-top:1px solid var(--line)}}
 @media(max-width:760px){.about .l,.about .r{padding:24px 20px}.about .l .plate{height:320px}}
 
+.latest{border-bottom:1px solid var(--line)}
+.latest .g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+.latest .p{grid-column:span 8;padding:28px 32px;display:flex;flex-direction:column;gap:14px;border-right:1px solid var(--line)}
+.latest .hd2{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.latest .hd2 span{display:inline-flex;align-items:center;gap:10px}
+.latest h3{font:600 28px/34px var(--disp);letter-spacing:-.6px;margin:0;text-wrap:balance}
+.latest h3 a:hover{color:var(--red)}
+.latest .mt{font-size:14px;line-height:21px;color:var(--ink2);margin:0}
+.latest .b{grid-column:span 4;padding:28px 32px;display:flex;align-items:center;gap:20px;background:var(--lowest)}
+.latest .b .bi{width:96px;height:96px;flex:none;background:#0b0b0b;box-shadow:8px 8px 0 var(--accent);transition:box-shadow .6s cubic-bezier(.2,0,0,1);overflow:hidden}
+.latest .b:hover .bi{box-shadow:0 0 0 var(--accent)}
+.latest .b .bi img{width:100%;height:100%;object-fit:cover}
+.latest .b b{display:block;font:600 22px/26px var(--disp);letter-spacing:-.4px;margin:4px 0 8px}
+@media(max-width:1000px){.latest .p,.latest .b{grid-column:span 12;border-right:0}.latest .b{border-top:1px solid var(--line)}}
+@media(max-width:760px){.latest .p,.latest .b{padding:24px 20px}.latest h3{font-size:22px;line-height:28px}}
+
 </style>
 </head>
 <body>
@@ -98,7 +114,7 @@
  <div class="c">
   <div class="brand"><a href="index.html">Ian Cecil Scott</a><span class="mono"><span class="dot" aria-hidden="true"></span>PhD · Composer &amp; Researcher</span></div>
   <button class="mbtn" id="mbtn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-  <ul class="nav" id="nav"><li><a href="index.html" aria-current="page">Home</a></li><li><a href="about.html">About</a></li><li><a href="music.html">Music</a></li><li><a href="research.html">Research</a></li><li><a href="lab.html">Theory Lab</a></li><li><a href="photo.html">Photo</a></li><li><a href="about.html#contact-form">Contact</a></li></ul>
+  <ul class="nav" id="nav"><li><a href="index.html" aria-current="page">Home</a></li><li><a href="about.html">About</a></li><li><a href="music.html">Music</a></li><li><a href="research.html">Research</a></li><li><a href="podcast.html">Podcast</a></li><li><a href="lab.html">Theory Lab</a></li><li><a href="photo.html">Photo</a></li></ul>
  </div>
 </header>
 <main id="home">
@@ -121,6 +137,14 @@
   </figure>
  </div></div>
 </section>
+
+<section class="latest" aria-label="Latest"><div class="c"><div class="cell g">
+ <div class="p"><div class="hd2"><span class="mono"><span class="scl s" role="img" aria-label="Scientificast"></span>Latest · ScientificHi-Fi 06</span><a class="more" href="podcast.html">All episodes <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
+  <h3><a href="podcast.html#ep-06">Alternative ways to communicate: Morse code</a></h3><p class="mt">23 November 2026 · Scientificast 641 · <i lang="it">Zeptoverso superfreddo</i> · with Francesca Lauta</p><div class="ply" data-src="https://api.spreaker.com/download/episode/76529094/scientificast641.mp3" data-start="0" data-dur="2839"><button class="pp" type="button" aria-label="Play" aria-pressed="false"><svg class="ipl" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg><svg class="ipa" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button><div class="trk" role="slider" tabindex="0" aria-label="Position in the episode" aria-valuemin="0" aria-valuemax="2839" aria-valuenow="0"><span class="fill"></span></div><span class="tm mono">0:00 / 47:19</span></div></div>
+ <a class="b" href="photo.html#zine"><span class="bi"><img data-fb src="https://cdnm.heyzine.com/files/uploaded/95f0a922d6bf1911d6c6c431524e007f61d9fb74.pdf-thumb.jpg" alt=""></span><span><span class="mono">Latest book</span><b>Structured structures</b><span class="more">Read online <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></span></a>
+</div></div></section>
+<script>document.querySelectorAll('.latest img[data-fb]').forEach(function(i){function k(){i.remove()}if(i.complete&&!i.naturalWidth)k();else i.addEventListener('error',k)});</script>
+
 
 
 <section class="works" id="music">
@@ -173,6 +197,6 @@
  </div></div>
  <div class="fb"><div class="c"><span class="mono">© Ian Cecil Scott 2026</span><span class="mono">Swiss Galleria</span></div></div>
 </footer>
-<script src="assets/site.js?v=7b66766a"></script>
+<script src="assets/site.js?v=b2713f7a"></script>
 </body>
 </html>

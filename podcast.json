@@ -1,0 +1,114 @@
+{
+  "show": {
+    "name": "ScientificHi-Fi",
+    "parent": "Scientificast",
+    "site": "https://www.scientificast.it/",
+    "spreaker": "https://www.spreaker.com/podcast/scientificast-la-scienza-come-non-l-hai-mai-sentita--1762253",
+    "apple": "https://podcasts.apple.com/podcast/id465501415",
+    "feed": "https://www.spreaker.com/show/1762253/episodes/feed",
+    "logo": "https://www.scientificast.it/blog/wp-content/uploads/2018/09/Logo-sito1.png",
+    "since": "2026-05"
+  },
+  "featured": null,
+  "episodes": [
+    {
+      "n": 1, "ep": 613, "date": "2026-05-04",
+      "ep_title": "Pesci matematici con scarpe da basket",
+      "topic": "Audification: making the invisible audible",
+      "summary": "The segment's first episode. It starts from research built to monitor bacteria ever more quickly and precisely, and arrives somewhere stranger: turning what we cannot see into sound.",
+      "with": "",
+      "link": "https://www.spreaker.com/episode/pesci-matematici-con-scarpe-da-basket--71829296",
+      "mp3": "https://api.spreaker.com/download/episode/71829296/613_completa.mp3",
+      "dur": 2845, "start": null,
+      "refs": [
+        ["Audification article, Nature Nanotechnology", "https://www.nature.com/articles/s41565-022-01111-6"]
+      ]
+    },
+    {
+      "n": 2, "ep": 618, "date": "2026-06-08",
+      "ep_title": "Crash di mesoni",
+      "topic": "Can a song crash a computer?",
+      "summary": "Janet Jackson's Rhythm Nation (1989) and the laptops it could knock out: a deep dive into resonant frequencies, hard drives and unexpected physics.",
+      "with": "Leonardo",
+      "link": "https://www.spreaker.com/episode/crash-di-mesoni--72403685",
+      "mp3": "https://api.spreaker.com/download/episode/72403685/618_montata.mp3",
+      "dur": 2431, "start": null,
+      "refs": [
+        ["NIST, CVE-2022-38392", "https://nvd.nist.gov/vuln/detail/CVE-2022-38392"],
+        ["Janet Jackson, Rhythm Nation (video)", "https://www.youtube.com/watch?v=OAwaNWGLM0c"],
+        ["Reference paper on resonance (JRAME)", "https://eng.sut.ac.th/me/JRAME/images/Document/06paper4.pdf"],
+        ["Adam Neely on the Rhythm Nation bug (video)", "https://www.youtube.com/watch?v=-y3RGeaxksY"]
+      ]
+    },
+    {
+      "n": 3, "ep": 625, "date": "2026-07-27",
+      "ep_title": "Traffico di radiografie sinciziali",
+      "topic": "Bone music: records cut on X-rays",
+      "summary": "Forbidden music copied onto old X-ray plates and smuggled in the Soviet Union from the late 1940s to the early 1960s: censorship, the black market and a great deal of ingenuity.",
+      "with": "Andrea",
+      "link": "https://www.spreaker.com/episode/traffico-di-radiografie-sinciziali--73175757",
+      "mp3": "https://api.spreaker.com/download/episode/73175757/puntata_625.mp3",
+      "dur": 3284, "start": null,
+      "refs": [
+        ["Stephen Coates, X-Ray Audio: The Strange Story of Soviet Music on the Bone (Strange Attractor Press, 2015)", "https://mitpress.mit.edu/9781913689476/bone-music/"],
+        ["X-Ray Audio project", "https://www.x-rayaudio.com/"],
+        ["X-Ray Audio: The Documentary", "https://www.youtube.com/watch?v=XMCCYnDvpJQ"],
+        ["Stephen Coates at TEDxKrakow", "https://www.youtube.com/watch?v=49aWAHqi200"],
+        ["Radio Magazine archive (see the 1937 issues for the diagrams)", "https://www.worldradiohistory.com/Radio_Magazine_Guide.htm"]
+      ]
+    },
+    {
+      "n": 4, "ep": 629, "date": "2026-08-31",
+      "ep_title": "Il suono degli hIPpie nei cavalli di Troia",
+      "topic": "Project IRENE: saving a voice without touching it",
+      "summary": "Nursery rhymes, the voices of legendary inventors and the first recorded swear word, kept on wax and lacquer for over a century and recovered by imaging the grooves. And did Edison really record first?",
+      "with": "",
+      "link": "https://www.spreaker.com/episode/il-suono-degli-hippie-nei-cavalli-di-troia--74753078",
+      "mp3": "https://api.spreaker.com/download/episode/74753078/montata.mp3",
+      "dur": 3384, "start": null,
+      "refs": []
+    },
+    {
+      "n": 5, "ep": 634, "date": "2026-10-05",
+      "ep_title": "Pozioni superbiased",
+      "topic": "The elephants' thunder: infrasound",
+      "summary": "A woman hears thunder that isn't there and discovers elephants talking below the range of human hearing: a sound felt in the chest more than heard, carrying for kilometres after sunset, and perhaps calling each other by name.",
+      "with": "Ilaria",
+      "link": "https://www.spreaker.com/episode/pozioni-superbiased--75548355",
+      "mp3": "https://api.spreaker.com/download/episode/75548355/sci_346_5_ottobre_vers_3.mp3",
+      "dur": 3018, "start": null,
+      "refs": []
+    },
+    {
+      "n": 6, "ep": 641, "date": "2026-11-23",
+      "ep_title": "Zeptoverso superfreddo",
+      "topic": "Alternative ways to communicate: Morse code",
+      "summary": "A pop song that was a military operation, a 3,200-kilometre telegraph cable across the Atlantic, and people who speak with an eye, a cheek or a breath: how a single signal, on or off, can give a voice to those who have lost theirs. And did Morse really invent Morse code?",
+      "with": "Francesca Lauta",
+      "link": "https://www.spreaker.com/episode/zeptoverso-superfreddo--76529094",
+      "mp3": "https://api.spreaker.com/download/episode/76529094/scientificast641.mp3",
+      "dur": 2839, "start": null,
+      "refs": [
+        ["Tom Standage, The Victorian Internet (Walker & Company, 1998)", "https://www.publishersweekly.com/9780802713421"],
+        ["Kenneth Silverman, Lightning Man: The Accursed Life of Samuel F. B. Morse (Knopf, 2003)", "https://www.publishersweekly.com/978-0-375-40128-2"],
+        ["Jean-Dominique Bauby, The Diving Bell and the Butterfly (1997)", "https://www.penguinrandomhouse.com/books/9616/the-diving-bell-and-the-butterfly-by-jean-dominique-bauby/"],
+        ["Wu, Chen, Chen & Zheng, An AI-enhanced Morse code translation system for people with severe disabilities, Bioengineering 10 (2023)", "https://pmc.ncbi.nlm.nih.gov/articles/PMC10669406"],
+        ["Library of Congress, The invention of the telegraph", "https://www.loc.gov/collections/samuel-morse-papers/articles-and-essays/invention-of-the-telegraph/"],
+        ["Smithsonian Archives, The forgotten history of Alfred Vail and Samuel Morse", "https://siarchives.si.edu/blog/forgotten-history-alfred-vail-and-samuel-morse"],
+        ["ETHW, Schilling's pioneering telegraphy, 1828-1837", "https://ethw.org/Milestones:Shilling's_Pioneering_Contribution_to_Practical_Telegraphy,_1828-1837"],
+        ["IEEE Spectrum, The first transatlantic telegraph cable", "https://spectrum.ieee.org/tech-history/heroic-failures/the-first-transatlantic-telegraph-cable-was-a-bold-beautiful-failure"],
+        ["ETHW, Reception of transatlantic radio signals, 1901", "https://ethw.org/Milestones:Reception_of_Transatlantic_Radio_Signals,_1901"],
+        ["FAA, Aeronautical Information Manual: navigation aids", "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap1_section_1.html"],
+        ["US National Archives, Eyewitness", "https://www.archives.gov/exhibits/eyewitness/html.php?section=8"],
+        ["BBC World Service programme", "https://www.bbc.co.uk/programmes/w3ct4lhc"],
+        ["The Code, Colombian army campaign (Cannes Lions)", "https://www.lovethework.com/work-awards/entries/the-code-208136"],
+        ["Exploratorium, The great Colombian Morse code song", "https://www.exploratorium.edu/blogs/tangents/great-colombian-morse-code-song"],
+        ["Google, Morse code on Gboard", "https://www.blog.google/products/search/making-morse-code-available-more-people-gboard"],
+        ["Morse code for Gboard (Cannes Lions)", "https://www.lovethework.com/work-awards/campaigns/morse-code-for-gboard-604670"],
+        ["KING 5, A Kirkland woman works with Google to give voice to the voiceless", "https://www.king5.com/article/news/local/kirkland-woman-works-with-google-to-give-voice-to-the-voiceless/281-577448690"],
+        ["Google Experiments, Morse", "https://experiments.withgoogle.com/collection/morse"],
+        ["Intel, ACAT assistive context-aware toolkit", "https://www.intel.com/content/www/us/en/developer/tools/open/acat/overview.html"]
+      ]
+    }
+  ]
+}

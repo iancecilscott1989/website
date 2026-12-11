@@ -44,3 +44,17 @@ Then commit the generated `.html` files.
 ## Custom domain
 
 To serve the site at iancecilscott.com, add a `CNAME` file containing `iancecilscott.com`, then point the domain's DNS records at GitHub Pages. Do this only when you are ready to leave Google Sites.
+
+## Podcast (ScientificHi-Fi)
+
+The episodes are in `podcast.json`. Every day a GitHub Action (`.github/workflows/podcast.yml`)
+reads the Scientificast feed and adds any new episode whose notes mention ScientificHi-Fi,
+then rebuilds the site. New episodes arrive with the Italian title and notes (`"auto": true`);
+edit `topic` and `summary` to give them an English title and summary.
+
+To make the player start where the segment begins, set `"start"` to that point in seconds
+(for example 12 minutes 30 seconds = `750`). `null` plays from the beginning.
+
+For a highlighted item at the top of the Podcast page (for example an RTÉ Brainstorm piece),
+set `"featured"` to:
+`{"label": "Featured", "outlet": "RTÉ Brainstorm", "date": "...", "title": "...", "summary": "...", "url": "...", "cta": "Read"}`

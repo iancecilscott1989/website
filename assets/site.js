@@ -83,6 +83,23 @@ $$(".vid[data-video]").forEach(v=>{const b=$(".pl",v);if(!b)return;b.onclick=()=
 $$(".wlbtn").forEach(b=>{const x=document.getElementById(b.getAttribute("aria-controls"));if(!x)return;document.documentElement.classList.add("js");const t=$(".t",b),n=$(".mono",b),t0=t.textContent,n0=n.textContent;
  b.addEventListener("click",()=>{const o=b.getAttribute("aria-expanded")!=="true";b.setAttribute("aria-expanded",String(o));x.classList.toggle("open",o);t.textContent=o?"Show fewer works":t0;n.textContent=o?"":n0;if(!o)b.closest(".rep").scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})})});
 
+/* podcast player: plays an episode from the start of the ScientificHi-Fi segment, one at a time */
+{const fmt=s=>{s=Math.max(0,Math.floor(s||0));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=String(s%60).padStart(2,"0");return h?h+":"+String(m).padStart(2,"0")+":"+x:m+":"+x};
+ let cur=null;
+ $$(".ply").forEach(p=>{const src=p.dataset.src,st=+p.dataset.start||0,du=+p.dataset.dur||0,b=$(".pp",p),tr=$(".trk",p),fl=$(".fill",p),tm=$(".tm",p);let a=null;
+  const mk=$(".mk",p);if(mk&&du&&st)mk.style.left=(st/du*100)+"%";
+  const upd=()=>{if(!a)return;const d=a.duration||du;fl.style.width=(a.currentTime/d*100)+"%";tm.textContent=fmt(a.currentTime)+" / "+fmt(d);tr.setAttribute("aria-valuenow",Math.floor(a.currentTime));tr.setAttribute("aria-valuetext",fmt(a.currentTime))};
+  const set=on=>{p.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on));b.setAttribute("aria-label",on?"Pause":"Play")};
+  const get=()=>{if(a)return a;a=new Audio();a.preload="none";a.src=src+(st?"#t="+st:"");
+   a.addEventListener("timeupdate",upd);a.addEventListener("play",()=>{if(cur&&cur!==a)cur.pause();cur=a;set(true)});
+   a.addEventListener("pause",()=>set(false));a.addEventListener("ended",()=>set(false));
+   a.addEventListener("loadedmetadata",()=>{if(st&&a.currentTime<st-1)a.currentTime=st;upd()});return a};
+  b.addEventListener("click",()=>{const x=get();x.paused?x.play():x.pause()});
+  const seek=t=>{const x=get(),go=()=>{x.currentTime=Math.max(0,Math.min(t,(x.duration||du)-1));upd()};if(x.readyState>=1)go();else{x.addEventListener("loadedmetadata",go,{once:true});x.play()}};
+  tr.addEventListener("click",e=>{const r=tr.getBoundingClientRect();seek((e.clientX-r.left)/r.width*((a&&a.duration)||du))});
+  tr.addEventListener("keydown",e=>{const t=a?a.currentTime:st;if(e.key==="ArrowRight"){seek(t+10);e.preventDefault()}else if(e.key==="ArrowLeft"){seek(t-10);e.preventDefault()}else if(e.key===" "||e.key==="Enter"){b.click();e.preventDefault()}});
+ })}
+
 /* motion: image zoom, row fill, labelled cursor, scroll reveal (all off with reduced motion) */
 (()=>{const RM=matchMedia("(prefers-reduced-motion:reduce)").matches,FINE=matchMedia("(hover:hover) and (pointer:fine)").matches;
  const add=(sel,cls)=>$$(sel).forEach(e=>e.classList.add(cls));

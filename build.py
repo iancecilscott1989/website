@@ -15,8 +15,8 @@ BACK = '<svg class="ar bkar" viewBox="0 0 24 24" aria-hidden="true"><path d="M19
 FORM = "https://docs.google.com/forms/d/e/1FAIpQLSdXKj0rUi1263i6_4mICHJiOPkB_OI9S_hbMTtZL4k-lpKZRg/viewform"
 
 NAV = [("home", "Home", "index.html"), ("about", "About", "about.html"), ("music", "Music", "music.html"),
-       ("research", "Research", "research.html"), ("lab", "Theory Lab", "lab.html"),
-       ("photo", "Photo", "photo.html"), ("contact", "Contact", "about.html#contact-form")]
+       ("research", "Research", "research.html"), ("podcast", "Podcast", "podcast.html"),
+       ("lab", "Theory Lab", "lab.html"), ("photo", "Photo", "photo.html")]
 
 # ---------------------------------------------------------------- works
 WORKS = [
@@ -162,6 +162,8 @@ def build_home():
     src = (ROOT / "home.part.html").read_text()
     style = "\n".join(re.findall(r"<style>(.*?)</style>", src, re.S))
     body = re.sub(r"<style>.*?</style>", "", src, flags=re.S)
+    style += LATEST_CSS
+    body = body.replace("<!--LATEST-->", re.sub(r"<style>.*?</style>", "", latest_html(), flags=re.S))
     page("index.html", "home", "Ian Cecil Scott, composer and researcher",
          "Home page of a composer and researcher in spatial audio, in a Swiss gallery style: visible hairline grid, large grotesk headings, catalogue numbers in monospace, one vermilion accent. Sections for works, research, photography, a lab of software tools and a short biography.",
          style, body)
@@ -649,7 +651,7 @@ def build_research():
 {_stk(1, "Doctoral thesis", "The thesis", thesis, sid="thesis")}
 {_stk(2, "Portfolio of works", "The doctoral portfolio", '<div class="pfg">' + "".join(pf) + '</div>', f'<a class="more" href="{EPORT}" target="_blank" rel="noopener">Full e-portfolio {AR}</a>', "portfolio")}
 {_stk(3, "Research studies", "Studies", _studies_html(), '<p style="margin:10px 0 0;color:var(--ink2);font-size:14px;line-height:21px;max-width:34ch">Short notebooks from the doctorate: a question, a method, and the work that came out of it.</p>', "studies")}
-{_stk(4, "Publications &amp; conferences", "Papers &amp; dissemination", '<div class="cat">' + _rows(PUBS) + '</div>', sid="publications")}
+{_stk(4, "Publications &amp; conferences", "Papers &amp; dissemination", '<div class="cat">' + _rows([PODROW] + PUBS) + '</div>', f'<a class="more" href="podcast.html">ScientificHi-Fi podcast {AR}</a>', "publications")}
 {_stk(5, "Tools &amp; infrastructure", "Software and systems", '<div class="cat">' + _rows(TOOLS) + '</div>', f'<a class="more" href="lab.html">Open Theory Lab {AR}</a>', "software")}
 {_stk(6, "Teaching &amp; supervision", "Teaching", '<div class="cat">' + _rows([(y, t, d, "") for y, t, d in TEACH]) + '</div>', sid="teaching")}
 </main>
@@ -1516,7 +1518,167 @@ def build_photo():
          PHOTO_CSS, body)
 
 
+
+# ---------------------------------------------------------------- podcast (ScientificHi-Fi on Scientificast)
+# The episodes live in podcast.json. A GitHub Action (tools/update_podcast.py) adds new ones from the feed;
+# "start" is the second at which the ScientificHi-Fi segment begins (null = play from the top).
+POD = json.loads((ROOT / "podcast.json").read_text())
+EPS = sorted(POD["episodes"], key=lambda e: e["n"], reverse=True)
+MONTHS = "January February March April May June July August September October November December".split()
+
+def _date(d):
+    y, m, dd = d.split("-")
+    return f"{int(dd)} {MONTHS[int(m) - 1]} {y}"
+
+def _hms(s):
+    s = int(s or 0)
+    h, m, x = s // 3600, s % 3600 // 60, s % 60
+    return f"{h}:{m:02d}:{x:02d}" if h else f"{m}:{x:02d}"
+
+PLAY_IC = '<svg class="ipl" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg><svg class="ipa" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>'
+
+def _player(e):
+    st = e.get("start") or 0
+    tm = f"Segment at {_hms(st)}" if st else f"0:00 / {_hms(e['dur'])}"
+    mk = '<span class="mk" title="ScientificHi-Fi starts here"></span>' if st else ""
+    return (f'<div class="ply" data-src="{E(e["mp3"])}" data-start="{st}" data-dur="{e["dur"]}">'
+            f'<button class="pp" type="button" aria-label="Play" aria-pressed="false">{PLAY_IC}</button>'
+            f'<div class="trk" role="slider" tabindex="0" aria-label="Position in the episode" aria-valuemin="0" aria-valuemax="{e["dur"]}" aria-valuenow="{st}"><span class="fill"></span>{mk}</div>'
+            f'<span class="tm mono">{tm}</span></div>')
+
+def _meta(e):
+    bits = [_date(e["date"]), f'Scientificast {e["ep"]}', f'<i lang="it">{E(e["ep_title"])}</i>']
+    if e.get("with"):
+        bits.append(f'with {E(e["with"])}')
+    return " · ".join(bits)
+
+def _refs(e):
+    if not e.get("refs"):
+        return ""
+    li = "".join(f'<li><a href="{E(u)}" target="_blank" rel="noopener">{E(t)}</a></li>' for t, u in e["refs"])
+    return f'<details class="refs"><summary><span class="mono">References</span><span class="mono">{len(e["refs"])}</span><span class="ic" aria-hidden="true"></span></summary><ol>{li}</ol></details>'
+
+SCL = '<span class="scl" role="img" aria-label="Scientificast"></span>'
+
+POD_CSS = """
+.shd{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:32px;border-bottom:1px solid var(--line)}
+.shd .t{display:flex;align-items:baseline;gap:24px}.shd .t>div{display:flex;flex-direction:column;gap:4px}
+@media(max-width:760px){.shd{padding:24px 20px}}
+.scl{display:inline-block;flex:none;width:46px;height:42px;background:url(https://www.scientificast.it/blog/wp-content/uploads/2018/09/Logo-sito1.png) right center/auto 42px no-repeat}
+.scl.s{width:24px;height:22px;background-size:auto 22px}
+.ph1{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+.ph1 .l{grid-column:span 8;padding:32px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:16px}
+.ph1 h1{display:flex;align-items:center;gap:18px;font:700 64px/66px var(--disp);letter-spacing:-2px;margin:8px 0 0}
+.ph1 .l p{font-size:17px;line-height:26px;color:var(--ink2);margin:0;max-width:60ch}
+.ph1 .lk{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:8px}
+.ph1 .r{grid-column:span 4;padding:32px;display:flex;flex-direction:column;justify-content:flex-end}
+.ph1 dl{margin:0;border-top:1px solid var(--prim)}
+.ph1 dl div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+.ph1 dd{margin:0;text-align:right}
+.lat{border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+.lat .n{grid-column:span 4;padding:32px;display:flex;flex-direction:column;gap:10px}
+.lat .n b{font:700 clamp(120px,13vw,210px)/.82 var(--disp);letter-spacing:-.06em;color:var(--accent);font-variant-numeric:tabular-nums;margin-left:-.04em}
+.lat .tx{grid-column:span 8;padding:32px;border-left:1px solid var(--line);background:var(--lowest);display:flex;flex-direction:column;gap:20px}
+.lat h2{font:700 44px/48px var(--disp);letter-spacing:-1.2px;margin:0;text-wrap:balance;max-width:20ch}
+.lat .mt,.eps .mt{font-size:14px;line-height:21px;color:var(--ink2);margin:0}
+.lat p.sm{font-size:17px;line-height:26px;margin:0;max-width:62ch}
+.lat .acts{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.eps{border-top:1px solid var(--line)}
+.ep{display:grid;grid-template-columns:7em minmax(0,1fr) minmax(0,26em);gap:24px;padding:28px 32px;border-top:1px solid var(--line);scroll-margin-top:60px}
+.ep:first-of-type{border-top:0}
+.ep .no{font:700 44px/44px var(--disp);letter-spacing:-1.2px;color:var(--accent);font-variant-numeric:tabular-nums}
+.ep h3{font:600 24px/30px var(--disp);letter-spacing:-.4px;margin:0 0 6px}
+.ep .sm{font-size:14px;line-height:21px;color:var(--ink2);margin:8px 0 0;max-width:62ch}
+.ep .side{display:flex;flex-direction:column;gap:14px}
+.refs{border-top:1px solid var(--line)}
+.refs summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto 28px;align-items:center;gap:12px;padding:10px 0}
+.refs summary::-webkit-details-marker{display:none}
+.refs summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.refs .ic{width:28px;height:28px;border:1px solid currentColor;position:relative}
+.refs .ic::before,.refs .ic::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:1.5px;margin:-.75px 0 0 -5px;background:currentColor;transition:transform .3s cubic-bezier(.2,0,0,1)}
+.refs .ic::after{transform:rotate(90deg)}
+.refs[open] .ic::after{transform:rotate(0)}
+.refs ol{margin:0;padding:0 0 12px 1.4em;font-size:13px;line-height:19px;display:grid;gap:6px}
+.refs a{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.refs a:hover{color:var(--red);text-decoration-color:currentColor}
+.bsf{border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+.bsf .l{grid-column:span 4;padding:32px}
+.bsf .r{grid-column:span 8;padding:32px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+.bsf h2{font:700 34px/38px var(--disp);letter-spacing:-.8px;margin:0}
+@media(max-width:1000px){.ph1 .l,.ph1 .r,.lat .n,.lat .tx{grid-column:span 12;border:0}.ph1 .r,.lat .tx{border-top:1px solid var(--line)}.lat .n{flex-direction:row;align-items:end;gap:20px}.lat .n b{font-size:96px}
+ .ep{grid-template-columns:5em minmax(0,1fr)}.ep .side{grid-column:1 / -1}}
+@media(max-width:760px){.ph1 .l,.ph1 .r,.lat .n,.lat .tx,.ep{padding:24px 20px}.ph1 h1{font-size:40px;line-height:44px}.lat h2{font-size:30px;line-height:34px}.ep{grid-template-columns:1fr;gap:10px}.ep .no{font-size:32px;line-height:32px}}
+"""
+
+def build_podcast():
+    s = POD["show"]
+    L = EPS[0]
+    fe = POD.get("featured")
+    feat = ""
+    if fe:
+        feat = f"""<section class="c"><div class="cell bsf"><div class="l"><span class="mono">{E(fe.get("label", "Featured"))}</span></div>
+ <div class="r"><span class="mono">{E(fe.get("outlet", ""))} · {E(fe.get("date", ""))}</span><h2>{E(fe["title"])}</h2><p class="mt">{E(fe.get("summary", ""))}</p>
+ <a class="more" href="{E(fe["url"])}" target="_blank" rel="noopener">{E(fe.get("cta", "Read"))} {AR}</a></div></div></section>"""
+    rows = "".join(f"""<article class="ep" id="ep-{e['n']:02d}">
+ <span class="no">{e['n']:02d}</span>
+ <div><h3>{E(e['topic'])}</h3><p class="mt">{_meta(e)}</p><p class="sm">{E(e['summary'])}</p></div>
+ <div class="side">{_player(e)}{_refs(e)}<a class="more" href="{E(e['link'])}" target="_blank" rel="noopener">Episode page {AR}</a></div>
+</article>""" for e in EPS)
+    body = f"""<main id="podcast">
+<section><div class="c"><div class="cell ph1">
+ <div class="l"><div class="row1"><span class="mono">Podcast / science of sound</span><span class="plus" aria-hidden="true">+</span></div>
+  <h1>ScientificHi-Fi {SCL}</h1>
+  <p>A monthly segment on sound inside Scientificast, the Italian science podcast. Each episode follows one sound, from a research paper or a forgotten piece of history, to what it tells us about listening. Every episode comes with its references.</p>
+  <div class="lk"><a class="more" href="{E(s['site'])}" target="_blank" rel="noopener">Scientificast {AR}</a><a class="more" href="{E(s['spreaker'])}" target="_blank" rel="noopener">Spreaker {AR}</a><a class="more" href="{E(s['apple'])}" target="_blank" rel="noopener">Apple Podcasts {AR}</a></div></div>
+ <div class="r"><dl><div><dt class="mono">Show</dt><dd>Scientificast</dd></div><div><dt class="mono">Language</dt><dd>Italian</dd></div><div><dt class="mono">Since</dt><dd>May 2026</dd></div><div><dt class="mono">Rhythm</dt><dd>Monthly</dd></div><div><dt class="mono">Episodes</dt><dd>{len(EPS)}</dd></div></dl></div>
+</div></div></section>
+{feat}
+<section><div class="c"><div class="cell lat">
+ <div class="n"><span class="mono">Latest episode</span><b>{L['n']:02d}</b></div>
+ <div class="tx"><h2>{E(L['topic'])}</h2><p class="mt">{_meta(L)}</p><p class="sm">{E(L['summary'])}</p>{_player(L)}{_refs(L)}
+  <div class="acts"><a class="more" href="{E(L['link'])}" target="_blank" rel="noopener">Episode page {AR}</a></div></div>
+</div></div></section>
+<section class="eps"><div class="c"><div class="cell"><div class="shd"><div class="t"><span class="idx">.02</span><div><span class="mono">Archive</span><h2 class="h2">All episodes</h2></div></div><span class="mono">In Italian</span></div>
+ {rows}</div></div></section>
+</main>
+"""
+    page("podcast.html", "podcast", "ScientificHi-Fi, podcast — Ian Cecil Scott",
+         "ScientificHi-Fi, Ian Cecil Scott's monthly segment on sound in the Italian science podcast Scientificast: every episode with its references.",
+         POD_CSS, body)
+
+LATEST_CSS = """
+.latest{border-bottom:1px solid var(--line)}
+.latest .g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+.latest .p{grid-column:span 8;padding:28px 32px;display:flex;flex-direction:column;gap:14px;border-right:1px solid var(--line)}
+.latest .hd2{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.latest .hd2 span{display:inline-flex;align-items:center;gap:10px}
+.latest h3{font:600 28px/34px var(--disp);letter-spacing:-.6px;margin:0;text-wrap:balance}
+.latest h3 a:hover{color:var(--red)}
+.latest .mt{font-size:14px;line-height:21px;color:var(--ink2);margin:0}
+.latest .b{grid-column:span 4;padding:28px 32px;display:flex;align-items:center;gap:20px;background:var(--lowest)}
+.latest .b .bi{width:96px;height:96px;flex:none;background:#0b0b0b;box-shadow:8px 8px 0 var(--accent);transition:box-shadow .6s cubic-bezier(.2,0,0,1);overflow:hidden}
+.latest .b:hover .bi{box-shadow:0 0 0 var(--accent)}
+.latest .b .bi img{width:100%;height:100%;object-fit:cover}
+.latest .b b{display:block;font:600 22px/26px var(--disp);letter-spacing:-.4px;margin:4px 0 8px}
+@media(max-width:1000px){.latest .p,.latest .b{grid-column:span 12;border-right:0}.latest .b{border-top:1px solid var(--line)}}
+@media(max-width:760px){.latest .p,.latest .b{padding:24px 20px}.latest h3{font-size:22px;line-height:28px}}
+"""
+
+def latest_html():
+    L = EPS[0]
+    return f"""<style>{LATEST_CSS}</style>
+<section class="latest" aria-label="Latest"><div class="c"><div class="cell g">
+ <div class="p"><div class="hd2"><span class="mono">{SCL.replace('class="scl"', 'class="scl s"')}Latest · ScientificHi-Fi {L['n']:02d}</span><a class="more" href="podcast.html">All episodes {AR}</a></div>
+  <h3><a href="podcast.html#ep-{L['n']:02d}">{E(L['topic'])}</a></h3><p class="mt">{_meta(L)}</p>{_player(L)}</div>
+ <a class="b" href="photo.html#zine"><span class="bi"><img data-fb src="{ZINE_COVER}" alt=""></span><span><span class="mono">Latest book</span><b>Structured structures</b><span class="more">Read online {AR}</span></span></a>
+</div></div></section>
+<script>document.querySelectorAll('.latest img[data-fb]').forEach(function(i){{function k(){{i.remove()}}if(i.complete&&!i.naturalWidth)k();else i.addEventListener('error',k)}});</script>
+"""
+
+PODROW = ("2026–", "ScientificHi-Fi, podcast segment on Scientificast",
+          f"Monthly segment on sound in the Italian science podcast Scientificast, with references for every episode. {len(EPS)} episodes so far.", "Podcast")
+
 if __name__ == "__main__":
-    build_home(); build_music(); build_research(); build_media(); build_lab(); build_about(); build_photo()
+    build_home(); build_music(); build_research(); build_media(); build_lab(); build_about(); build_photo(); build_podcast()
     for i, w in enumerate(WORKS): build_work(i, w)
     print("built:", sorted(p.name for p in ROOT.glob("*.html")))
