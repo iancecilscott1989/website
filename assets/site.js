@@ -110,7 +110,9 @@ $$(".wlbtn").forEach(b=>{const x=document.getElementById(b.getAttribute("aria-co
  /* reveal: each image opens once, like a curtain, when it reaches the screen */
  const rv=$$(".sel .tile, .plate, .hero, .bench .screen, .zcov");
  if("IntersectionObserver" in window&&rv.length){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
-  rv.forEach(e=>{e.classList.add("rv");io.observe(e)})}
+  /* anything already on screen opens at once; the rest opens as it arrives.
+     (the closed curtain keeps a 1px line, because some browsers treat a fully clipped element as invisible) */
+  rv.forEach(e=>{const r=e.getBoundingClientRect();e.classList.add("rv");if(r.top<innerHeight*.92&&r.bottom>0)requestAnimationFrame(()=>requestAnimationFrame(()=>e.classList.add("in")));else io.observe(e)})}
  /* labelled cursor over media */
  if(!FINE)return;
  const L=[[".fig button","View"],[".sel a","Play"],[".fview","Enlarge"],[".zcov","Read"],[".vid","Play"],[".ixg a","Go to"]];

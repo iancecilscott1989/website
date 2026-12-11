@@ -87,7 +87,7 @@ a:hover .ar.bkar{transform:translateX(-4px)}
 .tools li{position:relative}
 .tools .ib::after{content:"";position:absolute;inset:0}
 /* reveal: a curtain that opens once */
-.mo .rv{clip-path:inset(0 0 100% 0);transition:clip-path 1.1s cubic-bezier(.2,0,0,1)}
+.mo .rv{clip-path:inset(0 0 calc(100% - 1px) 0);transition:clip-path 1.1s cubic-bezier(.2,0,0,1)}
 .mo .rv img{transform:scale(1.08);transition:transform 1.4s cubic-bezier(.2,0,0,1),filter .24s}
 .mo .rv.in{clip-path:inset(0)}
 .mo .rv.in img{transform:none}
@@ -136,7 +136,7 @@ body::after{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;bac
 .sf a:hover{color:var(--onaccent);text-decoration-color:currentColor}
 .sf .dot{background:var(--onaccent)}
 /* the reveal curtain must not cut off the off-register block */
-.mo .rv.reg{clip-path:inset(0 calc(-1*var(--rx)) 100% 0)}
+.mo .rv.reg{clip-path:inset(0 calc(-1*var(--rx)) calc(100% - 1px) 0)}
 .mo .rv.reg.in{clip-path:inset(0 calc(-1*var(--rx)) calc(-1*var(--ry)) 0)}
 
 /* podcast player: play button, a track with the segment marked in vermilion, time */
