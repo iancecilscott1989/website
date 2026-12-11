@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pitch Class Set Matrix</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#F5F0E8;min-height:100vh}
+  .wrap{padding:1.25rem;font-family:'Courier New',Courier,monospace;background:#F5F0E8;color:#1a1a1a;max-width:960px;margin:0 auto}
+  .bh-header{border:3px solid #1a1a1a;padding:10px 14px;margin-bottom:1rem;display:flex;align-items:baseline;gap:12px;background:#1a1a1a}
+  .bh-title{font-size:20px;font-weight:900;letter-spacing:3px;text-transform:uppercase;color:#F5F0E8}
+  .bh-sub{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#aaa}
+  .section-label{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:#1a1a1a;margin-bottom:6px;font-weight:700}
+  .note-buttons-row{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:.75rem}
+  .note-btn{padding:6px 8px;font-size:11px;font-weight:700;letter-spacing:1px;border:2px solid #1a1a1a;background:#F5F0E8;color:#1a1a1a;cursor:pointer;text-transform:uppercase;min-width:36px;text-align:center;line-height:1.3;transition:all .1s}
+  .note-btn:hover{background:#1a1a1a;color:#F5F0E8}
+  .note-btn.active{background:#D62B2B;border-color:#D62B2B;color:#F5F0E8}
+  .note-btn .btn-num{display:block;font-size:9px;opacity:.8}
+  .keyboard-wrap{position:relative;height:80px;margin-bottom:1.25rem;user-select:none}
+  .keyboard-inner{position:relative;display:flex;height:100%}
+  .key-white{position:relative;width:calc(100%/7);height:100%;border:2px solid #1a1a1a;background:#F5F0E8;cursor:pointer;z-index:1;transition:background .08s;display:flex;align-items:flex-end;justify-content:center;padding-bottom:5px}
+  .key-white:hover{background:#ddd}
+  .key-white.active{background:#D62B2B;border-color:#D62B2B}
+  .key-white .kl{font-size:9px;font-weight:700;letter-spacing:1px;color:#1a1a1a;pointer-events:none}
+  .key-white.active .kl{color:#F5F0E8}
+  .key-black{position:absolute;width:calc(100%/7*0.55);height:60%;background:#1a1a1a;border:2px solid #1a1a1a;cursor:pointer;z-index:2;top:0;transition:background .08s}
+  .key-black:hover{background:#333}
+  .key-black.active{background:#D62B2B;border-color:#D62B2B}
+  .toolbar{display:flex;gap:6px;margin-bottom:1rem;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  .toolbar-left{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .set-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#1a1a1a;font-weight:700}
+  .set-label span{color:#D62B2B}
+  .btn-action{padding:6px 12px;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;border:2px solid #1a1a1a;background:#F5F0E8;color:#1a1a1a;cursor:pointer}
+  .btn-action:hover{background:#1a1a1a;color:#F5F0E8}
+  .btn-forte{padding:6px 12px;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;border:2px solid #D62B2B;background:#F5F0E8;color:#D62B2B;cursor:pointer}
+  .btn-forte:hover{background:#D62B2B;color:#F5F0E8}
+  .toggle-group{display:flex;border:2px solid #1a1a1a}
+  .toggle-btn{padding:6px 11px;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;border:none;border-right:2px solid #1a1a1a;background:#F5F0E8;color:#1a1a1a;cursor:pointer}
+  .toggle-btn:last-child{border-right:none}
+  .toggle-btn.active{background:#1a1a1a;color:#F5F0E8}
+  .forte-panel{margin-bottom:1rem;padding:8px 12px;border:2px solid #1a1a1a;background:#fff;font-size:11px;color:#1a1a1a;line-height:1.8;letter-spacing:.5px}
+  .forte-tag{display:inline-block;padding:1px 8px;background:#D62B2B;color:#F5F0E8;font-size:11px;font-weight:700;margin-right:8px;letter-spacing:1px}
+  .iv-tag{display:inline-block;padding:1px 8px;background:#1a5fa8;color:#F5F0E8;font-size:11px;font-weight:700;margin-right:8px;letter-spacing:2px}
+  .play-mode-row{display:flex;gap:8px;align-items:center;margin-bottom:1rem;flex-wrap:wrap}
+  .play-label{font-size:9px;letter-spacing:2px;text-transform:uppercase;font-weight:700;color:#1a1a1a}
+  .play-toggle{display:flex;border:2px solid #1a1a1a}
+  .play-toggle .toggle-btn{padding:5px 10px;font-size:9px}
+  .matrix-outer{overflow-x:auto;margin-bottom:1rem}
+  table.matrix{border-collapse:collapse;width:100%}
+  table.matrix th{padding:4px 2px;text-align:center;font-weight:700;font-size:10px;letter-spacing:1px;border-bottom:2px solid #1a1a1a;white-space:nowrap;min-width:40px;text-transform:uppercase;background:#1a1a1a;color:#F5F0E8}
+  table.matrix th:first-child{background:#F5F0E8;border:none}
+  table.matrix td{width:40px;height:34px;text-align:center;border:1px solid #ccc;font-size:10px;font-weight:700;line-height:1.2;transition:opacity .12s;cursor:default;letter-spacing:.5px}
+  table.matrix td.clickable{cursor:pointer}
+  table.matrix td.clickable:hover{filter:brightness(1.1)}
+  table.matrix td.selected-cell{outline:3px solid #1a1a1a;outline-offset:-3px;filter:brightness(1.1)}
+  table.matrix td.dimmed{opacity:.12}
+  table.matrix td .cell-name{display:block;font-size:10px}
+  table.matrix td .cell-num{display:block;font-size:9px;opacity:.85}
+  table.matrix .row-label{font-size:10px;font-weight:700;letter-spacing:1px;padding:0 2px;text-align:left;border:none;border-bottom:1px solid #ccc;white-space:nowrap;background:#F5F0E8;text-transform:uppercase}
+  table.matrix .row-label.row-highlight{background:#1a1a1a;color:#F5F0E8}
+  .play-btn{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border:2px solid #1a1a1a;background:#F5F0E8;cursor:pointer;font-size:9px;margin-right:3px;flex-shrink:0;color:#1a1a1a;font-weight:700}
+  .play-btn:hover{background:#1a1a1a;color:#F5F0E8}
+  .play-btn.playing{background:#D62B2B;border-color:#D62B2B;color:#F5F0E8}
+  .row-label-inner{display:flex;align-items:center;gap:2px;padding:0 4px}
+  .info-panel{padding:10px 12px;border:2px solid #1a1a1a;background:#fff;font-size:11px;color:#1a1a1a;line-height:1.8;min-height:44px;letter-spacing:.3px}
+  .info-panel strong{font-weight:700}
+  .move-tag{display:inline-block;margin:2px 2px;padding:2px 8px;font-size:10px;font-weight:700;color:#F5F0E8;cursor:pointer;letter-spacing:1px;background:#1a5fa8}
+  .move-tag:hover{filter:brightness(1.2)}
+  .sel-pill{display:inline-block;margin:1px 2px;padding:1px 7px;font-size:10px;font-weight:700;color:#F5F0E8;letter-spacing:1px}
+  .btn-clear-sel{display:inline-block;margin-left:6px;padding:2px 8px;font-size:10px;font-weight:700;border:2px solid #1a1a1a;background:#F5F0E8;color:#1a1a1a;cursor:pointer;letter-spacing:1px;text-transform:uppercase;vertical-align:middle}
+  .btn-clear-sel:hover{background:#1a1a1a;color:#F5F0E8}
+  .legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:1rem}
+  .legend-item{display:flex;align-items:center;gap:4px;font-size:10px;letter-spacing:1px;text-transform:uppercase;font-weight:700}
+  .legend-dot{width:12px;height:12px;flex-shrink:0;border:1px solid #1a1a1a}
+  .modal-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);z-index:100;align-items:flex-start;justify-content:center;padding-top:40px}
+  .modal-overlay.open{display:flex}
+  .modal-box{background:#F5F0E8;border:3px solid #1a1a1a;width:min(580px,95vw);max-height:75vh;display:flex;flex-direction:column;overflow:hidden}
+  .modal-header{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:3px solid #1a1a1a;background:#1a1a1a}
+  .modal-title{font-size:13px;font-weight:900;letter-spacing:3px;text-transform:uppercase;color:#F5F0E8}
+  .modal-close{background:none;border:2px solid #F5F0E8;font-size:14px;cursor:pointer;color:#F5F0E8;padding:0 6px;line-height:1.4;font-weight:700}
+  .modal-close:hover{background:#F5F0E8;color:#1a1a1a}
+  .modal-search{padding:10px 14px;border-bottom:2px solid #1a1a1a;background:#fff}
+  .modal-search input{width:100%;padding:6px 10px;font-size:12px;font-family:'Courier New',monospace;border:2px solid #1a1a1a;background:#F5F0E8;color:#1a1a1a;letter-spacing:1px}
+  .modal-search input:focus{outline:none;border-color:#D62B2B}
+  .modal-filter{display:flex;gap:4px;padding:8px 14px;border-bottom:2px solid #1a1a1a;flex-wrap:wrap;background:#F5F0E8}
+  .filter-btn{padding:4px 10px;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;border:2px solid #1a1a1a;background:#F5F0E8;color:#1a1a1a;cursor:pointer}
+  .filter-btn.active{background:#1a1a1a;color:#F5F0E8}
+  .modal-list{overflow-y:auto;flex:1;background:#F5F0E8}
+  .forte-row{display:flex;align-items:center;gap:8px;padding:7px 14px;border-bottom:1px solid #ccc;cursor:pointer}
+  .forte-row:hover{background:#fff}
+  .forte-row:last-child{border-bottom:none}
+  .fr-name{font-size:12px;font-weight:900;color:#D62B2B;min-width:56px;letter-spacing:1px}
+  .fr-pf{font-size:11px;color:#1a1a1a;min-width:100px;font-family:'Courier New',monospace;letter-spacing:1px}
+  .fr-iv{font-size:11px;color:#1a5fa8;font-family:'Courier New',monospace;min-width:80px;letter-spacing:1px}
+  .fr-notes{font-size:10px;color:#555;flex:1;letter-spacing:.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bh-header">
+    <span class="bh-title">Pitch Class Set Matrix</span>
+    <span class="bh-sub">Compositional Navigation Tool</span>
+  </div>
+  <div class="section-label">Select pitch classes</div>
+  <div class="note-buttons-row" id="noteButtons"></div>
+  <div class="section-label">Keyboard</div>
+  <div class="keyboard-wrap" id="keyboardWrap"></div>
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <div class="set-label">Set: <span id="selectedDisplay">none</span></div>
+      <button class="btn-action" onclick="clearAll()">Clear</button>
+      <button class="btn-forte" onclick="openModal()">Browse Forte List</button>
+    </div>
+    <div class="toggle-group">
+      <button class="toggle-btn active" onclick="setMode('notes')" id="btn-notes">Notes</button>
+      <button class="toggle-btn" onclick="setMode('pc')" id="btn-pc">PC</button>
+      <button class="toggle-btn" onclick="setMode('both')" id="btn-both">Both</button>
+    </div>
+  </div>
+  <div class="forte-panel" id="fortePanel">Select 2 or more pitch classes to identify the set.</div>
+  <div class="play-mode-row">
+    <span class="play-label">Playback:</span>
+    <div class="play-toggle toggle-group">
+      <button class="toggle-btn active" onclick="setPlayMode('chord')" id="pbtn-chord">Chord</button>
+      <button class="toggle-btn" onclick="setPlayMode('arpup')" id="pbtn-arpup">Arp ↑</button>
+      <button class="toggle-btn" onclick="setPlayMode('arpdown')" id="pbtn-arpdown">Arp ↓</button>
+    </div>
+    <span class="play-label" style="margin-left:10px;">Octave:</span>
+    <div class="play-toggle toggle-group">
+      <button class="toggle-btn" onclick="setOctave(3)" id="obtn-3">3</button>
+      <button class="toggle-btn active" onclick="setOctave(4)" id="obtn-4">4</button>
+      <button class="toggle-btn" onclick="setOctave(5)" id="obtn-5">5</button>
+    </div>
+  </div>
+  <div class="matrix-outer"><table class="matrix" id="matrixTable"></table></div>
+  <div class="info-panel" id="infoPanel">Click any coloured cell to explore common-tone connections.</div>
+  <div class="legend" id="legend"></div>
+</div>
+
+<div class="modal-overlay" id="modalOverlay" onclick="overlayClick(event)">
+  <div class="modal-box">
+    <div class="modal-header">
+      <span class="modal-title">Forte Set List</span>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-search">
+      <input type="text" id="modalSearch" placeholder="Search Forte number, prime form, interval vector, note name…" oninput="filterModal()">
+    </div>
+    <div class="modal-filter" id="modalFilter"></div>
+    <div class="modal-list" id="modalList"></div>
+  </div>
+</div>
+
+<script>
+const NOTE_NAMES=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+const PC_NAMES=['0','1','2','3','4','5','6','7','8','9','T','E'];
+const COL_COLORS=['#D62B2B','#1a5fa8','#E8A800','#2E8B57','#7B3FA0','#C2185B','#00838F','#D65C00','#1a1a1a','#5C7A00','#6A1B9A','#8B3A00'];
+const WHITE_PCS=[0,2,4,5,7,9,11];
+const BLACK_PCS=[1,3,6,8,10];
+const BLACK_KEY_POS=[0.65,1.65,3.65,4.65,5.65];
+
+const FORTE_DATA=[
+  ['3-1',[0,1,2],'210000'],['3-2',[0,1,3],'111000'],['3-3',[0,1,4],'101100'],
+  ['3-4',[0,1,5],'100110'],['3-5',[0,1,6],'100011'],['3-6',[0,2,4],'020100'],
+  ['3-7',[0,2,5],'011010'],['3-8',[0,2,6],'010101'],['3-9',[0,2,7],'010020'],
+  ['3-10',[0,3,6],'002001'],['3-11',[0,3,7],'001110'],['3-12',[0,4,8],'000300'],
+  ['4-1',[0,1,2,3],'321000'],['4-2',[0,1,2,4],'221100'],['4-3',[0,1,3,4],'212100'],
+  ['4-4',[0,1,2,5],'211110'],['4-5',[0,1,2,6],'210111'],['4-6',[0,1,2,7],'210021'],
+  ['4-7',[0,1,4,5],'201210'],['4-8',[0,1,5,6],'200121'],['4-9',[0,1,6,7],'200022'],
+  ['4-10',[0,2,3,5],'122010'],['4-11',[0,1,3,5],'121110'],['4-12',[0,2,3,6],'112101'],
+  ['4-13',[0,1,3,6],'112011'],['4-14',[0,2,3,7],'111120'],['4-z15',[0,1,4,6],'111111'],
+  ['4-16',[0,1,5,7],'110121'],['4-17',[0,3,4,7],'102210'],['4-18',[0,1,4,7],'102111'],
+  ['4-19',[0,1,4,8],'101310'],['4-20',[0,1,5,8],'101220'],['4-21',[0,2,4,6],'030201'],
+  ['4-22',[0,2,4,7],'021120'],['4-23',[0,2,5,7],'021030'],['4-24',[0,2,4,8],'020301'],
+  ['4-25',[0,2,6,8],'020202'],['4-26',[0,3,5,8],'012120'],['4-27',[0,2,5,8],'012111'],
+  ['4-28',[0,3,6,9],'004002'],['4-z29',[0,1,3,7],'111111'],
+  ['5-1',[0,1,2,3,4],'432100'],['5-2',[0,1,2,3,5],'332110'],['5-3',[0,1,2,4,5],'322210'],
+  ['5-4',[0,1,2,3,6],'322111'],['5-5',[0,1,2,3,7],'321121'],['5-6',[0,1,2,5,6],'311221'],
+  ['5-7',[0,1,2,6,7],'310132'],['5-8',[0,2,3,4,6],'232201'],['5-9',[0,1,2,4,6],'231211'],
+  ['5-10',[0,1,3,4,6],'223111'],['5-11',[0,2,3,4,7],'222220'],['5-z12',[0,1,3,5,6],'222121'],
+  ['5-13',[0,1,2,4,8],'221311'],['5-14',[0,1,2,5,7],'221131'],['5-15',[0,1,2,6,8],'220222'],
+  ['5-16',[0,1,3,4,7],'213211'],['5-z17',[0,1,3,4,8],'212320'],['5-z18',[0,1,4,5,7],'212221'],
+  ['5-19',[0,1,3,6,7],'212122'],['5-20',[0,1,3,7,8],'211231'],['5-21',[0,1,4,5,8],'202420'],
+  ['5-22',[0,1,4,7,8],'202321'],['5-23',[0,2,3,5,7],'132130'],['5-24',[0,1,3,5,7],'131221'],
+  ['5-25',[0,2,3,5,8],'123121'],['5-26',[0,2,4,5,8],'122311'],['5-27',[0,1,3,5,8],'122230'],
+  ['5-28',[0,2,3,6,8],'122212'],['5-29',[0,1,3,6,8],'122131'],['5-30',[0,1,4,6,8],'121321'],
+  ['5-31',[0,1,3,6,9],'114112'],['5-32',[0,1,4,6,9],'113221'],['5-33',[0,2,4,6,8],'040402'],
+  ['5-34',[0,2,4,6,9],'032221'],['5-35',[0,2,4,7,9],'032140'],['5-z36',[0,1,2,4,7],'222121'],
+  ['5-z37',[0,3,4,5,8],'212320'],['5-z38',[0,1,2,5,8],'212221'],
+  ['6-1',[0,1,2,3,4,5],'543210'],['6-2',[0,1,2,3,4,6],'443211'],['6-z3',[0,1,2,3,5,6],'433221'],
+  ['6-z4',[0,1,2,4,5,6],'432321'],['6-5',[0,1,2,3,6,7],'422232'],['6-z6',[0,1,2,5,6,7],'421242'],
+  ['6-7',[0,1,2,6,7,8],'420243'],['6-8',[0,2,3,4,5,7],'343230'],['6-9',[0,1,2,3,5,7],'342231'],
+  ['6-z10',[0,1,3,4,5,7],'333321'],['6-z11',[0,1,2,4,5,7],'333231'],['6-z12',[0,1,2,4,6,7],'332232'],
+  ['6-z13',[0,1,3,4,6,7],'324222'],['6-z14',[0,1,3,4,5,8],'323430'],['6-15',[0,1,2,4,5,8],'323421'],
+  ['6-16',[0,1,4,5,6,8],'322431'],['6-z17',[0,1,2,4,7,8],'322332'],['6-18',[0,1,2,5,7,8],'322242'],
+  ['6-z19',[0,1,3,4,7,8],'313431'],['6-20',[0,1,4,5,8,9],'303630'],['6-21',[0,2,3,4,6,8],'242412'],
+  ['6-22',[0,1,2,4,6,8],'241422'],['6-z23',[0,2,3,5,6,8],'234222'],['6-z24',[0,1,3,4,6,8],'233331'],
+  ['6-z25',[0,1,3,5,6,8],'233241'],['6-z26',[0,1,3,5,7,8],'232341'],['6-27',[0,1,3,4,6,9],'225222'],
+  ['6-z28',[0,1,3,5,6,9],'224322'],['6-z29',[0,1,3,6,8,9],'224232'],['6-30',[0,1,3,6,7,9],'224223'],
+  ['6-31',[0,1,3,5,8,9],'223431'],['6-32',[0,2,4,5,7,9],'143250'],['6-33',[0,2,3,5,7,9],'143241'],
+  ['6-34',[0,1,3,5,7,9],'142422'],['6-35',[0,2,4,6,8,10],'060603'],
+];
+const FORTE_BY_NAME={};const FORTE_BY_PF={};
+FORTE_DATA.forEach(([n,pf,iv])=>{FORTE_BY_NAME[n]={pf,iv};FORTE_BY_PF[pf.join(',')]={name:n,iv};});
+
+let selectedNotes=new Set(),displayMode='notes',playMode='chord',baseOctave=4;
+let selectedCells=[],transpositions=[],audioCtx=null,playingRow=-1,stopFn=null;
+
+function getCtx(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();return audioCtx;}
+function freq(pc,o){return 440*Math.pow(2,((o+1)*12+pc-69)/12);}
+function playN(f,st,dur,ctx,mg){const o=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o.frequency.setValueAtTime(f,st);g.gain.setValueAtTime(0,st);g.gain.linearRampToValueAtTime(0.2,st+0.02);g.gain.setValueAtTime(0.2,st+dur-0.06);g.gain.linearRampToValueAtTime(0,st+dur);o.connect(g);g.connect(mg);o.start(st);o.stop(st+dur);return o;}
+function playSingleNote(pc){const ctx=getCtx(),mg=ctx.createGain();mg.gain.setValueAtTime(0.5,ctx.currentTime);mg.connect(ctx.destination);playN(freq(pc,baseOctave),ctx.currentTime,0.6,ctx,mg);setTimeout(()=>mg.gain.linearRampToValueAtTime(0,ctx.currentTime+0.05),700);}
+function stopCurrent(){if(stopFn){stopFn();stopFn=null;}if(playingRow>=0){const b=document.getElementById('pbtn-row-'+playingRow);if(b){b.classList.remove('playing');b.textContent='▶';}playingRow=-1;}}
+function playTransposition(t){
+  if(playingRow===t){stopCurrent();return;}stopCurrent();
+  const ctx=getCtx(),notes=Array.from(transpositions[t]).sort((a,b)=>a-b);if(!notes.length)return;
+  const mg=ctx.createGain();mg.gain.setValueAtTime(0.7,ctx.currentTime);mg.connect(ctx.destination);
+  const oscs=[],nd=0.9,as=0.22;let td=0;
+  if(playMode==='chord'){td=nd+0.1;notes.forEach(pc=>oscs.push(playN(freq(pc,baseOctave),ctx.currentTime,nd,ctx,mg)));}
+  else{const ord=playMode==='arpdown'?[...notes].reverse():notes;td=ord.length*as+nd;ord.forEach((pc,i)=>oscs.push(playN(freq(pc,baseOctave),ctx.currentTime+i*as,nd,ctx,mg)));}
+  playingRow=t;const btn=document.getElementById('pbtn-row-'+t);if(btn){btn.classList.add('playing');btn.textContent='■';}
+  const to=setTimeout(()=>{mg.gain.linearRampToValueAtTime(0,ctx.currentTime+0.05);const b=document.getElementById('pbtn-row-'+t);if(b){b.classList.remove('playing');b.textContent='▶';}if(playingRow===t)playingRow=-1;},td*1000);
+  stopFn=()=>{clearTimeout(to);oscs.forEach(o=>{try{o.stop();}catch(e){}});mg.gain.linearRampToValueAtTime(0,ctx.currentTime+0.05);};
+}
+function setPlayMode(m){playMode=m;['chord','arpup','arpdown'].forEach(x=>document.getElementById('pbtn-'+x).classList.toggle('active',x===m));}
+function setOctave(o){baseOctave=o;[3,4,5].forEach(n=>document.getElementById('obtn-'+n).classList.toggle('active',n===o));}
+
+function buildKeyboard(){
+  const wrap=document.getElementById('keyboardWrap');wrap.innerHTML='';
+  const inner=document.createElement('div');inner.className='keyboard-inner';
+  WHITE_PCS.forEach((pc,i)=>{const k=document.createElement('div');k.className='key-white'+(selectedNotes.has(pc)?' active':'');k.dataset.pc=pc;const lbl=document.createElement('span');lbl.className='kl';lbl.textContent=displayMode==='pc'?PC_NAMES[pc]:NOTE_NAMES[pc];k.appendChild(lbl);k.onclick=()=>toggleNoteFromKey(pc);inner.appendChild(k);});
+  wrap.appendChild(inner);
+  BLACK_PCS.forEach((pc,i)=>{const k=document.createElement('div');k.className='key-black'+(selectedNotes.has(pc)?' active':'');k.dataset.pc=pc;k.style.left='calc('+BLACK_KEY_POS[i]+' * 100% / 7)';k.onclick=()=>toggleNoteFromKey(pc);inner.appendChild(k);});
+}
+function updateKeyboard(){
+  document.querySelectorAll('.key-white').forEach(k=>{const pc=parseInt(k.dataset.pc);k.classList.toggle('active',selectedNotes.has(pc));const lbl=k.querySelector('.kl');if(lbl)lbl.textContent=displayMode==='pc'?PC_NAMES[pc]:NOTE_NAMES[pc];});
+  document.querySelectorAll('.key-black').forEach(k=>{const pc=parseInt(k.dataset.pc);k.classList.toggle('active',selectedNotes.has(pc));});
+}
+function toggleNoteFromKey(pc){playSingleNote(pc);const btn=document.querySelectorAll('.note-btn')[pc];if(selectedNotes.has(pc)){selectedNotes.delete(pc);if(btn)btn.classList.remove('active');}else{selectedNotes.add(pc);if(btn)btn.classList.add('active');}updateKeyboard();selectedCells=[];stopCurrent();updateSelected();renderMatrix();}
+
+function btnLabel(i){if(displayMode==='notes')return'<span class="btn-name">'+NOTE_NAMES[i]+'</span>';if(displayMode==='pc')return'<span class="btn-name">'+PC_NAMES[i]+'</span>';return'<span class="btn-name">'+NOTE_NAMES[i]+'</span><span class="btn-num">'+PC_NAMES[i]+'</span>';}
+function updateNoteButtons(){document.querySelectorAll('.note-btn').forEach((b,i)=>{b.innerHTML=btnLabel(i);});}
+function toggleNote(idx,btn){if(selectedNotes.has(idx)){selectedNotes.delete(idx);btn.classList.remove('active');}else{selectedNotes.add(idx);btn.classList.add('active');}playSingleNote(idx);updateKeyboard();selectedCells=[];stopCurrent();updateSelected();renderMatrix();}
+function clearAll(){selectedNotes.clear();document.querySelectorAll('.note-btn').forEach(b=>b.classList.remove('active'));updateKeyboard();selectedCells=[];stopCurrent();updateSelected();renderMatrix();}
+function setMode(m){displayMode=m;['notes','pc','both'].forEach(x=>document.getElementById('btn-'+x).classList.toggle('active',x===m));updateNoteButtons();updateKeyboard();renderMatrix();}
+function cellLabel(c){if(displayMode==='notes')return'<span class="cell-name">'+NOTE_NAMES[c]+'</span>';if(displayMode==='pc')return'<span class="cell-name">'+PC_NAMES[c]+'</span>';return'<span class="cell-name">'+NOTE_NAMES[c]+'</span><span class="cell-num">'+PC_NAMES[c]+'</span>';}
+function headerLabel(c){if(displayMode==='notes')return NOTE_NAMES[c];if(displayMode==='pc')return PC_NAMES[c];return NOTE_NAMES[c]+'<br><span style="font-size:9px;opacity:.8;">'+PC_NAMES[c]+'</span>';}
+function nLabel(c){if(displayMode==='notes')return NOTE_NAMES[c];if(displayMode==='pc')return PC_NAMES[c];return NOTE_NAMES[c]+'('+PC_NAMES[c]+')';}
+function updateSelected(){const arr=Array.from(selectedNotes).sort((a,b)=>a-b).map(i=>displayMode==='pc'?PC_NAMES[i]:displayMode==='notes'?NOTE_NAMES[i]:NOTE_NAMES[i]+'('+PC_NAMES[i]+')');document.getElementById('selectedDisplay').textContent=arr.length?arr.join(', '):'none';}
+
+function intervalVector(pcs){const arr=Array.from(pcs),iv=[0,0,0,0,0,0];for(let i=0;i<arr.length;i++)for(let j=i+1;j<arr.length;j++){let ic=Math.abs(arr[i]-arr[j]);if(ic>6)ic=12-ic;if(ic>0&&ic<=6)iv[ic-1]++;}return iv;}
+function normalForm(pcs){const arr=Array.from(new Set(pcs)).sort((a,b)=>a-b),n=arr.length;if(!n)return[];let best=arr;for(let i=0;i<n;i++){const rot=arr.slice(i).concat(arr.slice(0,i));const span=(rot[n-1]-rot[0]+12)%12,bspan=(best[n-1]-best[0]+12)%12;if(span<bspan){best=rot;continue;}if(span>bspan)continue;for(let j=n-1;j>=1;j--){const ri=(rot[j]-rot[0]+12)%12,bi=(best[j]-best[0]+12)%12;if(ri<bi){best=rot;break;}if(ri>bi)break;}}return best;}
+function primeForm(pcs){const nf=normalForm(pcs),n=nf.length;if(!n)return[];const t0=nf.map(p=>(p-nf[0]+12)%12);const inv=nf.map(p=>(12-p)%12),nfI=normalForm(inv),t0i=nfI.map(p=>(p-nfI[0]+12)%12);for(let i=0;i<n;i++){if(t0[i]<t0i[i])return t0;if(t0[i]>t0i[i])return t0i;}return t0;}
+function updateFortePanel(){
+  const panel=document.getElementById('fortePanel');
+  if(selectedNotes.size<2){panel.innerHTML='Select 2 or more pitch classes to identify the set.';return;}
+  const pf=primeForm(Array.from(selectedNotes)),nf=normalForm(Array.from(selectedNotes)),iv=intervalVector(selectedNotes);
+  const pfStr='['+pf.map(p=>PC_NAMES[p]).join(',')+']',nfStr='{'+nf.map(p=>PC_NAMES[p]).join(',')+'}';
+  const ivD='&lt;'+iv.join('')+'&gt;';
+  const entry=FORTE_BY_PF[pf.join(',')];
+  let html='';
+  if(entry)html+='<span class="forte-tag">'+entry.name+'</span> &nbsp;';
+  html+='Prime: <strong>'+pfStr+'</strong> &nbsp; Normal: <strong>'+nfStr+'</strong><br>Interval vector: <span class="iv-tag">'+ivD+'</span>';
+  panel.innerHTML=html;
+}
+
+function handleCellClick(t,c){const idx=selectedCells.findIndex(s=>s.row===t&&s.col===c);if(idx!==-1)selectedCells.splice(idx,1);else selectedCells.push({row:t,col:c});applyHighlight();updateInfoPanel();}
+function getTargetRows(){if(!selectedCells.length)return null;const rPCs=new Set(selectedCells.map(s=>s.col)),sRows=new Set(selectedCells.map(s=>s.row)),targets=[];for(let t=0;t<12;t++){if(sRows.has(t))continue;let ok=true;rPCs.forEach(pc=>{if(!transpositions[t].has(pc))ok=false;});if(ok)targets.push(t);}return{rPCs,sRows,targets};}
+function applyHighlight(){const rows=document.querySelectorAll('table.matrix tbody tr');if(!selectedCells.length){rows.forEach(tr=>{tr.querySelectorAll('td').forEach(td=>td.classList.remove('dimmed','selected-cell'));const rl=tr.querySelector('.row-label');if(rl)rl.classList.remove('row-highlight');});return;}const{rPCs,sRows,targets}=getTargetRows();const ts=new Set(targets);rows.forEach((tr,t)=>{const cells=tr.querySelectorAll('td');const rl=cells[0];if(rl)rl.classList.toggle('row-highlight',sRows.has(t)||ts.has(t));for(let ci=0;ci<12;ci++){const td=cells[ci+1];if(!td)continue;const isSel=selectedCells.some(s=>s.row===t&&s.col===ci),isAct=transpositions[t]&&transpositions[t].has(ci);if(isSel){td.classList.add('selected-cell');td.classList.remove('dimmed');}else if((ts.has(t)&&rPCs.has(ci))||(sRows.has(t)&&isAct)||(ts.has(t)&&isAct))td.classList.remove('dimmed','selected-cell');else{td.classList.add('dimmed');td.classList.remove('selected-cell');}}});}
+function updateInfoPanel(){const panel=document.getElementById('infoPanel');if(!selectedCells.length){panel.innerHTML='Click any coloured cell to explore common-tone connections.';return;}const{rPCs,sRows,targets}=getTargetRows();const pcList=Array.from(rPCs).sort((a,b)=>a-b).map(c=>'<span class="sel-pill" style="background:'+COL_COLORS[c]+'">'+nLabel(c)+'</span>').join(' ');const srcList=Array.from(sRows).sort((a,b)=>a-b).map(t=>'T'+t).join(', ');let html='Selected: '+pcList+' from <strong>'+srcList+'</strong> <button class="btn-clear-sel" onclick="clearSelection()">Clear</button><br>';if(!targets.length)html+='No other transposition contains all these pitch classes.';else{html+='Move to: ';targets.forEach(t=>{html+='<span class="move-tag" onclick="jumpToRow('+t+')">T'+t+'</span>';});}panel.innerHTML=html;}
+function clearSelection(){selectedCells=[];applyHighlight();updateInfoPanel();}
+function jumpToRow(t){const rows=document.querySelectorAll('table.matrix tbody tr');if(rows[t])rows[t].scrollIntoView({behavior:'smooth',block:'center'});}
+
+function renderMatrix(){
+  const table=document.getElementById('matrixTable'),legend=document.getElementById('legend');
+  table.innerHTML='';legend.innerHTML='';transpositions=[];updateSelected();updateFortePanel();
+  if(!selectedNotes.size){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=14;td.style.cssText='padding:2rem;text-align:center;font-size:11px;letter-spacing:1px;text-transform:uppercase;border:none;color:#888';td.textContent='Select at least one pitch class above.';tr.appendChild(td);table.appendChild(tr);document.getElementById('infoPanel').innerHTML='Click any coloured cell to explore common-tone connections.';return;}
+  const setArr=Array.from(selectedNotes).sort((a,b)=>a-b);
+  for(let t=0;t<12;t++) transpositions[t]=new Set(setArr.map(n=>(n+t)%12));
+  const thead=document.createElement('thead'),hrow=document.createElement('tr');
+  const th0=document.createElement('th');th0.style.cssText='width:52px;border:none;background:#F5F0E8';hrow.appendChild(th0);
+  NOTE_NAMES.forEach((n,ci)=>{const th=document.createElement('th');th.innerHTML=headerLabel(ci);hrow.appendChild(th);});
+  thead.appendChild(hrow);table.appendChild(thead);
+  const tbody=document.createElement('tbody');
+  for(let t=0;t<12;t++){
+    const tr=document.createElement('tr');
+    const rl=document.createElement('td');rl.className='row-label';
+    rl.innerHTML='<div class="row-label-inner"><button class="play-btn" id="pbtn-row-'+t+'" onclick="playTransposition('+t+')" title="Play T'+t+'">▶</button><span>T'+t+'</span></div>';
+    tr.appendChild(rl);
+    for(let c=0;c<12;c++){const td=document.createElement('td');if(transpositions[t].has(c)){td.style.background=COL_COLORS[c];td.style.color='#F5F0E8';td.innerHTML=cellLabel(c);td.classList.add('clickable');td.onclick=()=>handleCellClick(t,c);}tr.appendChild(td);}
+    tbody.appendChild(tr);
+  }
+  table.appendChild(tbody);
+  const used=new Set();for(let t=0;t<12;t++) setArr.forEach(n=>used.add((n+t)%12));
+  Array.from(used).sort((a,b)=>a-b).forEach(c=>{const item=document.createElement('div');item.className='legend-item';const dot=document.createElement('div');dot.className='legend-dot';dot.style.background=COL_COLORS[c];const lbl=document.createElement('span');lbl.textContent=NOTE_NAMES[c]+' = '+PC_NAMES[c];item.appendChild(dot);item.appendChild(lbl);legend.appendChild(item);});
+  applyHighlight();updateInfoPanel();
+}
+
+let modalCardFilter=0;
+function buildModalFilter(){const div=document.getElementById('modalFilter');div.innerHTML='';const allBtn=document.createElement('button');allBtn.className='filter-btn active';allBtn.textContent='All';allBtn.onclick=()=>setCardFilter(0,allBtn);div.appendChild(allBtn);[3,4,5,6].forEach(n=>{const b=document.createElement('button');b.className='filter-btn';b.textContent=n+' notes';b.onclick=()=>setCardFilter(n,b);div.appendChild(b);});}
+function setCardFilter(n,btn){modalCardFilter=n;document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');filterModal();}
+function buildModalList(data){const list=document.getElementById('modalList');list.innerHTML='';if(!data.length){const d=document.createElement('div');d.style.cssText='padding:2rem;text-align:center;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#888';d.textContent='No sets found.';list.appendChild(d);return;}data.forEach(([name,pf,iv])=>{const row=document.createElement('div');row.className='forte-row';const pfNotes=pf.map(p=>NOTE_NAMES[p]).join(', ');const pfPC='['+pf.map(p=>PC_NAMES[p]).join(',')+']';row.innerHTML='<span class="fr-name">'+name+'</span><span class="fr-pf">'+pfPC+'</span><span class="fr-iv">&lt;'+iv+'&gt;</span><span class="fr-notes">'+pfNotes+'</span>';row.onclick=()=>loadForte(name);list.appendChild(row);});}
+function filterModal(){const q=document.getElementById('modalSearch').value.toLowerCase().trim();let data=FORTE_DATA;if(modalCardFilter)data=data.filter(([n,pf])=>pf.length===modalCardFilter);if(q)data=data.filter(([name,pf,iv])=>{const pfStr='['+pf.map(p=>PC_NAMES[p]).join(',')+']',ns=pf.map(p=>NOTE_NAMES[p]).join(' ').toLowerCase();return name.toLowerCase().includes(q)||pfStr.toLowerCase().includes(q)||iv.includes(q)||ns.includes(q);});buildModalList(data);}
+function openModal(){buildModalFilter();filterModal();document.getElementById('modalSearch').value='';document.getElementById('modalOverlay').classList.add('open');setTimeout(()=>document.getElementById('modalSearch').focus(),100);}
+function closeModal(){document.getElementById('modalOverlay').classList.remove('open');}
+function overlayClick(e){if(e.target===document.getElementById('modalOverlay'))closeModal();}
+function loadForte(name){const entry=FORTE_BY_NAME[name];if(!entry)return;clearAll();entry.pf.forEach(i=>{selectedNotes.add(i);document.querySelectorAll('.note-btn')[i].classList.add('active');});updateKeyboard();updateSelected();renderMatrix();closeModal();}
+
+function init(){
+  const row=document.getElementById('noteButtons');
+  NOTE_NAMES.forEach((n,i)=>{const b=document.createElement('button');b.className='note-btn';b.innerHTML=btnLabel(i);b.onclick=()=>toggleNote(i,b);row.appendChild(b);});
+  buildKeyboard();renderMatrix();
+}
+init();
+</script>
+</body>
+</html>

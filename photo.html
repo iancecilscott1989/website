@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Photo — Ian Cecil Scott</title>
+<meta name="claude:search" content="Photography by Ian Cecil Scott: a sequence of landscapes, structures and framed details, and the self-published zine Structured structures.">
+<meta name="description" content="Photography by Ian Cecil Scott: a sequence of landscapes, structures and framed details, and the self-published zine Structured structures.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Red+Hat+Display:wght@500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css">
+<style>
+
+.mast{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+.mast .l{grid-column:span 8;padding:32px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:16px}
+.mast h1{font:700 64px/66px var(--disp);letter-spacing:-2px;margin:8px 0 0}
+.mast .l p{font-size:17px;line-height:26px;color:var(--ink2);max-width:62ch;margin:0}
+.mast .r{grid-column:span 4;padding:32px;background:var(--lowest);display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.mast .r>div:first-child{display:flex;flex-direction:column;gap:4px}
+.mast .r b{font:600 20px/26px var(--disp)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:16px;border-top:1px solid var(--line);padding-top:16px}
+.stats div{display:flex;flex-direction:column;gap:4px}.stats div+div{border-left:1px solid var(--line);padding-left:16px}
+.stats span:last-child{font:500 13px/18px var(--body)}
+.rep{background:var(--low);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.rep .g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+.rep .l{grid-column:span 5;padding:32px;border-right:1px solid var(--line);background:var(--bg);display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.rep .l>div{display:flex;flex-direction:column;gap:16px}
+.rep .l p{color:var(--ink2);margin:0}
+.rep .frame{border:1px solid var(--line);background:var(--lowest);padding:8px}
+.rep .frame img{width:100%;height:256px;object-fit:cover;filter:grayscale(1)}
+.rep .r{grid-column:span 7;background:var(--lowest)}
+.wl{list-style:none;margin:0;padding:0}
+.wl li+li{border-top:1px solid var(--line)}
+.wl a,.wl .x{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:32px}
+.wl .n{display:flex;align-items:center;gap:24px}
+.wl h3{font:600 20px/26px var(--disp);letter-spacing:-.25px;margin:0 0 4px}
+.wl p{margin:0;color:var(--ink2)}
+.wl .m{display:flex;align-items:center;gap:16px;flex:none}
+.wl .ib{padding:8px;border:1px solid var(--line);display:inline-flex;transition:color .12s,border-color .12s}
+.wl a:hover .ib{border-color:var(--prim);color:var(--accent)}
+.wl a:hover h3{color:var(--accent)}
+.wl .x{opacity:.62}
+.wl .tag{font:400 12px/16px var(--mono);letter-spacing:.6px;text-transform:uppercase;padding:4px 8px;border:1px solid var(--line)}
+.res .g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+.res .l{grid-column:span 7;padding:32px;border-right:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;gap:32px}
+.res .t{display:flex;align-items:center;gap:24px;margin-bottom:16px}
+.res .t>div{display:flex;flex-direction:column;gap:4px}
+.blocks{border-top:1px solid var(--line)}
+.blocks div{padding:24px 0;display:flex;flex-direction:column;gap:4px}.blocks div+div{border-top:1px solid var(--line)}
+.blocks h3{font:600 20px/26px var(--disp);margin:0}.blocks p{margin:0;color:var(--ink2);max-width:62ch}
+.res .r{grid-column:span 5;padding:32px;background:var(--lowest);display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.res .plate{height:380px;position:relative;background:var(--lowest)}
+.res .plate img{height:100%}
+.res canvas{position:absolute;inset:0;width:100%;height:100%}
+@media(max-width:1000px){.mast .l,.mast .r,.rep .l,.rep .r,.res .l,.res .r{grid-column:span 12;border-right:0}.mast .r,.rep .r,.res .r{border-top:1px solid var(--line)}}
+@media(max-width:760px){.mast .l,.mast .r,.rep .l,.res .l,.res .r{padding:24px 20px}.mast h1{font-size:32px;line-height:36px;letter-spacing:-1px}.wl a,.wl .x{padding:20px;align-items:flex-start}.wl .n{gap:16px;align-items:flex-start}.res .plate{height:280px}}
+
+.doc{border-top:1px solid var(--line)}
+.doc .g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+.doc .l{grid-column:span 7;padding:32px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:16px}
+.doc .l h2{font:700 44px/48px var(--disp);letter-spacing:-1.2px;margin:0;text-wrap:balance}
+.doc .l p{font-size:17px;line-height:26px;color:var(--ink2);max-width:62ch;margin:0}
+.doc .acts{display:flex;flex-wrap:wrap;gap:16px;margin-top:8px}
+.doc .r{grid-column:span 5;padding:32px;background:var(--lowest)}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);margin:0;border-top:1px solid var(--prim)}
+.facts dt,.facts dd{margin:0;padding:12px 0;border-bottom:1px solid var(--line)}
+.facts dt{padding-right:24px}
+.facts dd{font-size:14px;line-height:21px}
+.rs{border-top:1px solid var(--line)}
+.shd{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:32px;border-bottom:1px solid var(--line)}
+.shd .t{display:flex;align-items:baseline;gap:24px}.shd .t>div{display:flex;flex-direction:column;gap:4px}
+.pfg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--lowest)}
+.pfg>div{padding:24px;display:flex;flex-direction:column;gap:12px}
+.pfg>div+div{border-left:1px solid var(--line)}
+.pfg h3{font:600 20px/26px var(--disp);margin:0;min-height:52px}
+.pfg ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.pfg li{display:grid;grid-template-columns:4.4em minmax(0,1fr);gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:20px}
+.pfg li a{text-decoration:underline;text-underline-offset:3px}.pfg li a:hover{color:var(--accent)}
+.pfg .go{margin-top:auto;padding-top:8px}
+.cat .rw{display:grid;grid-template-columns:8em minmax(0,1fr) 9em;gap:24px;align-items:baseline;padding:20px 32px;border-bottom:1px solid var(--line)}
+.cat .rw:last-child{border-bottom:0}
+.cat h3{font:600 20px/26px var(--disp);letter-spacing:-.25px;margin:0 0 4px;max-width:60ch}
+.cat p{margin:0;color:var(--ink2);font-size:14px;line-height:21px;max-width:72ch}
+.cat .tg{justify-self:end;font:400 12px/16px var(--mono);letter-spacing:.6px;text-transform:uppercase;padding:4px 8px;border:1px solid var(--line);white-space:nowrap}
+.cat .tg.a{color:var(--accent);border-color:currentColor}
+@media(max-width:1000px){.doc .l,.doc .r{grid-column:span 12;border-right:0}.doc .r{border-top:1px solid var(--line)}.pfg{grid-template-columns:1fr 1fr}.pfg>div:nth-child(3){border-left:0}.pfg>div:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:760px){.doc .l,.doc .r,.shd{padding:24px 20px}.doc .l h2{font-size:30px;line-height:34px}.pfg{grid-template-columns:1fr}.pfg>div+div{border-left:0;border-top:1px solid var(--line)}.pfg h3{min-height:0}.cat .rw{grid-template-columns:1fr;gap:6px;padding:18px 20px}.cat .tg{justify-self:start}.shd{flex-wrap:wrap}}
+
+/* sticky section numbers: the number stays while its content passes, the next one pushes it away */
+.stk{border-top:1px solid var(--line);scroll-margin-top:60px}
+.sg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+.sn{grid-column:1 / span 4;align-self:start;position:sticky;top:60px;padding:32px;display:flex;flex-direction:column;gap:10px}
+.sn b{font:700 clamp(96px,10vw,168px)/.82 var(--disp);letter-spacing:-.06em;font-variant-numeric:tabular-nums;margin:0 0 14px -.04em}
+.sn h2{font:600 30px/34px var(--disp);letter-spacing:-.7px;margin:0;border-top:1px solid var(--prim);padding-top:14px;text-wrap:balance}
+.sn .more{margin-top:10px}
+.sc{grid-column:5 / span 8;border-left:1px solid var(--line);min-height:70vh;background:var(--lowest)}
+.sc .cat .rw{grid-template-columns:7em minmax(0,1fr) 8em}
+.thx{padding:32px;display:flex;flex-direction:column;gap:24px}
+.thx h3{font:700 44px/48px var(--disp);letter-spacing:-1.2px;margin:0;text-wrap:balance}
+.thx p{font-size:17px;line-height:26px;color:var(--ink2);margin:0;max-width:62ch}
+.thx .acts{display:flex;flex-wrap:wrap;gap:16px}
+.thx .facts{max-width:640px}
+.sc .pfg{grid-template-columns:1fr 1fr}
+.sc .pfg>div:nth-child(3){border-left:0}
+.sc .pfg>div:nth-child(n+3){border-top:1px solid var(--line)}
+@media(max-width:1000px){.sn,.sc{grid-column:1 / -1}.sn{position:static;flex-direction:row;flex-wrap:wrap;align-items:end;gap:8px 20px;padding:32px 24px 20px}.sn b{font-size:72px;margin:0}.sn h2{border:0;padding:0;font-size:24px;line-height:28px}.sn .mono{order:-1;width:100%}.sc{border-left:0;border-top:1px solid var(--line);min-height:0}}
+@media(max-width:760px){.sn{padding:24px 20px 16px}.sn b{font-size:56px}.thx{padding:24px 20px}.thx h3{font-size:30px;line-height:34px}.sc .pfg{grid-template-columns:1fr}.sc .pfg>div+div{border-left:0;border-top:1px solid var(--line)}.sc .cat .rw{grid-template-columns:1fr}}
+
+.pm .g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+.pm .l{grid-column:span 8;padding:32px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:16px}
+.pm h1{font:700 64px/66px var(--disp);letter-spacing:-2px;margin:8px 0 0}
+.pm .l p{font-size:17px;line-height:26px;color:var(--ink2);margin:0;max-width:56ch}
+.pm .r{grid-column:span 4;padding:32px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.pm .r ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.pm .r li a{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+/* the sequence: a big plate number stays put while its photograph passes; the next number pushes it away */
+.seq{background:var(--bg)}
+.pl{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;padding:14vh 48px 14vh 32px;border-top:1px solid var(--line);scroll-margin-top:60px}
+.pl:first-child{border-top:0}
+.pl .num{grid-column:1 / span 4;align-self:start;position:sticky;top:92px;display:flex;flex-direction:column;gap:14px;padding-bottom:24px}
+.pl .num b{font:700 clamp(120px,13vw,210px)/.82 var(--disp);letter-spacing:-.06em;font-variant-numeric:tabular-nums;margin-left:-.04em}
+.pl .num .t{font:600 26px/32px var(--disp);letter-spacing:-.5px;border-top:1px solid var(--prim);padding-top:14px;max-width:14ch}
+.pl .num .mono{display:flex;justify-content:space-between;max-width:280px}
+.pl .fig{grid-column:5 / span 8;margin:0}
+.pl.tall .fig{grid-column:6 / span 6}
+.fig button{all:unset;display:block;cursor:zoom-in;width:100%}
+.fig button:focus-visible{outline:2px solid var(--accent);outline-offset:6px}
+.fig img{display:block;width:100%;height:auto}
+/* index, held in place while the zine slides over it */
+.ix{position:sticky;top:60px;z-index:0;border-top:1px solid var(--line);background:var(--bg)}
+.ix .shd{border-bottom:1px solid var(--line)}
+.ixg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:24px;padding:32px}
+.ixg a{display:flex;flex-direction:column;gap:8px;font-size:13px}
+.ixg span.im{aspect-ratio:1;background:var(--low);display:block;padding:10px;overflow:hidden}
+.ixg img{width:100%;height:100%;object-fit:contain;display:block}
+.ixg a:hover b{color:var(--accent)}
+.ixg b{font-weight:500}
+.ixn{padding:0 32px 32px;color:var(--ink2);font-size:14px;margin:0}
+.ixn a{text-decoration:underline;text-underline-offset:3px}
+.zine{position:relative;z-index:1;background:var(--prim);color:var(--onprim);min-height:calc(100vh - 60px);display:flex;align-items:center}
+.zine .c{width:100%}
+.zine .cell{border-color:rgba(127,127,127,.35)}
+.zine .g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+.zine .l{grid-column:span 6;display:grid;place-items:center;padding:72px 32px;border-right:1px solid rgba(127,127,127,.35)}
+.zcov{width:min(300px,70%);aspect-ratio:148/210;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;justify-content:space-between;padding:22px;outline:1px solid rgba(127,127,127,.5);outline-offset:14px;transition:transform .4s cubic-bezier(.2,0,0,1)}
+.zcov:hover{transform:rotate(-2deg) translateY(-6px)}
+.zcov b{font:700 38px/38px var(--disp);letter-spacing:-1.4px}
+.zcov span{font:400 11px/14px var(--mono);letter-spacing:.6px;text-transform:uppercase}
+.zine .r{grid-column:span 6;padding:48px 32px;display:flex;flex-direction:column;justify-content:center;gap:32px}
+.zine .mono{color:inherit;opacity:.7}
+.zine .idx{display:block;margin-bottom:8px}
+.zine h2{font:700 56px/58px var(--disp);letter-spacing:-1.8px;margin:4px 0 0}
+.zine .r p{font-size:17px;line-height:26px;margin:16px 0 0;max-width:46ch;opacity:.8}
+.zine dl{margin:0;border-top:1px solid currentColor;max-width:480px}
+.zine dl div{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(127,127,127,.45);font-size:14px}
+.zine dd{margin:0}
+.zine .acts{display:flex;flex-wrap:wrap;gap:16px}
+.zine .btn{background:transparent;color:var(--onprim);border-color:rgba(127,127,127,.6)}
+.zine .btn:hover{background:rgba(127,127,127,.18)}
+.zine .btn.p{background:var(--onprim);color:var(--prim);border-color:var(--onprim)}
+.zine .btn.p:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.lb{position:fixed;inset:0;z-index:60;background:#0b0b0b;color:#fff;display:none;grid-template-rows:auto 1fr auto}
+.lb.on{display:grid}
+.lb .tb{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;font:400 12px/16px var(--mono);letter-spacing:.6px;text-transform:uppercase}
+.lb .tb button,.lb .nv{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.3)}
+.lb .tb button:hover,.lb .nv:hover{border-color:#fff}
+.lb .tb button:focus-visible,.lb .nv:focus-visible{outline:2px solid var(--accent)}
+.lb .st2{position:relative;display:grid;place-items:center;padding:0 72px;min-height:0}
+.lb img{max-width:100%;max-height:calc(100vh - 140px);object-fit:contain}
+.lb .nv{position:absolute;top:50%;transform:translateY(-50%)}
+.lb .pv{left:16px}.lb .nx{right:16px}
+.lb .cp{padding:14px 20px;font:500 15px/20px var(--body)}
+.lb svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.5}
+@media(max-width:1000px){.pm .l,.pm .r,.zine .l,.zine .r{grid-column:span 12;border-right:0}.pm .r{border-top:1px solid var(--line)}.zine .r{border-top:1px solid rgba(127,127,127,.35)}
+ .pl{padding:64px 24px;row-gap:24px}.pl .num,.pl .fig,.pl.tall .fig{grid-column:1 / -1}.pl .num{position:static;flex-direction:row;align-items:end;gap:20px;padding:0}.pl .num b{font-size:96px}.pl .num .t{border:0;padding:0}.pl .num .mono{display:none}
+ .ix{position:static}.ixg{grid-template-columns:repeat(4,minmax(0,1fr))}.zine{min-height:0}}
+@media(max-width:760px){.pm .l,.pm .r,.zine .r{padding:24px 20px}.pm h1{font-size:36px;line-height:40px}.pl{padding:48px 20px}.pl .num b{font-size:72px}.pl .num .t{font-size:20px;line-height:26px}.zine h2{font-size:36px;line-height:40px}.ixg{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:20px}.ixn{padding:0 20px 24px}.lb .st2{padding:0 8px}.lb .nv{top:auto;bottom:-56px;transform:none}.lb .pv{left:auto;right:72px}.lb .nx{right:20px}}
+
+</style>
+</head>
+<body>
+<header class="hd">
+ <div class="c">
+  <div class="brand"><a href="index.html">Ian Cecil Scott</a><span class="mono"><span class="dot" aria-hidden="true"></span>PhD · Composer &amp; Researcher</span></div>
+  <button class="mbtn" id="mbtn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <ul class="nav" id="nav"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="music.html">Music</a></li><li><a href="research.html">Research</a></li><li><a href="lab.html">Theory Lab</a></li><li><a href="photo.html" aria-current="page">Photo</a></li><li><a href="about.html#contact-form">Contact</a></li></ul>
+ </div>
+</header>
+<main id="photo">
+<section class="pm"><div class="c"><div class="cell g">
+ <div class="l"><div class="row1"><span class="mono">Archive / photography</span><span class="plus" aria-hidden="true">+</span></div>
+  <h1>Photo</h1>
+  <p>Landscapes, structures and framed details. A short sequence, to be read in order, like the pages of a book.</p></div>
+ <div class="r"><span class="mono">Contents</span><ol><li><a href="#plate-01"><span>Hum</span><span class="mono">01</span></a></li><li><a href="#plate-02"><span>Between the Lines</span><span class="mono">02</span></a></li><li><a href="#plate-03"><span>Granada, evening</span><span class="mono">03</span></a></li><li><a href="#plate-04"><span>Moonrise</span><span class="mono">04</span></a></li><li><a href="#plate-05"><span>Larches</span><span class="mono">05</span></a></li><li><a href="#plate-06"><span>Riverbed</span><span class="mono">06</span></a></li><li><a href="#plate-07"><span>Alpine hut</span><span class="mono">07</span></a></li></ol></div>
+</div></div></section>
+<section style="border-top:1px solid var(--line)"><div class="c"><div class="cell seq"><article class="pl" id="plate-01">
+ <div class="num"><b>01</b><span class="t">Hum</span><span class="mono"><span>Structures</span><span>Plate 01 / 07</span></span></div>
+ <figure class="fig"><button type="button" data-full="img/photo/3.jpg" data-title="Hum" data-n="01" aria-label="Enlarge Hum"><img src="img/photo/3.jpg" width="2000" height="1125" alt="A power pylon against a violet and orange evening sky" loading="eager"></button></figure>
+</article><article class="pl" id="plate-02">
+ <div class="num"><b>02</b><span class="t">Between the Lines</span><span class="mono"><span>Frames</span><span>Plate 02 / 07</span></span></div>
+ <figure class="fig"><button type="button" data-full="img/photo/2.jpg" data-title="Between the Lines" data-n="02" aria-label="Enlarge Between the Lines"><img src="img/photo/2.jpg" width="2000" height="1333" alt="An open book held up to the sky, the sea and clouds framed between its pages" loading="lazy"></button></figure>
+</article><article class="pl" id="plate-03">
+ <div class="num"><b>03</b><span class="t">Granada, evening</span><span class="mono"><span>Landscape</span><span>Plate 03 / 07</span></span></div>
+ <figure class="fig"><button type="button" data-full="img/photo/1.jpg" data-title="Granada, evening" data-n="03" aria-label="Enlarge Granada, evening"><img src="img/photo/1.jpg" width="2000" height="641" alt="Panorama of the Alhambra at dusk, with snowy mountains behind" loading="lazy"></button></figure>
+</article><article class="pl" id="plate-04">
+ <div class="num"><b>04</b><span class="t">Moonrise</span><span class="mono"><span>Landscape</span><span>Plate 04 / 07</span></span></div>
+ <figure class="fig"><button type="button" data-full="img/photo/4.jpg" data-title="Moonrise" data-n="04" aria-label="Enlarge Moonrise"><img src="img/photo/4.jpg" width="2000" height="1333" alt="A half moon above a dark line of fir trees" loading="lazy"></button></figure>
+</article><article class="pl" id="plate-05">
+ <div class="num"><b>05</b><span class="t">Larches</span><span class="mono"><span>Landscape</span><span>Plate 05 / 07</span></span></div>
+ <figure class="fig"><button type="button" data-full="img/photo/5.jpg" data-title="Larches" data-n="05" aria-label="Enlarge Larches"><img src="img/photo/5.jpg" width="2000" height="1333" alt="A mountain face seen through tall larch trunks" loading="lazy"></button></figure>
+</article><article class="pl tall" id="plate-06">
+ <div class="num"><b>06</b><span class="t">Riverbed</span><span class="mono"><span>Landscape</span><span>Plate 06 / 07</span></span></div>
+ <figure class="fig"><button type="button" data-full="img/photo/6.jpg" data-title="Riverbed" data-n="06" aria-label="Enlarge Riverbed"><img src="img/photo/6.jpg" width="1333" height="2000" alt="A stony mountain stream running down a wooded valley" loading="lazy"></button></figure>
+</article><article class="pl tall" id="plate-07">
+ <div class="num"><b>07</b><span class="t">Alpine hut</span><span class="mono"><span>Landscape</span><span>Plate 07 / 07</span></span></div>
+ <figure class="fig"><button type="button" data-full="img/photo/7.jpg" data-title="Alpine hut" data-n="07" aria-label="Enlarge Alpine hut"><img src="img/photo/7.jpg" width="1579" height="2000" alt="A stone hut in a green alpine meadow under steep slopes" loading="lazy"></button></figure>
+</article></div></div></section>
+<section class="ix"><div class="c"><div class="cell"><div class="shd"><div class="t"><span class="idx">.02</span><div><span class="mono">Index</span><h2 class="h2">All plates</h2></div></div></div>
+ <div class="ixg"><a href="#plate-01"><span class="im"><img src="img/photo/3-s.jpg" alt="" loading="lazy"></span><span class="mono">01</span><b>Hum</b></a><a href="#plate-02"><span class="im"><img src="img/photo/2-s.jpg" alt="" loading="lazy"></span><span class="mono">02</span><b>Between the Lines</b></a><a href="#plate-03"><span class="im"><img src="img/photo/1-s.jpg" alt="" loading="lazy"></span><span class="mono">03</span><b>Granada, evening</b></a><a href="#plate-04"><span class="im"><img src="img/photo/4-s.jpg" alt="" loading="lazy"></span><span class="mono">04</span><b>Moonrise</b></a><a href="#plate-05"><span class="im"><img src="img/photo/5-s.jpg" alt="" loading="lazy"></span><span class="mono">05</span><b>Larches</b></a><a href="#plate-06"><span class="im"><img src="img/photo/6-s.jpg" alt="" loading="lazy"></span><span class="mono">06</span><b>Riverbed</b></a><a href="#plate-07"><span class="im"><img src="img/photo/7-s.jpg" alt="" loading="lazy"></span><span class="mono">07</span><b>Alpine hut</b></a></div><p class="ixn">Fine-art prints of these photographs are available. <a href="about.html#contact-form">Ask for sizes and prices</a>.</p></div></div></section>
+<section class="zine" id="zine"><div class="c"><div class="cell g">
+ <div class="l"><a class="zcov" href="https://heyzine.com/flip-book/95f0a922d6.html" target="_blank" rel="noopener" aria-label="Preview the zine Structured structures"><span>Ian Cecil Scott</span><b>Structured structures</b><span>Zine</span></a></div>
+ <div class="r"><div><span class="idx">.03</span><span class="mono">Zine · self-published</span><h2>Structured structures</h2>
+  <p>A self-published photographic zine. Leaf through it online, then order your copy.</p></div>
+  <dl><div><dt class="mono">Edition</dt><dd>Self-published</dd></div><div><dt class="mono">Format</dt><dd>Printed zine</dd></div><div><dt class="mono">Preview</dt><dd>Online flipbook</dd></div></dl>
+  <div class="acts"><a class="btn p" href="#zine">Buy the zine <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn" href="https://heyzine.com/flip-book/95f0a922d6.html" target="_blank" rel="noopener">Preview online</a></div></div>
+</div></div></section>
+</main>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+ <div class="tb"><span class="no"></span><button class="x" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+ <div class="st2"><img alt=""><button class="nv pv" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="nv nx" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+ <div class="cp"></div>
+</div>
+<script>
+(function(){
+var its=[].slice.call(document.querySelectorAll('.fig button'));
+var lb=document.getElementById('lb'),im=lb.querySelector('img'),cp=lb.querySelector('.cp'),no=lb.querySelector('.no'),cur=0,last=null;
+function show(i){cur=(i+its.length)%its.length;var b=its[cur];im.src=b.dataset.full;im.alt=b.querySelector('img').alt;
+cp.textContent=b.dataset.title;no.textContent='Plate '+b.dataset.n+' / '+String(its.length).padStart(2,'0')}
+function open(i){last=document.activeElement;lb.classList.add('on');document.body.style.overflow='hidden';show(i);lb.querySelector('.x').focus()}
+function close(){lb.classList.remove('on');document.body.style.overflow='';im.removeAttribute('src');if(last)last.focus()}
+its.forEach(function(b,i){b.addEventListener('click',function(){open(i)})});
+lb.querySelector('.x').addEventListener('click',close);
+lb.querySelector('.pv').addEventListener('click',function(){show(cur-1)});
+lb.querySelector('.nx').addEventListener('click',function(){show(cur+1)});
+lb.querySelector('.st2').addEventListener('click',function(e){if(e.target===this)close()});
+document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+var x0=null;lb.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+lb.addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)show(cur+(d<0?1:-1));x0=null});
+})();
+</script>
+<footer class="sf" id="contact">
+ <div class="c"><div class="cell fg">
+  <div><b>Ian Cecil Scott</b><p>PhD, composer and researcher in spatial and immersive audio, and photographer. Archive of scores, lab instruments and photographs.</p></div>
+  <div><span class="mono">Directory</span><ul class="two"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="music.html">Music</a></li><li><a href="research.html">Research</a></li><li><a href="lab.html">Theory Lab</a></li><li><a href="photo.html">Photo</a></li></ul></div>
+  <div><span class="mono">Connect</span><ul><li><a href="https://docs.google.com/forms/d/e/1FAIpQLSdXKj0rUi1263i6_4mICHJiOPkB_OI9S_hbMTtZL4k-lpKZRg/viewform" target="_blank" rel="noopener">Contact form</a></li><li><a href="https://www.linkedin.com/in/ian-cecil-scott-2663424b" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.instagram.com/ianc.scott" target="_blank" rel="noopener">Instagram @ianc.scott</a></li></ul></div>
+ </div></div>
+ <div class="fb"><div class="c"><span class="mono">© Ian Cecil Scott 2026</span><span class="mono">Swiss Galleria</span></div></div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

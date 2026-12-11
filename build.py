@@ -1,0 +1,1215 @@
+#!/usr/bin/env python3
+"""Builds the Ian Cecil Scott site: shared header/footer, home, music & research, one page per work.
+Edit WORKS below to add or change a composition, then run: python3 build.py"""
+import html, json, pathlib, re
+
+ROOT = pathlib.Path(__file__).parent
+E = html.escape
+
+FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Red+Hat+Display:wght@500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">'
+AR = '<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>'
+BACK = '<svg class="ar bkar" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>'
+FORM = "https://docs.google.com/forms/d/e/1FAIpQLSdXKj0rUi1263i6_4mICHJiOPkB_OI9S_hbMTtZL4k-lpKZRg/viewform"
+
+NAV = [("home", "Home", "index.html"), ("about", "About", "about.html"), ("music", "Music", "music.html"),
+       ("research", "Research", "research.html"), ("lab", "Theory Lab", "lab.html"),
+       ("photo", "Photo", "photo.html"), ("contact", "Contact", "about.html#contact-form")]
+
+# ---------------------------------------------------------------- works
+WORKS = [
+ dict(slug="interference", no="01", title="Interference", year="2023", kind="Chamber ensemble",
+      instr="Flute, bass clarinet in B♭, violin, cello", dur="c. 4′", dur_short="4′",
+      list_line="Extended techniques that imitate the distortion of radio waves and electrical devices, on acoustic instruments.",
+      context="Doctoral portfolio, TU Dublin (3.3 Alternative notation and instrumental research). Irish Research Council, Government of Ireland Postgraduate Scholarship.",
+      premiere="Concorde Ensemble, Recital Hall, TU Dublin, May 2023", performers="Concorde Ensemble",
+      p1="Interference uses extended techniques to recreate the distortions and interferences you hear when sound travels through radio waves or electrical devices — but with four acoustic instruments only.",
+      p2="The score is interactive: most of its extended-technique symbols link to an audio or video demonstration of the sound required. It also introduces a violin multiphonic played with the bow hair divided across both sides of the bridge, so the two sides produce a mix of unstable harmonics.",
+      form="A Delicate but with character · B Deep and metallic · C Deep and metallic · D Loud, static and distorted",
+      hero="img/int-hero.jpg", hero_alt="Detail of the score: flute flutter-tongue sextuplets rising from ppp to ff",
+      pages=[("img/int-p01.jpg", "Title page", "Title page of the full score."),
+             ("img/int-p02.jpg", "Notes", "Ensemble, notes and performance instructions."),
+             ("img/int-p04.jpg", "Bars 1–14", "A — Delicate but with character. Multiphonics in flute and bass clarinet, split tones in the cello."),
+             ("img/int-p07.jpg", "Bars 40–49", "C — Deep and metallic. Flutter-tongue sextuplets rising from ppp to ff."),
+             ("img/int-p09.jpg", "Bars 56–60", "D — Loud, static and distorted. The violin multiphonic across the bridge.")],
+      score_total=11, paper="A4", video="1V9OQ6RI7K4akvrAp797ZNdHE-wvP5JGr"),
+ dict(slug="grey-light", no="02", title="Grey Light", year="2022–23", kind="Wind ensemble & choir",
+      instr="Wind ensemble with timpani and three percussionists; SATB choir", dur="c. 4′", dur_short="4′",
+      list_line="Long sustained clusters, “stripes of sound”, trading places between foreground and background.",
+      context="Doctoral portfolio, TU Dublin (3.4 Conceptual and stochastic compositions).",
+      premiere="TU Dublin Wind Ensemble, cond. Connor O’Riordan, with the Choir Society prepared by Simon Harden; Concert Hall, TU Dublin, May 2024", performers="Wind ensemble, cond. Connor O’Riordan · Choir Society, prepared by Simon Harden",
+      p1="Grey Light is built from long sustained clusters of notes — “stripes of sound” — orchestrated to blend one on top of another, switching continuously between foreground and background. The idea of foreground and background comes from M. C. Escher’s Relativity.",
+      p2="A choir sings Psalm 43, “Júdica me, Deus”. In the central section the syllables of the words are divided between the voices, creating a mixture of vowels.",
+      form="A Explosive and blinding · B Softly fragile · C Mysteriously dangerous · D Suspended · E Furiously · F Exhausted",
+      hero="img/gl-hero.jpg", hero_alt="Grey sky with a blurred burst of light, from the cover of the score",
+      pages=[("img/gl-p01.jpg", "Cover", "Cover of the full score."),
+             ("img/gl-p05.jpg", "Notes", "Performance instructions, choir text and translation."),
+             ("img/gl-p06.jpg", "Bars 1–5", "A — Explosive and blinding. Full ensemble and choir, ff."),
+             ("img/gl-p09.jpg", "Bars 18–22", "C — Mysteriously dangerous."),
+             ("img/gl-p12.jpg", "Bars 35–41", "E — Furiously.")],
+      score_total=15, paper="A3", video="1-ZD4kPP0Fs-n8-EbB81mx5uwBSFTI2o0"),
+]
+# Works listed on the Music page that do not have their own page yet
+MORE = [("Crystal Oxidation", "Notation and the instrument"), ("Reverso", "Notation and the instrument"),
+        ("Studio N.1", "For two bowed guitars"), ("All Day I Hear the Noise of Waters", "Conceptual and stochastic form")]
+
+# ---------------------------------------------------------------- shell
+def head(title, desc):
+    return f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{E(title)}</title>
+<meta name="claude:search" content="{E(desc)}">
+<meta name="description" content="{E(desc)}">
+{FONTS}
+<link rel="stylesheet" href="assets/base.css">
+'''
+
+def header(active):
+    items = "".join(f'<li><a href="{h}"{" aria-current=\"page\"" if k == active else ""}>{t}</a></li>' for k, t, h in NAV)
+    return f'''<header class="hd">
+ <div class="c">
+  <div class="brand"><a href="index.html">Ian Cecil Scott</a><span class="mono"><span class="dot" aria-hidden="true"></span>PhD · Composer &amp; Researcher</span></div>
+  <button class="mbtn" id="mbtn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <ul class="nav" id="nav">{items}</ul>
+ </div>
+</header>
+'''
+
+FOOTER = f'''<footer class="sf" id="contact">
+ <div class="c"><div class="cell fg">
+  <div><b>Ian Cecil Scott</b><p>PhD, composer and researcher in spatial and immersive audio, and photographer. Archive of scores, lab instruments and photographs.</p></div>
+  <div><span class="mono">Directory</span><ul class="two"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="music.html">Music</a></li><li><a href="research.html">Research</a></li><li><a href="lab.html">Theory Lab</a></li><li><a href="photo.html">Photo</a></li></ul></div>
+  <div><span class="mono">Connect</span><ul><li><a href="{FORM}" target="_blank" rel="noopener">Contact form</a></li><li><a href="https://www.linkedin.com/in/ian-cecil-scott-2663424b" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.instagram.com/ianc.scott" target="_blank" rel="noopener">Instagram @ianc.scott</a></li></ul></div>
+ </div></div>
+ <div class="fb"><div class="c"><span class="mono">© Ian Cecil Scott 2026</span><span class="mono">Swiss Galleria</span></div></div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>
+'''
+
+def page(fname, active, title, desc, style, body):
+    (ROOT / fname).write_text(head(title, desc) + (f"<style>\n{style}\n</style>\n" if style else "") + "</head>\n<body>\n" + header(active) + body + FOOTER)
+
+# ---------------------------------------------------------------- home (from the Stitch "Home" screen)
+def build_home():
+    src = (ROOT / "home.part.html").read_text()
+    style = "\n".join(re.findall(r"<style>(.*?)</style>", src, re.S))
+    body = re.sub(r"<style>.*?</style>", "", src, flags=re.S)
+    page("index.html", "home", "Ian Cecil Scott, composer and researcher",
+         "Home page of a composer and researcher in spatial audio, in a Swiss gallery style: visible hairline grid, large grotesk headings, catalogue numbers in monospace, one vermilion accent. Sections for works, research, photography, a lab of software tools and a short biography.",
+         style, body)
+
+# ---------------------------------------------------------------- music & research (from the Stitch "Music & Research" screen)
+MUSIC_CSS = """
+.mast{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+.mast .l{grid-column:span 8;padding:32px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:16px}
+.mast h1{font:700 64px/66px var(--disp);letter-spacing:-2px;margin:8px 0 0}
+.mast .l p{font-size:17px;line-height:26px;color:var(--ink2);max-width:62ch;margin:0}
+.mast .r{grid-column:span 4;padding:32px;background:var(--lowest);display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.mast .r>div:first-child{display:flex;flex-direction:column;gap:4px}
+.mast .r b{font:600 20px/26px var(--disp)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:16px;border-top:1px solid var(--line);padding-top:16px}
+.stats div{display:flex;flex-direction:column;gap:4px}.stats div+div{border-left:1px solid var(--line);padding-left:16px}
+.stats span:last-child{font:500 13px/18px var(--body)}
+.rep{background:var(--low);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.rep .g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+.rep .l{grid-column:span 5;padding:32px;border-right:1px solid var(--line);background:var(--bg);display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.rep .l>div{display:flex;flex-direction:column;gap:16px}
+.rep .l p{color:var(--ink2);margin:0}
+.rep .frame{border:1px solid var(--line);background:var(--lowest);padding:8px}
+.rep .frame img{width:100%;height:256px;object-fit:cover;filter:grayscale(1)}
+.rep .r{grid-column:span 7;background:var(--lowest)}
+.wl{list-style:none;margin:0;padding:0}
+.wl li+li{border-top:1px solid var(--line)}
+.wl a,.wl .x{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:32px}
+.wl .n{display:flex;align-items:center;gap:24px}
+.wl h3{font:600 20px/26px var(--disp);letter-spacing:-.25px;margin:0 0 4px}
+.wl p{margin:0;color:var(--ink2)}
+.wl .m{display:flex;align-items:center;gap:16px;flex:none}
+.wl .ib{padding:8px;border:1px solid var(--line);display:inline-flex;transition:color .12s,border-color .12s}
+.wl a:hover .ib{border-color:var(--prim);color:var(--accent)}
+.wl a:hover h3{color:var(--accent)}
+.wl .x{opacity:.62}
+.wl .tag{font:400 12px/16px var(--mono);letter-spacing:.6px;text-transform:uppercase;padding:4px 8px;border:1px solid var(--line)}
+.res .g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+.res .l{grid-column:span 7;padding:32px;border-right:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;gap:32px}
+.res .t{display:flex;align-items:center;gap:24px;margin-bottom:16px}
+.res .t>div{display:flex;flex-direction:column;gap:4px}
+.blocks{border-top:1px solid var(--line)}
+.blocks div{padding:24px 0;display:flex;flex-direction:column;gap:4px}.blocks div+div{border-top:1px solid var(--line)}
+.blocks h3{font:600 20px/26px var(--disp);margin:0}.blocks p{margin:0;color:var(--ink2);max-width:62ch}
+.res .r{grid-column:span 5;padding:32px;background:var(--lowest);display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.res .plate{height:380px;position:relative;background:var(--lowest)}
+.res .plate img{height:100%}
+.res canvas{position:absolute;inset:0;width:100%;height:100%}
+@media(max-width:1000px){.mast .l,.mast .r,.rep .l,.rep .r,.res .l,.res .r{grid-column:span 12;border-right:0}.mast .r,.rep .r,.res .r{border-top:1px solid var(--line)}}
+@media(max-width:760px){.mast .l,.mast .r,.rep .l,.res .l,.res .r{padding:24px 20px}.mast h1{font-size:32px;line-height:36px;letter-spacing:-1px}.wl a,.wl .x{padding:20px;align-items:flex-start}.wl .n{gap:16px;align-items:flex-start}.res .plate{height:280px}}
+"""
+
+def build_music():
+    rows = []
+    for w in WORKS:
+        rows.append(f'<li><a href="{w["slug"]}.html"><div class="n"><span class="mono">{w["no"]}</span><div><h3>{E(w["title"])}</h3><p>{E(w["instr"])}. {E(w["list_line"])}</p></div></div><div class="m"><span class="mono">{E(w["dur_short"])}</span><span class="ib">{AR}</span></div></a></li>')
+    for i, (t, d) in enumerate(MORE, len(WORKS) + 1):
+        rows.append(f'<li><div class="x"><div class="n"><span class="mono">{i:02d}</span><div><h3>{E(t)}</h3><p>{E(d)}</p></div></div><div class="m"><span class="tag">Page in preparation</span></div></div></li>')
+    body = f'''<main id="music">
+<section><div class="c"><div class="cell mast">
+ <div class="l"><div class="row1"><span class="mono">Archive / compositions</span><span class="plus" aria-hidden="true">+</span></div>
+  <h1>Music</h1>
+  <p>Concert works for chamber ensemble, wind ensemble, voice and spatial electronics, and more than a decade of music for film, documentary, advertising and games.</p></div>
+ <div class="r"><div><span class="mono">Catalogue index</span><b>Scores &amp; screen</b></div>
+  <div class="stats"><div><span class="mono">Concert</span><span>Scores &amp; recordings</span></div><div><span class="mono">Screen</span><span>Film, spots, games</span></div></div></div>
+</div></div></section>
+<section class="rep"><div class="c"><div class="cell g">
+ <div class="l"><div><span class="idx">.01</span><span class="mono">Selected repertoire</span><h2 class="h2">Compositions &amp; scores</h2><p>Works on interference and beating, sustained clusters, extended techniques and the instrument itself as material. Each title opens its page, with score excerpts and a performance video.</p></div>
+  <div class="frame"><img src="img/int-hero.jpg" alt="Detail of the score of Interference" loading="lazy"></div></div>
+ <div class="r"><ul class="wl">{"".join(rows)}</ul></div>
+</div></div></section>
+<section class="res" id="media"><div class="c"><div class="cell g">
+ <div class="l"><div><div class="t"><span class="idx">.02</span><div><span class="mono">Screen &amp; media</span><h2 class="h2">Film, advertising &amp; games</h2></div></div>
+  <div class="blocks">
+   <div><span class="mono">Film &amp; documentary</span><h3>Documentaries, feature and short films</h3><p>Paolo Rossi: A Champion Is a Dreamer Who Never Gives Up (Film in Tuscany), Nascita di un Museo (Sky Arte), One Less Breath, Mare di Grano, animated shorts.</p></div>
+   <div><span class="mono">Brand &amp; institutional</span><h3>Campaign films</h3><p>Ferretti Yachts, Riva, Trinity College Institute of Neuroscience, FoundCog (Cusack Lab), Senzatomica for ICAN.</p></div>
+   <div><span class="mono">TV spots</span><h3>More than 100 commercials</h3><p>For Jazwares, Goliath, Panini, Sbabam, Diramix, VTech and others, produced by Diaframma ADV, 2013–2023.</p></div>
+   <div><span class="mono">Games &amp; TV formats</span><h3>Music for games and television</h3><p>Feathered Homes, Ziggy; theme music for the TV formats RIT – Rock in Tuscany and WTR – What the Rap.</p></div>
+  </div></div>
+  <div><a class="btn p" href="media.html">See all screen work {AR}</a></div></div>
+ <div class="r"><div class="row1" style="border:0;padding:0"><span class="mono">Plate — hum</span><span class="plus" aria-hidden="true">+</span></div>
+  <div class="plate"><img src="img/3.jpg" alt="Power pylon against an evening sky" loading="lazy"></div>
+  <span class="mono">Screen work, 2012–2023</span></div>
+</div></div></section>
+</main>
+'''
+    page("music.html", "music", "Music — Ian Cecil Scott",
+         "Catalogue of compositions and research by a composer in spatial audio: a numbered list of works with durations, each opening its own page, and research projects in VR spatialisation, pitch-class tools and sound separation.",
+         MUSIC_CSS, body)
+
+# ---------------------------------------------------------------- work page (from the Stitch "Composition detail" screen)
+WORK_CSS = """
+.bk{max-width:1120px;margin:0 auto;padding:24px 48px 0;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.bk a{display:inline-flex;align-items:center;gap:4px;transition:color .12s}.bk a:hover{color:var(--ink)}
+.sheet{max-width:1040px;margin:0 auto;padding:48px 48px 0;display:flex;flex-direction:column;align-items:center}
+.mh{text-align:center;display:flex;flex-direction:column;gap:4px;padding-bottom:48px}
+.mh b{font:600 13px/18px var(--body);letter-spacing:1.6px;text-transform:uppercase}
+.sp{width:100%;display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+.sp .l{grid-column:span 6;padding-top:80px}
+.hero{position:relative;overflow:hidden;background:#000;height:460px}
+.hero img{width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
+.hero .gl{position:absolute;right:0;bottom:16px;font:700 200px/1 Georgia,"Times New Roman",serif;color:#fff;mix-blend-mode:difference;pointer-events:none;user-select:none}
+.sp .r{grid-column:span 6;border-left:1px solid var(--line);padding:0 0 24px 32px;display:flex;flex-direction:column;gap:24px}
+.sp h1{font:700 64px/66px var(--disp);letter-spacing:-2px;margin:4px 0 0;text-wrap:balance}
+.sp .lab{font:500 12px/16px var(--body);letter-spacing:1.2px;text-transform:uppercase;color:var(--ink2)}
+.sp .txt{display:flex;flex-direction:column;gap:16px;max-width:65ch}
+.sp .txt p{margin:0}.sp .txt p+p{color:var(--ink2)}
+.det{display:flex;flex-direction:column;gap:16px}
+.det>b,.det dt{font:600 14px/20px var(--body);letter-spacing:.2px}
+.det dl{display:flex;flex-direction:column;gap:16px;margin:0}
+.det dl div{display:flex;flex-direction:column;gap:4px}
+.det dd{margin:0;font-size:13px;line-height:20px;color:var(--ink2)}
+.det dd a{text-decoration:underline;text-underline-offset:3px;transition:color .12s}.det dd a:hover{color:var(--accent)}
+.colo{padding:48px 0 24px;text-align:center}
+.media{border-top:1px solid var(--line);background:var(--low)}
+.media .g{max-width:1040px;margin:0 auto;padding:48px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:32px}
+.media .l{grid-column:span 6;padding-right:24px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.media .r{grid-column:span 6;border-left:1px solid var(--line);padding-left:32px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.media .l>div:first-child,.media .r>div:first-child{display:flex;flex-direction:column;gap:16px}
+.media h2{font:600 26px/32px var(--disp);letter-spacing:-.5px;margin:0}
+.mh2{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:8px}
+.mh2 .mono:first-child{color:var(--ink)}
+.folio{border:1px solid var(--line);background:var(--lowest);padding:16px;display:flex;flex-direction:column;gap:16px}
+.ftabs{display:flex;gap:4px;flex-wrap:wrap}
+.ftabs button{font:400 12px/16px var(--mono);letter-spacing:.6px;text-transform:uppercase;padding:4px 8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;transition:background .12s,color .12s,border-color .12s}
+.ftabs button:hover{border-color:var(--prim)}
+.ftabs button[aria-pressed=true]{background:var(--prim);border-color:var(--prim);color:var(--onprim)}
+.fview{border:1px solid var(--line);height:300px;overflow:hidden;background:#fff;cursor:zoom-in;position:relative;padding:0;display:block;width:100%}
+.fview img{width:100%;height:100%;object-fit:cover;object-position:top}
+.fview .zm{position:absolute;right:8px;bottom:8px;background:var(--lowest);border:1px solid var(--line);padding:2px 6px}
+.vid{position:relative;border:1px solid var(--line);background:#000;aspect-ratio:16/10;overflow:hidden}
+.vid img{width:100%;height:100%;object-fit:cover;opacity:.55;filter:grayscale(1)}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .pl{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:56px;height:56px;background:var(--lowest);color:var(--ink);border:1px solid var(--prim);display:grid;place-items:center;cursor:pointer;transition:background .12s,color .12s}
+.vid .pl:hover{background:var(--prim);color:var(--onprim)}
+.vid .pl svg{width:22px;height:22px;fill:currentColor}
+.vid .bar{position:absolute;left:0;right:0;bottom:0;background:var(--lowest);border-top:1px solid var(--line);padding:8px 16px;display:flex;justify-content:space-between}
+.vid .bar .mono:first-child{color:var(--ink)}
+.foot2{display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid var(--line);padding-top:16px;font-size:13px;color:var(--ink2)}
+.zoom{position:fixed;inset:0;z-index:60;background:rgba(251,249,249,.97);display:none;flex-direction:column}
+.zoom.on{display:flex}
+.zoom .zb{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 20px;border-bottom:1px solid var(--line);background:var(--bg)}
+.zoom .zb div{display:flex;gap:8px}
+.zoom .zb button{min-height:40px;padding:0 14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 12px var(--body);letter-spacing:.8px;text-transform:uppercase;cursor:pointer}
+.zoom .zs{flex:1;overflow:auto;display:flex;justify-content:center;align-items:flex-start;padding:20px}
+.zoom img{max-width:100%;height:auto;background:#fff;border:1px solid var(--line);cursor:zoom-in}
+.zoom.full img{max-width:none;width:min(1800px,220%);cursor:zoom-out}
+@media(max-width:900px){.sp .l,.sp .r,.media .l,.media .r{grid-column:span 12}.sp .l{padding-top:0}.sp .r{border-left:0;padding:32px 0 24px}.media .r{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:32px}.media .l{padding-right:0}}
+@media(max-width:760px){.bk{padding:16px 20px 0}.sheet{padding:32px 20px 0}.mh{padding-bottom:24px}.hero{height:280px}.hero .gl{font-size:140px}.sp h1{font-size:32px;line-height:36px;letter-spacing:-1px}.media .g{padding:48px 20px}}
+"""
+
+def dd(v, fallback="To add"):
+    return f'<dd>{v}</dd>' if v else f'<dd class="todo">{fallback}</dd>'
+
+def build_work(i, w):
+    prev_w, next_w = WORKS[(i - 1) % len(WORKS)], WORKS[(i + 1) % len(WORKS)]
+    tabs = "".join(f'<button type="button" data-i="{k}" aria-pressed="{str(k == 0).lower()}">{k + 1:02d}</button>' for k in range(len(w["pages"])))
+    pages_json = E(json.dumps([dict(src=s, label=l, cap=c) for s, l, c in w["pages"]]))
+    p0 = w["pages"][0]
+    perf = E(w["performers"]) if w["performers"] else '<span class="todo">Performers to add</span>'
+    vid = w["video"]
+    video_html = f'''<div class="vid" data-video="https://drive.google.com/file/d/{vid}/preview">
+      <img src="{w["pages"][2][0]}" alt="" loading="lazy">
+      <button class="pl" type="button" aria-label="Play the performance video of {E(w["title"])}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>
+      <div class="bar"><span class="mono">Ready · {E(w["dur_short"])}</span><a class="mono" href="https://drive.google.com/file/d/{vid}/view" target="_blank" rel="noopener">Open in Google Drive ↗</a></div>
+     </div>''' if vid else '<div class="vid ph"><span class="mono">Add a performance video</span></div>'
+    body = f'''<main id="composition-detail">
+<div class="bk"><a class="mono" href="music.html">{BACK}Music</a><span class="mono">Work no. {w["no"]} · {E(w["year"])}</span></div>
+<section class="sheet">
+ <div class="mh"><b>Catalogue of compositions</b><span class="mono">Score &amp; performance archive</span></div>
+ <div class="sp">
+  <div class="l"><div class="hero"><img src="{w["hero"]}" alt="{E(w["hero_alt"])}"><span class="gl" aria-hidden="true">{E(w["title"][0].lower())}</span></div></div>
+  <div class="r">
+   <div><span class="lab">{E(w["kind"])}</span><h1>{E(w["title"])}.</h1></div>
+   <div class="txt"><p>{E(w["p1"])}</p><p>{E(w["p2"])}</p></div>
+   <div class="det"><b>Work details</b><dl>
+    <div><dt>Instrumentation:</dt><dd>{E(w["instr"])}</dd></div>
+    <div><dt>Duration &amp; year:</dt><dd>{E(w["dur"])} · {E(w["year"])}</dd></div>
+    <div><dt>Form:</dt><dd>{E(w["form"])}</dd></div>
+    <div><dt>Context:</dt><dd>{E(w["context"])}</dd></div>
+    <div><dt>Premiere:</dt>{dd(E(w["premiere"]), "Performers, venue and date to add")}</div>
+    <div><dt>Materials:</dt><dd><a href="#score">Perusal score ({len(w["pages"])} of {w["score_total"]} pp.)</a> · <a href="#video">Performance video</a></dd></div>
+   </dl></div>
+  </div>
+ </div>
+ <div class="colo"><span class="mono">© {E(w["year"][:4])} Ian Cecil Scott</span></div>
+</section>
+<section class="media"><div class="g">
+ <div class="l" id="score"><div>
+   <div class="mh2"><span class="mono">01 / Perusal score</span><span class="mono">{w["score_total"]} pages · {w["paper"]}</span></div>
+   <h2>Full score, excerpts</h2>
+   <div class="folio" data-pages="{pages_json}">
+    <div class="mh2"><span class="mono fl">Folio 01 / {len(w["pages"]):02d} — {E(p0[1])}</span><div class="ftabs" role="group" aria-label="Score pages">{tabs}</div></div>
+    <button class="fview" type="button" aria-label="Enlarge this page of the score"><img src="{p0[0]}" alt="{E(w["title"])}, {E(p0[1])}"><span class="zm mono">Enlarge</span></button>
+    <p class="mono fc" style="text-transform:none;margin:0">{E(p0[2])}</p>
+   </div></div>
+  <div class="foot2"><a class="btn p" href="{FORM}" target="_blank" rel="noopener">Request the full score</a><span class="mono">Perusal copy</span></div>
+ </div>
+ <div class="r" id="video"><div>
+   <div class="mh2"><span class="mono">02 / Video performance</span><span class="mono" style="color:var(--accent)">{E(w["dur_short"])} · Live</span></div>
+   <h2>Concert recording</h2>
+   {video_html}
+  </div>
+  <div class="foot2"><span>{perf}</span><span class="mono">Video</span></div>
+ </div>
+</div></section>
+<section style="border-top:1px solid var(--line)"><div class="c" style="display:flex;justify-content:space-between;gap:16px;padding-top:24px;padding-bottom:24px;flex-wrap:wrap">
+ <a class="more" href="{prev_w["slug"]}.html">{BACK}{E(prev_w["title"])}</a><a class="more" href="{next_w["slug"]}.html">{E(next_w["title"])}{AR}</a>
+</div></section>
+<div class="zoom" id="zoom" role="dialog" aria-modal="true" aria-label="Score page"><div class="zb"><span class="mono zl"></span><div><button type="button" data-z="prev">Prev</button><button type="button" data-z="next">Next</button><button type="button" data-z="size">Actual size</button><button type="button" data-z="close">Close</button></div></div><div class="zs"><img alt=""></div></div>
+</main>
+'''
+    page(f'{w["slug"]}.html', "music", f'{w["title"]} — Ian Cecil Scott',
+         f'Page of the composition {w["title"]} by Ian Cecil Scott: programme note, work details, perusal score pages you can flip through and enlarge, and a performance video.',
+         WORK_CSS, body)
+
+# ---------------------------------------------------------------- research (content from the CV and the doctoral e-portfolio)
+THESIS = "https://drive.google.com/file/d/1zZsfM925kwlZkIVnPPQTlP3uV80_JIax/view?usp=sharing"
+EPORT = "https://sites.google.com/view/iancecilscott"
+SCORES = EPORT + "/3-0-scores-sound-research"
+PORTFOLIO = [
+    ("2.0", "Technology", EPORT + "/2-0-technology", [
+        ("2.2", "Proof of concept", ""), ("2.3", "Stereo recording and surround", ""), ("2.4", "Theatre & film", ""),
+        ("2.5.2", "3D Orchestration software", ""), ("2.5.3", "Beat Frequency", "")]),
+    ("3.2", "Media and applied works", SCORES, [
+        ("3.2.1", "A Portrait of the Artist as a Young Man", ""), ("3.2.2", "Zapping", ""),
+        ("3.2.3", "I Am Legend, scoring in 3D", ""), ("3.2.4", "Feathered Homes, videogame", "")]),
+    ("3.3", "Alternative notation and instrumental research", SCORES, [
+        ("3.3.1.3", "Crystal Oxidation", ""), ("3.3.1.4", "The Interactive Score", ""), ("3.3.2", "The Bow as Instrument", ""),
+        ("3.3.3", "Studio N.1 for two bowed guitars", ""), ("3.3.4", "Interference", "interference.html"), ("3.3.5", "Reverso", "")]),
+    ("3.4", "Conceptual and stochastic compositions", SCORES, [
+        ("3.4.2", "Pitch Class Set", ""), ("3.4.3", "All Day I Hear the Noise of Waters", ""), ("3.4.4", "Grey Light", "grey-light.html")]),
+]
+PUBS = [
+    ("Under revision", "Reassessing Vector Integrity and Redundancy in Pitch-Class Set Theory", "Ian Cecil Scott. Journal of Music Theory.", "Article"),
+    ("2026", "3D Orchestration in Virtual Space: An Open-Source VR Environment for Spatial Music and Immersive Audio", "Scott, I. C., Clarke, J., Dunne, S., Mulvey, G., Duggan, B. Linux Audio Conference 2026, Maynooth, 19 June 2026.", "Conference"),
+    ("2025", "Where is the melody? Spontaneous attention orchestrates melody formation during polyphonic music listening", "Winchester, M., Reynolds, K., Nebo, C., Scott, I. C., Di Liberto, G. M. eLife 14.", "Article"),
+    ("2024", "Avant-Garde What?", "Public talk on contemporary and avant-garde music. Pint of Science, Dublin, 13 May 2024.", "Public talk"),
+    ("2023", "Looking at Nature as a Stochastic Generator", "Research Symposium, TU Dublin, 27 April 2023.", "Talk"),
+    ("2023", "Pitch Class Set: Redundancies and Vector Integrity Issues", "Research Seminar, TU Dublin, 9 February 2023.", "Talk"),
+]
+TOOLS = [
+    ("2026", "Pitch Class Set Matrix", "Browser tool for pitch-class set theory: transposition navigation, interval-vector analysis, Forte set identification and audio playback.", "Open source"),
+    ("2025", "Beat Frequency Calculator", "Based on an original model of beat-frequency generation: compute and audition detuned frequencies to build rhythm from acoustic interference.", "Open source"),
+    ("2024", "16.1 loudspeaker system, Black Box Theatre, TU Dublin", "One of the largest experimental immersive audio systems in the Republic of Ireland, for composition and performance research. With Prof. Gráinne Mulvey and Eamon Fox.", "Infrastructure"),
+    ("2023", "3D Orchestration, VR environment", "Virtual-reality platform in Unity for placing audio sources in space in real time and trying alternative orchestral layouts. With Jamie Clarke, Seán Dunne and Brian Duggan, Computer Science, TU Dublin.", "Open source"),
+]
+TEACH = [
+    ("2025–26", "Teaching assistant, marking", "Queen’s University Belfast. MUS 2033 Experimental Popular Musics."),
+    ("2025", "Co-supervisor, Master’s Erasmus+ placement", "Trinity College Dublin, Di Liberto Lab: design of auditory stimuli for a neuroscience study."),
+    ("2024", "Co-supervisor, final-year project", "TU Dublin: a digital 3D orchestration environment in virtual reality."),
+    ("2015–16", "Teaching assistant, History of Music", "Conservatorio Luigi Cherubini, Florence."),
+]
+RESEARCH_CSS = MUSIC_CSS + """
+.doc{border-top:1px solid var(--line)}
+.doc .g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+.doc .l{grid-column:span 7;padding:32px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:16px}
+.doc .l h2{font:700 44px/48px var(--disp);letter-spacing:-1.2px;margin:0;text-wrap:balance}
+.doc .l p{font-size:17px;line-height:26px;color:var(--ink2);max-width:62ch;margin:0}
+.doc .acts{display:flex;flex-wrap:wrap;gap:16px;margin-top:8px}
+.doc .r{grid-column:span 5;padding:32px;background:var(--lowest)}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);margin:0;border-top:1px solid var(--prim)}
+.facts dt,.facts dd{margin:0;padding:12px 0;border-bottom:1px solid var(--line)}
+.facts dt{padding-right:24px}
+.facts dd{font-size:14px;line-height:21px}
+.rs{border-top:1px solid var(--line)}
+.shd{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:32px;border-bottom:1px solid var(--line)}
+.shd .t{display:flex;align-items:baseline;gap:24px}.shd .t>div{display:flex;flex-direction:column;gap:4px}
+.pfg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--lowest)}
+.pfg>div{padding:24px;display:flex;flex-direction:column;gap:12px}
+.pfg>div+div{border-left:1px solid var(--line)}
+.pfg h3{font:600 20px/26px var(--disp);margin:0;min-height:52px}
+.pfg ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.pfg li{display:grid;grid-template-columns:4.4em minmax(0,1fr);gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:20px}
+.pfg li a{text-decoration:underline;text-underline-offset:3px}.pfg li a:hover{color:var(--accent)}
+.pfg .go{margin-top:auto;padding-top:8px}
+.cat .rw{display:grid;grid-template-columns:8em minmax(0,1fr) 9em;gap:24px;align-items:baseline;padding:20px 32px;border-bottom:1px solid var(--line)}
+.cat .rw:last-child{border-bottom:0}
+.cat h3{font:600 20px/26px var(--disp);letter-spacing:-.25px;margin:0 0 4px;max-width:60ch}
+.cat p{margin:0;color:var(--ink2);font-size:14px;line-height:21px;max-width:72ch}
+.cat .tg{justify-self:end;font:400 12px/16px var(--mono);letter-spacing:.6px;text-transform:uppercase;padding:4px 8px;border:1px solid var(--line);white-space:nowrap}
+.cat .tg.a{color:var(--accent);border-color:currentColor}
+@media(max-width:1000px){.doc .l,.doc .r{grid-column:span 12;border-right:0}.doc .r{border-top:1px solid var(--line)}.pfg{grid-template-columns:1fr 1fr}.pfg>div:nth-child(3){border-left:0}.pfg>div:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:760px){.doc .l,.doc .r,.shd{padding:24px 20px}.doc .l h2{font-size:30px;line-height:34px}.pfg{grid-template-columns:1fr}.pfg>div+div{border-left:0;border-top:1px solid var(--line)}.pfg h3{min-height:0}.cat .rw{grid-template-columns:1fr;gap:6px;padding:18px 20px}.cat .tg{justify-self:start}.shd{flex-wrap:wrap}}
+"""
+
+
+def _rows(items, tag=True):
+    out = []
+    for y, t, m, k in items:
+        cls = " a" if k == "Article" else ""
+        badge = f'<span class="tg{cls}">{E(k)}</span>' if k else "<span></span>"
+        out.append(f'<div class="rw"><span class="mono">{E(y)}</span><div><h3>{E(t)}</h3><p>{E(m)}</p></div>{badge}</div>')
+    return "".join(out)
+
+
+def _sec(idx, label, title, inner, extra=""):
+    return (f'<section class="rs"><div class="c"><div class="cell"><div class="shd"><div class="t"><span class="idx">{idx}</span>'
+            f'<div><span class="mono">{label}</span><h2 class="h2">{title}</h2></div></div>{extra}</div>{inner}</div></div></section>')
+
+
+STK_CSS = """
+/* sticky section numbers: the number stays while its content passes, the next one pushes it away */
+.stk{border-top:1px solid var(--line);scroll-margin-top:60px}
+.sg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+.sn{grid-column:1 / span 4;align-self:start;position:sticky;top:60px;padding:32px;display:flex;flex-direction:column;gap:10px}
+.sn b{font:700 clamp(96px,10vw,168px)/.82 var(--disp);letter-spacing:-.06em;font-variant-numeric:tabular-nums;margin:0 0 14px -.04em}
+.sn h2{font:600 30px/34px var(--disp);letter-spacing:-.7px;margin:0;border-top:1px solid var(--prim);padding-top:14px;text-wrap:balance}
+.sn .more{margin-top:10px}
+.sc{grid-column:5 / span 8;border-left:1px solid var(--line);min-height:70vh;background:var(--lowest)}
+.sc .cat .rw{grid-template-columns:7em minmax(0,1fr) 8em}
+.thx{padding:32px;display:flex;flex-direction:column;gap:24px}
+.thx h3{font:700 44px/48px var(--disp);letter-spacing:-1.2px;margin:0;text-wrap:balance}
+.thx p{font-size:17px;line-height:26px;color:var(--ink2);margin:0;max-width:62ch}
+.thx .acts{display:flex;flex-wrap:wrap;gap:16px}
+.thx .facts{max-width:640px}
+.sc .pfg{grid-template-columns:1fr 1fr}
+.sc .pfg>div:nth-child(3){border-left:0}
+.sc .pfg>div:nth-child(n+3){border-top:1px solid var(--line)}
+@media(max-width:1000px){.sn,.sc{grid-column:1 / -1}.sn{position:static;flex-direction:row;flex-wrap:wrap;align-items:end;gap:8px 20px;padding:32px 24px 20px}.sn b{font-size:72px;margin:0}.sn h2{border:0;padding:0;font-size:24px;line-height:28px}.sn .mono{order:-1;width:100%}.sc{border-left:0;border-top:1px solid var(--line);min-height:0}}
+@media(max-width:760px){.sn{padding:24px 20px 16px}.sn b{font-size:56px}.thx{padding:24px 20px}.thx h3{font-size:30px;line-height:34px}.sc .pfg{grid-template-columns:1fr}.sc .pfg>div+div{border-left:0;border-top:1px solid var(--line)}.sc .cat .rw{grid-template-columns:1fr}}
+"""
+RESEARCH_CSS = RESEARCH_CSS + STK_CSS
+
+
+def _stk(n, label, title, inner, extra="", sid=""):
+    i = f' id="{sid}"' if sid else ""
+    return (f'<section class="stk"{i}><div class="c"><div class="cell sg"><div class="sn"><b>.{n:02d}</b><span class="mono">{label}</span>'
+            f'<h2>{title}</h2>{extra}</div><div class="sc">{inner}</div></div></div></section>')
+
+
+def build_research():
+    pf = []
+    for no, title, url, items in PORTFOLIO:
+        lis = []
+        for n, t, h in items:
+            name = f'<a href="{h}">{E(t)}</a>' if h else E(t)
+            lis.append(f'<li><span class="mono">{n}</span><span>{name}</span></li>')
+        pf.append(f'<div><span class="mono">{no}</span><h3>{E(title)}</h3><ul>{"".join(lis)}</ul>'
+                  f'<a class="more go" href="{url}" target="_blank" rel="noopener">In the e-portfolio {AR}</a></div>')
+    thesis = f"""<div class="thx"><h3>Sculpting sound through space and tempo</h3>
+  <p>This practice-based PhD explores immersive spatial audio as a compositional strategy. Through original compositions, technical experimentation and applied studies in theatre and film, the thesis proposes a hybrid model that links traditional orchestration with contemporary spatial-audio practice.</p>
+  <div class="acts"><a class="btn p" href="{THESIS}" target="_blank" rel="noopener">Read the thesis {AR}</a><a class="btn" href="{EPORT}" target="_blank" rel="noopener">Doctoral e-portfolio</a></div>
+  <dl class="facts">
+  <dt class="mono">Institution</dt><dd>Technological University Dublin</dd>
+  <dt class="mono">Project</dt><dd><i>3D Orchestration: Immersive Analogue Composition Applied to Theatre and Visual Media</i></dd>
+  <dt class="mono">Funding</dt><dd>Irish Research Council, Government of Ireland Postgraduate Scholarship, 2021 scheme (2021–2025)</dd>
+  <dt class="mono">Viva</dt><dd>Passed, November 2025</dd>
+  <dt class="mono">Conferred</dt><dd>30 October 2026</dd>
+ </dl></div>"""
+    body = f"""<main id="research">
+<section><div class="c"><div class="cell mast">
+ <div class="l"><div class="row1"><span class="mono">Archive / doctoral research</span><span class="plus" aria-hidden="true">+</span></div>
+  <h1>Research</h1>
+  <p>Practice-based research on immersive spatial audio as a compositional strategy: composing for space, building the tools to do it, and testing them in the concert hall, the theatre and on screen.</p></div>
+ <div class="r"><div><span class="mono">Doctorate</span><b>PhD in music composition, TU Dublin</b></div>
+  <div class="stats"><div><span class="mono">Funding</span><span>Irish Research Council</span></div><div><span class="mono">Conferred</span><span>October 2026</span></div></div></div>
+</div></div></section>
+{_stk(1, "Doctoral thesis", "The thesis", thesis, sid="thesis")}
+{_stk(2, "Portfolio of works", "The doctoral portfolio", '<div class="pfg">' + "".join(pf) + '</div>', f'<a class="more" href="{EPORT}" target="_blank" rel="noopener">Full e-portfolio {AR}</a>', "portfolio")}
+{_stk(3, "Publications &amp; conferences", "Writing and talks", '<div class="cat">' + _rows(PUBS) + '</div>', sid="publications")}
+{_stk(4, "Tools &amp; infrastructure", "Software and systems", '<div class="cat">' + _rows(TOOLS) + '</div>', f'<a class="more" href="lab.html">Open Theory Lab {AR}</a>', "software")}
+{_stk(5, "Teaching &amp; supervision", "Teaching", '<div class="cat">' + _rows([(y, t, d, "") for y, t, d in TEACH]) + '</div>', sid="teaching")}
+</main>
+"""
+    page("research.html", "research", "Research — Ian Cecil Scott",
+         "Research of composer Ian Cecil Scott: doctoral thesis on immersive spatial audio, portfolio of works, publications, open-source tools and teaching.",
+         RESEARCH_CSS, body)
+
+
+# ---------------------------------------------------------------- media (videos from the current iancecilscott.com/music page, credits from the CV)
+def _yt(i): return ("yt", i)
+def _dr(i): return ("drive", i)
+def _vm(i): return ("vimeo", i)
+
+# every unique video on the current music page, in page order; title only where known
+VIDEOS = [
+    (("mp4", "https://www.tcd.ie/Neuroscience/assets/images/TCIN-Long-Film.mp4"), "TCIN, Trinity College Institute of Neuroscience"),
+    (_yt("QfMr5dNZAvA"), "Paolo Rossi: Un campione è un sognatore che non si arrende mai"),
+    (_dr("1vMxusXOHNhuE-L7wfJMRwbqq5Ns0O1C2"), ""), (_yt("Po4TaxEnlkg"), "Star Wars Costume Play, Jazwares"),
+    (_dr("1_MCIEJ0Rk8kF5l_ygZHIizpBEhA_qxS_"), ""), (_yt("5YpJAzEmdKU"), "Marvel Costume Play, Jazwares"),
+    (_dr("1V9OQ6RI7K4akvrAp797ZNdHE-wvP5JGr"), "Interference, Concorde Ensemble"),
+    (_vm("289249741"), ""), (_vm("302313523"), ""), (_yt("zcGD4uFsvL8"), "Strawberry Overdrive, Magoo Sounds Good"),
+    (_dr("1TPYFb1Ywg2XS6lHI7GjnOSXgUa2NU1K9"), ""), (_yt("0myBKJqsgTY"), ""), (_yt("CDSY4dI9oio"), "RIT, Rock in Tuscany, episode 8"),
+] + [(_yt(i), "") for i in "ik8A0OqeYhA eH7hJVQVg-M Cl_hrNVhBPQ".split()] + [
+    (_yt("LxGMjI4AJTg"), "One Trick Pony, Goliath"),
+] + [(_yt(i), "") for i in "_kazN7IYaWQ E10KOBkImhI oaGDk-k4ztQ".split()] + [
+    (_yt("KTF_NmDGPL8"), "Ciccio Pasticcio, Goliath"), (_yt("d10omwxVuEg"), ""),
+    (_yt("fFbQpU_xXao"), "Crystal Jam Prehistory, Panini"), (_vm("564335077"), ""),
+] + [(_yt(i), "") for i in ("y8PVODQXJ_g 2DJIHmjC7Kg wZepPLjk9Tg xeTtqLykRg8 U60axF48aNU qIQT6hPhehs QrzF50TsdWY "
+                            "j3OpXlYmpoI Bp3JxWptNpM c7rPwW41kYc D9UKkMK4DoE QciR7d9PDZI").split()] + [
+    (_dr("1ZzKHmb2ltPmdkbSVQDy6xNdATqX3LpJX"), ""),
+] + [(_yt(i), "") for i in ("tgrm9Pg4pko _-fymtbsSyI ljPaejWdobA u72KXPpSf0U yb71uZnABJ4 PNkQEcJF0i0 1rMPLIcCi8k "
+                            "nSQDaW0xkz4 vp8tXsgQFyQ DPhQ_dghZ58 7iGOc6Vaw0E IxCks_D7KGk Nd1DruyjT2Q OcqElRKjIvo n87IQwyenlg "
+                            "CfLYdlm43o4 czxI__nFGpY pJw4v7sJZ7k wHQRDf4MbRM 8fVXp2YHEeQ VKI_2qMLk7w dhyGBxE4lHI vhZBg0qYMKE "
+                            "t-lC4RS2gW4 6EaYwfEnwaA GZsCw9aO0kU OXs6FU_n9t4 miWrdUDL1Go t9057aA9lWM N4uwFLhUj4k fBgrtIM8218 "
+                            "LuoqLuVSTKA 3eu11aofvMc").split()] + [
+    (_vm("122116715"), ""),
+] + [(_yt(i), "") for i in ("pctImMbXnL8 QinL4hQhgDs VzFemF42h3k CR4e7_7qbi8 gSGsh9EX3dc peiYUJ79bPk nWaiknHgaPA "
+                            "kH9T8km45jY zOmkLnE4eZI QPjejCCLCqI WliMAvSsvMI").split()]
+
+
+def vurl(src):
+    k, i = src
+    return {"yt": f"https://www.youtube.com/watch?v={i}", "drive": f"https://drive.google.com/file/d/{i}/view",
+            "vimeo": f"https://vimeo.com/{i}", "mp4": i}[k]
+
+
+def vthumb(src):
+    k, i = src
+    return {"yt": f"https://i.ytimg.com/vi/{i}/hqdefault.jpg", "drive": f"https://drive.google.com/thumbnail?id={i}&sz=w640",
+            "vimeo": f"https://vumbnail.com/{i}.jpg", "mp4": ""}[k]
+
+
+SELECTED = [  # (video, title, client, kind, year)
+    (_yt("QfMr5dNZAvA"), "Paolo Rossi: A Champion Is a Dreamer Who Never Gives Up", "Film in Tuscany for Sky", "Feature documentary", "2019"),
+    (("mp4", "https://www.tcd.ie/Neuroscience/assets/images/TCIN-Long-Film.mp4"), "TCIN, Trinity College Dublin", "Trinity College Institute of Neuroscience", "Campaign film", "2021"),
+    (_yt("Po4TaxEnlkg"), "Star Wars Costume Play", "Jazwares", "TV spot", "USA / UK"),
+    (_yt("5YpJAzEmdKU"), "Marvel Costume Play", "Jazwares", "TV spot", "USA"),
+    (_yt("CDSY4dI9oio"), "RIT, Rock in Tuscany", "Ecoframes Film & TV", "TV format, theme", "2015"),
+    (_yt("zcGD4uFsvL8"), "Magoo Sounds Good", "Strawberry Overdrive", "Music video", "2017"),
+    (_yt("fFbQpU_xXao"), "Crystal Jam, Prehistory", "Panini", "TV spot", "ITA / ENG"),
+    (_yt("LxGMjI4AJTg"), "One Trick Pony", "Goliath", "TV spot", "ENG"),
+    (_yt("KTF_NmDGPL8"), "Ciccio Pasticcio", "Goliath", "TV spot", "ITA"),
+]
+
+V = {"Paolo Rossi": _yt("QfMr5dNZAvA"), "TCIN": ("mp4", "https://www.tcd.ie/Neuroscience/assets/images/TCIN-Long-Film.mp4"),
+     "Star Wars Costume Play": _yt("Po4TaxEnlkg"), "Marvel Costume Play": _yt("5YpJAzEmdKU"), "One Trick Pony": _yt("LxGMjI4AJTg"),
+     "Ciccio Pasticcio": _yt("KTF_NmDGPL8"), "Crystal Jam (Pre-history series)": _yt("fFbQpU_xXao"),
+     "RIT – Rock in Tuscany": _yt("CDSY4dI9oio"), "Strawberry Overdrive": _yt("zcGD4uFsvL8")}
+
+FILMS = [
+    ("Paolo Rossi: A Champion Is a Dreamer Who Never Gives Up", "Feature documentary · Film in Tuscany · dir. Gianluca Fellini, Michela Scolari", "2019"),
+    ("Spring", "Re-score of an animated short · Score Relief 2021", "2021"),
+    ("Mare di Grano", "Feature film · Fair Play Productions · theme song “Fantasia” · dir. Fabrizio Guarducci", "2018"),
+    ("Nascita di un Museo", "Documentary for Sky Arte · Ecoframes Film & TV · dir. Andrea Poli", "2016"),
+    ("One Less Breath", "Short film · Ecoframes Film & TV · dir. Andrea Poli", "2016"),
+    ("Il Riflesso dell’Abisso", "Short film · Ecoframes Film & TV · dir. Matteo Giulio Pagliai", "2015"),
+    ("Dr. Filippini", "Docufilm · Ecoframes Film & TV · dir. Matteo Giulio Pagliai", "2015"),
+    ("The Lovers", "Short film · Ecoframes Film & TV · dir. Matteo Giulio Pagliai", "2015"),
+    ("I Boschi del Calcione", "Short documentary · Centro Il Garage · dir. Mirco Sassoli", "2015"),
+    ("The Yard", "Animated short · Scuola Internazionale Comics · dir. Domenico Migliorisi", "2014"),
+    ("Perché non ridi", "Animated short · Scuola Internazionale Comics · dir. Giacomo Esposito Vivino", "2012"),
+]
+CAMPAIGNS = [
+    ("TCIN", "Trinity College Institute of Neuroscience · author, composer, director", "2021"),
+    ("Neuroscience Ireland", "Official campaign video · author, composer, director", "2021"),
+    ("FoundCog", "Trinity College Dublin, Cusack Lab · author, composer, director", "2021"),
+    ("Ferretti Singapore", "Ferretti Group · Pagliai Film Group", "2019"),
+    ("Ferretti Yachts", "Ferretti Group · Pagliai Film Group", "2019"),
+    ("Riva Yachts", "Riva · Pagliai Film Group", "2018"),
+    ("Riva", "Official brand campaign · Pagliai Film Group", "2018"),
+    ("Vetreria Etrusca", "The Branding Crew", "2017"),
+    ("La nostra vacanza", "Solo Affitti Vacanze · Ecoframes", "2017"),
+    ("Villa Monsoglio", "Ecoframes Film & TV", "2016"),
+    ("Veneto Banca", "Ecoframes Film & TV", "2015"),
+    ("Senzatomica", "Campaign partner of ICAN, Nobel Peace Prize 2017", "2015"),
+]
+SPOTS_RAW = """Monsterball|Diramix|ITA ENG
+Influencer|Nice|ITA ENG
+Frizzy|Panini|ITA
+Star Wars Costume Play|Jazwares|ENG
+Marvel Costume Play|Jazwares|USA
+My Pal|VTech|ENG
+Kidywatch|VTech|ENG
+Ciccio Pasticcio|Goliath|ITA
+Ninco logo jingle|Ninco|ESP
+Educa logo jingle|Educa|ESP
+Borras|Borras|ESP
+Dumpster Diver|Goliath|ENG
+One Trick Pony|Goliath|ENG
+Sequence|Goliath|ENG ITA
+Crystal Jam (History series)|Panini|ENG ITA
+Dominator Savana|Panini|ITA
+Bolidi Ruggenti|Panini|ITA
+Borras logo jingle|Borras|ESP
+Dogs|Panini|ITA
+Crystal Jam (Pre-history series)|Panini|ENG ITA
+Crystal Jam (Unicorn series)|Panini|ENG ITA
+Whoopee Duck|Fuel for Fun|ENG
+Johnny Oops|Bizak|ENG
+Fashion Hair|Panini|ITA
+Clip Phone|Idea Lab|ITA
+Funky Snails|Joker|ENG
+Puffy Slime|Idea Lab|ENG
+I-Lulu’s|All in Fun|ENG
+Dominator|Sbabam|ENG
+You Rock|Boti|ENG
+Glowies|Eolo Toys|ITA ENG
+Zzzopa|PMI|ENG ITA ESP
+My Princess|Diramix|ENG ITA
+Night and Day|Sbabam|ENG
+Pony Vesticuccioli 2|Diramix|ITA
+Fido Pupù|Goliath|ITA ENG
+Bon Bons Doll|Cicaboom|ENG
+My Passport Friends|Rainbow|ENG
+YouYou Little Dolphin|Sbabam|ENG
+Dress Your Puppy 2|Diramix|ENG ITA
+Flash Spinner|Panini|ITA
+Cucciolosi|Idea Lab|ITA
+Pushy Pushy|Cicaboom|ENG ITA ESP
+Vesticuccioli 2|Diramix|ITA
+Ferox|Panini|ITA
+My Shushu|Panini|ITA
+Youyou Sirenettas|Sbabam|ESP
+Magic Friends Fairies|Sbabam|ITA
+Doggie Doo|Goliath|ITA ENG
+Supermarket Slime|Cicaboom|ITA
+Chomping Charlie|Goliath|ENG
+Gobble Monster|Goliath|ENG
+Youyou Unicorn|Diramix|ITA ENG
+Woopy|Panini|ITA
+L’Isolastore|IsolaStore|ITA
+Extreme Treasure 2|Sbabam|ITA ENG
+Youyou Sirenette|Diramix|ITA ESP
+Happy Puppies|Diramix|ENG ITA
+You Little Kitties|Sbabam|ENG ITA
+Tropical Squeezy|Sbabam|ITA
+Pazzocchi|Diramix|ITA
+Youyou Magic Friends|Sbabam|ITA ENG
+Slime Sandy|Sbabam|ITA ENG ESP
+Letrazoo|Cicaboom|FR
+Squishy Super Fluffy, rebranding|Diramix|ITA ENG ESP
+Squishy Universe|Diramix|ITA ENG ESP
+Freezy Snow|Cicaboom|ITA ENG
+Woobies|Cicaboom|ITA
+Squishy Super Fluffy|Diramix|ITA ENG ESP
+Cush Cush Cushions|Dimian|ENG
+Elastic Color|Nice|ITA ENG
+Youyou Little Birds|Sbabam|ITA ENG
+Youyou Fairy|Sbabam|ITA ENG
+Letrabots|Cicaboom|FR
+Pasta|Cicaboom|FR
+Mad Dog|Goliath|ENG
+Dragon Snaks|Goliath|ENG
+Mondo Cameretta|Mondo Cameretta|ITA
+Best Furry Friends|HeadStart|ENG
+Sweeties|Splash|ENG
+Lil’ Cutesies Petites|JC Toys|ENG FR
+Freezy|Sbabam|ENG ITA
+Santhè Sant’Anna|Santhè Sant’Anna|ITA
+Bon Bons|Cicaboom|ITA
+Pasta Furba Cambia Color|Sbabam|ITA ESP
+Slimy Crunchy|Joker|ENG
+Yo Pop|Goliath|ENG
+Kokoro|Sbabam|ITA ENG ESP
+Hairdooz|HeadStart|ENG
+Popstar Portachiavi|Cicaboom|ITA ENG
+Pasta Furba Kamaleon|Cicaboom|ITA ENG ESP
+Fabollosi|Sbabam|ITA ENG ESP
+Pasta Furba Kamaleon Fluo e Metal|Sbabam|ITA ENG ESP
+Bubble Ball|Cicaboom|ITA ENG ESP
+Squishy Fluffy Slime|Diramix|ITA
+Squishy Glitter Bomb|Diramix|ITA ENG ESP
+Minimon|Sbabam|ITA ESP
+Pasta Furba Superstar|Sbabam|ITA ENG ESP
+Pasta Furba|Sbabam|ITA ENG ESP
+Spinny|Cicaboom|ITA
+Pasta Magica Superstar|Diramix|ITA ENG ESP
+Brutti|Sbabam|ITA
+Puffy Balls|Sbabam|ITA ENG
+Flying Pizza|Intex|ENG
+Mini Bolle|Giav Toys|ITA
+Spray Art|Goliath|ENG
+Kelly Tintarella|Giav Toys|ITA
+Pasta Magica|Diramix|ITA ESP
+Studio Pets|Sbabam|ITA
+Squishy Colorbomb|Sbabam|ITA
+Pasta Furba Crunchy|Sbabam|ITA ENG
+Puppy Docky|Cicaboom|ITA
+Leddy|Leddy|ITA ENG
+Silky Pop|Sbabam|ITA
+Softy Friends|Sbabam|ITA
+Bat Pat|Sbabam|ITA ENG
+Trap Tartin|Asmodee|FR
+Chop’ Lapin|Asmodee|FR
+Suricat Cache|Asmodee|FR
+Heart2Heart|Hauck|ENG"""
+SPOTS = [tuple(l.split("|")) for l in SPOTS_RAW.splitlines()]
+FORMATS = [
+    ("RIT – Rock in Tuscany", "Theme and sound design · TeleRegione Toscana · Ecoframes Film & TV", "2015"),
+    ("WTR – What the Rap", "Theme and original music · RTV38 · Casalpiano Studios", "2016"),
+    ("Mamma Micsology", "Theme and original music · Bomba Production & Helios Film", ""),
+]
+GAMES = [
+    ("3D Environment", "VR orchestration environment · with Jamie Clarke, Seán Dunne, Brian Duggan", "2024"),
+    ("Feathered Homes", "Music and sound design for an AI-based videogame · prod. Daniel Kondabarov", "2024"),
+    ("Ziggy", "Music and sound design for a browser game", "2021"),
+]
+RECORDS = [
+    ("Strawberry Overdrive", "Album and video “Magoo Sounds Good” · assistant producer · Casalpiano Studios", "2017"),
+    ("Drega, Da Perfetto Nessuno", "EP · producer · Casalpiano Studios", "2017"),
+    ("L’Albero del Veleno, Tale of a Dark Fate", "Album · assistant producer · Black Widow Records", "2017"),
+    ("Steampunk", "Composer and producer · Flipper Music International", "2015"),
+]
+PODCAST = [
+    ("La canzone che crashava i computer?", "ScientificHi-Fi · author, mix", "2026"),
+    ("Speciale viaggio in EFSA", "Mix and post-production", "2026"),
+    ("Libri primordiali di buchi neri quantistici", "Scientifibook · co-host, mix", "2026"),
+    ("Che suono fanno i batteri?", "ScientificHi-Fi · author, mix", "2026"),
+    ("Batteri antichi e scoiattoli infetti", "Editing, sound design", "2025"),
+    ("Estorcere cateteri quantistici", "Editing, sound design", "2025"),
+    ("Numeri e braccia rubati all’agricoltura", "Editing, sound design", "2025"),
+    ("Buchi neri di pacchetti di dati", "Editing, sound design", "2025"),
+    ("Il turismo spaziale delle nanoplastiche", "Editing, sound design", "2025"),
+    ("La costante dei batteri resistenti", "Editing, sound design", "2025"),
+    ("Memorie asimmetriche di bambini stressati", "Editing, sound design", "2025"),
+    ("Pedoni legalmente in orario", "Editing, sound design", "2025"),
+    ("Andrea Bersani novels", "Audiobook series · music, sound design", "2025"),
+    ("Guida Galattica alle RFC del Primo di Aprile", "Special · music, sound design", "2025"),
+    ("Il lato nascosto delle sostanze psicoattive", "Two specials · music, sound design", "2025"),
+    ("Un ritmo innato di circa un giorno", "Special · music, sound design", "2025"),
+    ("Puntata speciale su Bitcoin e Cryptovalute", "Special · music, sound design", ""),
+    ("Linsostenibile depressione dell’antimateria", "Editing, sound design", "2024"),
+    ("La crittografia, le number stations, le spie", "Special · music, sound design", "2024"),
+    ("Lamentarsi scientificamente di caldo e freddo", "Special · music, sound design", "2024"),
+    ("Dateci un secondo bambini", "Editing, sound design", "2024"),
+    ("Dosare le risate", "Editing, sound design", "2024"),
+    ("Superare le capacità umane", "Special · music, sound design", "2024"),
+    ("Depressione spaziale e canzoni scientifiche", "Editing, sound design", "2024"),
+    ("Il fantascientifico oroscopo 2023", "Special · music, sound design", "2023"),
+    ("I Segreti delle Colonne Sonore!", "FantaScientifiCast · guest", "2021"),
+]
+
+CATS = [("film", "Film & documentary", FILMS), ("campaign", "Campaigns", CAMPAIGNS),
+        ("spot", "TV spots", [(t, f"{b} · Diaframma ADV", l.replace(" ", " / ")) for t, b, l in SPOTS]),
+        ("format", "TV formats", FORMATS), ("game", "Games", GAMES), ("record", "Records & music videos", RECORDS),
+        ("podcast", "Podcast & audiobooks", PODCAST)]
+
+MEDIA_CSS = RESEARCH_CSS + """
+.sel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--lowest)}
+.sel a{display:flex;flex-direction:column;gap:12px;padding:24px;border-bottom:1px solid var(--line)}
+.sel a:not(:nth-child(3n+1)){border-left:1px solid var(--line)}
+.tile{position:relative;aspect-ratio:16/9;background:var(--ink);overflow:hidden;color:var(--bg)}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:filter .24s,transform .9s cubic-bezier(.2,0,0,1)}
+.tile .fb{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px}
+.tile .fb b{font:700 26px/28px var(--disp);letter-spacing:-.6px;max-width:14ch}
+.tile .fb span{font:400 11px/14px var(--mono);letter-spacing:.6px;text-transform:uppercase;opacity:.7}
+.tile .pl{position:absolute;right:12px;top:12px;width:34px;height:34px;display:grid;place-items:center;background:var(--bg);color:var(--ink);z-index:1}
+.tile .pl svg{width:12px;height:12px;fill:currentColor}
+.sel a:hover img,.wall a:hover img{filter:none;transform:scale(1.045)}
+.sel a:hover .pl{background:var(--accent);color:#fff}
+.sel h3{font:600 18px/24px var(--disp);margin:0}
+.sel p{margin:0;color:var(--ink2);font-size:13px;line-height:19px}
+.sel .m{display:flex;justify-content:space-between;gap:12px}
+.wall{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));background:var(--lowest)}
+.wall a{position:relative;aspect-ratio:16/9;background:var(--lowest);overflow:hidden;border-bottom:1px solid var(--line)}
+.wall a:not(:nth-child(8n)){border-right:1px solid var(--line)}
+.wall .n{position:absolute;left:8px;bottom:6px;font:400 11px/14px var(--mono);color:var(--ink2)}
+.wall a::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 6px,var(--line) 6px 7px);opacity:.5}
+.wall img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:filter .24s,transform .9s cubic-bezier(.2,0,0,1)}
+.wall a:hover{outline:2px solid var(--accent);outline-offset:-2px;z-index:1}
+.wall .tt{position:absolute;inset:auto 0 0 0;padding:6px 8px;background:var(--ink);color:var(--bg);font-size:12px;line-height:16px;transform:translateY(100%);transition:transform .16s}
+.wall a:hover .tt,.wall a:focus-visible .tt{transform:none}
+.flt{display:flex;flex-wrap:wrap;gap:8px;padding:20px 32px;border-bottom:1px solid var(--line)}
+.flt button{font:500 12px/16px var(--body);letter-spacing:.4px;text-transform:uppercase;padding:8px 12px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}
+.flt button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.flt button sup{font:400 11px var(--mono);margin-left:4px;vertical-align:baseline;opacity:.7}
+.crd{columns:2;column-gap:0}
+.crd .rw{break-inside:avoid;display:grid;grid-template-columns:3.4em minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:10px 32px;border-bottom:1px solid var(--line)}
+.crd .rw:nth-child(odd){}
+.crd b{font:600 15px/20px var(--disp)}
+.crd p{margin:2px 0 0;color:var(--ink2);font-size:13px;line-height:18px}
+.crd .y{font:400 12px/16px var(--mono);color:var(--ink2);white-space:nowrap}
+.crd .v{color:var(--accent);font:500 12px/16px var(--mono);text-decoration:underline;text-underline-offset:3px}
+.crd .rw[hidden]{display:none}
+.cnt{font:700 64px/64px var(--disp);letter-spacing:-2px}
+@media(max-width:1000px){.sel{grid-template-columns:1fr 1fr}.sel a:not(:nth-child(3n+1)){border-left:0}.sel a:nth-child(even){border-left:1px solid var(--line)}.wall{grid-template-columns:repeat(5,minmax(0,1fr))}.wall a:not(:nth-child(8n)){border-right:0}.wall a:not(:nth-child(5n)){border-right:1px solid var(--line)}.crd{columns:1}}
+@media(max-width:760px){.sel{grid-template-columns:1fr}.sel a:nth-child(even){border-left:0}.sel a{padding:20px}.wall{grid-template-columns:repeat(3,minmax(0,1fr))}.wall a:not(:nth-child(5n)){border-right:0}.wall a:not(:nth-child(3n)){border-right:1px solid var(--line)}.flt{padding:16px 20px}.crd .rw{padding:10px 20px;grid-template-columns:2.6em minmax(0,1fr)}.crd .y{grid-column:2}}
+"""
+
+MEDIA_JS = """<script>
+document.querySelectorAll('img[data-fb]').forEach(function(i){function k(){i.remove()}if(i.complete&&!i.naturalWidth)k();else i.addEventListener('error',k)});
+(function(){var bs=document.querySelectorAll('.flt button'),rs=document.querySelectorAll('.crd .rw');
+bs.forEach(function(b){b.addEventListener('click',function(){bs.forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+var c=b.dataset.c;rs.forEach(function(r){r.hidden=c!=='all'&&r.dataset.c!==c})})})})();
+</script>"""
+PLAY = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg>'
+
+
+def build_media():
+    sel = []
+    for src, t, c, k, y in SELECTED:
+        th = vthumb(src)
+        img = f'<img data-fb src="{th}" alt="" loading="lazy">' if th else ""
+        sel.append(f'<a href="{vurl(src)}" target="_blank" rel="noopener"><div class="tile">'
+                   f'<div class="fb"><span>{E(k)}</span><b>{E(c)}</b></div>{img}<span class="pl">{PLAY}</span></div>'
+                   f'<div class="m"><h3>{E(t)}</h3><span class="mono">{E(y)}</span></div><p>{E(c)} · {E(k)}</p></a>')
+    wall = []
+    for n, (src, t) in enumerate(VIDEOS, 1):
+        th = vthumb(src)
+        img = f'<img data-fb src="{th}" alt="" loading="lazy">' if th else ""
+        label = t or {"yt": "YouTube", "drive": "Google Drive", "vimeo": "Vimeo", "mp4": "Video"}[src[0]]
+        wall.append(f'<a href="{vurl(src)}" target="_blank" rel="noopener" aria-label="Video {n:03d}: {E(label)}">'
+                    f'<span class="n">{n:03d}</span>{img}<span class="tt">{E(label)}</span></a>')
+    total = sum(len(x[2]) for x in CATS)
+    btns = [f'<button type="button" data-c="all" aria-pressed="true">All<sup>{total}</sup></button>']
+    rows, i = [], 0
+    for key, name, items in CATS:
+        btns.append(f'<button type="button" data-c="{key}" aria-pressed="false">{E(name)}<sup>{len(items)}</sup></button>')
+        for t, m, y in items:
+            i += 1
+            v = V.get(t) or (V["Paolo Rossi"] if t.startswith("Paolo Rossi") else None)
+            vl = f' <a class="v" href="{vurl(v)}" target="_blank" rel="noopener">Watch</a>' if v else ""
+            rows.append(f'<div class="rw" data-c="{key}"><span class="mono">{i:03d}</span><div><b>{E(t)}</b>{vl}<p>{E(m)}</p></div><span class="y">{E(y)}</span></div>')
+    body = f"""<main id="media">
+<section><div class="c"><div class="cell mast">
+ <div class="l"><div class="row1"><a class="mono" href="music.html">{BACK}Music</a><span class="plus" aria-hidden="true">+</span></div>
+  <h1>Screen &amp; media</h1>
+  <p>Music for documentaries and short films, brand campaigns, more than a hundred TV spots broadcast across Europe and the United States, television formats, games and podcasts.</p></div>
+ <div class="r"><div><span class="mono">Credits</span><span class="cnt">{total}</span></div>
+  <div class="stats"><div><span class="mono">Videos</span><span>{len(VIDEOS)} online</span></div><div><span class="mono">Years</span><span>2012–2026</span></div></div></div>
+</div></div></section>
+{_sec(".01", "Selected work", "Nine to start with", '<div class="sel">' + "".join(sel) + "</div>")}
+{_sec(".02", "Every video", f"The wall, {len(VIDEOS)} films and spots", '<div class="wall">' + "".join(wall) + "</div>")}
+{_sec(".03", "Complete credits", "Everything, by category", '<div class="flt" role="group" aria-label="Filter credits">' + "".join(btns) + '</div><div class="crd">' + "".join(rows) + "</div>")}
+</main>
+{MEDIA_JS}
+"""
+    page("media.html", "music", "Screen & media — Ian Cecil Scott",
+         "Music for film, documentary, brand campaigns, TV spots, television formats, games and podcasts by composer Ian Cecil Scott.",
+         MEDIA_CSS, body)
+
+
+# ---------------------------------------------------------------- theory lab
+LAB = [
+    dict(id="pcs-matrix", name="Pitch Class Set Matrix", year="2026", status="Live",
+         what="An interactive matrix for moving between the transpositions of a pitch-class set through their common tones, while the interval vector stays intact.",
+         steps=["Enter a set, or pick one by its Forte number.", "Move across the matrix to a transposition that shares notes with the one you are on.", "Listen to each step and read its interval vector."],
+         who="Ian Cecil Scott", links=[("Open full screen", "lab/pcs-matrix.html"), ("Source code on GitHub", "https://github.com/iancecilscott1989/pitch-class-set-matrix"), ("Article in revision, Journal of Music Theory", "research.html#publications")],
+         src="pcs", note=""),
+    dict(id="beat-frequency", name="Beat Frequency Calculator", year="2025", status="Live",
+         what="Calculates and plays the beating between two close frequencies, and turns it into tempo, pulse and rhythmic speed for use in a score.",
+         steps=["Choose a reference pitch.", "Detune a second voice by a few cents or hertz.", "Read the beat rate as tempo and note value, and hear it."],
+         who="Ian Cecil Scott", links=[("Used in Interference", "interference.html")],
+         src="", note="The calculator will run here, in the page."),
+    dict(id="3d-orchestration", name="3D Orchestration", year="2023", status="Download",
+         what="Virtual-reality software for placing the instruments of an orchestra in space and moving them in real time, to try layouts that a concert hall cannot offer.",
+         steps=["Download the build from itch.io.", "Load instruments as sound sources around the listener.", "Move them in VR and listen to the result."],
+         who="Ian Cecil Scott, Jamie Clarke, Seán Dunne, Brian Duggan · TU Dublin",
+         links=[("Download on itch.io", "https://jamie-clarke.itch.io/3d-sound-environment"), ("Paper, Linux Audio Conference 2026", "research.html")],
+         src="sphere", note=""),
+    dict(id="perfect-pitcher", name="Perfect Pitcher", year="", status="In development",
+         what="An ambient sound separator: it isolates single sources from a recording of a room.",
+         steps=["Record a room.", "Choose the sources to keep.", "Export each one as a separate track."],
+         who="Ian Cecil Scott", links=[], src="", note="Video demonstration to come."),
+    dict(id="fotosintetizzatore", name="Il Fotosintetizzatore", year="2026", status="Live",
+         what="A playful simulator of the gadgets that clip onto leaves and turn a plant’s conductance into music. Made for the Scientificast podcast.",
+         steps=["Choose a plant.", "Touch the leaves.", "Listen to what the plant plays."],
+         who="Ian Cecil Scott for Scientificast", links=[("Scientificast", "https://www.scientificast.it")],
+         src="", note="The instrument will run here, in the page."),
+]
+
+LAB_CSS = RESEARCH_CSS + """
+.lidx{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--lowest)}
+.lidx a{display:flex;flex-direction:column;gap:10px;padding:20px 24px 24px;min-height:150px}
+.lidx a+a{border-left:1px solid var(--line)}
+.lidx b{font:600 18px/23px var(--disp);letter-spacing:-.2px}
+.lidx a:hover b{color:var(--accent)}
+.lidx .st{margin-top:auto}
+.st{font:400 11px/14px var(--mono);letter-spacing:.6px;text-transform:uppercase;display:inline-flex;align-items:center;gap:6px}
+.st::before{content:"";width:7px;height:7px;background:var(--ink)}
+.st.live::before{background:var(--accent)}
+.st.dev::before{background:none;border:1px solid var(--ink)}
+.bench{border-top:1px solid var(--line);scroll-margin-top:64px}
+.bench .g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+.bench .stage{grid-column:span 8;border-right:1px solid var(--line);background:var(--lowest);display:flex;flex-direction:column}
+.bench .bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 24px;border-bottom:1px solid var(--line)}
+.bench .screen{position:relative;flex:1;min-height:440px;display:grid;place-items:center}
+.bench .screen.ph{background:repeating-linear-gradient(135deg,transparent 0 9px,var(--line) 9px 10px)}
+.bench .screen.ph span{background:var(--bg);padding:8px 12px;border:1px solid var(--line)}
+.bench .screen canvas{position:absolute;inset:0;width:100%;height:100%}
+.bench .side{grid-column:span 4;padding:32px;display:flex;flex-direction:column;gap:20px}
+.bench h2{font:700 36px/40px var(--disp);letter-spacing:-1px;margin:0}
+.bench .side>p{margin:0;font-size:16px;line-height:24px;color:var(--ink2)}
+.bench ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--prim);counter-reset:s}
+.bench ol li{counter-increment:s;display:grid;grid-template-columns:2.4em minmax(0,1fr);padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:20px}
+.bench ol li::before{content:counter(s,decimal-leading-zero);font:400 12px/20px var(--mono);color:var(--ink2)}
+.bench .who{font-size:13px;line-height:19px;color:var(--ink2)}
+.bench .lk{display:flex;flex-direction:column;gap:10px;margin-top:auto}
+@media(max-width:1000px){.lidx{grid-template-columns:1fr 1fr}.lidx a+a{border-left:0}.lidx a:nth-child(even){border-left:1px solid var(--line)}.lidx a:nth-child(n+3){border-top:1px solid var(--line)}.bench .stage,.bench .side{grid-column:span 12;border-right:0}.bench .side{border-top:1px solid var(--line)}}
+@media(max-width:760px){.lidx{grid-template-columns:1fr}.lidx a:nth-child(even){border-left:0}.lidx a+a{border-top:1px solid var(--line)}.lidx a{min-height:0}.bench .screen{min-height:280px}.bench .side{padding:24px 20px}.bench .bar{padding:12px 20px}.bench h2{font-size:28px;line-height:32px}}
+"""
+
+
+def _st(s):
+    cls = {"Live": "live", "In development": "dev"}.get(s, "")
+    return f'<span class="st {cls}">{E(s)}</span>'
+
+
+def build_lab():
+    idx = "".join(f'<a href="#{t["id"]}"><span class="mono">{n:02d}</span><b>{E(t["name"])}</b>{_st(t["status"])}</a>'
+                  for n, t in enumerate(LAB, 1))
+    benches = []
+    for n, t in enumerate(LAB, 1):
+        if t["src"] == "sphere":
+            screen = '<div class="screen"><canvas id="sphere" aria-label="A field of points rotating in space, with one moving sound source"></canvas></div>'
+        elif t["src"] == "pcs":
+            screen = '<div class="screen app"><iframe src="lab/pcs-matrix.html" title="Pitch Class Set Matrix, interactive" loading="lazy"></iframe></div>'
+        else:
+            screen = f'<div class="screen ph"><span class="mono">{E(t["note"])}</span></div>'
+        steps = "".join(f"<li>{E(s)}</li>" for s in t["steps"])
+        links = "".join(
+            f'<a class="{"btn p" if k == 0 else "more"}" href="{h}"'
+            f'{" target=_blank rel=noopener" if h.startswith("http") else ""}>{E(l)} {AR}</a>'
+            for k, (l, h) in enumerate(t["links"]))
+        yr = f' · {t["year"]}' if t["year"] else ""
+        side = (f'<div class="bx"><div><span class="mono">How to use it</span><ol aria-label="How to use it">{steps}</ol></div>'
+                f'<div class="bxr"><p class="who">{E(t["who"])}</p><div class="lk">{links}</div></div></div>')
+        extra = f'{_st(t["status"])}<p class="what">{E(t["what"])}</p>'
+        inner = f'<div class="bar"><span class="mono">Instrument {n:02d}{yr}</span>{_st(t["status"])}</div>{screen}{side}'
+        benches.append(f'<section class="stk lbn" id="{t["id"]}"><div class="c"><div class="cell sg"><div class="sn"><b>{n:02d}</b>'
+                       f'<span class="mono">Instrument</span><h2>{E(t["name"])}</h2>{extra}</div><div class="sc">{inner}</div></div></div></section>')
+    body = f"""<main id="lab">
+<section><div class="c"><div class="cell mast">
+ <div class="l"><div class="row1"><span class="mono">Archive / instruments</span><span class="plus" aria-hidden="true">+</span></div>
+  <h1>Theory Lab</h1>
+  <p>Instruments built during my research, for composers, students and the curious. Most of them run here in the browser, with nothing to install.</p></div>
+ <div class="r"><div><span class="mono">Bench</span><b>Five instruments</b></div>
+  <div class="stats"><div><span class="mono">Runs in</span><span>Browser, VR</span></div><div><span class="mono">Licence</span><span>Open source</span></div></div></div>
+</div></div></section>
+<section class="rs"><div class="c"><div class="cell"><div class="lidx">{idx}</div></div></div></section>
+{"".join(benches)}
+</main>
+"""
+    page("lab.html", "lab", "Theory Lab — Ian Cecil Scott",
+         "Theory Lab of composer Ian Cecil Scott: a pitch-class set matrix, a beat frequency calculator, VR spatial orchestration software, an ambient sound separator and a plant-music simulator.",
+         LAB_CSS + LAB_STK_CSS, body)
+
+
+LAB_STK_CSS = """
+.lbn .sn .st{margin-top:6px}
+.lbn .sn .what{margin:6px 0 0;font-size:15px;line-height:23px;color:var(--ink2);max-width:36ch}
+.lbn .sc{display:flex;flex-direction:column}
+.lbn .bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 24px;border-bottom:1px solid var(--line)}
+.lbn .screen{position:relative;min-height:480px;display:grid;place-items:center;border-bottom:1px solid var(--line)}
+.lbn .screen.ph{background:repeating-linear-gradient(135deg,transparent 0 9px,var(--line) 9px 10px)}
+.lbn .screen.ph span{background:var(--bg);padding:8px 12px;border:1px solid var(--line)}
+.lbn .screen canvas{position:absolute;inset:0;width:100%;height:100%}
+.lbn .screen.app{display:block;min-height:0;height:860px;background:#F5F0E8}
+.lbn .screen.app iframe{display:block;width:100%;height:100%;border:0}
+.lbn .bx{display:grid;grid-template-columns:3fr 2fr;gap:32px;padding:28px 24px}
+.lbn ol{list-style:none;margin:10px 0 0;padding:0;border-top:1px solid var(--prim);counter-reset:s}
+.lbn ol li{counter-increment:s;display:grid;grid-template-columns:2.4em minmax(0,1fr);padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:20px}
+.lbn ol li::before{content:counter(s,decimal-leading-zero);font:400 12px/20px var(--mono);color:var(--ink2)}
+.lbn .bxr{display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.lbn .who{margin:0;font-size:13px;line-height:19px;color:var(--ink2)}
+.lbn .lk{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+@media(max-width:1000px){.lbn .sn .what{width:100%}.lbn .sn .st{display:none}}
+@media(max-width:760px){.lbn .screen{min-height:280px}.lbn .screen.app{height:720px}.lbn .bx{grid-template-columns:1fr;padding:20px}.lbn .bar{padding:12px 20px}}
+"""
+
+
+# ---------------------------------------------------------------- about & contact
+EMAIL = "iancecilscott@gmail.com"
+RECORD = [
+    ("Education", "PhD in music composition", "Technological University Dublin. Thesis: Sculpting sound through space and tempo. Irish Research Council scholarship, 2021–2025. Conferred October 2026.", "2026"),
+    ("Education", "Master’s degree in composition", "Conservatorio Luigi Cherubini, Florence. Contemporary classical composition, 10/10.", "2019"),
+    ("Education", "Bachelor’s degree in composition", "Conservatorio Luigi Cherubini, Florence. Classical composition.", "2015"),
+    ("Teaching", "Teaching assistant", "Queen’s University Belfast, Experimental Popular Musics. Earlier: co-supervision at Trinity College Dublin and TU Dublin.", "2025–26"),
+    ("Membership", "Irish Composers’ Collective", "Member.", "2022–"),
+    ("Science communication", "Scientificast", "Member, host of the ScientificHi-Fi segment, sound designer and editor.", "2024–"),
+    ("Leadership", "Associazione Passignano", "Executive director of a non-profit arts organisation in Italy.", "2019–20"),
+    ("Leadership", "Casalpiano Studios Association", "Founder and treasurer: production, events and mentoring for emerging artists.", "2016–20"),
+]
+
+ABOUT_CSS = RESEARCH_CSS + """
+.bio .g,.rec .g,.con .g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+.bio .l{grid-column:span 5;padding:32px;border-right:1px solid var(--line);background:var(--lowest);display:flex;flex-direction:column;gap:16px}
+.bio .portrait{flex:1;min-height:460px;display:grid;place-items:center;border:1px solid var(--line);background:repeating-linear-gradient(135deg,transparent 0 9px,var(--line) 9px 10px)}
+.bio .portrait span{background:var(--bg);padding:8px 12px;border:1px solid var(--line)}
+.bio .r{grid-column:span 7;padding:32px;display:flex;flex-direction:column;justify-content:space-between;gap:32px}
+.bio h1{font:700 64px/66px var(--disp);letter-spacing:-2px;margin:8px 0 0}
+.bio .lead{font-size:19px;line-height:29px;margin:0;max-width:60ch}
+.bio .r p{font-size:16px;line-height:25px;color:var(--ink2);margin:0;max-width:62ch}
+.bio .txt{display:flex;flex-direction:column;gap:16px}
+.areas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);padding-top:16px}
+.areas a{display:flex;flex-direction:column;gap:4px;font:500 12px/16px var(--body);letter-spacing:1.2px;text-transform:uppercase}
+.areas a+a{border-left:1px solid var(--line);padding-left:16px}
+.areas a:hover{color:var(--accent)}
+.rec{background:var(--low);border-top:1px solid var(--line)}
+.rec .l .idx,.con .l .idx{display:block;margin-bottom:8px}
+.rec .l{grid-column:span 4;padding:32px;border-right:1px solid var(--line);background:var(--bg);display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.rec .l h2,.con .l h2{font:600 34px/38px var(--disp);letter-spacing:-.8px;margin:4px 0 0}
+.rec .r{grid-column:span 8;background:var(--lowest)}
+.rec .rw{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;padding:20px 24px;border-bottom:1px solid var(--line)}
+.rec .rw:last-child{border-bottom:0}
+.rec .rw .k{color:var(--accent)}
+.rec h3{font:600 20px/26px var(--disp);margin:4px 0}
+.rec p{margin:0;color:var(--ink2);font-size:15px;line-height:23px;max-width:66ch}
+.rec .lang{border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.con{border-top:1px solid var(--line);scroll-margin-top:64px}
+.con .l{grid-column:span 5;padding:32px;border-right:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;gap:32px}
+.con .l p{color:var(--ink2);font-size:15px;line-height:23px;margin:0}
+.con dl{margin:0;border-top:1px solid var(--line)}
+.con dl div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.con dd{margin:0;font-size:14px;text-align:right}
+.con dd a{text-decoration:underline;text-underline-offset:3px}.con dd a:hover{color:var(--accent)}
+.con form{grid-column:span 7;padding:32px;background:var(--lowest);display:flex;flex-direction:column;gap:20px}
+.con .two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.con label{display:flex;flex-direction:column;gap:6px}
+.con input,.con select,.con textarea{font:400 15px/23px var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:0;padding:10px 14px;width:100%;box-sizing:border-box}
+.con input:focus,.con select:focus,.con textarea:focus{outline:0;border-color:var(--prim)}
+.con .hint{font-size:13px;line-height:19px;color:var(--ink2);margin:0}
+.con .acts{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.con button.btn{cursor:pointer}
+@media(max-width:1000px){.bio .l,.bio .r,.rec .l,.rec .r,.con .l,.con form{grid-column:span 12;border-right:0}.bio .r,.rec .r,.con form{border-top:1px solid var(--line)}.bio .portrait{min-height:360px}}
+@media(max-width:760px){.bio .l,.bio .r,.rec .l,.con .l,.con form{padding:24px 20px}.bio h1{font-size:36px;line-height:40px}.areas{grid-template-columns:1fr 1fr;row-gap:16px}.areas a:nth-child(3){border-left:0;padding-left:0}.rec .rw{grid-template-columns:1fr;gap:4px;padding:18px 20px}.con .two{grid-template-columns:1fr}}
+"""
+
+ABOUT_JS = """<script>
+(function(){var f=document.getElementById('mail');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();
+var d=new FormData(f),s=d.get('subject')+' — '+(d.get('name')||'');
+var b=(d.get('message')||'')+'\\n\\n'+(d.get('name')||'')+(d.get('email')?' <'+d.get('email')+'>':'');
+location.href='mailto:""" + EMAIL + """?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent(b)})})();
+</script>"""
+
+
+def build_about():
+    rows = "".join(f'<div class="rw"><div><span class="mono{" k" if k == "Education" else ""}">{E(k)}</span><h3>{E(t)}</h3><p>{E(d)}</p></div><span class="mono">{E(y)}</span></div>'
+                   for k, t, d, y in RECORD)
+    body = f"""<main id="about">
+<section class="bio"><div class="c"><div class="cell g">
+ <div class="l"><div class="row1" style="border:0;padding:0"><span class="mono">Profile / Belfast</span><span class="plus" aria-hidden="true">+</span></div>
+  <div class="portrait"><span class="mono">Portrait to come</span></div>
+  <span class="mono">Ian Cecil Scott, PhD</span></div>
+ <div class="r"><div class="txt"><div class="row1"><span class="mono">.01 / Biography</span><span class="plus" aria-hidden="true">+</span></div>
+  <h1>About</h1>
+  <p class="lead">Ian Cecil Scott is a composer, orchestrator and researcher based in Belfast. His work treats space as a compositional material: immersive and spatial audio, electroacoustic writing and three-dimensional sound environments.</p>
+  <p>He trained for ten years at the Conservatorio Luigi Cherubini in Florence, then completed a practice-based PhD at Technological University Dublin, funded by the Irish Research Council, on spatial audio as a compositional strategy. Alongside concert music he has spent more than a decade writing for film, documentary, advertising, television and games.</p>
+  <p>He builds open tools for composers in the Theory Lab, hosts the ScientificHi-Fi segment of the Italian science podcast Scientificast, and keeps a practice in photography, self-published zines and woodwork.</p></div>
+  <nav class="areas" aria-label="Areas of work"><a href="music.html"><span class="mono">01</span>Composition</a><a href="research.html"><span class="mono">02</span>Spatial audio</a><a href="lab.html"><span class="mono">03</span>Theory Lab</a><a href="photo.html"><span class="mono">04</span>Photography</a></nav></div>
+</div></div></section>
+<section class="rec"><div class="c"><div class="cell g">
+ <div class="l"><div><span class="idx">.02</span><span class="mono">Academic record</span><h2>Education &amp; appointments</h2></div>
+  <div class="lang"><span class="mono">Languages</span><span>Italian, native</span><span>English, C1</span><span>French, basic</span></div>
+  <a class="btn" href="#contact-form">Request the full CV</a></div>
+ <div class="r">{rows}</div>
+</div></div></section>
+<section class="con" id="contact-form"><div class="c"><div class="cell g">
+ <div class="l"><div><span class="idx">.03</span><span class="mono">Contact</span><h2>Commissions &amp; enquiries</h2>
+  <p style="margin-top:16px">For commissions, score requests, research collaboration, teaching, or photographic prints.</p></div>
+  <dl><div><dt class="mono">Email</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd></div>
+   <div><dt class="mono">Based in</dt><dd>Belfast, Northern Ireland</dd></div>
+   <div><dt class="mono">LinkedIn</dt><dd><a href="https://www.linkedin.com/in/ian-cecil-scott-2663424b" target="_blank" rel="noopener">Ian Cecil Scott</a></dd></div>
+   <div><dt class="mono">Instagram</dt><dd><a href="https://www.instagram.com/ianc.scott" target="_blank" rel="noopener">@ianc.scott</a></dd></div></dl></div>
+ <form id="mail">
+  <div class="two"><label><span class="mono">Name</span><input name="name" autocomplete="name" required></label>
+   <label><span class="mono">Email</span><input name="email" type="email" autocomplete="email" required></label></div>
+  <label><span class="mono">Subject</span><select name="subject"><option>Commission</option><option>Score request</option><option>Research collaboration</option><option>Teaching</option><option>Theory Lab</option><option>Photographic prints</option><option>Other</option></select></label>
+  <label><span class="mono">Message</span><textarea name="message" rows="6" required></textarea></label>
+  <div class="acts"><button class="btn p" type="submit">Write the email {AR}</button><a class="more" href="{FORM}" target="_blank" rel="noopener">Or use the contact form {AR}</a></div>
+  <p class="hint">This opens your email app with the message ready to send.</p>
+ </form>
+</div></div></section>
+</main>
+{ABOUT_JS}
+"""
+    page("about.html", "about", "About — Ian Cecil Scott",
+         "About Ian Cecil Scott, composer, orchestrator and researcher in spatial audio based in Belfast: biography, education and appointments, contact.",
+         ABOUT_CSS, body)
+
+
+# ---------------------------------------------------------------- photo
+ZINE = "https://heyzine.com/flip-book/95f0a922d6.html"
+ZINE_BUY = ""  # shop link: to add
+PH = {  # file: (title, series, alt, w, h)
+    3: ("Hum", "Structures", "A power pylon against a violet and orange evening sky", 2000, 1125),
+    2: ("Between the Lines", "Frames", "An open book held up to the sky, the sea and clouds framed between its pages", 2000, 1333),
+    1: ("Granada, evening", "Landscape", "Panorama of the Alhambra at dusk, with snowy mountains behind", 2000, 641),
+    4: ("Moonrise", "Landscape", "A half moon above a dark line of fir trees", 2000, 1333),
+    5: ("Larches", "Landscape", "A mountain face seen through tall larch trunks", 2000, 1333),
+    6: ("Riverbed", "Landscape", "A stony mountain stream running down a wooded valley", 1333, 2000),
+    7: ("Alpine hut", "Landscape", "A stone hut in a green alpine meadow under steep slopes", 1579, 2000),
+}
+ORDER = [3, 2, 1, 4, 5, 6, 7]
+
+PHOTO_CSS = RESEARCH_CSS + """
+.pm .g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+.pm .l{grid-column:span 8;padding:32px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:16px}
+.pm h1{font:700 64px/66px var(--disp);letter-spacing:-2px;margin:8px 0 0}
+.pm .l p{font-size:17px;line-height:26px;color:var(--ink2);margin:0;max-width:56ch}
+.pm .r{grid-column:span 4;padding:32px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.pm .r ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.pm .r li a{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+/* the sequence: a big plate number stays put while its photograph passes; the next number pushes it away */
+.seq{background:var(--bg)}
+.pl{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;padding:14vh 48px 14vh 32px;border-top:1px solid var(--line);scroll-margin-top:60px}
+.pl:first-child{border-top:0}
+.pl .num{grid-column:1 / span 4;align-self:start;position:sticky;top:92px;display:flex;flex-direction:column;gap:14px;padding-bottom:24px}
+.pl .num b{font:700 clamp(120px,13vw,210px)/.82 var(--disp);letter-spacing:-.06em;font-variant-numeric:tabular-nums;margin-left:-.04em}
+.pl .num .t{font:600 26px/32px var(--disp);letter-spacing:-.5px;border-top:1px solid var(--prim);padding-top:14px;max-width:14ch}
+.pl .num .mono{display:flex;justify-content:space-between;max-width:280px}
+.pl .fig{grid-column:5 / span 8;margin:0}
+.pl.tall .fig{grid-column:6 / span 6}
+.fig button{all:unset;display:block;cursor:zoom-in;width:100%}
+.fig button:focus-visible{outline:2px solid var(--accent);outline-offset:6px}
+.fig img{display:block;width:100%;height:auto}
+/* index, held in place while the zine slides over it */
+.ix{position:sticky;top:60px;z-index:0;border-top:1px solid var(--line);background:var(--bg)}
+.ix .shd{border-bottom:1px solid var(--line)}
+.ixg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:24px;padding:32px}
+.ixg a{display:flex;flex-direction:column;gap:8px;font-size:13px}
+.ixg span.im{aspect-ratio:1;background:var(--low);display:block;padding:10px;overflow:hidden}
+.ixg img{width:100%;height:100%;object-fit:contain;display:block}
+.ixg a:hover b{color:var(--accent)}
+.ixg b{font-weight:500}
+.ixn{padding:0 32px 32px;color:var(--ink2);font-size:14px;margin:0}
+.ixn a{text-decoration:underline;text-underline-offset:3px}
+.zine{position:relative;z-index:1;background:var(--prim);color:var(--onprim);min-height:calc(100vh - 60px);display:flex;align-items:center}
+.zine .c{width:100%}
+.zine .cell{border-color:rgba(127,127,127,.35)}
+.zine .g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+.zine .l{grid-column:span 6;display:grid;place-items:center;padding:72px 32px;border-right:1px solid rgba(127,127,127,.35)}
+.zcov{width:min(300px,70%);aspect-ratio:148/210;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;justify-content:space-between;padding:22px;outline:1px solid rgba(127,127,127,.5);outline-offset:14px;transition:transform .4s cubic-bezier(.2,0,0,1)}
+.zcov:hover{transform:rotate(-2deg) translateY(-6px)}
+.zcov b{font:700 38px/38px var(--disp);letter-spacing:-1.4px}
+.zcov span{font:400 11px/14px var(--mono);letter-spacing:.6px;text-transform:uppercase}
+.zine .r{grid-column:span 6;padding:48px 32px;display:flex;flex-direction:column;justify-content:center;gap:32px}
+.zine .mono{color:inherit;opacity:.7}
+.zine .idx{display:block;margin-bottom:8px}
+.zine h2{font:700 56px/58px var(--disp);letter-spacing:-1.8px;margin:4px 0 0}
+.zine .r p{font-size:17px;line-height:26px;margin:16px 0 0;max-width:46ch;opacity:.8}
+.zine dl{margin:0;border-top:1px solid currentColor;max-width:480px}
+.zine dl div{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(127,127,127,.45);font-size:14px}
+.zine dd{margin:0}
+.zine .acts{display:flex;flex-wrap:wrap;gap:16px}
+.zine .btn{background:transparent;color:var(--onprim);border-color:rgba(127,127,127,.6)}
+.zine .btn:hover{background:rgba(127,127,127,.18)}
+.zine .btn.p{background:var(--onprim);color:var(--prim);border-color:var(--onprim)}
+.zine .btn.p:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.lb{position:fixed;inset:0;z-index:60;background:#0b0b0b;color:#fff;display:none;grid-template-rows:auto 1fr auto}
+.lb.on{display:grid}
+.lb .tb{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;font:400 12px/16px var(--mono);letter-spacing:.6px;text-transform:uppercase}
+.lb .tb button,.lb .nv{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.3)}
+.lb .tb button:hover,.lb .nv:hover{border-color:#fff}
+.lb .tb button:focus-visible,.lb .nv:focus-visible{outline:2px solid var(--accent)}
+.lb .st2{position:relative;display:grid;place-items:center;padding:0 72px;min-height:0}
+.lb img{max-width:100%;max-height:calc(100vh - 140px);object-fit:contain}
+.lb .nv{position:absolute;top:50%;transform:translateY(-50%)}
+.lb .pv{left:16px}.lb .nx{right:16px}
+.lb .cp{padding:14px 20px;font:500 15px/20px var(--body)}
+.lb svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.5}
+@media(max-width:1000px){.pm .l,.pm .r,.zine .l,.zine .r{grid-column:span 12;border-right:0}.pm .r{border-top:1px solid var(--line)}.zine .r{border-top:1px solid rgba(127,127,127,.35)}
+ .pl{padding:64px 24px;row-gap:24px}.pl .num,.pl .fig,.pl.tall .fig{grid-column:1 / -1}.pl .num{position:static;flex-direction:row;align-items:end;gap:20px;padding:0}.pl .num b{font-size:96px}.pl .num .t{border:0;padding:0}.pl .num .mono{display:none}
+ .ix{position:static}.ixg{grid-template-columns:repeat(4,minmax(0,1fr))}.zine{min-height:0}}
+@media(max-width:760px){.pm .l,.pm .r,.zine .r{padding:24px 20px}.pm h1{font-size:36px;line-height:40px}.pl{padding:48px 20px}.pl .num b{font-size:72px}.pl .num .t{font-size:20px;line-height:26px}.zine h2{font-size:36px;line-height:40px}.ixg{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:20px}.ixn{padding:0 20px 24px}.lb .st2{padding:0 8px}.lb .nv{top:auto;bottom:-56px;transform:none}.lb .pv{left:auto;right:72px}.lb .nx{right:20px}}
+"""
+
+PHOTO_JS = """<script>
+(function(){
+var its=[].slice.call(document.querySelectorAll('.fig button'));
+var lb=document.getElementById('lb'),im=lb.querySelector('img'),cp=lb.querySelector('.cp'),no=lb.querySelector('.no'),cur=0,last=null;
+function show(i){cur=(i+its.length)%its.length;var b=its[cur];im.src=b.dataset.full;im.alt=b.querySelector('img').alt;
+cp.textContent=b.dataset.title;no.textContent='Plate '+b.dataset.n+' / '+String(its.length).padStart(2,'0')}
+function open(i){last=document.activeElement;lb.classList.add('on');document.body.style.overflow='hidden';show(i);lb.querySelector('.x').focus()}
+function close(){lb.classList.remove('on');document.body.style.overflow='';im.removeAttribute('src');if(last)last.focus()}
+its.forEach(function(b,i){b.addEventListener('click',function(){open(i)})});
+lb.querySelector('.x').addEventListener('click',close);
+lb.querySelector('.pv').addEventListener('click',function(){show(cur-1)});
+lb.querySelector('.nx').addEventListener('click',function(){show(cur+1)});
+lb.querySelector('.st2').addEventListener('click',function(e){if(e.target===this)close()});
+document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+var x0=null;lb.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+lb.addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)show(cur+(d<0?1:-1));x0=null});
+})();
+</script>"""
+
+
+def build_photo():
+    num = {f: i for i, f in enumerate(ORDER, 1)}
+    plates = []
+    for f in ORDER:
+        t, s, alt, w, h = PH[f]
+        n = num[f]
+        plates.append(f'''<article class="pl{" tall" if h > w else ""}" id="plate-{n:02d}">
+ <div class="num"><b>{n:02d}</b><span class="t">{E(t)}</span><span class="mono"><span>{E(s)}</span><span>Plate {n:02d} / {len(ORDER):02d}</span></span></div>
+ <figure class="fig"><button type="button" data-full="img/photo/{f}.jpg" data-title="{E(t)}" data-n="{n:02d}" aria-label="Enlarge {E(t)}"><img src="img/photo/{f}.jpg" width="{w}" height="{h}" alt="{E(alt)}" loading="{"eager" if n == 1 else "lazy"}"></button></figure>
+</article>''')
+    toc = "".join(f'<li><a href="#plate-{num[f]:02d}"><span>{E(PH[f][0])}</span><span class="mono">{num[f]:02d}</span></a></li>' for f in ORDER)
+    ix = "".join(f'<a href="#plate-{num[f]:02d}"><span class="im"><img src="img/photo/{f}-s.jpg" alt="" loading="lazy"></span><span class="mono">{num[f]:02d}</span><b>{E(PH[f][0])}</b></a>' for f in ORDER)
+    buy = ZINE_BUY or "#zine"
+    body = f"""<main id="photo">
+<section class="pm"><div class="c"><div class="cell g">
+ <div class="l"><div class="row1"><span class="mono">Archive / photography</span><span class="plus" aria-hidden="true">+</span></div>
+  <h1>Photo</h1>
+  <p>Landscapes, structures and framed details. A short sequence, to be read in order, like the pages of a book.</p></div>
+ <div class="r"><span class="mono">Contents</span><ol>{toc}</ol></div>
+</div></div></section>
+<section style="border-top:1px solid var(--line)"><div class="c"><div class="cell seq">{"".join(plates)}</div></div></section>
+<section class="ix"><div class="c"><div class="cell"><div class="shd"><div class="t"><span class="idx">.02</span><div><span class="mono">Index</span><h2 class="h2">All plates</h2></div></div></div>
+ <div class="ixg">{ix}</div><p class="ixn">Fine-art prints of these photographs are available. <a href="about.html#contact-form">Ask for sizes and prices</a>.</p></div></div></section>
+<section class="zine" id="zine"><div class="c"><div class="cell g">
+ <div class="l"><a class="zcov" href="{ZINE}" target="_blank" rel="noopener" aria-label="Preview the zine Structured structures"><span>Ian Cecil Scott</span><b>Structured structures</b><span>Zine</span></a></div>
+ <div class="r"><div><span class="idx">.03</span><span class="mono">Zine · self-published</span><h2>Structured structures</h2>
+  <p>A self-published photographic zine. Leaf through it online, then order your copy.</p></div>
+  <dl><div><dt class="mono">Edition</dt><dd>Self-published</dd></div><div><dt class="mono">Format</dt><dd>Printed zine</dd></div><div><dt class="mono">Preview</dt><dd>Online flipbook</dd></div></dl>
+  <div class="acts"><a class="btn p" href="{buy}"{' target="_blank" rel="noopener"' if ZINE_BUY else ''}>Buy the zine {AR}</a><a class="btn" href="{ZINE}" target="_blank" rel="noopener">Preview online</a></div></div>
+</div></div></section>
+</main>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+ <div class="tb"><span class="no"></span><button class="x" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+ <div class="st2"><img alt=""><button class="nv pv" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="nv nx" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+ <div class="cp"></div>
+</div>
+{PHOTO_JS}
+"""
+    page("photo.html", "photo", "Photo — Ian Cecil Scott",
+         "Photography by Ian Cecil Scott: a sequence of landscapes, structures and framed details, and the self-published zine Structured structures.",
+         PHOTO_CSS, body)
+
+
+if __name__ == "__main__":
+    build_home(); build_music(); build_research(); build_media(); build_lab(); build_about(); build_photo()
+    for i, w in enumerate(WORKS): build_work(i, w)
+    print("built:", sorted(p.name for p in ROOT.glob("*.html")))
