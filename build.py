@@ -248,7 +248,7 @@ def build_music():
   <div class="frame"><img src="img/int-hero.jpg" alt="Detail of the score of Interference" loading="lazy"></div></div>
  <div class="r"><ul class="wl">{"".join(rows[:3])}</ul>
   <div class="wlx" id="more-works"><div><ul class="wl">{"".join(rows[3:])}</ul></div></div>
-  <button class="wlbtn" type="button" aria-expanded="false" aria-controls="more-works"><span class="t">Show all {len(rows)} works</span><span class="mono">+{len(rows) - 3}</span><span class="ic" aria-hidden="true"></span></button></div>
+  <button class="wlbtn" type="button" aria-expanded="false" aria-controls="more-works"><span class="t">Show all works</span><span class="mono"></span><span class="ic" aria-hidden="true"></span></button></div>
 </div></div></section>
 <section class="res" id="media"><div class="c"><div class="cell g">
  <div class="l"><div><div class="t"><span class="idx">.02</span><div><span class="mono">Screen &amp; media</span><h2 class="h2">Film, advertising &amp; games</h2></div></div>
@@ -649,7 +649,7 @@ def build_research():
 {_stk(1, "Doctoral thesis", "The thesis", thesis, sid="thesis")}
 {_stk(2, "Portfolio of works", "The doctoral portfolio", '<div class="pfg">' + "".join(pf) + '</div>', f'<a class="more" href="{EPORT}" target="_blank" rel="noopener">Full e-portfolio {AR}</a>', "portfolio")}
 {_stk(3, "Research studies", "Studies", _studies_html(), '<p style="margin:10px 0 0;color:var(--ink2);font-size:14px;line-height:21px;max-width:34ch">Short notebooks from the doctorate: a question, a method, and the work that came out of it.</p>', "studies")}
-{_stk(4, "Publications &amp; conferences", "Writing and talks", '<div class="cat">' + _rows(PUBS) + '</div>', sid="publications")}
+{_stk(4, "Publications &amp; conferences", "Papers &amp; dissemination", '<div class="cat">' + _rows(PUBS) + '</div>', sid="publications")}
 {_stk(5, "Tools &amp; infrastructure", "Software and systems", '<div class="cat">' + _rows(TOOLS) + '</div>', f'<a class="more" href="lab.html">Open Theory Lab {AR}</a>', "software")}
 {_stk(6, "Teaching &amp; supervision", "Teaching", '<div class="cat">' + _rows([(y, t, d, "") for y, t, d in TEACH]) + '</div>', sid="teaching")}
 </main>
@@ -1329,6 +1329,7 @@ def build_about():
 
 # ---------------------------------------------------------------- photo
 ZINE = "https://heyzine.com/flip-book/95f0a922d6.html"
+ZINE_COVER = "https://cdnm.heyzine.com/files/uploaded/95f0a922d6bf1911d6c6c431524e007f61d9fb74.pdf-thumb.jpg"
 ZINE_BUY = ""  # shop link: to add
 PH = {  # file: (title, series, alt, w, h)
     3: ("Hum", "Structures", "A power pylon against a violet and orange evening sky", 2000, 1125),
@@ -1346,12 +1347,22 @@ PHOTO_CSS = RESEARCH_CSS + """
 .pm .l{grid-column:span 8;padding:32px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:16px}
 .pm h1{font:700 64px/66px var(--disp);letter-spacing:-2px;margin:8px 0 0}
 .pm .l p{font-size:17px;line-height:26px;color:var(--ink2);margin:0;max-width:56ch}
+/* a small reminder of the latest book, linking down to it */
+.bkn{align-self:flex-start;display:inline-flex;align-items:center;gap:16px;margin-top:8px;padding:10px 16px 10px 10px;border:1px solid var(--line);background:var(--lowest);transition:border-color .12s}
+.bkn:hover{border-color:var(--prim)}
+.bkn .bi{width:52px;height:52px;flex:none;background:#0b0b0b;box-shadow:6px 6px 0 var(--accent);transition:box-shadow .6s cubic-bezier(.2,0,0,1);overflow:hidden}
+.bkn:hover .bi{box-shadow:0 0 0 var(--accent)}
+.bkn .bi img{width:100%;height:100%;object-fit:cover}
+.bkn .bt{display:flex;flex-direction:column;gap:2px}
+.bkn b{font:600 18px/22px var(--disp);letter-spacing:-.3px}
+.bkn .ar{transition:transform .24s cubic-bezier(.2,0,0,1)}
+a.bkn:hover .ar:not(.bkar){transform:translateY(3px)}
 .pm .r{grid-column:span 4;padding:32px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
 .pm .r ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .pm .r li a{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
 /* the sequence: a big plate number stays put while its photograph passes; the next number pushes it away */
 .seq{background:var(--bg)}
-.pl{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;padding:14vh 48px 14vh 32px;border-top:1px solid var(--line);scroll-margin-top:60px}
+.pl{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;padding:56px 48px 56px 32px;border-top:1px solid var(--line);scroll-margin-top:60px}
 .pl:first-child{border-top:0}
 .pl .num{grid-column:1 / span 4;align-self:start;position:sticky;top:92px;display:flex;flex-direction:column;gap:14px;padding-bottom:24px}
 .pl .num b{font:700 clamp(120px,13vw,210px)/.82 var(--disp);letter-spacing:-.06em;font-variant-numeric:tabular-nums;margin-left:-.04em}
@@ -1466,15 +1477,16 @@ def build_photo():
 <section class="pm"><div class="c"><div class="cell g">
  <div class="l"><div class="row1"><span class="mono">Archive / photography</span><span class="plus" aria-hidden="true">+</span></div>
   <h1>Photo</h1>
-  <p>Landscapes, structures and framed details. A short sequence, to be read in order, like the pages of a book.</p></div>
+  <p>Landscapes, structures and framed details. A short sequence, to be read in order, like the pages of a book.</p>
+  <a class="bkn" href="#zine"><span class="bi"><img data-fb src="{ZINE_COVER}" alt=""></span><span class="bt"><span class="mono">Latest book</span><b>Structured structures</b></span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></div>
  <div class="r"><span class="mono">Contents</span><ol>{toc}</ol></div>
 </div></div></section>
 <section style="border-top:1px solid var(--line)"><div class="c"><div class="cell seq">{"".join(plates)}</div></div></section>
 <section class="ix"><div class="c"><div class="cell"><div class="shd"><div class="t"><span class="idx">.02</span><div><span class="mono">Index</span><h2 class="h2">All plates</h2></div></div></div>
  <div class="ixg">{ix}</div><p class="ixn">Fine-art prints of these photographs are available. <a href="about.html#contact-form">Ask for sizes and prices</a>.</p></div></div></section>
 <section class="zine" id="zine"><div class="c"><div class="cell g">
- <div class="l"><button class="zcov" type="button" data-book aria-haspopup="dialog" aria-label="Read the book Structured structures"><span>Ian Cecil Scott</span><b>Structured structures</b><span>Book</span><img data-fb src="https://cdnm.heyzine.com/files/uploaded/95f0a922d6bf1911d6c6c431524e007f61d9fb74.pdf-thumb.jpg" alt=""></button></div>
- <div class="r"><div><span class="idx">.03</span><span class="mono">Book · self-published</span><h2>Structured structures</h2>
+ <div class="l"><button class="zcov" type="button" data-book aria-haspopup="dialog" aria-label="Read the book Structured structures"><span>Ian Cecil Scott</span><b>Structured structures</b><span>Book</span><img data-fb src="{ZINE_COVER}" alt=""></button></div>
+ <div class="r"><div><span class="idx">.03</span><span class="mono">Latest book · self-published</span><h2>Structured structures</h2>
   <p>A self-published photobook. Leaf through it here, then order your printed copy.</p></div>
   <dl><div><dt class="mono">Edition</dt><dd>Self-published</dd></div><div><dt class="mono">Format</dt><dd>Square photobook</dd></div><div><dt class="mono">Read</dt><dd>Online flipbook</dd></div></dl>
   <div class="acts"><a class="btn p" href="{buy}"{' target="_blank" rel="noopener"' if ZINE_BUY else ''}>Buy the book {AR}</a><button class="btn" type="button" data-book aria-haspopup="dialog">Read online</button></div></div>

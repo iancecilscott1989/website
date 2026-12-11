@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Photography by Ian Cecil Scott: a sequence of landscapes, structures and framed details, and the self-published zine Structured structures.">
 <meta name="description" content="Photography by Ian Cecil Scott: a sequence of landscapes, structures and framed details, and the self-published zine Structured structures.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Red+Hat+Display:wght@500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/base.css?v=0bdaffb3">
+<link rel="stylesheet" href="assets/base.css?v=7b66766a">
 <style>
 
 .mast{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
@@ -142,12 +142,22 @@
 .pm .l{grid-column:span 8;padding:32px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:16px}
 .pm h1{font:700 64px/66px var(--disp);letter-spacing:-2px;margin:8px 0 0}
 .pm .l p{font-size:17px;line-height:26px;color:var(--ink2);margin:0;max-width:56ch}
+/* a small reminder of the latest book, linking down to it */
+.bkn{align-self:flex-start;display:inline-flex;align-items:center;gap:16px;margin-top:8px;padding:10px 16px 10px 10px;border:1px solid var(--line);background:var(--lowest);transition:border-color .12s}
+.bkn:hover{border-color:var(--prim)}
+.bkn .bi{width:52px;height:52px;flex:none;background:#0b0b0b;box-shadow:6px 6px 0 var(--accent);transition:box-shadow .6s cubic-bezier(.2,0,0,1);overflow:hidden}
+.bkn:hover .bi{box-shadow:0 0 0 var(--accent)}
+.bkn .bi img{width:100%;height:100%;object-fit:cover}
+.bkn .bt{display:flex;flex-direction:column;gap:2px}
+.bkn b{font:600 18px/22px var(--disp);letter-spacing:-.3px}
+.bkn .ar{transition:transform .24s cubic-bezier(.2,0,0,1)}
+a.bkn:hover .ar:not(.bkar){transform:translateY(3px)}
 .pm .r{grid-column:span 4;padding:32px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
 .pm .r ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .pm .r li a{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
 /* the sequence: a big plate number stays put while its photograph passes; the next number pushes it away */
 .seq{background:var(--bg)}
-.pl{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;padding:14vh 48px 14vh 32px;border-top:1px solid var(--line);scroll-margin-top:60px}
+.pl{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;padding:56px 48px 56px 32px;border-top:1px solid var(--line);scroll-margin-top:60px}
 .pl:first-child{border-top:0}
 .pl .num{grid-column:1 / span 4;align-self:start;position:sticky;top:92px;display:flex;flex-direction:column;gap:14px;padding-bottom:24px}
 .pl .num b{font:700 clamp(120px,13vw,210px)/.82 var(--disp);letter-spacing:-.06em;font-variant-numeric:tabular-nums;margin-left:-.04em}
@@ -238,7 +248,8 @@
 <section class="pm"><div class="c"><div class="cell g">
  <div class="l"><div class="row1"><span class="mono">Archive / photography</span><span class="plus" aria-hidden="true">+</span></div>
   <h1>Photo</h1>
-  <p>Landscapes, structures and framed details. A short sequence, to be read in order, like the pages of a book.</p></div>
+  <p>Landscapes, structures and framed details. A short sequence, to be read in order, like the pages of a book.</p>
+  <a class="bkn" href="#zine"><span class="bi"><img data-fb src="https://cdnm.heyzine.com/files/uploaded/95f0a922d6bf1911d6c6c431524e007f61d9fb74.pdf-thumb.jpg" alt=""></span><span class="bt"><span class="mono">Latest book</span><b>Structured structures</b></span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></div>
  <div class="r"><span class="mono">Contents</span><ol><li><a href="#plate-01"><span>Hum</span><span class="mono">01</span></a></li><li><a href="#plate-02"><span>Between the Lines</span><span class="mono">02</span></a></li><li><a href="#plate-03"><span>Granada, evening</span><span class="mono">03</span></a></li><li><a href="#plate-04"><span>Moonrise</span><span class="mono">04</span></a></li><li><a href="#plate-05"><span>Larches</span><span class="mono">05</span></a></li><li><a href="#plate-06"><span>Riverbed</span><span class="mono">06</span></a></li><li><a href="#plate-07"><span>Alpine hut</span><span class="mono">07</span></a></li></ol></div>
 </div></div></section>
 <section style="border-top:1px solid var(--line)"><div class="c"><div class="cell seq"><article class="pl" id="plate-01">
@@ -267,7 +278,7 @@
  <div class="ixg"><a href="#plate-01"><span class="im"><img src="img/photo/3-s.jpg" alt="" loading="lazy"></span><span class="mono">01</span><b>Hum</b></a><a href="#plate-02"><span class="im"><img src="img/photo/2-s.jpg" alt="" loading="lazy"></span><span class="mono">02</span><b>Between the Lines</b></a><a href="#plate-03"><span class="im"><img src="img/photo/1-s.jpg" alt="" loading="lazy"></span><span class="mono">03</span><b>Granada, evening</b></a><a href="#plate-04"><span class="im"><img src="img/photo/4-s.jpg" alt="" loading="lazy"></span><span class="mono">04</span><b>Moonrise</b></a><a href="#plate-05"><span class="im"><img src="img/photo/5-s.jpg" alt="" loading="lazy"></span><span class="mono">05</span><b>Larches</b></a><a href="#plate-06"><span class="im"><img src="img/photo/6-s.jpg" alt="" loading="lazy"></span><span class="mono">06</span><b>Riverbed</b></a><a href="#plate-07"><span class="im"><img src="img/photo/7-s.jpg" alt="" loading="lazy"></span><span class="mono">07</span><b>Alpine hut</b></a></div><p class="ixn">Fine-art prints of these photographs are available. <a href="about.html#contact-form">Ask for sizes and prices</a>.</p></div></div></section>
 <section class="zine" id="zine"><div class="c"><div class="cell g">
  <div class="l"><button class="zcov" type="button" data-book aria-haspopup="dialog" aria-label="Read the book Structured structures"><span>Ian Cecil Scott</span><b>Structured structures</b><span>Book</span><img data-fb src="https://cdnm.heyzine.com/files/uploaded/95f0a922d6bf1911d6c6c431524e007f61d9fb74.pdf-thumb.jpg" alt=""></button></div>
- <div class="r"><div><span class="idx">.03</span><span class="mono">Book · self-published</span><h2>Structured structures</h2>
+ <div class="r"><div><span class="idx">.03</span><span class="mono">Latest book · self-published</span><h2>Structured structures</h2>
   <p>A self-published photobook. Leaf through it here, then order your printed copy.</p></div>
   <dl><div><dt class="mono">Edition</dt><dd>Self-published</dd></div><div><dt class="mono">Format</dt><dd>Square photobook</dd></div><div><dt class="mono">Read</dt><dd>Online flipbook</dd></div></dl>
   <div class="acts"><a class="btn p" href="#zine">Buy the book <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><button class="btn" type="button" data-book aria-haspopup="dialog">Read online</button></div></div>
@@ -316,6 +327,6 @@ lb.addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTo
  </div></div>
  <div class="fb"><div class="c"><span class="mono">© Ian Cecil Scott 2026</span><span class="mono">Swiss Galleria</span></div></div>
 </footer>
-<script src="assets/site.js?v=0bdaffb3"></script>
+<script src="assets/site.js?v=7b66766a"></script>
 </body>
 </html>

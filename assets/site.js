@@ -91,7 +91,7 @@ $$(".wlbtn").forEach(b=>{const x=document.getElementById(b.getAttribute("aria-co
  if(RM)return;
  document.documentElement.classList.add("mo");
  /* reveal: each image opens once, like a curtain, when it reaches the screen */
- const rv=$$(".fig button, .sel .tile, .plate, .hero, .bench .screen, .zcov");
+ const rv=$$(".sel .tile, .plate, .hero, .bench .screen, .zcov");
  if("IntersectionObserver" in window&&rv.length){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
   rv.forEach(e=>{e.classList.add("rv");io.observe(e)})}
  /* labelled cursor over media */
