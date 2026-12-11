@@ -86,6 +86,7 @@ $$(".wlbtn").forEach(b=>{const x=document.getElementById(b.getAttribute("aria-co
    Video: the player itself floats in the corner (never moved in the page, so it does not reload). */
 const MEDIA={stopAudio(){},stopVideo(){}};
 const IC_PLAY='<svg class="ipl" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg><svg class="ipa" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>';
+const SK=d=>`<svg viewBox="0 0 24 24" aria-hidden="true">${d<0?'<path class="s" d="M9 4.5 5.5 8 9 11.5"/><path class="s" d="M5.8 8H13a6 6 0 1 1-6 6"/><text x="13" y="16.6">10</text>':'<path class="s" d="M15 4.5 18.5 8 15 11.5"/><path class="s" d="M18.2 8H11a6 6 0 1 0 6 6"/><text x="11" y="16.6">10</text>'}</svg>`;
 const IC_X='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 const IC_UP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>';
 const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -111,12 +112,13 @@ const back=el=>el.scrollIntoView({block:"center",behavior:reduce?"auto":"smooth"
  const PRE=3; /* start a few seconds before the segment so the first word is not cut */
  let cur=null;
  const dock=document.createElement("div");dock.className="dock";dock.hidden=true;dock.setAttribute("role","region");dock.setAttribute("aria-label","Now playing");
- dock.innerHTML=`<button type="button" class="dpp" aria-label="Pause">${IC_PLAY}</button><button type="button" class="dti"><span class="mono"></span><b></b></button><button type="button" class="dx" aria-label="Close the player">${IC_X}</button><span class="dbar"><span></span></span>`;
+ dock.innerHTML=`<button type="button" class="dsk" data-skip="-10" aria-label="Back 10 seconds">${SK(-1)}</button><button type="button" class="dpp" aria-label="Pause">${IC_PLAY}</button><button type="button" class="dsk" data-skip="10" aria-label="Forward 10 seconds">${SK(1)}</button><button type="button" class="dti"><span class="mono"></span><b></b></button><button type="button" class="dx" aria-label="Close the player">${IC_X}</button><span class="dbar"><span></span></span>`;
  const show=()=>{const c=cur;const on=!!(c&&c.a&&c.out&&!c.closed);if(on){$(".dti .mono",dock).textContent=c.p.dataset.label||"Now playing";$(".dti b",dock).textContent=c.p.dataset.title||"";const pl=!c.a.paused;dock.classList.toggle("on",pl);$(".dpp",dock).setAttribute("aria-label",pl?"Pause":"Play")}
   if(on&&dock.hidden){dock.hidden=false;requestAnimationFrame(()=>dock.classList.add("in"))}else if(!on&&!dock.hidden){dock.classList.remove("in");dock.hidden=true}};
  MEDIA.stopAudio=()=>{if(cur&&cur.a&&!cur.a.paused)cur.a.pause()};
  $(".dpp",dock).onclick=()=>{if(cur&&cur.a)cur.a.paused?cur.a.play():cur.a.pause()};
  $(".dti",dock).onclick=()=>{if(cur)back(cur.p)};
+ $$(".dsk",dock).forEach(k=>k.onclick=()=>{if(cur)cur.skip(+k.dataset.skip)});
  $(".dx",dock).onclick=()=>{if(cur){if(cur.a)cur.a.pause();cur.closed=true;show()}};
  const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{const c=e.target._c;if(!c)return;c.out=!e.isIntersecting;if(!c.out)c.closed=false;if(c===cur)show()})):null;
  const ps=$$(".ply");if(ps.length)document.body.appendChild(dock);
@@ -132,6 +134,10 @@ const back=el=>el.scrollIntoView({block:"center",behavior:reduce?"auto":"smooth"
    a.addEventListener("loadedmetadata",()=>{if(go0&&a.currentTime<go0-1)a.currentTime=go0;upd()});return a};
   b.addEventListener("click",()=>{const x=get();x.paused?x.play():x.pause()});
   const seek=t=>{const x=get(),go=()=>{x.currentTime=Math.max(0,Math.min(t,(x.duration||du)-1));upd()};if(x.readyState>=1)go();else{x.addEventListener("loadedmetadata",go,{once:true});x.play()}};
+  c.skip=d=>{const x=get();if(x.readyState>=1){seek(x.currentTime+d);if(x.paused)x.play()}else{x.addEventListener("loadedmetadata",()=>seek(x.currentTime+d),{once:true});x.play()}};
+  $$(".sk",p).forEach(k=>k.addEventListener("click",()=>c.skip(+k.dataset.skip)));
+  /* keep the coloured copy of the waveform the same width as the track */
+  const tw=()=>p.style.setProperty("--tw",tr.clientWidth+"px");tw();addEventListener("resize",tw,{passive:true});
   tr.addEventListener("click",e=>{const r=tr.getBoundingClientRect();seek((e.clientX-r.left)/r.width*((c.a&&c.a.duration)||du))});
   tr.addEventListener("keydown",e=>{const t=c.a?c.a.currentTime:st;if(e.key==="ArrowRight"){seek(t+10);e.preventDefault()}else if(e.key==="ArrowLeft"){seek(t-10);e.preventDefault()}else if(e.key===" "||e.key==="Enter"){b.click();e.preventDefault()}});
  })}

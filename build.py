@@ -1536,14 +1536,35 @@ def _hms(s):
     return f"{h}:{m:02d}:{x:02d}" if h else f"{m}:{x:02d}"
 
 PLAY_IC = '<svg class="ipl" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg><svg class="ipa" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>'
+SKIP_B = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="s" d="M9 4.5 5.5 8 9 11.5"/><path class="s" d="M5.8 8H13a6 6 0 1 1-6 6"/><text x="13" y="16.6">10</text></svg>'
+SKIP_F = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="s" d="M15 4.5 18.5 8 15 11.5"/><path class="s" d="M18.2 8H11a6 6 0 1 0 6 6"/><text x="11" y="16.6">10</text></svg>'
+
+def _wave(seed, n=140):
+    """A stylised half waveform: bars rising from the baseline, the same every time for one episode."""
+    import random
+    r = random.Random(seed)
+    env, out = 0.5, []
+    for i in range(n):
+        env += (r.random() - 0.5) * 0.35
+        env = min(0.95, max(0.3, env))
+        h = env * (0.45 + 0.55 * r.random())
+        if r.random() < 0.05:
+            h *= 0.25  # a breath
+        out.append(max(0.08, min(1.0, h)))
+    bars = "".join(f'<rect x="{i * 3}" y="{(1 - h) * 32:.1f}" width="2" height="{h * 32:.1f}"/>' for i, h in enumerate(out))
+    return f'<svg viewBox="0 0 {n * 3 - 1} 32" preserveAspectRatio="none" aria-hidden="true">{bars}</svg>'
 
 def _player(e):
     st = e.get("start") or 0
     tm = f"Segment at {_hms(st)}" if st else f"0:00 / {_hms(e['dur'])}"
     mk = '<span class="mk" title="ScientificHi-Fi starts here"></span>' if st else ""
+    wv = _wave(e["mp3"])
     return (f'<div class="ply" data-src="{E(e["mp3"])}" data-start="{st}" data-dur="{e["dur"]}" data-label="ScientificHi-Fi {e["n"]:02d}" data-title="{E(e["topic"])}">'
+            f'<div class="ctl"><button class="sk" type="button" data-skip="-10" aria-label="Back 10 seconds">{SKIP_B}</button>'
             f'<button class="pp" type="button" aria-label="Play" aria-pressed="false">{PLAY_IC}</button>'
-            f'<div class="trk" role="slider" tabindex="0" aria-label="Position in the episode" aria-valuemin="0" aria-valuemax="{e["dur"]}" aria-valuenow="{st}"><span class="fill"></span>{mk}</div>'
+            f'<button class="sk" type="button" data-skip="10" aria-label="Forward 10 seconds">{SKIP_F}</button></div>'
+            f'<div class="trk" role="slider" tabindex="0" aria-label="Position in the episode" aria-valuemin="0" aria-valuemax="{e["dur"]}" aria-valuenow="{st}">'
+            f'<span class="wv">{wv}</span><span class="fill"><span class="wv">{wv}</span></span>{mk}</div>'
             f'<span class="tm mono">{tm}</span></div>')
 
 def _meta(e):
