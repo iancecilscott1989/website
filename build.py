@@ -838,16 +838,16 @@ LAB = [
          steps=["Open it on itch.io and press “Run tool” to try it in the browser, or download it for Windows or Mac.", "Place instruments as sound sources in the room, around the listener.", "Move them, change the room, and listen to how the sound responds."],
          who="Ian Cecil Scott, Jamie Clarke, Seán Dunne, Brian Duggan · TU Dublin · made with Unity",
          links=[("Try it in your browser", "https://jamie-clarke.itch.io/3d-sound-environment"), ("Source code on GitHub", "https://github.com/genericvillager/3D-Orchestration-Project"), ("Paper, Linux Audio Conference 2026", "research.html#publications")],
-         src="sphere", note=""),
+         src="sphere", note="", widget="https://itch.io/embed/2709720"),
     dict(id="perfect-pitcher", name="Perfect Pitcher", year="", status="In development",
          what="An ambient sound separator: it isolates single sources from a recording of a room.",
          steps=["Record a room.", "Choose the sources to keep.", "Export each one as a separate track."],
          who="Ian Cecil Scott", links=[], src="", note="Video demonstration to come."),
     dict(id="fotosintetizzatore", name="Il Fotosintetizzatore", year="2026", status="Live",
          what="A playful simulator of the gadgets that clip onto leaves and turn a plant’s conductance into music. Made for the Scientificast podcast.",
-         steps=["Choose a plant.", "Touch the leaves.", "Listen to what the plant plays."],
-         who="Ian Cecil Scott for Scientificast", links=[("Scientificast", "https://www.scientificast.it")],
-         src="", note="The instrument will run here, in the page."),
+         steps=["Press Play: the plant starts to “sing”.", "Choose another plant with the arrows, or water it and dry it: the music changes.", "Pick the instruments, the scale and the tempo."],
+         who="Ian Cecil Scott for Scientificast, episode 645 · the interface is in Italian", links=[("Open full screen", "lab/fotosintetizzatore.html"), ("Scientificast", "https://www.scientificast.it")],
+         src="foto", note=""),
 ]
 
 LAB_CSS = RESEARCH_CSS + """
@@ -896,6 +896,8 @@ def build_lab():
             screen = '<div class="screen"><canvas id="sphere" aria-label="A field of points rotating in space, with one moving sound source"></canvas></div>'
         elif t["src"] == "pcs":
             screen = '<div class="screen app"><iframe src="lab/pcs-matrix.html" title="Pitch Class Set Matrix, interactive" loading="lazy"></iframe></div>'
+        elif t["src"] == "foto":
+            screen = '<div class="screen app tall"><iframe src="lab/fotosintetizzatore.html" title="Il Fotosintetizzatore, interactive" loading="lazy" allow="autoplay"></iframe></div>'
         else:
             screen = f'<div class="screen ph"><span class="mono">{E(t["note"])}</span></div>'
         steps = "".join(f"<li>{E(s)}</li>" for s in t["steps"])
@@ -907,6 +909,9 @@ def build_lab():
         side = (f'<div class="bx"><div><span class="mono">How to use it</span><ol aria-label="How to use it">{steps}</ol></div>'
                 f'<div class="bxr"><p class="who">{E(t["who"])}</p><div class="lk">{links}</div></div></div>')
         extra = f'{_st(t["status"])}<p class="what">{E(t["what"])}</p>'
+        if t.get("widget"):
+            screen += (f'<div class="itchw"><span class="mono">On itch.io, by Jamie Clarke</span><iframe src="{t["widget"]}" width="552" height="167" '
+                       f'title="3D Sound Environment on itch.io" loading="lazy"></iframe></div>')
         inner = f'<div class="bar"><span class="mono">Instrument {n:02d}{yr}</span>{_st(t["status"])}</div>{screen}{side}'
         benches.append(f'<section class="stk lbn" id="{t["id"]}"><div class="c"><div class="cell sg"><div class="sn"><b>{n:02d}</b>'
                        f'<span class="mono">Instrument</span><h2>{E(t["name"])}</h2>{extra}</div><div class="sc">{inner}</div></div></div></section>')
@@ -938,6 +943,9 @@ LAB_STK_CSS = """
 .lbn .screen canvas{position:absolute;inset:0;width:100%;height:100%}
 .lbn .screen.app{display:block;min-height:0;height:860px;background:#F5F0E8}
 .lbn .screen.app iframe{display:block;width:100%;height:100%;border:0}
+.lbn .screen.app.tall{height:1180px;background:#fff}
+.lbn .itchw{display:flex;flex-direction:column;gap:10px;align-items:flex-start;padding:20px 24px;border-bottom:1px solid var(--line);background:var(--low)}
+.lbn .itchw iframe{border:0;max-width:100%;display:block}
 .lbn .bx{display:grid;grid-template-columns:3fr 2fr;gap:32px;padding:28px 24px}
 .lbn ol{list-style:none;margin:10px 0 0;padding:0;border-top:1px solid var(--prim);counter-reset:s}
 .lbn ol li{counter-increment:s;display:grid;grid-template-columns:2.4em minmax(0,1fr);padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:20px}
@@ -946,7 +954,7 @@ LAB_STK_CSS = """
 .lbn .who{margin:0;font-size:13px;line-height:19px;color:var(--ink2)}
 .lbn .lk{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
 @media(max-width:1000px){.lbn .sn .what{width:100%}.lbn .sn .st{display:none}}
-@media(max-width:760px){.lbn .screen{min-height:280px}.lbn .screen.app{height:720px}.lbn .bx{grid-template-columns:1fr;padding:20px}.lbn .bar{padding:12px 20px}}
+@media(max-width:760px){.lbn .screen{min-height:280px}.lbn .screen.app{height:720px}.lbn .screen.app.tall{height:1560px}.lbn .bx{grid-template-columns:1fr;padding:20px}.lbn .bar{padding:12px 20px}}
 """
 
 

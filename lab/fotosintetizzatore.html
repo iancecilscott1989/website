@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Il Fotosintetizzatore</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  /* Layout: finestra da terminale bianca e nera; al centro una pianta grande con le frecce, sotto tutto il resto. */
+  :root {
+    --bg: #ffffff;
+    --ink: #111111;
+    --muted: #5f5f5f;
+    --line: #d4d4d4;
+    --accent: #1b7f3a;
+    --warn: #a84f00;
+    --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+  #garden { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; display: block; pointer-events: none; }
+  main {
+    position: relative; z-index: 1;
+    width: 100%; max-width: 640px; margin: 0 auto;
+    padding: 28px 16px 24px;
+  }
+
+  .term { background: #fff; border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); }
+  .titlebar {
+    display: flex; align-items: center; gap: 12px;
+    padding: 6px 12px; border-bottom: 2px solid var(--ink); font-size: 12px;
+  }
+  .lights { display: flex; gap: 4px; }
+  .lights svg { width: 18px; height: 18px; display: block; }
+  .body { padding: 18px 16px 20px; display: flex; flex-direction: column; gap: 16px; }
+
+  .cmd { margin: 0; color: var(--muted); white-space: nowrap; font-size: min(1em, 3.1vw); }
+  h1 { margin: 4px 0 2px; font-weight: 700; font-size: clamp(1.05rem, 4.9vw, 1.9rem); line-height: 1.2; overflow-wrap: anywhere; }
+  .cursor { animation: blink 1.1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .headtext { flex: 1 1 auto; min-width: 0; }
+  .logolink { flex: none; display: block; line-height: 0; }
+  .logolink:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .logo { width: clamp(52px, 14vw, 88px); height: auto; aspect-ratio: 1; display: block; }
+  .eq { margin: 0; color: var(--accent); font-weight: 700; }
+  .eq .by { color: var(--muted); font-weight: 400; white-space: nowrap; }
+  .about { margin: 8px 0 0; color: var(--muted); }
+  .eq + .about { margin-top: 12px; }
+  .about a { display: inline-block; padding: 1px 7px; color: #d6291c; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; border: 2px solid #d6291c; background: #fff; }
+  .about a:hover { background: #d6291c; color: #fff; }
+  .about a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+  .sec { margin: 0 0 8px; color: var(--muted); }
+  .stage .sec { margin: 0; text-align: center; }
+
+
+  .stage { display: flex; flex-direction: column; gap: 4px; }
+  /* pianta grande */
+  .hero { position: relative; display: flex; align-items: center; justify-content: center; gap: 10px; }
+  .tool { position: absolute; top: 0; width: 64px; height: 64px; min-height: 0; padding: 4px 2px 3px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 2px; z-index: 2; }
+  .tool.tl { left: 0; } .tool.tr { right: 0; }
+  .tool .ic { display: block; width: 40px; height: 34px; }
+  .tool .ic svg { width: 100%; height: 100%; display: block; }
+  .tool small { font-size: 10px; font-weight: 700; letter-spacing: .02em; text-transform: lowercase; line-height: 1; }
+  .btn.tool:hover:not(:disabled) { background: #eee; color: var(--ink); }
+  .arrow {
+    flex: none; font: inherit; font-size: 24px; font-weight: 700; line-height: 1; padding: 0;
+    width: 44px; height: 72px; border: 2px solid var(--ink); border-radius: 0; background: #fff; color: var(--ink); cursor: pointer;
+  }
+  .arrow:hover { background: var(--ink); color: #fff; }
+  .arrow:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .rig { position: relative; flex: 0 1 280px; max-width: 280px; min-width: 0; aspect-ratio: 64 / 98; }
+  .plantbox { position: relative; width: 100%; aspect-ratio: 64 / 72; }
+  .rigsvg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; font-family: inherit; }
+  .rigsvg * { vector-effect: non-scaling-stroke; }
+  .rig.on .led { animation: blink .7s steps(1) infinite; }
+  .bigplant { position: absolute; inset: 0; }
+  .bigplant svg { width: 100%; height: 100%; display: block; }
+  .bigplant svg * { vector-effect: non-scaling-stroke; }
+  .bigplant svg [stroke="#111"] { stroke-width: 2.2px; }
+  .pname { margin: 2px 0 0; text-align: center; font-weight: 700; font-size: 1.05rem; }
+  .pname small { font-weight: 400; color: var(--muted); font-size: 12px; margin-left: 8px; }
+  .readout, .moist { margin: 0; text-align: center; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .water { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  .btn.small { padding: 7px 12px; min-height: 38px; font-size: 12px; }
+
+  /* animazioni: annaffiatoio, gocce, phon, vento */
+  .plantbox .drops, .plantbox .wind { position: absolute; inset: 0; pointer-events: none; }
+  .plantbox .drops i {
+    position: absolute; left: var(--x); top: 14%; width: 9px; height: 13px; opacity: 0;
+    background: #4aa8e8; border: 1.5px solid var(--ink); border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+  }
+  .plantbox .can { position: absolute; left: 8%; top: 2%; width: 40%; aspect-ratio: 30 / 22; opacity: 0; transform-origin: 30% 60%; pointer-events: none; }
+  .plantbox .dryer { position: absolute; right: 0; top: 40%; width: 42%; aspect-ratio: 64 / 40; opacity: 0; pointer-events: none; }
+  .plantbox .can svg, .plantbox .dryer svg { width: 100%; height: 100%; display: block; }
+  .plantbox .wind i { position: absolute; right: 30%; width: 16%; height: 2px; background: #8a8a8a; border-radius: 1px; opacity: 0; }
+  .plantbox.watering .drops i { animation: bigdrop .75s ease-in var(--d) 1 both; }
+  .plantbox.watering .can { animation: can 1.6s ease-in-out 1 both; }
+  .plantbox.watering .bigplant { animation: perk .8s ease-out 1.1s 1 both; transform-origin: 50% 88%; }
+  .plantbox.drying .dryer { animation: dryer 2.1s ease-in-out 1 both; }
+  .plantbox.drying .wind i { animation: wind .55s linear var(--d) 3 both; }
+  .plantbox.drying .bigplant { animation: sway .35s ease-in-out .35s 5 both; transform-origin: 50% 88%; }
+  @keyframes bigdrop { 0% { opacity: 0; top: 14%; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; top: 66%; } }
+  @keyframes can { 0% { opacity: 0; transform: translate(-30%, -30%) rotate(0); } 15% { opacity: 1; transform: translate(0, 0) rotate(0); }
+                   30%, 72% { opacity: 1; transform: rotate(24deg); } 100% { opacity: 0; transform: translate(-30%, -30%) rotate(0); } }
+  @keyframes dryer { 0% { opacity: 0; transform: translateX(70%); } 18% { opacity: 1; transform: translateX(0); }
+                     82% { opacity: 1; transform: translateX(0); } 100% { opacity: 0; transform: translateX(70%); } }
+  @keyframes wind { 0% { opacity: 0; transform: translateX(0); } 20% { opacity: .9; } 100% { opacity: 0; transform: translateX(-170%); } }
+  @keyframes sway { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+  @keyframes perk { 0% { transform: scale(1); } 35% { transform: scaleY(1.1) scaleX(1.03); } 100% { transform: scale(1); } }
+
+  canvas#scope { width: 100%; height: 44px; display: block; border: 1px solid var(--ink); background: #fff; }
+  .status { display: flex; gap: 8px; min-height: 1.6em; }
+  .status::before { content: ">"; color: var(--muted); }
+  .status[data-state="busy"] { color: var(--warn); }
+  .status[data-state="busy"]::after { content: "█"; animation: blink 0.8s steps(1) infinite; }
+  .status[data-state="play"] { color: var(--accent); font-weight: 700; }
+  .summary { margin: 0; color: var(--muted); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .summary::before { content: "# "; }
+  .pending { margin: 0; color: var(--warn); }
+  .pending[hidden] { display: none; }
+
+  .controls { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn {
+    font: inherit; font-weight: 700; text-transform: uppercase; letter-spacing: .05em;
+    cursor: pointer; padding: 11px 16px; min-height: 46px;
+    border: 2px solid var(--ink); border-radius: 0; background: #fff; color: var(--ink);
+  }
+  .btn:hover:not(:disabled) { background: var(--ink); color: #fff; }
+  .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .btn:disabled { opacity: .35; cursor: default; }
+  .main { display: flex; flex-direction: column; gap: 10px; }
+  #toggle { background: var(--ink); color: #fff; width: 100%; min-height: 56px; font-size: 1.1rem; }
+  #toggle:hover:not(:disabled) { background: #333; }
+  #toggle { display: flex; align-items: center; justify-content: center; gap: 12px; }
+  #toggle::before { content: ""; width: 0; height: 0; border-left: 14px solid currentColor; border-top: 8px solid transparent; border-bottom: 8px solid transparent; }
+  #toggle.is-playing::before { width: 14px; height: 14px; border: 0; background: currentColor; }
+
+  .rule { border: 0; border-top: 1px dashed var(--ink); margin: 0; }
+
+  /* strumenti: quattro disegni da scegliere */
+  .insts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .inst { position: relative; cursor: pointer; display: block; }
+  .inst input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .inst .card { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 4px 6px; border: 1px solid var(--line); background: #fff; font-size: 11px; height: 100%; }
+  .inst .card svg { width: 100%; max-width: 88px; height: auto; display: block; }
+  .inst .lab::before { content: "[ ] "; color: var(--muted); white-space: pre; }
+  .inst input:checked + .card { border-color: var(--ink); box-shadow: 3px 3px 0 var(--ink); font-weight: 700; }
+  .inst input:checked + .card .lab::before { content: "[x] "; color: var(--accent); }
+  .inst input:focus-visible + .card { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .inst:hover .card { border-color: var(--ink); }
+
+  .settings { display: flex; flex-direction: column; gap: 14px; }
+  .field { display: grid; grid-template-columns: 13ch 1fr; gap: 6px 12px; align-items: center; }
+  .lbl { color: var(--muted); }
+  .lbl::after { content: " >"; }
+  select {
+    font: inherit; color: var(--ink); background: #fff;
+    border: 1px solid var(--ink); border-radius: 0;
+    padding: 8px 10px; min-height: 40px; width: 100%;
+  }
+  select:focus-visible, input[type="range"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  input[type="range"] { width: 100%; accent-color: var(--ink); min-height: 28px; margin: 0; }
+  .range-ends { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+  output { color: var(--ink); font-weight: 700; }
+
+  .fine { color: var(--muted); margin: 0; font-size: 12px; }
+  .fine::before { content: "# "; }
+  canvas#meadow { width: 100%; height: 100px; display: block; margin-top: 4px; }
+  @media (max-width: 480px) { .field { grid-template-columns: 1fr; } .insts { grid-template-columns: repeat(2, 1fr); } }
+  @media (prefers-reduced-motion: reduce) {
+    .cursor, .status[data-state="busy"]::after { animation: none; }
+    .plantbox.watering .drops i, .plantbox.watering .can, .plantbox.watering .bigplant,
+    .plantbox.drying .dryer, .plantbox.drying .wind i, .plantbox.drying .bigplant { animation: none; }
+    .rig.on .led { animation: none; }
+  }
+</style>
+</head>
+<body>
+<canvas id="garden" aria-hidden="true"></canvas>
+<main>
+  <div class="term">
+    <div class="titlebar" aria-hidden="true">
+      <span class="lights" id="lights"></span><span>photosynth.sh</span>
+    </div>
+    <div class="body">
+      <header>
+        <div class="head">
+          <div class="headtext">
+            <p class="cmd">./photosynth --luce --co2 --h2o</p>
+            <h1>Il Fotosintetizzatore<span class="cursor" aria-hidden="true">_</span></h1>
+            <p class="eq">luce + CO₂ + H₂O → suono + O₂ <span class="by">by Ian Cecil Scott</span></p>
+          </div>
+          <a class="logolink" href="https://www.scientificast.it/" target="_blank" rel="noopener" aria-label="Scientificast, il sito"><img class="logo" alt="Logo di Scientificast" width="88" height="88" src="data:image/png;base64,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"></a>
+        </div>
+        <p class="about">Un emulatore open source scherzoso dei dispositivi che trasformano in musica la conduttanza elettrica delle piante.</p>
+        <p class="about">Per saperne di più: ascolta la puntata 645 di <a href="https://www.scientificast.it/" target="_blank" rel="noopener">Scientificast</a>, 21 dicembre.</p>
+      </header>
+
+      <div class="main">
+        <button id="toggle" class="btn" type="button">Play · fotosintetizza</button>
+        <div class="status" id="status" data-state="idle" role="status" aria-live="polite">
+          <span id="statusText">Pronto. Premi play.</span>
+        </div>
+      </div>
+
+      <section class="stage" aria-label="La pianta">
+        <p class="sec">scegli la pianta</p>
+        <div class="hero" id="hero">
+          <button id="water" class="btn tool tl" type="button" aria-label="Bagna la pianta" title="Bagna la pianta"></button>
+          <button id="dry" class="btn tool tr" type="button" aria-label="Asciuga la pianta" title="Asciuga la pianta"></button>
+          <button class="arrow" id="prev" type="button" aria-label="Pianta precedente">&lt;</button>
+          <div class="rig" id="rig"><div class="plantbox" id="plantbox"></div><svg class="rigsvg" id="rigsvg" viewBox="0 0 64 98" aria-hidden="true" focusable="false"></svg></div>
+          <button class="arrow" id="next" type="button" aria-label="Pianta successiva">&gt;</button>
+        </div>
+        <p class="pname" id="pname"></p>
+        <p class="readout" id="readout"></p>
+        <p class="moist" id="moist"></p>
+      </section>
+
+      <canvas id="scope" aria-hidden="true"></canvas>
+      <p class="summary" id="summary"></p>
+
+      <hr class="rule">
+
+      <section aria-label="Strumenti">
+        <p class="sec">scegli gli strumenti</p>
+        <div class="insts" id="insts"></div>
+      </section>
+
+      <section class="settings" aria-label="Impostazioni">
+        <div class="field">
+          <label class="lbl" for="scale">scala</label>
+          <select id="scale"></select>
+        </div>
+        <div class="field">
+          <label class="lbl" for="tonic">tonica</label>
+          <select id="tonic"></select>
+        </div>
+        <div class="field">
+          <label class="lbl" for="bpm">tempo</label>
+          <div>
+            <input type="range" id="bpm" min="60" max="400" step="5" value="350">
+            <div class="range-ends"><span>60</span><output id="bpmOut" for="bpm">350 BPM</output><span>400</span></div>
+          </div>
+        </div>
+      </section>
+
+      <p class="fine">Se il suono non parte, alza il volume e controlla che il dispositivo non sia in silenzioso.</p>
+    </div>
+  </div>
+  <canvas id="meadow" aria-hidden="true"></canvas>
+</main>
+
+<script>
+// ENGINE START ---------------------------------------------------------------
+// Porting dello script Python: stesso procedimento, in più scala, tonica, tempo e strumenti scelti.
+const SR = 44100;
+const DURATION_SECONDS = 25;
+const N_NOTES_PER_BLOCK = 48;
+
+const DELAY_TIME_S = 0.42, DELAY_FEEDBACK = 0.42, DELAY_WET = 0.35;
+const REVERB_WET = 0.30;
+const COMB_DELAYS_MS = [29.7, 37.1, 41.1, 43.7];
+const COMB_FEEDBACK = 0.84;
+const ALLPASS_DELAYS_MS = [5.0, 1.7];
+const ALLPASS_GAIN = 0.5;
+
+const SCALES = [
+  { id: "pentmin",   name: "Pentatonica minore",  steps: [0, 3, 5, 7, 10] },
+  { id: "pentmaj",   name: "Pentatonica maggiore", steps: [0, 2, 4, 7, 9] },
+  { id: "hirajoshi", name: "Hirajoshi",            steps: [0, 2, 3, 7, 8] },
+  { id: "dorian",    name: "Dorica",               steps: [0, 2, 3, 5, 7, 9, 10] },
+  { id: "aeolian",   name: "Minore naturale",      steps: [0, 2, 3, 5, 7, 8, 10] },
+  { id: "phrygian",  name: "Frigia",               steps: [0, 1, 3, 5, 7, 8, 10] },
+  { id: "lydian",    name: "Lidia",                steps: [0, 2, 4, 6, 7, 9, 11] },
+  { id: "whole",     name: "Esatonale",            steps: [0, 2, 4, 6, 8, 10] },
+];
+const NOTE_NAMES = ["Do", "Do♯", "Re", "Re♯", "Mi", "Fa", "Fa♯", "Sol", "Sol♯", "La", "La♯", "Si"];
+
+// Timbri: [rapporto, ampiezza, decadimento] per ogni parziale, più colpo iniziale e attacco.
+const TIMBRES = {
+  A: { // handpan 1
+    partials: [[1.000, 1.00, 0.90], [1.006, 0.85, 0.95], [2.000, 0.30, 1.60], [2.756, 0.16, 2.30], [4.000, 0.07, 3.40]],
+    strike: { ms: 10, amp: 0.25, smooth: 9 }, attackMs: 6, soften: 0.12,
+  },
+  B: { // handpan 2
+    partials: [[1.000, 1.00, 0.75], [1.009, 0.80, 0.80], [2.000, 0.26, 1.30], [3.000, 0.12, 2.00], [4.500, 0.05, 3.00]],
+    strike: { ms: 10, amp: 0.25, smooth: 9 }, attackMs: 6, soften: 0.12,
+  },
+  harp: { // corda pizzicata: serie armonica, gli acuti si spengono prima
+    partials: [[1, 1.00, 0.80], [2, 0.55, 1.30], [3, 0.38, 1.90], [4, 0.26, 2.60],
+               [5, 0.16, 3.40], [6, 0.10, 4.20], [7, 0.06, 5.00], [8, 0.035, 6.00]],
+    strike: { ms: 6, amp: 0.12, smooth: 5 }, attackMs: 2, soften: 0.10,
+  },
+  dulcimer: { // corde doppie leggermente scordate, martelletto, lieve inarmonicità
+    partials: [[1.000, 1.00, 1.05], [1.004, 0.90, 1.10], [2.003, 0.40, 1.80], [3.010, 0.28, 2.60],
+               [4.020, 0.16, 3.40], [5.040, 0.09, 4.20], [6.070, 0.05, 5.00]],
+    strike: { ms: 12, amp: 0.35, smooth: 3 }, attackMs: 2, soften: 0.08,
+  },
+};
+
+// Le quattro voci dipendono da tempo e tonica. shift = semitoni sopra o sotto il Do.
+function makeVoices(bpm, shift, enabledIds) {
+  const beat = 60 / bpm;
+  const all = {
+    hp1:  { label: "Handpan 1", root_midi: 60 + shift, octave_range: 2, step_size: 0.5,
+            note_dur_min: 1.8, note_dur_max: 3.5, gap_min: beat * 0.4, gap_max: beat * 1.3,
+            timbre: "A", pan: 0.22, gain: 1.0 },
+    hp2:  { label: "Handpan 2", root_midi: 72 + shift, octave_range: 1, step_size: 0.5,
+            note_dur_min: 2.0, note_dur_max: 4.0, gap_min: beat * 0.8, gap_max: beat * 2.2,
+            timbre: "B", pan: 0.78, gain: 1.0 },
+    harp: { label: "Arpa", root_midi: 60 + shift, octave_range: 2, step_size: 0.6,
+            note_dur_min: 2.2, note_dur_max: 4.2, gap_min: beat * 1.0, gap_max: beat * 3.2,
+            timbre: "harp", pan: 0.38, gain: 0.7 },
+    dulc: { label: "Dulcimer", root_midi: 72 + shift, octave_range: 1, step_size: 0.6,
+            note_dur_min: 1.6, note_dur_max: 3.2, gap_min: beat * 1.5, gap_max: beat * 4.0,
+            timbre: "dulcimer", pan: 0.62, gain: 0.7 },
+  };
+  return ["hp1", "hp2", "harp", "dulc"].filter((id) => enabledIds.includes(id)).map((id) => all[id]);
+}
+
+// Generatore casuale con seme: ogni pianta ha il suo seme, quindi la stessa pianta suona sempre la stessa musica.
+function mulberry32(a) {
+  return () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+let rng = Math.random;
+const rand = (a, b) => a + rng() * (b - a);
+
+// ---- Pattern (drunken walk)
+function drunkenWalk(n, step, bound = 1.0) {
+  let v = 0; const out = [];
+  for (let i = 0; i < n; i++) {
+    v += rand(-step, step);
+    v = Math.max(-bound, Math.min(bound, v));
+    out.push(v);
+  }
+  return out;
+}
+function walkValueToMidi(v, root, octaveRange, steps) {
+  const n = steps.length;
+  const span = n * octaveRange * 2;
+  let idx = Math.trunc((v + 1) / 2 * span);
+  idx = Math.max(0, Math.min(span - 1, idx));
+  const octaveOffset = Math.floor(idx / n) - octaveRange;
+  return root + steps[idx % n] + 12 * octaveOffset;
+}
+const midiToHz = (m) => 440 * Math.pow(2, (m - 69) / 12);
+
+function generateEvents(cfg, steps) {
+  const walk = drunkenWalk(N_NOTES_PER_BLOCK, cfg.step_size, 1.0);
+  return walk.map((v) => {
+    const freq = midiToHz(walkValueToMidi(v, cfg.root_midi, cfg.octave_range, steps));
+    return [freq, rand(cfg.note_dur_min, cfg.note_dur_max), rand(cfg.gap_min, cfg.gap_max)];
+  });
+}
+
+// ---- Sintesi di una nota
+function synthNote(freq, durationS, timbreName) {
+  const T = TIMBRES[timbreName];
+  const n = Math.floor(SR * durationS);
+  const out = new Float64Array(n);
+  for (const [ratio, amp, decay] of T.partials) {
+    if (freq * ratio > SR * 0.45) continue;          // niente parziali oltre Nyquist
+    const w = 2 * Math.PI * freq * ratio / SR;
+    const cw = Math.cos(w), sw = Math.sin(w);
+    const d = Math.exp(-decay / SR);
+    let s = 0, c = 1, e = amp;                        // oscillatore a rotazione + decadimento esponenziale
+    for (let i = 0; i < n; i++) {
+      out[i] += e * s;
+      const s2 = s * cw + c * sw;
+      c = c * cw - s * sw;
+      s = s2;
+      e *= d;
+    }
+  }
+  // colpo iniziale: rumore breve, media mobile, inviluppo quadratico
+  const sl = Math.floor(T.strike.ms / 1000 * SR);
+  if (sl > 1 && n >= sl) {
+    const noise = new Float64Array(sl);
+    for (let i = 0; i < sl; i++) noise[i] = rng() * 2 - 1;
+    const sm = T.strike.smooth, half = (sm - 1) / 2;
+    for (let i = 0; i < sl; i++) {
+      let acc = 0;
+      for (let k = -half; k <= half; k++) { const j = i + k; if (j >= 0 && j < sl) acc += noise[j]; }
+      out[i] += (acc / sm) * Math.pow(1 - i / (sl - 1), 2) * T.strike.amp;
+    }
+  }
+  // attacco
+  const attackN = Math.floor(T.attackMs / 1000 * SR);
+  if (attackN > 1) for (let i = 0; i < attackN && i < n; i++) out[i] *= i / (attackN - 1);
+  // dissolvenza finale di 30 ms contro i click al taglio della nota
+  const fadeN = Math.min(Math.floor(0.03 * SR), n >> 1);
+  for (let i = 0; i < fadeN; i++) out[n - 1 - i] *= i / fadeN;
+  // passa-basso a un polo
+  const a = T.soften;
+  let y = 0;
+  for (let i = 0; i < n; i++) { y = (1 - a) * out[i] + a * y; out[i] = y; }
+  return out;
+}
+const panGains = (p) => [Math.cos(p * Math.PI / 2), Math.sin(p * Math.PI / 2)];
+
+// ---- Effetti: delay + riverbero
+function applyDelay(signal, delayS = DELAY_TIME_S, feedback = DELAY_FEEDBACK, wet = DELAY_WET) {
+  const dly = Math.floor(SR * delayS);
+  const len = signal.length + dly * 6;
+  const wetSig = new Float64Array(len);
+  let buf = new Float64Array(len);
+  buf.set(signal);
+  let fb = feedback;
+  for (let k = 0; k < 6; k++) {
+    const shifted = new Float64Array(len);
+    for (let i = dly; i < len; i++) shifted[i] = buf[i - dly];
+    for (let i = 0; i < len; i++) { wetSig[i] += shifted[i] * fb; shifted[i] *= fb; }
+    buf = shifted;
+    fb *= DELAY_FEEDBACK;
+  }
+  const out = new Float64Array(len);
+  for (let i = 0; i < len; i++) {
+    const dry = i < signal.length ? signal[i] : 0;
+    out[i] = dry * (1 - wet) + wetSig[i] * wet;
+  }
+  return out;
+}
+function combFilter(signal, dly, fb) {
+  const out = new Float64Array(signal.length), buf = new Float64Array(dly);
+  let idx = 0;
+  for (let i = 0; i < signal.length; i++) {
+    out[i] = signal[i] + buf[idx] * fb;
+    buf[idx] = out[i];
+    idx = (idx + 1) % dly;
+  }
+  return out;
+}
+function allpassFilter(signal, dly, gain) {
+  const out = new Float64Array(signal.length), buf = new Float64Array(dly);
+  let idx = 0;
+  for (let i = 0; i < signal.length; i++) {
+    out[i] = -gain * signal[i] + buf[idx];
+    buf[idx] = signal[i] + gain * out[i];
+    idx = (idx + 1) % dly;
+  }
+  return out;
+}
+function applyReverb(signal, wet = REVERB_WET) {
+  const combs = new Float64Array(signal.length);
+  for (const ms of COMB_DELAYS_MS) {
+    const c = combFilter(signal, Math.max(1, Math.floor(SR * ms / 1000)), COMB_FEEDBACK);
+    for (let i = 0; i < combs.length; i++) combs[i] += c[i];
+  }
+  for (let i = 0; i < combs.length; i++) combs[i] /= COMB_DELAYS_MS.length;
+  let out = combs;
+  for (const ms of ALLPASS_DELAYS_MS) out = allpassFilter(out, Math.max(1, Math.floor(SR * ms / 1000)), ALLPASS_GAIN);
+  const res = new Float64Array(signal.length);
+  for (let i = 0; i < res.length; i++) res[i] = signal[i] * (1 - wet) + out[i] * wet;
+  return res;
+}
+
+// ---- Generazione
+function renderVoiceToMono(durationS, cfg, steps) {
+  const total = Math.floor(SR * durationS);
+  const master = new Float64Array(total + SR * 4);
+  let t = 0;
+  while (t < durationS) {
+    const events = generateEvents(cfg, steps);
+    for (const [freq, dur, gap] of events) {
+      t += gap;
+      if (t >= durationS) break;
+      const voice = synthNote(freq, dur, cfg.timbre);
+      const start = Math.floor(t * SR);
+      const end = Math.min(start + voice.length, master.length);
+      for (let i = start, j = 0; i < end; i++, j++) master[i] += voice[j];
+    }
+  }
+  return master;
+}
+const tick = () => new Promise((r) => setTimeout(r, 0));   // lascia respirare la pagina
+
+async function renderStereo(durationS, voices, steps, onStep = () => {}) {
+  const monos = [];
+  for (const v of voices) {
+    onStep(`${v.label}…`); await tick();
+    monos.push(renderVoiceToMono(durationS, v, steps));
+  }
+  const n = monos[0].length;
+  let left = new Float64Array(n), right = new Float64Array(n);
+  voices.forEach((v, k) => {
+    const [l, r] = panGains(v.pan);
+    const gl = l * v.gain, gr = r * v.gain, m = monos[k];
+    for (let i = 0; i < n; i++) { left[i] += m[i] * gl; right[i] += m[i] * gr; }
+  });
+  onStep("Delay e riverbero…"); await tick();
+  left = applyReverb(applyDelay(left));
+  await tick();
+  right = applyReverb(applyDelay(right));
+  let peak = 1e-9;
+  for (let i = 0; i < left.length; i++) peak = Math.max(peak, Math.abs(left[i]), Math.abs(right[i]));
+  const L = new Float32Array(left.length), R = new Float32Array(left.length);
+  for (let i = 0; i < left.length; i++) { L[i] = left[i] / peak * 0.9; R[i] = right[i] / peak * 0.9; }
+  return [L, R];
+}
+// ENGINE END -----------------------------------------------------------------
+
+// ---- Disegni: piante, strumenti, annaffiatoio, phon (tutto SVG scritto a mano)
+const $ = (id) => document.getElementById(id);
+const INK = "#111";
+const stw = (w) => `stroke="${INK}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
+const st = stw(1.6);
+const pot = `<path d="M21 57h22l-3 12H24z" fill="#e9b48a" ${st}/>`;
+const wrap = (inner) => `<svg class="ps" viewBox="0 0 64 72" aria-hidden="true" focusable="false">${inner}${pot}</svg>`;
+const leaf = (cx, cy, rx, ry, rot, fill = "#8fd08a") =>
+  `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" transform="rotate(${rot} ${cx} ${cy})" fill="${fill}" ${st}/>`;
+const ring = (cx, cy, n, dist, rx, ry, fill) =>
+  Array.from({ length: n }, (_, k) =>
+    `<ellipse cx="${cx}" cy="${cy - dist}" rx="${rx}" ry="${ry}" transform="rotate(${(k * 360 / n).toFixed(1)} ${cx} ${cy})" fill="${fill}" ${st}/>`).join("");
+const dot = (cx, cy, r, fill) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" ${st}/>`;
+const stem = (d) => `<path d="${d}" fill="none" ${st}/>`;
+
+const qpt = (p0, p1, p2, t) => { const u = 1 - t;
+  return [u * u * p0[0] + 2 * u * t * p1[0] + t * t * p2[0], u * u * p0[1] + 2 * u * t * p1[1] + t * t * p2[1]]; };
+const qtan = (p0, p1, p2, t) => { const u = 1 - t;
+  const dx = 2 * u * (p1[0] - p0[0]) + 2 * t * (p2[0] - p1[0]), dy = 2 * u * (p1[1] - p0[1]) + 2 * t * (p2[1] - p1[1]);
+  const l = Math.hypot(dx, dy) || 1; return [dx / l, dy / l]; };
+function feather(p0, p1, p2, n, len, color, w = 2) {      // gambo ricurvo con foglioline a pettine
+  let s = `<path d="M${p0} Q${p1} ${p2}" fill="none" stroke="${INK}" stroke-width="1.4" stroke-linecap="round"/>`;
+  for (let i = 1; i <= n; i++) {
+    const t = i / (n + 1) * 0.95 + 0.05, [x, y] = qpt(p0, p1, p2, t), [tx, ty] = qtan(p0, p1, p2, t), L = len * (1 - t * 0.55);
+    for (const sg of [-1, 1]) {
+      const a = sg * 1.05, dx = tx * Math.cos(a) - ty * Math.sin(a), dy = tx * Math.sin(a) + ty * Math.cos(a);
+      s += `<path d="M${x.toFixed(1)} ${y.toFixed(1)}l${(dx * L).toFixed(1)} ${(dy * L).toFixed(1)}" stroke="${color}" stroke-width="${w}" stroke-linecap="round" fill="none"/>`;
+    }
+  }
+  return s;
+}
+const orchid = (x, y, s) => ring(x, y, 5, 3.4 * s, 2.5 * s, 3.8 * s, "#c58ae6") + dot(x, y, 1.5 * s, "#f2b61e");
+
+const PRESETS = [
+  { id: "basilico", name: "Basilico", seed: 1101,
+    svg: wrap(stem("M32 57V22") + leaf(24, 48, 8, 4, -25) + leaf(40, 48, 8, 4, 25) + leaf(24, 38, 8, 4, -25) + leaf(40, 38, 8, 4, 25)
+      + leaf(25, 29, 7, 3.6, -25) + leaf(39, 29, 7, 3.6, 25) + leaf(32, 18, 4.5, 7, 0)) },
+  { id: "girasole", name: "Girasole", seed: 2202,
+    svg: wrap(stem("M32 57V30") + leaf(23, 46, 8, 4, -30) + leaf(41, 40, 8, 4, 30) + ring(32, 22, 12, 10, 3.2, 6, "#f6c026") + dot(32, 22, 8, "#5a3a1a")) },
+  { id: "mimosa", name: "Mimosa pudica", seed: 3303,
+    svg: wrap(stem("M32 57Q31 44 32 34") + feather([32, 34], [22, 29], [12, 31], 5, 6, "#4aa35a", 1.7)
+      + feather([32, 34], [42, 29], [52, 31], 5, 6, "#4aa35a", 1.7) + feather([32, 34], [30, 24], [34, 13], 5, 6, "#4aa35a", 1.7) + dot(35, 12, 4, "#f28bbd")) },
+  { id: "cactus", name: "Cactus", seed: 4404,
+    svg: wrap(`<rect x="18" y="40" width="9" height="6" fill="#7fc48a" ${st}/><rect x="37" y="34" width="9" height="6" fill="#7fc48a" ${st}/>`
+      + `<rect x="12" y="28" width="8" height="18" rx="4" fill="#7fc48a" ${st}/><rect x="44" y="23" width="8" height="17" rx="4" fill="#7fc48a" ${st}/>`
+      + `<rect x="24" y="20" width="16" height="38" rx="8" fill="#7fc48a" ${st}/>` + dot(32, 19, 4, "#f06aa0")
+      + stem("M29 32l-2-1M35 42l2-1M29 48l-2-1")) },
+  { id: "felce", name: "Felce", seed: 5505,
+    svg: wrap(feather([32, 57], [30, 34], [40, 11], 9, 9, "#3f9b4f", 2.2)) },
+  { id: "orchidea", name: "Orchidea", seed: 6606,
+    svg: wrap(leaf(23, 53, 9, 3.5, -20) + leaf(41, 53, 9, 3.5, 20) + stem("M32 57Q38 34 30 14") + orchid(37, 40, 1) + orchid(35, 27, 1) + orchid(30, 15, 0.9)) },
+  { id: "papavero", name: "Papavero", seed: 7707,
+    svg: wrap(stem("M32 57V26") + leaf(24, 46, 7, 3, -35) + leaf(40, 40, 7, 3, 35) + ring(32, 20, 4, 6, 6.5, 7, "#e2382b") + dot(32, 20, 3, INK)) },
+  { id: "monstera", name: "Monstera", seed: 8808,
+    svg: wrap(stem("M32 57V48") + `<path d="M32 12C14 8 6 32 30 50Q32 53 34 50C58 32 50 8 32 12Z" fill="#6fbf7e" ${st}/>`
+      + `<path d="M32 14V48" stroke="${INK}" stroke-width="1.2" fill="none"/>`
+      + `<path d="M20 37L30 39M44 37L34 39M15 26L28 31M49 26L36 31" stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none"/>`) },
+];
+
+const iconWrap = (inner) => `<svg viewBox="0 0 80 64" aria-hidden="true" focusable="false">${inner}</svg>`;
+function handpanIcon(v) {
+  const fill = v === 1 ? "#e8d3a1" : "#b9c6cf", dark = v === 1 ? "#cdb27a" : "#8d9fab", n = v === 1 ? 7 : 8;
+  let s = `<ellipse cx="40" cy="34" rx="34" ry="24" fill="${fill}" ${st}/>`;
+  for (let k = 0; k < n; k++) {
+    const a = (k / n) * 2 * Math.PI - Math.PI / 2;
+    s += `<ellipse cx="${(40 + 22 * Math.cos(a)).toFixed(1)}" cy="${(34 + 14.5 * Math.sin(a)).toFixed(1)}" rx="5.2" ry="3.3" fill="${dark}" ${stw(1.2)}/>`;
+  }
+  s += `<ellipse cx="40" cy="34" rx="${v === 1 ? 9 : 7}" ry="${v === 1 ? 6 : 4.8}" fill="${dark}" ${st}/>`;
+  return iconWrap(s);
+}
+function harpIcon() {
+  const p0 = [17, 14], p1 = [36, 1], p2 = [57, 13];
+  let s = "";
+  for (let i = 1; i <= 8; i++) { const [x, y] = qpt(p0, p1, p2, 0.05 + i * 0.1); s += `<path d="M${x.toFixed(1)} ${(y + 1).toFixed(1)}V57" ${stw(1)} fill="none"/>`; }
+  s += `<path d="M17 14V60" ${stw(3)} fill="none"/>`;                                         // colonna
+  s += `<path d="M17 14Q36 1 57 13" ${stw(3.2)} fill="none"/>`;                              // collo curvo
+  s += `<path d="M55 11L61 13L52 60H46Z" fill="#d8b48a" ${st}/>`;                            // cassa armonica
+  s += `<path d="M12 61H52" ${stw(2.4)} fill="none"/>`;                                      // base
+  return iconWrap(s);
+}
+function dulcimerIcon() {
+  let s = `<path d="M10 54L24 14H56L70 54Z" fill="#d8b48a" ${st}/>`;
+  for (const y of [22, 29, 36, 43, 50]) s += `<path d="M${(24 - (y - 14) * 0.35 + 2).toFixed(1)} ${y}H${(56 + (y - 14) * 0.35 - 2).toFixed(1)}" ${stw(0.9)} fill="none"/>`;
+  s += `<circle cx="31" cy="30" r="2.6" fill="#fff" ${stw(1.1)}/><circle cx="49" cy="30" r="2.6" fill="#fff" ${stw(1.1)}/>`;
+  s += `<path d="M66 8L50 28" ${stw(1.4)} fill="none"/><circle cx="66" cy="8" r="2.6" fill="${INK}"/>`;
+  s += `<path d="M14 6L30 26" ${stw(1.4)} fill="none"/><circle cx="14" cy="6" r="2.6" fill="${INK}"/>`;
+  return iconWrap(s);
+}
+const INSTRUMENTS = [
+  { id: "hp1", label: "Handpan 1", icon: handpanIcon(1) },
+  { id: "hp2", label: "Handpan 2", icon: handpanIcon(2) },
+  { id: "harp", label: "Arpa", icon: harpIcon() },
+  { id: "dulc", label: "Dulcimer", icon: dulcimerIcon() },
+];
+const INST_LABELS = Object.fromEntries(INSTRUMENTS.map((i) => [i.id, i.label]));
+$("insts").innerHTML = INSTRUMENTS.map((i) =>
+  `<label class="inst"><input type="checkbox" name="inst" value="${i.id}" checked><span class="card">${i.icon}<span class="lab">${i.label.toLowerCase()}</span></span></label>`).join("");
+
+const CAN = `<svg viewBox="0 0 30 22" aria-hidden="true" focusable="false"><path d="M4 8h14v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" fill="#9fc4e8" ${st}/><path d="M18 11l9-6" fill="none" ${stw(2.4)}/><path d="M25 2l4 5" fill="none" ${st}/><path d="M4 10c-4 0-4 7 0 7" fill="none" ${st}/></svg>`;
+const DRYER = `<svg viewBox="0 0 64 40" aria-hidden="true" focusable="false"><path d="M38 26l-2 11a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l-1-11" fill="#f2a1a1" ${st}/><path d="M16 6H46a10 10 0 0 1 0 20H16Z" fill="#f2a1a1" ${st}/><path d="M16 6L5 10V22L16 26Z" fill="#d9d9d9" ${st}/><path d="M9 13v6M12 12v8" ${stw(1)} fill="none"/><circle cx="30" cy="16" r="2" fill="#fff" ${stw(1.1)}/></svg>`;
+const DROP_X = [40, 46, 52, 58, 43, 55, 49];
+const WIND_Y = [40, 47, 54, 61];
+$("water").innerHTML = `<span class="ic">${CAN}</span><small>bagna</small>`;
+$("dry").innerHTML = `<span class="ic">${DRYER}</span><small>asciuga</small>`;
+$("plantbox").innerHTML =
+  `<div class="bigplant" id="bigplant"></div>` +
+  `<span class="drops" aria-hidden="true">${DROP_X.map((x, i) => `<i style="--x:${x}%;--d:${380 + i * 90}ms"></i>`).join("")}</span>` +
+  `<div class="can" aria-hidden="true">${CAN}</div>` +
+  `<span class="wind" aria-hidden="true">${WIND_Y.map((y, i) => `<i style="top:${y}%;--d:${400 + i * 120}ms"></i>`).join("")}</span>` +
+  `<div class="dryer" aria-hidden="true">${DRYER}</div>`;
+
+// ---- Il sintetizzatore sotto la pianta, con due cavi e due pinze attaccate alle foglie
+const CLIPS = {                                             // dove si agganciano le pinze (coordinate della pianta, 64x72)
+  basilico: [[17, 40], [47, 50]], girasole: [[16, 49], [48, 37]], mimosa: [[16, 30], [48, 30]], cactus: [[12.5, 36], [51.5, 31]],
+  felce: [[25, 45], [41, 39]], orchidea: [[15, 54], [49, 52]], papavero: [[19, 49], [45, 37]], monstera: [[14, 28], [50, 28]],
+};
+const SYNTH_BODY =
+  `<rect x="2" y="76" width="60" height="21" fill="#f2f2f2" stroke="${INK}" stroke-width="2.2"/>` +
+  `<rect x="19" y="80" width="26" height="8.5" fill="#fff" stroke="${INK}" stroke-width="1.6"/>` +
+  `<text id="lcd" x="32" y="86.1" text-anchor="middle" font-size="4.4" font-weight="700" fill="${INK}"></text>` +
+  `<circle cx="9.5" cy="85" r="3.5" fill="#fff" stroke="${INK}" stroke-width="1.6"/><path d="M9.5 85L8 82.2" stroke="${INK}" stroke-width="1.6" stroke-linecap="round"/>` +
+  `<circle cx="54.5" cy="85" r="3.5" fill="#fff" stroke="${INK}" stroke-width="1.6"/><path d="M54.5 85L56.6 82.6" stroke="${INK}" stroke-width="1.6" stroke-linecap="round"/>` +
+  `<text x="32" y="92.4" text-anchor="middle" font-size="3.3" fill="${INK}">PHOTOSYNTH mk1</text>` +
+  `<circle class="led" cx="27" cy="94.9" r="1.3" fill="#e2382b" stroke="${INK}" stroke-width="1.2"/>` +
+  `<circle cx="32" cy="94.9" r="1.3" fill="#fff" stroke="${INK}" stroke-width="1.2"/>` +
+  `<circle cx="37" cy="94.9" r="1.3" fill="#fff" stroke="${INK}" stroke-width="1.2"/>`;
+const JACKS = [[14, "#e2382b"], [50, "#2f6fd6"]];
+const jacksSVG = JACKS.map(([x]) => `<circle cx="${x}" cy="76" r="2.6" fill="#fff" stroke="${INK}" stroke-width="2"/><circle cx="${x}" cy="76" r="0.9" fill="${INK}"/>`).join("");
+function cablesSVG(plantId) {
+  const pts = CLIPS[plantId] || CLIPS.basilico;
+  return JACKS.map(([jx, col], i) => {
+    const side = i === 0 ? -1 : 1, [cx, cy] = pts[i];
+    const c1x = jx + side * 11, c1y = 74, c2x = cx + side * 9, c2y = cy + 11;
+    const ang = (Math.atan2(cy - c2y, cx - c2x) * 180 / Math.PI).toFixed(1);
+    const d = `M${jx} 76C${c1x} ${c1y} ${c2x} ${c2y} ${cx} ${cy}`;
+    return `<path d="${d}" fill="none" stroke="${INK}" stroke-width="4.6" stroke-linecap="round"/>` +
+      `<path d="${d}" fill="none" stroke="${col}" stroke-width="2.4" stroke-linecap="round"/>` +
+      `<g transform="translate(${cx} ${cy}) rotate(${ang})"><path d="M-5 -1.7L0.6 -1.7L2.8 0L0.6 1.7L-5 1.7Z" fill="${col}" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/>` +
+      `<path d="M0.6 -1.7L0.6 1.7" stroke="${INK}" stroke-width="1.2"/></g>`;
+  }).join("");
+}
+$("rigsvg").innerHTML = SYNTH_BODY + `<g id="cables"></g>` + jacksSVG;
+
+// ---- Interfaccia
+let ctx = null, source = null, master = null, analyser = null, buffer = null, curGain = null;
+let busy = false, playing = false, raf = 0, appliedKey = null;
+PRESETS.forEach((p) => { p.water = 0; });
+const plants = PRESETS.slice();
+let plantIdx = 0, currentPlant = plants[0];
+const MAX_WATER = 5;
+const WATER_LABELS = ["asciutta", "inumidita", "idratata", "ben bagnata", "zuppa", "annegata"];
+const effBpm = (bpm, w) => Math.min(480, Math.round(bpm * (1 + 0.18 * w)));   // più acqua, più veloce
+
+const statusEl = $("status"), statusText = $("statusText"), summaryEl = $("summary"), readoutEl = $("readout");
+const toggleBtn = $("toggle"), plantboxEl = $("plantbox");
+const waterBtn = $("water"), dryBtn = $("dry"), moistEl = $("moist"), nameEl = $("pname"), bigEl = $("bigplant");
+const scaleSel = $("scale"), tonicSel = $("tonic"), bpmIn = $("bpm"), bpmOut = $("bpmOut");
+const canvas = $("scope"), g = canvas.getContext("2d");
+const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+
+SCALES.forEach((s) => scaleSel.add(new Option(s.name, s.id)));
+NOTE_NAMES.forEach((n, i) => tonicSel.add(new Option(n, String(i))));
+
+function getSettings() {
+  return {
+    plant: currentPlant, water: currentPlant.water,
+    scale: SCALES.find((s) => s.id === scaleSel.value),
+    tonic: Number(tonicSel.value),
+    bpm: Number(bpmIn.value),
+    inst: Array.from(document.querySelectorAll('input[name="inst"]:checked')).map((el) => el.value),
+  };
+}
+const settingsKey = (s) => [s.plant.seed, s.water, s.scale.id, s.tonic, s.bpm, s.inst.join(",")].join("|");
+const describe = (s) =>
+  `${NOTE_NAMES[s.tonic]} ${s.scale.name.toLowerCase()} · ${effBpm(s.bpm, s.water)} BPM` +
+  (s.water ? ` (base ${s.bpm}, acqua ${s.water}/${MAX_WATER})` : "") + " · " +
+  (s.inst.length ? INSTRUMENTS.filter((i) => s.inst.includes(i.id)).map((i) => i.label).join(", ") : "nessuno strumento");
+const conductance = (seed, w) => (1 + ((Math.imul(seed, 2654435761) >>> 0) % 900) / 100 + w * 1.3).toFixed(2);
+
+function setStatus(state, text) { statusEl.dataset.state = state; statusText.textContent = text; }
+function refreshDirty() {
+  const dirty = appliedKey !== null && settingsKey(getSettings()) !== appliedKey;
+  if (appliedKey === null) summaryEl.textContent = describe(getSettings());
+  return dirty;
+}
+// se sta suonando, il brano nuovo parte da solo poco dopo l'ultima modifica
+let resynthTimer = 0;
+function scheduleResynth(delay = 700) {
+  clearTimeout(resynthTimer);
+  resynthTimer = setTimeout(function tryIt() {
+    if (!playing) return;
+    if (busy) { resynthTimer = setTimeout(tryIt, 500); return; }
+    if (refreshDirty()) photosynth();
+  }, delay);
+}
+
+function renderMoisture() {
+  const w = currentPlant.water;
+  moistEl.textContent = `umidità > [${"■".repeat(w)}${"□".repeat(MAX_WATER - w)}] ${WATER_LABELS[w]}`;
+  waterBtn.disabled = w >= MAX_WATER;
+  dryBtn.disabled = w === 0;
+}
+function renderPlant() {
+  bigEl.innerHTML = currentPlant.svg;
+  nameEl.innerHTML = `${currentPlant.name}<small>${plantIdx + 1}/${plants.length}</small>`;
+  readoutEl.textContent = `conduttanza > ${conductance(currentPlant.seed, currentPlant.water)} µS (inventata)`;
+  $("cables").innerHTML = cablesSVG(currentPlant.id);
+  $("lcd").textContent = `${conductance(currentPlant.seed, currentPlant.water)} µS`;
+  renderMoisture();
+}
+function randomizeSettings() {                              // cambiando pianta cambiano scala, tonica, tempo (220-360) e strumenti
+  scaleSel.value = SCALES[Math.floor(Math.random() * SCALES.length)].id;
+  tonicSel.value = String(Math.floor(Math.random() * 12));
+  const bpm = 220 + 5 * Math.floor(Math.random() * 29);
+  bpmIn.value = bpm; bpmOut.textContent = `${bpm} BPM`;
+  const boxes = Array.from(document.querySelectorAll('input[name="inst"]'));
+  boxes.forEach((b) => { b.checked = Math.random() < 0.6; });
+  if (!boxes.some((b) => b.checked)) boxes[Math.floor(Math.random() * boxes.length)].checked = true;
+}
+function setPlant(i) {
+  plantIdx = (i + plants.length) % plants.length;
+  currentPlant = plants[plantIdx];
+  randomizeSettings(); renderPlant(); refreshDirty();
+  if (playing) scheduleResynth();
+}
+$("prev").addEventListener("click", () => setPlant(plantIdx - 1));
+$("next").addEventListener("click", () => setPlant(plantIdx + 1));
+$("hero").addEventListener("keydown", (e) => {
+  if (e.key === "ArrowLeft") { setPlant(plantIdx - 1); e.preventDefault(); }
+  if (e.key === "ArrowRight") { setPlant(plantIdx + 1); e.preventDefault(); }
+});
+
+const onSettingChange = () => { refreshDirty(); if (playing) scheduleResynth(); };   // se suona, il brano nuovo parte da solo
+bpmIn.addEventListener("input", () => { bpmOut.textContent = `${bpmIn.value} BPM`; onSettingChange(); });
+[scaleSel, tonicSel].forEach((el) => el.addEventListener("change", onSettingChange));
+document.querySelectorAll('input[name="inst"]').forEach((el) => el.addEventListener("change", onSettingChange));
+
+function ensureContext() {
+  if (!ctx) {
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    master = ctx.createGain();
+    analyser = ctx.createAnalyser();
+    analyser.fftSize = 2048;
+    master.connect(analyser);
+    analyser.connect(ctx.destination);
+  }
+  if (ctx.state === "suspended") ctx.resume().catch(() => {});
+}
+
+async function generate() {
+  const s = getSettings();
+  if (!s.inst.length) { setStatus(playing ? "play" : "idle", "Scegli almeno uno strumento."); return false; }
+  busy = true;
+  if (!playing) toggleBtn.disabled = true;                  // se sta già suonando, resta possibile fermarlo
+  setStatus("busy", `Fotosintesi in corso: ${DURATION_SECONDS} secondi di suono`);
+  const shift = s.tonic > 6 ? s.tonic - 12 : s.tonic;      // tonica sempre vicina al Do centrale
+  const voices = makeVoices(effBpm(s.bpm, s.water), shift, s.inst);
+  voices.forEach((v) => { v.step_size *= 1 + 0.25 * s.water; });   // più acqua, passi più ampi nella camminata
+  rng = mulberry32(s.plant.seed + s.water * 7919);          // pianta e acqua sono il seme: stesso stato, stessa musica
+  const [L, R] = await renderStereo(DURATION_SECONDS, voices, s.scale.steps, (t) => setStatus("busy", t));
+  buffer = ctx.createBuffer(2, L.length, SR);
+  buffer.copyToChannel(L, 0); buffer.copyToChannel(R, 1);
+  appliedKey = settingsKey(s);
+  summaryEl.textContent = describe(s);
+  busy = false;
+  toggleBtn.disabled = false;
+  refreshDirty();
+  return true;
+}
+
+function fadeOutCurrent(t) {
+  if (!source) return;
+  const s = source, sg = curGain, now = ctx.currentTime;
+  sg.gain.cancelScheduledValues(now);
+  sg.gain.setValueAtTime(sg.gain.value, now);
+  sg.gain.linearRampToValueAtTime(0, now + t);
+  setTimeout(() => { try { s.stop(); } catch (e) {} s.disconnect(); sg.disconnect(); }, t * 1000 + 60);
+  source = null; curGain = null;
+}
+function startPlayback() {
+  const now = ctx.currentTime;
+  fadeOutCurrent(0.2);                                      // dissolvenza incrociata col brano precedente
+  const src = ctx.createBufferSource();
+  src.buffer = buffer; src.loop = true;
+  const sg = ctx.createGain();
+  sg.gain.setValueAtTime(0, now); sg.gain.linearRampToValueAtTime(1, now + 0.2);
+  src.connect(sg); sg.connect(master);
+  src.start();
+  source = src; curGain = sg; playing = true;
+  toggleBtn.textContent = "Stop · ferma"; toggleBtn.classList.add("is-playing"); $("rig").classList.add("on");
+  setStatus("play", "In riproduzione, in loop, finché non premi stop.");
+  draw();
+}
+function stopPlayback() {
+  if (!playing) return;
+  fadeOutCurrent(0.1);
+  playing = false;
+  toggleBtn.textContent = "Play · fotosintetizza"; toggleBtn.classList.remove("is-playing"); $("rig").classList.remove("on");
+  setStatus("idle", "Fermato.");
+}
+let stopRequested = false;
+async function photosynth() {                               // se sta suonando, continua finché il nuovo brano è pronto
+  if (busy) return;
+  ensureContext();
+  const ok = await generate();
+  if (stopRequested) { stopRequested = false; setStatus("idle", "Fermato."); return; }
+  if (ok) startPlayback();
+}
+toggleBtn.addEventListener("click", async () => {
+  ensureContext();
+  if (busy) { if (playing) { stopPlayback(); stopRequested = true; } return; }
+  if (playing) { stopPlayback(); return; }
+  if (!buffer || refreshDirty()) { if (!(await generate())) return; }
+  startPlayback();
+});
+
+// ---- Annaffiare e asciugare, con le animazioni
+const fxTimers = {};
+function playFx(cls, ms) {
+  plantboxEl.classList.remove(cls); void plantboxEl.offsetWidth; plantboxEl.classList.add(cls);
+  clearTimeout(fxTimers[cls]); fxTimers[cls] = setTimeout(() => plantboxEl.classList.remove(cls), ms);
+}
+waterBtn.addEventListener("click", () => {
+  if (currentPlant.water >= MAX_WATER) return;
+  currentPlant.water++;
+  renderPlant(); refreshDirty(); playFx("watering", 2300);
+  if (playing) scheduleResynth(1000);
+});
+dryBtn.addEventListener("click", () => {
+  if (currentPlant.water === 0) return;
+  currentPlant.water = 0;
+  renderPlant(); refreshDirty(); playFx("drying", 2300);
+  if (playing) scheduleResynth(1200);
+});
+
+// ---- Oscilloscopio piccolo (carta millimetrata, traccia nera)
+function fit() {
+  const dpr = window.devicePixelRatio || 1;
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+function graticule(w, h) {
+  g.clearRect(0, 0, w, h);
+  g.strokeStyle = css("--line"); g.lineWidth = 1;
+  g.beginPath();
+  for (let i = 1; i < 16; i++) { const x = Math.round(i * w / 16) + 0.5; g.moveTo(x, 0); g.lineTo(x, h); }
+  g.stroke();
+}
+function drawFlat() {
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  graticule(w, h);
+  g.strokeStyle = css("--ink"); g.lineWidth = 1.25;
+  g.beginPath(); g.moveTo(0, h / 2); g.lineTo(w, h / 2); g.stroke();
+}
+function draw() {
+  cancelAnimationFrame(raf);
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  const data = new Float32Array(analyser.fftSize);
+  const trace = css("--ink");
+  const step = () => {
+    if (!playing) { drawFlat(); return; }
+    analyser.getFloatTimeDomainData(data);
+    graticule(w, h);
+    g.strokeStyle = trace; g.lineWidth = 1.4; g.lineJoin = "round";
+    g.beginPath();
+    const N = data.length / 2;
+    for (let i = 0; i < N; i++) {
+      const x = i / (N - 1) * w, y = h / 2 - data[i] * h * 0.9;
+      i ? g.lineTo(x, y) : g.moveTo(x, y);
+    }
+    g.stroke();
+    raf = requestAnimationFrame(step);
+  };
+  step();
+}
+
+// ---- Fiori disegnati dal codice (tratto nero su bianco): ai lati della finestra e in un prato sotto
+const FINK = "#1d1d1d";
+function petalsC(c, x, y, rad, n, wR, lR, color, inner, rot) {
+  for (let k = 0; k < n; k++) {
+    c.save(); c.translate(x, y); c.rotate(rot + k * Math.PI * 2 / n);
+    c.beginPath(); c.ellipse(0, -rad * inner, rad * wR, rad * lR, 0, 0, Math.PI * 2);
+    c.fillStyle = color; c.fill(); c.stroke();
+    c.restore();
+  }
+}
+function disc(c, x, y, r, color) { c.beginPath(); c.arc(x, y, r, 0, 7); c.fillStyle = color; c.fill(); c.stroke(); }
+function flowerHeadC(c, type, x, y, rad, r) {
+  const rot = r() * Math.PI;
+  if (type === 0) { petalsC(c, x, y, rad, 14, 0.17, 0.5, "#fff", 0.55, rot); disc(c, x, y, rad * 0.22, "#f2b61e"); }
+  else if (type === 1) { petalsC(c, x, y, rad, 5, 0.52, 0.6, "#e2382b", 0.38, rot); petalsC(c, x, y, rad * 0.8, 5, 0.4, 0.45, "#f0592f", 0.3, rot + 0.6); disc(c, x, y, rad * 0.14, FINK); }
+  else if (type === 2) { petalsC(c, x, y, rad, 8, 0.3, 0.55, "#e75fae", 0.5, rot); disc(c, x, y, rad * 0.16, "#ffd34e"); }
+  else { petalsC(c, x, y, rad, 18, 0.12, 0.5, "#f7c425", 0.62, rot); disc(c, x, y, rad * 0.36, "#5a3a1a"); }
+}
+function drawPlants(cv, seed, o) {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const W = cv.clientWidth, H = cv.clientHeight, c = cv.getContext("2d");
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H);
+  if (!o.count) return;
+  const r = mulberry32(seed), items = [];
+  for (let i = 0; i < o.count; i++) {
+    items.push({ x: o.x(r, W), rad: o.rmin + r() * (o.rmax - o.rmin), top: o.top(r, H),
+      type: r() < 0.16 ? 4 : Math.floor(r() * 4), bend: (r() - 0.5) * 50, seed: (r() * 1e9) | 0 });
+  }
+  items.sort((a, b) => a.rad - b.rad);
+  c.lineJoin = "round"; c.lineCap = "round";
+  for (const f of items) {
+    const rr = mulberry32(f.seed);
+    c.strokeStyle = FINK; c.lineWidth = 1;
+    const x0 = f.x, y0 = H + 8, x1 = f.x + f.bend, y1 = f.top, cx = f.x - f.bend * 0.6, cy = (y0 + y1) / 2;
+    c.beginPath(); c.moveTo(x0, y0); c.quadraticCurveTo(cx, cy, x1, y1);
+    c.lineWidth = 1.4 + f.rad * 0.05; c.stroke(); c.lineWidth = 1;
+    for (let k = 0; k < 2; k++) {
+      const t = 0.3 + rr() * 0.5, u = 1 - t;
+      const lx = u * u * x0 + 2 * u * t * cx + t * t * x1, ly = u * u * y0 + 2 * u * t * cy + t * t * y1;
+      c.save(); c.translate(lx, ly); c.rotate((rr() < 0.5 ? -1 : 1) * (0.6 + rr() * 0.6));
+      c.beginPath(); c.ellipse(f.rad * 0.45, 0, f.rad * 0.5, f.rad * 0.16, 0, 0, Math.PI * 2);
+      c.fillStyle = "#8fd08a"; c.fill(); c.stroke(); c.restore();
+    }
+    if (f.type === 4) {                                      // lavanda
+      for (let k = 0; k < 8; k++) {
+        c.beginPath(); c.ellipse(x1, y1 - k * f.rad * 0.22, f.rad * 0.13, f.rad * 0.2, 0, 0, Math.PI * 2);
+        c.fillStyle = k % 2 ? "#b79af0" : "#9a7be0"; c.fill(); c.stroke();
+      }
+    } else flowerHeadC(c, f.type, x1, y1, f.rad, rr);
+  }
+}
+let meadowSeed = (Math.random() * 1e9) | 0, sideSeed = (Math.random() * 1e9) | 0, redrawTimer = 0;
+const meadowOpts = () => ({ count: Math.round($("meadow").clientWidth / 34),
+  x: (r, w) => 8 + r() * (w - 16), top: (r, h) => h * (0.12 + r() * 0.45), rmin: 7, rmax: 15 });
+function drawSides() {
+  const W = window.innerWidth, margin = (W - 640) / 2;
+  drawPlants($("garden"), sideSeed, {
+    count: W >= 900 ? 14 : 0,
+    x: (r, w) => (r() < 0.5 ? r() * (margin - 14) : w - r() * (margin - 14)),
+    top: (r, h) => h * (0.3 + r() * 0.5), rmin: 10, rmax: 30,
+  });
+}
+function drawMeadow() { meadowSeed = (Math.random() * 1e9) | 0; drawPlants($("meadow"), meadowSeed, meadowOpts()); }
+// tre fiorellini al posto dei pulsanti della finestra
+const miniFlower = (col, ctr) => `<svg viewBox="0 0 18 18" aria-hidden="true">` +
+  Array.from({ length: 6 }, (_, k) => `<ellipse cx="9" cy="5" rx="2.3" ry="3.6" transform="rotate(${k * 60} 9 9)" fill="${col}" stroke="${INK}" stroke-width="0.9"/>`).join("") +
+  `<circle cx="9" cy="9" r="2.2" fill="${ctr}" stroke="${INK}" stroke-width="0.9"/></svg>`;
+$("lights").innerHTML = miniFlower("#fff", "#f2b61e") + miniFlower("#f28bbd", "#fff") + miniFlower("#ffd34e", "#5a3a1a");
+
+window.addEventListener("resize", () => {
+  fit(); if (!playing) drawFlat();
+  clearTimeout(redrawTimer);
+  redrawTimer = setTimeout(() => { drawSides(); drawPlants($("meadow"), meadowSeed, meadowOpts()); }, 150);
+});
+fit(); drawFlat(); renderPlant(); refreshDirty(); drawSides(); drawMeadow();
+
+</script>
+</body>
+</html>
