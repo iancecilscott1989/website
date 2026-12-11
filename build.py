@@ -6,6 +6,9 @@ import html, json, pathlib, re
 ROOT = pathlib.Path(__file__).parent
 E = html.escape
 
+import hashlib as _h, pathlib as _p
+# version stamp from the shared files' contents, so browsers fetch them again whenever they change
+VER = _h.sha1(b"".join(_p.Path(__file__).with_name("assets").joinpath(f).read_bytes() for f in ("base.css", "site.js"))).hexdigest()[:8]
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Red+Hat+Display:wght@500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">'
 AR = '<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>'
 BACK = '<svg class="ar bkar" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>'
@@ -124,7 +127,7 @@ def head(title, desc):
 <meta name="claude:search" content="{E(desc)}">
 <meta name="description" content="{E(desc)}">
 {FONTS}
-<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/base.css?v={VER}">
 '''
 
 def header(active):
@@ -146,7 +149,7 @@ FOOTER = f'''<footer class="sf" id="contact">
  </div></div>
  <div class="fb"><div class="c"><span class="mono">© Ian Cecil Scott 2026</span><span class="mono">Swiss Galleria</span></div></div>
 </footer>
-<script src="assets/site.js"></script>
+<script src="assets/site.js?v={VER}"></script>
 </body>
 </html>
 '''
