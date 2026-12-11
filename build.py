@@ -191,8 +191,8 @@ MUSIC_CSS = """
 .wl p{margin:0;color:var(--ink2)}
 .wl .m{display:flex;align-items:center;gap:16px;flex:none}
 .wl .ib{padding:8px;border:1px solid var(--line);display:inline-flex;transition:color .12s,border-color .12s}
-.wl a:hover .ib{border-color:var(--prim);color:var(--accent)}
-.wl a:hover h3{color:var(--accent)}
+.wl a:hover .ib{border-color:var(--prim);color:var(--red)}
+.wl a:hover h3{color:var(--red)}
 .wl .x{opacity:.72}
 .wlx{display:grid;grid-template-rows:1fr;transition:grid-template-rows .6s cubic-bezier(.2,0,0,1)}
 .wlx>div{overflow:hidden;min-height:0}
@@ -200,7 +200,7 @@ MUSIC_CSS = """
 .js .wlx:not(.open){grid-template-rows:0fr}
 .wlbtn{display:none}
 .js .wlbtn{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto 40px;align-items:center;gap:16px;padding:22px 32px;border-top:1px solid var(--line);background:var(--prim);color:var(--onprim);transition:background .2s}
-.js .wlbtn:hover{background:var(--accent);color:#fff}
+.js .wlbtn:hover{background:var(--accent);color:var(--onaccent)}
 .js .wlbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .wlbtn .t{font:600 14px/18px var(--body);letter-spacing:1.6px;text-transform:uppercase}
 .wlbtn .mono{color:inherit;opacity:.75}
@@ -294,7 +294,7 @@ WORK_CSS = """
 .det dl{display:flex;flex-direction:column;gap:16px;margin:0}
 .det dl div{display:flex;flex-direction:column;gap:4px}
 .det dd{margin:0;font-size:13px;line-height:20px;color:var(--ink2)}
-.det dd a{text-decoration:underline;text-underline-offset:3px;transition:color .12s}.det dd a:hover{color:var(--accent)}
+.det dd a{text-decoration:underline;text-underline-offset:3px;transition:color .12s}.det dd a:hover{color:var(--red)}
 .colo{padding:48px 0 24px;text-align:center}
 .media{border-top:1px solid var(--line);background:var(--low)}
 .media .g{max-width:1040px;margin:0 auto;padding:48px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:32px}
@@ -395,7 +395,7 @@ def build_work(i, w):
   <div class="foot2"><a class="btn p" href="{FORM}" target="_blank" rel="noopener">Request the full score</a><span class="mono">Perusal copy</span></div>
  </div>
  <div class="r" id="video"><div>
-   <div class="mh2"><span class="mono">02 / Video performance</span><span class="mono" style="color:var(--accent)">Live</span></div>
+   <div class="mh2"><span class="mono">02 / Video performance</span><span class="mono" style="color:var(--red)">Live</span></div>
    <h2>Concert recording</h2>
    {video_html}
   </div>
@@ -470,14 +470,14 @@ RESEARCH_CSS = MUSIC_CSS + """
 .pfg h3{font:600 20px/26px var(--disp);margin:0;min-height:52px}
 .pfg ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .pfg li{display:grid;grid-template-columns:4.4em minmax(0,1fr);gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:20px}
-.pfg li a{text-decoration:underline;text-underline-offset:3px}.pfg li a:hover{color:var(--accent)}
+.pfg li a{text-decoration:underline;text-underline-offset:3px}.pfg li a:hover{color:var(--red)}
 .pfg .go{margin-top:auto;padding-top:8px}
 .cat .rw{display:grid;grid-template-columns:8em minmax(0,1fr) 9em;gap:24px;align-items:baseline;padding:20px 32px;border-bottom:1px solid var(--line)}
 .cat .rw:last-child{border-bottom:0}
 .cat h3{font:600 20px/26px var(--disp);letter-spacing:-.25px;margin:0 0 4px;max-width:60ch}
 .cat p{margin:0;color:var(--ink2);font-size:14px;line-height:21px;max-width:72ch}
 .cat .tg{justify-self:end;font:400 12px/16px var(--mono);letter-spacing:.6px;text-transform:uppercase;padding:4px 8px;border:1px solid var(--line);white-space:nowrap}
-.cat .tg.a{color:var(--accent);border-color:currentColor}
+.cat .tg.a{color:var(--red);border-color:currentColor}
 @media(max-width:1000px){.doc .l,.doc .r{grid-column:span 12;border-right:0}.doc .r{border-top:1px solid var(--line)}.pfg{grid-template-columns:1fr 1fr}.pfg>div:nth-child(3){border-left:0}.pfg>div:nth-child(n+3){border-top:1px solid var(--line)}}
 @media(max-width:760px){.doc .l,.doc .r,.shd{padding:24px 20px}.doc .l h2{font-size:30px;line-height:34px}.pfg{grid-template-columns:1fr}.pfg>div+div{border-left:0;border-top:1px solid var(--line)}.pfg h3{min-height:0}.cat .rw{grid-template-columns:1fr;gap:6px;padding:18px 20px}.cat .tg{justify-self:start}.shd{flex-wrap:wrap}}
 """
@@ -926,20 +926,20 @@ MEDIA_CSS = RESEARCH_CSS + """
 .reelv .rt b{font:700 clamp(40px,6vw,88px)/.95 var(--disp);letter-spacing:-.04em}
 .reelv .pl{width:84px;height:84px;top:50%}
 .reelv .pl svg{width:30px;height:30px}
-.reelv:hover .pl{background:var(--accent);border-color:var(--accent);color:#fff}
+.reelv:hover .pl{background:var(--accent);border-color:var(--accent);color:var(--onaccent)}
 @media(max-width:760px){.reelv .rt{left:16px;top:14px}.reelv .pl{width:56px;height:56px}}
 .sel{display:flex;flex-direction:column;background:var(--lowest)}
 .selrow{display:flex;border-bottom:1px solid var(--line)}
 .selrow:last-child{border-bottom:0}
 .selrow>a{flex:1 1 0;min-width:0;border-bottom:0!important;transition:flex-grow .55s cubic-bezier(.2,0,0,1)}
 .selrow>a+a{border-left:1px solid var(--line)!important}
-@media(hover:hover) and (min-width:1001px){.selrow .tile{aspect-ratio:auto;height:300px}.selrow:hover>a{flex-grow:.7}.selrow>a:hover{flex-grow:2.3}.selrow>a:hover .tile img{filter:none}.selrow>a:hover .pl{background:var(--accent);color:#fff}}
+@media(hover:hover) and (min-width:1001px){.selrow .tile{aspect-ratio:auto;height:300px}.selrow:hover>a{flex-grow:.7}.selrow>a:hover{flex-grow:2.3}.selrow>a:hover .tile img{filter:none}.selrow>a:hover .pl{background:var(--accent);color:var(--onaccent)}}
 .els{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--lowest)}
 .els a{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto;column-gap:12px;row-gap:4px;padding:20px 24px;border-bottom:1px solid var(--line)}
 .els a:not(:nth-child(3n+1)){border-left:1px solid var(--line)}
 .els a .mono{grid-column:1}.els a b{grid-column:1;font:600 17px/23px var(--disp)}.els a .d{grid-column:1;font-size:13px;color:var(--ink2)}
 .els a .ar{grid-column:2;grid-row:1 / span 3;align-self:center}
-.els a:hover b{color:var(--accent)}
+.els a:hover b{color:var(--red)}
 @media(max-width:1000px){.els{grid-template-columns:1fr 1fr}.els a:not(:nth-child(3n+1)){border-left:0}.els a:nth-child(even){border-left:1px solid var(--line)}}
 @media(max-width:760px){.els{grid-template-columns:1fr}.els a:nth-child(even){border-left:0}}
 .sel-old{display:none}
@@ -953,7 +953,7 @@ MEDIA_CSS = RESEARCH_CSS + """
 .tile .pl{position:absolute;right:12px;top:12px;width:34px;height:34px;display:grid;place-items:center;background:var(--bg);color:var(--ink);z-index:1}
 .tile .pl svg{width:12px;height:12px;fill:currentColor}
 .sel a:hover img,.wall a:hover img{filter:none;transform:scale(1.045)}
-.sel a:hover .pl{background:var(--accent);color:#fff}
+.sel a:hover .pl{background:var(--accent);color:var(--onaccent)}
 .sel h3{font:600 18px/24px var(--disp);margin:0}
 .sel p{margin:0;color:var(--ink2);font-size:13px;line-height:19px}
 .sel .m{display:flex;justify-content:space-between;gap:12px}
@@ -964,7 +964,7 @@ MEDIA_CSS = RESEARCH_CSS + """
 .wall a::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 6px,var(--line) 6px 7px);opacity:.5}
 .wall img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:filter .24s,transform .9s cubic-bezier(.2,0,0,1)}
 .wall a{transition:transform .38s cubic-bezier(.2,0,0,1)}
-.wall .pw{position:absolute;left:50%;top:44%;width:26px;height:26px;margin:-13px 0 0 -13px;display:grid;place-items:center;background:var(--accent);color:#fff;opacity:0;transition:opacity .2s;z-index:2}
+.wall .pw{position:absolute;left:50%;top:44%;width:26px;height:26px;margin:-13px 0 0 -13px;display:grid;place-items:center;background:var(--accent);color:var(--onaccent);opacity:0;transition:opacity .2s;z-index:2}
 .wall .pw svg{width:10px;height:10px;fill:currentColor}
 @media(hover:hover) and (min-width:761px){.wall a:hover{transform:scale(2.4);z-index:6;outline:1px solid var(--prim);outline-offset:0}.wall a:hover .pw{opacity:1}.wall a:hover .n{opacity:0}.wall a:hover .tt{transform:none;font-size:6px;line-height:9px;padding:3px 5px}}
 .wall a:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;z-index:1}
@@ -980,7 +980,7 @@ MEDIA_CSS = RESEARCH_CSS + """
 .crd b{font:600 15px/20px var(--disp)}
 .crd p{margin:2px 0 0;color:var(--ink2);font-size:13px;line-height:18px}
 .crd .y{font:400 12px/16px var(--mono);color:var(--ink2);white-space:nowrap}
-.crd .v{color:var(--accent);font:500 12px/16px var(--mono);text-decoration:underline;text-underline-offset:3px}
+.crd .v{color:var(--red);font:500 12px/16px var(--mono);text-decoration:underline;text-underline-offset:3px}
 .crd .rw[hidden]{display:none}
 .cnt{font:700 64px/64px var(--disp);letter-spacing:-2px}
 @media(max-width:1000px){.selrow{flex-wrap:wrap}.selrow>a{flex:1 1 50%}.selrow>a+a{border-left:0!important}.selrow>a:nth-child(2){border-left:1px solid var(--line)!important}.selrow>a:nth-child(3){border-top:1px solid var(--line)}.wall{grid-template-columns:repeat(5,minmax(0,1fr))}.wall a:not(:nth-child(8n)){border-right:0}.wall a:not(:nth-child(5n)){border-right:1px solid var(--line)}.crd{columns:1}}
@@ -1105,7 +1105,7 @@ LAB_CSS = RESEARCH_CSS + """
 .lidx a{display:flex;flex-direction:column;gap:10px;padding:20px 24px 24px;min-height:150px}
 .lidx a+a{border-left:1px solid var(--line)}
 .lidx b{font:600 18px/23px var(--disp);letter-spacing:-.2px}
-.lidx a:hover b{color:var(--accent)}
+.lidx a:hover b{color:var(--red)}
 .lidx .st{margin-top:auto}
 .st{font:400 11px/14px var(--mono);letter-spacing:.6px;text-transform:uppercase;display:inline-flex;align-items:center;gap:6px}
 .st::before{content:"";width:7px;height:7px;background:var(--ink)}
@@ -1240,7 +1240,7 @@ ABOUT_CSS = RESEARCH_CSS + """
 .areas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);padding-top:16px}
 .areas a{display:flex;flex-direction:column;gap:4px;font:500 12px/16px var(--body);letter-spacing:1.2px;text-transform:uppercase}
 .areas a+a{border-left:1px solid var(--line);padding-left:16px}
-.areas a:hover{color:var(--accent)}
+.areas a:hover{color:var(--red)}
 .rec{background:var(--low);border-top:1px solid var(--line)}
 .rec .l .idx,.con .l .idx{display:block;margin-bottom:8px}
 .rec .l{grid-column:span 4;padding:32px;border-right:1px solid var(--line);background:var(--bg);display:flex;flex-direction:column;justify-content:space-between;gap:24px}
@@ -1248,7 +1248,7 @@ ABOUT_CSS = RESEARCH_CSS + """
 .rec .r{grid-column:span 8;background:var(--lowest)}
 .rec .rw{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;padding:20px 24px;border-bottom:1px solid var(--line)}
 .rec .rw:last-child{border-bottom:0}
-.rec .rw .k{color:var(--accent)}
+.rec .rw .k{color:var(--red)}
 .rec h3{font:600 20px/26px var(--disp);margin:4px 0}
 .rec p{margin:0;color:var(--ink2);font-size:15px;line-height:23px;max-width:66ch}
 .rec .lang{border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:6px;font-size:14px}
@@ -1258,7 +1258,7 @@ ABOUT_CSS = RESEARCH_CSS + """
 .con dl{margin:0;border-top:1px solid var(--line)}
 .con dl div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
 .con dd{margin:0;font-size:14px;text-align:right}
-.con dd a{text-decoration:underline;text-underline-offset:3px}.con dd a:hover{color:var(--accent)}
+.con dd a{text-decoration:underline;text-underline-offset:3px}.con dd a:hover{color:var(--red)}
 .con form{grid-column:span 7;padding:32px;background:var(--lowest);display:flex;flex-direction:column;gap:20px}
 .con .two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .con label{display:flex;flex-direction:column;gap:6px}
@@ -1285,7 +1285,7 @@ def build_about():
     body = f"""<main id="about">
 <section class="bio"><div class="c"><div class="cell g">
  <div class="l"><div class="row1" style="border:0;padding:0"><span class="mono">Profile / Belfast</span><span class="plus" aria-hidden="true">+</span></div>
-  <div class="portrait"><img src="img/portrait.jpg" alt="Portrait of Ian Cecil Scott" width="1000" height="1250"></div>
+  <div class="portrait reg"><img src="img/portrait.jpg" alt="Portrait of Ian Cecil Scott" width="1000" height="1250"></div>
   <span class="mono">Ian Cecil Scott, PhD</span></div>
  <div class="r"><div class="txt"><div class="row1"><span class="mono">.01 / Biography</span><span class="plus" aria-hidden="true">+</span></div>
   <h1>About</h1>
@@ -1366,7 +1366,7 @@ PHOTO_CSS = RESEARCH_CSS + """
 .ixg a{display:flex;flex-direction:column;gap:8px;font-size:13px}
 .ixg span.im{aspect-ratio:1;background:var(--low);display:block;padding:10px;overflow:hidden}
 .ixg img{width:100%;height:100%;object-fit:contain;display:block}
-.ixg a:hover b{color:var(--accent)}
+.ixg a:hover b{color:var(--red)}
 .ixg b{font-weight:500}
 .ixn{padding:0 32px 32px;color:var(--ink2);font-size:14px;margin:0}
 .ixn a{text-decoration:underline;text-underline-offset:3px}
@@ -1391,7 +1391,7 @@ PHOTO_CSS = RESEARCH_CSS + """
 .zine .btn{background:transparent;color:var(--onprim);border-color:rgba(127,127,127,.6)}
 .zine .btn:hover{background:rgba(127,127,127,.18)}
 .zine .btn.p{background:var(--onprim);color:var(--prim);border-color:var(--onprim)}
-.zine .btn.p:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.zine .btn.p:hover{background:var(--accent);border-color:var(--accent);color:var(--onaccent)}
 .lb{position:fixed;inset:0;z-index:60;background:#0b0b0b;color:#fff;display:none;grid-template-rows:auto 1fr auto}
 .lb.on{display:grid}
 .lb .tb{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;font:400 12px/16px var(--mono);letter-spacing:.6px;text-transform:uppercase}

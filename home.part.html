@@ -29,7 +29,7 @@
   </div>
   <figure class="r">
    <div class="row1" style="border:0;padding:0"><span class="mono">Plate I — Double ORTF</span><span class="mono">Arch. 01</span></div>
-   <div class="plate"><img src="img/ortf.jpg" alt="A double ORTF microphone array, two pairs of small condenser microphones and a large-diaphragm microphone, set up in front of a harp"></div>
+   <div class="plate reg"><img src="img/ortf.jpg" alt="A double ORTF microphone array, two pairs of small condenser microphones and a large-diaphragm microphone, set up in front of a harp"></div>
    <figcaption class="cap mono"><span>Double ORTF array, recording for surround</span><span>Spatial audio</span></figcaption>
   </figure>
  </div></div>
@@ -41,7 +41,7 @@
 .shd .t{display:flex;align-items:baseline;gap:24px}
 .shd .t>div{display:flex;flex-direction:column;gap:4px}
 .more{display:inline-flex;align-items:center;gap:4px;font:600 13px/18px var(--body);letter-spacing:1.6px;text-transform:uppercase;transition:color .12s ease-out}
-.more:hover{color:var(--accent)}
+.more:hover{color:var(--red)}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 .card{background:var(--lowest);display:flex;flex-direction:column;justify-content:space-between}
 .card+.card{border-left:1px solid var(--line)}
@@ -55,7 +55,7 @@
 .card p{margin:0;color:var(--ink2)}
 .card .ft{padding:16px 24px;border-top:1px solid var(--line)}
 .card .ft a{display:flex;justify-content:space-between;align-items:center;font:600 13px/18px var(--body);letter-spacing:1.6px;text-transform:uppercase;transition:color .12s}
-.card .ft a:hover{color:var(--accent)}
+.card .ft a:hover{color:var(--red)}
 .card{position:relative}
 .card .im{background:var(--lowest)}
 .card .ft a::after{content:"";position:absolute;inset:0;z-index:1}
@@ -103,8 +103,8 @@
 .tools h3{font:600 20px/26px var(--disp);letter-spacing:-.25px;margin:0 0 4px}
 .tools p{margin:0;color:var(--ink2)}
 .ib{padding:8px;border:1px solid var(--line);display:inline-flex;flex:none;transition:color .12s,border-color .12s}
-.ib:hover{border-color:var(--prim);color:var(--accent)}
-.tag{flex:none;font:400 12px/16px var(--mono);letter-spacing:.6px;text-transform:uppercase;padding:4px 8px;border:1px solid var(--line);color:var(--accent)}
+.ib:hover{border-color:var(--prim);color:var(--red)}
+.tag{flex:none;font:400 12px/16px var(--mono);letter-spacing:.6px;text-transform:uppercase;padding:4px 8px;border:1px solid var(--line);color:var(--red)}
 @media(max-width:900px){.labsec .l,.labsec .r{grid-column:span 12;border-right:0}.labsec .r{border-top:1px solid var(--line)}}
 @media(max-width:760px){.labsec .l{padding:24px 20px}.tools li{padding:20px}.tools .n{gap:16px;align-items:flex-start}}
 </style>
@@ -131,7 +131,7 @@
 <section class="about" id="about">
  <div class="c"><div class="cell g">
   <div class="l"><div class="row1" style="border:0;padding:0"><span class="mono">Portrait / archive</span><span class="plus" aria-hidden="true">+</span></div>
-   <div class="plate ph"><span class="mono">Add your portrait, black and white</span></div>
+   <a class="plate fx-zoom reg" href="about.html" aria-label="About Ian Cecil Scott"><img src="img/portrait.jpg" alt="Portrait of Ian Cecil Scott" style="object-position:50% 30%"></a>
    <span class="mono">Ian Cecil Scott — Belfast</span></div>
   <div class="r"><div><span class="idx">.03</span><span class="mono">Biography</span>
     <h2 class="h2">Composing with space as carefully as with pitch and time.</h2>

@@ -42,11 +42,11 @@ if(cv){const cx=cv.getContext("2d"),RM=matchMedia("(prefers-reduced-motion:reduc
   [[220,.5],[221.6,.5],[330,.18],[440.8,.08]].forEach(([f,g])=>{const o=new OscillatorNode(ac,{type:f>300?"triangle":"sine",frequency:f}),v=new GainNode(ac,{gain:g});o.connect(v).connect(lp);o.start()});
   lp.connect(pan).connect(mg).connect(ac.destination)};
  sb.addEventListener("click",()=>{if(!ac)mk();on=!on;if(on)ac.resume();sb.setAttribute("aria-pressed",String(on));sb.textContent=on?"Sound on":"Sound off"});
- const draw=()=>{cx.clearRect(0,0,W,H);const ink=getComputedStyle(document.body).color,{R,X,Y}=geo(),cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pit),sp=Math.sin(pit);
+ const draw=()=>{cx.clearRect(0,0,W,H);const ink=getComputedStyle(document.body).color,AC=getComputedStyle(document.documentElement).getPropertyValue("--accent").trim()||"#C81E1E",{R,X,Y}=geo(),cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pit),sp=Math.sin(pit);
   for(const p of P){const x=p[0]*cy-p[2]*sy,z=p[0]*sy+p[2]*cy,y=p[1]*cp-z*sp,z2=p[1]*sp+z*cp,k=3.2/(3.2+z2),d=(x-S[0])**2+(y-S[1])**2+(z2-S[2])**2;
-   cx.globalAlpha=.15+.55*(1-(z2+1)/2);cx.fillStyle=d<.07?"#C81E1E":ink;const s=d<.07?2.2:1.6;cx.fillRect(X+x*R*k-s/2,Y-y*R*k-s/2,s,s)}
-  const k=3.2/(3.2+S[2]),sx=X+S[0]*R*k,sy2=Y-S[1]*R*k;cx.globalAlpha=1;cx.fillStyle="#C81E1E";cx.fillRect(sx-3.5,sy2-3.5,7,7);
-  cx.strokeStyle="#C81E1E";cx.lineWidth=1;for(let i=0;i<3;i++){const ph=RM?(i+1)/4:((t*.7)+i/3)%1;cx.globalAlpha=(1-ph)*.55;cx.beginPath();cx.arc(sx,sy2,5+ph*30*k,0,Math.PI*2);cx.stroke()}cx.globalAlpha=1};
+   cx.globalAlpha=.15+.55*(1-(z2+1)/2);cx.fillStyle=d<.07?AC:ink;const s=d<.07?2.2:1.6;cx.fillRect(X+x*R*k-s/2,Y-y*R*k-s/2,s,s)}
+  const k=3.2/(3.2+S[2]),sx=X+S[0]*R*k,sy2=Y-S[1]*R*k;cx.globalAlpha=1;cx.fillStyle=AC;cx.fillRect(sx-3.5,sy2-3.5,7,7);
+  cx.strokeStyle=AC;cx.lineWidth=1;for(let i=0;i<3;i++){const ph=RM?(i+1)/4:((t*.7)+i/3)%1;cx.globalAlpha=(1-ph)*.55;cx.beginPath();cx.arc(sx,sy2,5+ph*30*k,0,Math.PI*2);cx.stroke()}cx.globalAlpha=1};
  new ResizeObserver(()=>{size();draw()}).observe(cv);
  new IntersectionObserver(([e])=>vis=e.isIntersecting).observe(cv);
  const tick=n=>{const dt=Math.min(.05,(n-last)/1000);last=n;t+=dt;
