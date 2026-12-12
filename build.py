@@ -147,6 +147,7 @@ def head(title, desc, fname="index.html", extra=""):
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#F1EDE6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#151311" media="(prefers-color-scheme: dark)">
+<script>try{{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}}catch(e){{}}</script>
 {extra}{FONTS}
 <link rel="stylesheet" href="assets/base.css?v={VER}">
 '''
@@ -213,14 +214,17 @@ def year_of(s):
     m = re.search(r"(19|20)\d\d", s or "")
     return m.group(0) if m else None
 
+MBTN = '<button class="mbtn" id="mbtn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>'
+
 def header(active, target="content"):
+    mbtn = MBTN
     items = "".join(f'<li><a href="{h}"{" aria-current=\"page\"" if k == active else ""}>{t}</a></li>' for k, t, h in NAV)
     return f'''<a class="skip" href="#{target}">Skip to content</a>
 <header class="hd">
  <div class="c">
   <div class="brand"><a href="index.html">Ian Cecil Scott</a><span class="mono"><span class="dot" aria-hidden="true"></span>PhD · Composer &amp; Researcher</span></div>
-  <button class="mbtn" id="mbtn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <nav class="navw" aria-label="Main"><ul class="nav" id="nav">{items}</ul></nav>
+  <div class="hact"><button class="tbtn" id="tbtn" type="button" aria-label="Switch to dark mode"><svg class="ar i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10z"/></svg><svg class="ar i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg></button>{mbtn}</div>
  </div>
 </header>
 '''

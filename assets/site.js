@@ -170,3 +170,14 @@ const back=el=>el.scrollIntoView({block:"center",behavior:reduce?"auto":"smooth"
  document.addEventListener("pointerleave",()=>c.classList.remove("on"));
 })();
 }
+
+/* light / dark switch */
+{
+const root=document.documentElement,tb=document.getElementById("tbtn"),mq=matchMedia("(prefers-color-scheme: dark)");
+const cur=()=>root.dataset.theme||(mq.matches?"dark":"light");
+const paint=()=>{const d=cur()==="dark";root.dataset.scheme=d?"dark":"light";
+ if(tb){tb.setAttribute("aria-label",d?"Switch to light mode":"Switch to dark mode");tb.title=d?"Light mode":"Dark mode"}
+ document.querySelectorAll('meta[name="theme-color"]').forEach(m=>m.content=d?"#151311":"#F1EDE6")};
+paint();mq.addEventListener("change",paint);
+if(tb)tb.addEventListener("click",()=>{const n=cur()==="dark"?"light":"dark";root.dataset.theme=n;try{localStorage.setItem("theme",n)}catch(e){}paint()});
+}
