@@ -81,3 +81,11 @@ set `"featured"` to:
   - Photo: the book.
 - Organisations are defined once in `ORGS`, with their official site and, where verified, a Wikipedia/ROR link. Add new ones there.
 - To check a page: https://search.google.com/test/rich-results or https://validator.schema.org (paste the page address).
+
+## The 16.1 room in 3D (Research, section "spatial")
+
+- Data: `spatial.json`. `room` holds the 16 loudspeakers (metres, origin at the centre, front = negative z). `presets` holds the works.
+- Each work has: `id`, `title`, `sub`, `year`, `text`, `source`, `instruments` (each with `id`, `name`, `family` = strings / woodwinds / brass / percussion / voice, `xz` in metres, optional `y` for a raised platform), optional `audio` (a binaural mp3, played with headphones) and `ready`.
+- Only works with `"ready": true` appear. Mozart, Beethoven 7, Puccini, Verdi and Mahler are already listed with their parts, waiting for positions and audio.
+- Instruments that keep the same `id` from one work to the next move across the room; the others appear or fade.
+- Drawing: `assets/spatial.js`, with three.js r128 in `assets/vendor` (MIT licence).

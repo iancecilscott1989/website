@@ -752,6 +752,86 @@ def _studies_html():
     return '<div class="stg">' + "".join(out) + "</div>"
 
 
+# ---------------------------------------------------------------- the 16.1 room in 3D (Research, section "spatial")
+# Room and works live in spatial.json: add a work there (instruments with id, name, family, position in metres,
+# optional "audio" = binaural mp3) and set "ready": true to show it. The drawing is done by assets/spatial.js.
+SPATIAL = json.loads((ROOT / "spatial.json").read_text())
+SPATIAL_CSS = """
+.spx .sc{background:var(--lowest)}
+.spx-stage{position:relative;border-bottom:1px solid var(--line)}
+.spx-canvas{display:none;width:100%;height:min(64vh,620px);min-height:380px;outline:none;cursor:grab}
+.spx-canvas:active{cursor:grabbing}
+.spx-canvas:focus-visible{outline:2px solid var(--prim);outline-offset:-3px}
+.spx-on .spx-canvas{display:block}.spx-on .spx-fb{display:none}
+.spx-fb{display:block;width:100%;height:auto}
+.spx-tools{position:absolute;left:16px;bottom:16px;display:none;gap:6px;flex-wrap:wrap}
+.spx-on .spx-tools,.spx-on .spx-hint{display:flex}
+.spx-tools button{min-height:36px;min-width:36px;padding:0 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 11px/16px var(--mono);letter-spacing:.6px;text-transform:uppercase;cursor:pointer}
+.spx-tools button:hover{border-color:var(--outline)}
+.spx-tools button[aria-pressed=true]{background:var(--prim);color:var(--onprim);border-color:var(--prim)}
+.spx-hint{display:none;position:absolute;right:16px;top:14px;pointer-events:none}
+.spx-info{padding:28px 32px 32px;display:flex;flex-direction:column;gap:12px}
+.spx-info h3{font:600 26px/30px var(--disp);letter-spacing:-.4px;margin:0;text-wrap:balance}
+.spx-text{margin:0;max-width:62ch;color:var(--ink2)}
+.spx-audio{display:flex;flex-direction:column;gap:8px}.spx-audio[hidden]{display:none}.spx-audio audio{width:100%;max-width:560px}
+.spx-legend{display:flex;flex-wrap:wrap;gap:8px 18px;list-style:none;padding:0;margin:4px 0 0;font:400 12px/16px var(--mono);letter-spacing:.6px;text-transform:uppercase;color:var(--ink2)}
+.gl{display:inline-block;width:10px;height:10px;margin-right:7px;vertical-align:-1px;box-sizing:border-box}
+.gl.strings{background:var(--accent);border-radius:50%}.gl.woodwinds{border:2px solid var(--accent);border-radius:50%}
+.gl.brass{background:var(--ink)}.gl.percussion{border:2px solid var(--ink)}
+.spx-note,.spx-src{margin:0;font-size:13px;line-height:20px;color:var(--ink2)}
+.spx-tbl summary{cursor:pointer;font:600 13px/18px var(--body);letter-spacing:1.6px;text-transform:uppercase;padding:6px 0}
+.spx-tbl table{width:100%;max-width:560px;border-collapse:collapse;font-size:14px;line-height:20px;margin-top:8px}
+.spx-tbl th,.spx-tbl td{text-align:left;padding:6px 12px 6px 0;border-bottom:1px solid var(--line)}
+.spx-tbl th{font:400 12px/16px var(--mono);letter-spacing:.6px;text-transform:uppercase;color:var(--ink2)}
+.spx-list{display:flex;flex-direction:column;width:100%;margin-top:14px;border-top:1px solid var(--line)}
+.spx-list button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:2px;padding:12px 0 12px 22px;border-bottom:1px solid var(--line);position:relative}
+.spx-list button b{font:600 16px/21px var(--disp)}
+.spx-list button::before{content:"";position:absolute;left:0;top:18px;width:9px;height:9px;border:1px solid var(--outline)}
+.spx-list button[aria-pressed=true]::before{background:var(--accent);border-color:var(--accent)}
+.spx-list button[aria-pressed=true] b,.spx-list button:hover b{color:var(--red)}
+.spx-list button:focus-visible{outline:2px solid var(--prim);outline-offset:2px}
+.spx .facts2{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:14px 0 0;font-size:14px;line-height:20px;width:100%}
+.spx .facts2 dd{margin:0}
+.spx .k{font:400 12px/16px var(--mono);letter-spacing:.6px;text-transform:uppercase;color:var(--ink2)}
+@media(max-width:760px){.spx .facts2{grid-template-columns:1fr;gap:2px}.spx .facts2 dd{margin-bottom:8px}.spx-canvas{height:420px;min-height:0}.spx-info{padding:20px}.spx-tools{left:10px;bottom:10px}.spx-hint{right:10px;top:10px}}
+"""
+
+def spatial_html():
+    room = SPATIAL["room"]
+    ready = [p for p in SPATIAL["presets"] if p.get("ready")]
+    first = ready[0]
+    buttons = "".join(f'<button type="button" data-id="{E(p["id"])}" aria-pressed="{"true" if p is first else "false"}">'
+                      f'<b>{E(p["title"])}</b><span class="k">{E(p.get("sub", ""))}</span></button>' for p in ready)
+    sn_extra = f'''<p class="what">The Black Box Theatre at TU Dublin with the sixteen-loudspeaker system installed for this research. Choose a work to see where each player sits around the audience.</p>
+ <div class="spx-list" role="group" aria-label="Works">{buttons}</div>
+ <dl class="facts2"><dt class="k">System</dt><dd>16.1: sixteen Genelec 8020D and a 7040A subwoofer</dd>
+ <dt class="k">Layout</dt><dd>Speaker 1 front centre, odd numbers on the left, even on the right, 16 at the rear</dd>
+ <dt class="k">With</dt><dd>Prof. Gráinne Mulvey; technical support Eamon Fox</dd></dl>'''
+    rows = "".join(f'<tr><td>{E(i["name"])}</td><td>{E(i["family"])}</td><td></td></tr>' for i in first["instruments"])
+    data = json.dumps(SPATIAL, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    inner = f'''<div class="spx-stage">
+  <canvas class="spx-canvas" tabindex="0" role="img" aria-label="Interactive 3D model of the Black Box Theatre: sixteen loudspeakers around the audience and the players of the selected work. Arrow keys turn the room, plus and minus zoom."></canvas>
+  <img class="spx-fb" src="img/legend-plan.jpg" alt="Stage plan of I Am Legend: orchestra and sixteen loudspeakers around the audience" loading="lazy">
+  <span class="mono spx-hint">Drag to turn</span>
+  <div class="spx-tools"><button type="button" data-view="3d">3D</button><button type="button" data-view="top">Top</button><button type="button" data-view="side">Side</button><button type="button" data-names aria-pressed="false">Names</button><button type="button" data-zoom="in" aria-label="Zoom in">+</button><button type="button" data-zoom="out" aria-label="Zoom out">−</button></div>
+ </div>
+ <div class="spx-info" aria-live="polite">
+  <span class="mono">Now in the room</span>
+  <h3 class="spx-title">{E(first["title"])}</h3>
+  <p class="mono spx-sub">{E(first.get("sub", ""))} · {E(first.get("year", ""))}</p>
+  <p class="spx-text">{E(first.get("text", ""))}</p>
+  <div class="spx-audio" hidden></div>
+  <ul class="spx-legend" aria-label="Legend"><li><span class="gl strings" aria-hidden="true"></span>Strings</li><li><span class="gl woodwinds" aria-hidden="true"></span>Woodwinds</li><li><span class="gl brass" aria-hidden="true"></span>Brass</li><li><span class="gl percussion" aria-hidden="true"></span>Percussion</li></ul>
+  <details class="spx-tbl"><summary>Players and loudspeakers</summary><table><thead><tr><th scope="col">Instrument</th><th scope="col">Family</th><th scope="col">Nearest speaker</th></tr></thead><tbody class="spx-rows">{rows}</tbody></table></details>
+  <p class="spx-note">{E(room.get("note", ""))}</p>
+  <p class="mono spx-src">{E(first.get("source", ""))}</p>
+ </div>
+ <script type="application/json" id="spx-data">{data}</script>
+ <script src="assets/vendor/three.r128.min.js" defer></script>
+ <script src="assets/vendor/OrbitControls.r128.js" defer></script>
+ <script src="assets/spatial.js?v={VER}" defer></script>'''
+    return sn_extra, inner
+
 def build_research():
     pf = []
     for no, title, url, items in PORTFOLIO:
@@ -771,6 +851,7 @@ def build_research():
   <dt class="mono">Viva</dt><dd>Passed, November 2025</dd>
   <dt class="mono">Conferred</dt><dd>30 October 2026</dd>
  </dl></div>"""
+    spx_extra, spx_inner = spatial_html()
     body = f"""<main id="research">
 <section><div class="c"><div class="cell mast">
  <div class="l"><div class="row1"><span class="mono">Archive / doctoral research</span><span class="plus" aria-hidden="true">+</span></div>
@@ -780,16 +861,17 @@ def build_research():
   <div class="stats"><div><span class="mono">Funding</span><span>Irish Research Council</span></div><div><span class="mono">Conferred</span><span>October 2026</span></div></div></div>
 </div></div></section>
 {_stk(1, "Doctoral thesis", "The thesis", thesis, sid="thesis")}
-{_stk(2, "Portfolio of works", "The doctoral portfolio", '<div class="pfg">' + "".join(pf) + '</div>', f'<a class="more" href="{EPORT}" target="_blank" rel="noopener">Full e-portfolio {AR}</a>', "portfolio")}
-{_stk(3, "Research studies", "Studies", _studies_html(), '<p style="margin:10px 0 0;color:var(--ink2);font-size:14px;line-height:21px;max-width:34ch">Short notebooks from the doctorate: a question, a method, and the work that came out of it.</p>', "studies")}
-{_stk(4, "Publications &amp; conferences", "Papers &amp; dissemination", '<div class="cat">' + _rows([PODROW] + PUBS) + '</div>', f'<a class="more" href="podcast.html">ScientificHi-Fi podcast {AR}</a>', "publications")}
-{_stk(5, "Tools &amp; infrastructure", "Software and systems", '<div class="cat">' + _rows(TOOLS) + '</div>', f'<a class="more" href="lab.html">Open Theory Lab {AR}</a>', "software")}
-{_stk(6, "Teaching &amp; supervision", "Teaching", '<div class="cat">' + _rows([(y, t, d, "") for y, t, d in TEACH]) + '</div>', sid="teaching")}
+{_stk(2, "Spatial study", "The 16.1 room", spx_inner, spx_extra, "spatial").replace('class="stk"', 'class="stk spx"', 1)}
+{_stk(3, "Portfolio of works", "The doctoral portfolio", '<div class="pfg">' + "".join(pf) + '</div>', f'<a class="more" href="{EPORT}" target="_blank" rel="noopener">Full e-portfolio {AR}</a>', "portfolio")}
+{_stk(4, "Research studies", "Studies", _studies_html(), '<p style="margin:10px 0 0;color:var(--ink2);font-size:14px;line-height:21px;max-width:34ch">Short notebooks from the doctorate: a question, a method, and the work that came out of it.</p>', "studies")}
+{_stk(5, "Publications &amp; conferences", "Papers &amp; dissemination", '<div class="cat">' + _rows([PODROW] + PUBS) + '</div>', f'<a class="more" href="podcast.html">ScientificHi-Fi podcast {AR}</a>', "publications")}
+{_stk(6, "Tools &amp; infrastructure", "Software and systems", '<div class="cat">' + _rows(TOOLS) + '</div>', f'<a class="more" href="lab.html">Open Theory Lab {AR}</a>', "software")}
+{_stk(7, "Teaching &amp; supervision", "Teaching", '<div class="cat">' + _rows([(y, t, d, "") for y, t, d in TEACH]) + '</div>', sid="teaching")}
 </main>
 """
     page("research.html", "research", "Research — Ian Cecil Scott",
          "Research of composer Ian Cecil Scott: doctoral thesis on immersive spatial audio, portfolio of works, publications, open-source tools and teaching.",
-         RESEARCH_CSS, body)
+         RESEARCH_CSS + SPATIAL_CSS, body)
 
 
 # ---------------------------------------------------------------- media (videos from the current iancecilscott.com/music page, credits from the CV)
