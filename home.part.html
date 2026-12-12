@@ -14,7 +14,7 @@
 .hero .plate{height:400px}
 .cap{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:4px}
 @media(max-width:1000px){.hero .l,.hero .r{grid-column:span 12;border-right:0}.hero .r{border-top:1px solid var(--line)}}
-@media(max-width:760px){.disc b{letter-spacing:.4px;font-size:11px;overflow-wrap:anywhere}.hero .l,.hero .r{padding:24px 20px}.hero h1{font-size:32px;line-height:36px;letter-spacing:-1px}.hero .plate{height:260px}.acts .btn{flex:1}}
+@media(max-width:760px){.disc{gap:12px;grid-template-columns:repeat(3,auto);justify-content:space-between}.disc div+div{padding-left:12px}.disc b{letter-spacing:.2px;font-size:11px;overflow-wrap:normal}.hero .l,.hero .r{padding:24px 20px}.hero h1{font-size:32px;line-height:36px;letter-spacing:-1px}.hero .plate{height:260px}.acts .btn{flex:1 1 auto;white-space:nowrap}}
 </style>
 <section style="border-bottom:1px solid var(--line)">
  <div class="c"><div class="cell hero">
@@ -28,15 +28,17 @@
    <div class="disc"><div><span class="mono">01</span><b>Composition</b></div><div><span class="mono">02</span><b>Spatial VR</b></div><div><span class="mono">03</span><b>Photography</b></div></div>
   </div>
   <figure class="r">
-   <div class="row1" style="border:0;padding:0"><span class="mono">Plate I — Double ORTF</span><span class="mono">Arch. 01</span></div>
-   <div class="plate reg"><img src="img/ortf.jpg" alt="A double ORTF microphone array, two pairs of small condenser microphones and a large-diaphragm microphone, set up in front of a harp"></div>
-   <figcaption class="cap mono"><span>Double ORTF array, recording for surround</span><span>Spatial audio</span></figcaption>
+   <div class="row1" style="border:0;padding:0"><span class="mono">Plate I — The 16.1 room</span><span class="mono">Arch. 01</span></div>
+   <div class="plate reg"><a href="research.html#spatial" class="room-link" aria-label="Open the interactive 3D room in Research"><img class="room-lt" src="img/room-light.jpg" width="1650" height="1100" alt="3D model of the Black Box Theatre at TU Dublin: sixteen loudspeakers on a ring around the audience, the players of I Am Legend as coloured spheres, stairs and a raised platform"><img class="room-dk" src="img/room-dark.jpg" width="1650" height="1100" alt="" aria-hidden="true"></a></div>
+   <figcaption class="cap mono"><span>Black Box Theatre, TU Dublin: sixteen loudspeakers, I Am Legend</span><span>Spatial audio</span></figcaption>
   </figure>
  </div></div>
 </section>
 <!--LATEST-->
 
 <style>
+@media(max-width:380px){.disc b{font-size:10px;letter-spacing:0}}@media(max-width:340px){.disc{grid-template-columns:repeat(3,minmax(0,1fr))}.disc b{overflow-wrap:anywhere}}
+.room-link{display:block;height:100%}.room-dk{display:none}:root[data-scheme=dark] .room-lt{display:none}:root[data-scheme=dark] .room-dk{display:block}
 .works{background:var(--low);border-bottom:1px solid var(--line)}
 .shd{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:32px;border-bottom:1px solid var(--line)}
 .shd .t{display:flex;align-items:baseline;gap:24px}
