@@ -2,271 +2,176 @@
  "room": {
   "name": "Black Box Theatre, TU Dublin",
   "system": "16.1",
-  "note": "Speaker positions from the stage plan of I Am Legend. Heights and distances are approximate.",
-  "speaker_height": 2.5,
+  "note": "Speaker positions from the stage plan of I Am Legend; heights and scale from the section of the Black Box Theatre (speakers on the mid gantry, about 3.1 m from the floor). The retractable seating is estimated.",
+  "speaker_height": 3.1,
   "outline": [
-   -7.71,
-   -7.56,
-   7.71,
-   9.15
+   -6.94,
+   -6.8,
+   6.94,
+   8.24
   ],
   "speakers": [
    {
     "n": 1,
     "xz": [
      0.03,
-     -6.35
+     -5.71
     ]
    },
    {
     "n": 2,
     "xz": [
-     2.52,
-     -6.02
+     2.27,
+     -5.42
     ]
    },
    {
     "n": 3,
     "xz": [
-     -2.52,
-     -6.02
+     -2.27,
+     -5.42
     ]
    },
    {
     "n": 4,
     "xz": [
-     4.99,
-     -5.96
+     4.49,
+     -5.36
     ]
    },
    {
     "n": 5,
     "xz": [
-     -5.01,
-     -6.02
+     -4.51,
+     -5.42
     ]
    },
    {
     "n": 6,
     "xz": [
-     5.17,
-     -3.52
+     4.65,
+     -3.17
     ]
    },
    {
     "n": 7,
     "xz": [
-     -5.12,
-     -3.52
+     -4.61,
+     -3.17
     ]
    },
    {
     "n": 8,
     "xz": [
-     5.17,
-     -1.18
+     4.65,
+     -1.06
     ]
    },
    {
     "n": 9,
     "xz": [
-     -5.12,
-     -1.18
+     -4.61,
+     -1.06
     ]
    },
    {
     "n": 10,
     "xz": [
-     5.17,
-     1.23
+     4.65,
+     1.11
     ]
    },
    {
     "n": 11,
     "xz": [
-     -5.12,
-     1.23
+     -4.61,
+     1.11
     ]
    },
    {
     "n": 12,
     "xz": [
-     5.17,
-     3.6
+     4.65,
+     3.24
     ]
    },
    {
     "n": 13,
     "xz": [
-     -5.12,
-     3.6
+     -4.61,
+     3.24
     ]
    },
    {
     "n": 14,
     "xz": [
-     5.22,
-     6.02
+     4.7,
+     5.42
     ]
    },
    {
     "n": 15,
     "xz": [
-     -5.12,
-     6.02
+     -4.61,
+     5.42
     ]
    },
    {
     "n": 16,
     "xz": [
      0.03,
-     6.02
+     5.42
     ]
    }
   ],
   "sub": null,
-  "ceiling": 7,
-  "platform": {
-   "rect": [
-    -4.99,
-    6.32,
-    4.99,
-    7.87
-   ],
-   "h": 0.4
-  },
+  "ceiling": 6.6,
   "stairs": [
    {
     "rect": [
-     -7.56,
-     3.11,
-     -6.27,
-     7.43
+     -6.8,
+     2.8,
+     -5.64,
+     6.69
     ],
     "steps": 8,
     "rise": 0.35
    },
    {
     "rect": [
-     6.38,
-     3.11,
-     7.66,
-     7.43
+     5.74,
+     2.8,
+     6.89,
+     6.69
     ],
     "steps": 8,
     "rise": 0.35
    }
   ],
-  "seats": [
-   [
-    -2.31,
-    -1.13
+  "seating": {
+   "x": [
+    -4.49,
+    4.49
    ],
-   [
-    -2.31,
-    -0.1
-   ],
-   [
-    -2.31,
-    0.93
-   ],
-   [
-    -2.31,
-    1.95
-   ],
-   [
-    -1.54,
-    -1.13
-   ],
-   [
-    -1.54,
-    -0.1
-   ],
-   [
-    -1.54,
-    0.93
-   ],
-   [
-    -1.54,
-    1.95
-   ],
-   [
-    -0.77,
-    -1.13
-   ],
-   [
-    -0.77,
-    -0.1
-   ],
-   [
-    -0.77,
-    0.93
-   ],
-   [
-    -0.77,
-    1.95
-   ],
-   [
-    0.0,
-    -1.13
-   ],
-   [
-    0.0,
-    0.93
-   ],
-   [
-    0.0,
-    1.95
-   ],
-   [
-    0.77,
-    -1.13
-   ],
-   [
-    0.77,
-    -0.1
-   ],
-   [
-    0.77,
-    0.93
-   ],
-   [
-    0.77,
-    1.95
-   ],
-   [
+   "back": 7.08,
+   "depth": 0.75,
+   "heights": [
+    0.4,
+    0.78,
+    1.16,
     1.54,
-    -1.13
+    1.92,
+    2.3
    ],
-   [
-    1.54,
-    -0.1
-   ],
-   [
-    1.54,
-    0.93
-   ],
-   [
-    1.54,
-    1.95
-   ],
-   [
-    2.31,
-    -1.13
-   ],
-   [
-    2.31,
-    -0.1
-   ],
-   [
-    2.31,
-    0.93
-   ],
-   [
-    2.31,
-    1.95
-   ]
-  ]
+   "seat_pitch": 0.6,
+   "closed": {
+    "z": [
+     5.69,
+     7.08
+    ],
+    "h": 0.4
+   }
+  }
  },
  "presets": [
   {
@@ -284,8 +189,8 @@
      "name": "Violin",
      "family": "strings",
      "xz": [
-      -4.81,
-      -4.86
+      -4.33,
+      -4.37
      ],
      "y": 0
     },
@@ -294,8 +199,8 @@
      "name": "Violin",
      "family": "strings",
      "xz": [
-      -2.49,
-      -4.99
+      -2.24,
+      -4.49
      ],
      "y": 0
     },
@@ -304,8 +209,8 @@
      "name": "Violin",
      "family": "strings",
      "xz": [
-      2.39,
-      -4.99
+      2.15,
+      -4.49
      ],
      "y": 0
     },
@@ -314,8 +219,8 @@
      "name": "Violin",
      "family": "strings",
      "xz": [
-      4.91,
-      -4.86
+      4.42,
+      -4.37
      ],
      "y": 0
     },
@@ -324,8 +229,8 @@
      "name": "Oboe",
      "family": "woodwinds",
      "xz": [
-      -3.65,
-      -4.86
+      -3.29,
+      -4.37
      ],
      "y": 0
     },
@@ -334,8 +239,8 @@
      "name": "Flute",
      "family": "woodwinds",
      "xz": [
-      -1.26,
-      -4.99
+      -1.13,
+      -4.49
      ],
      "y": 0
     },
@@ -344,8 +249,8 @@
      "name": "Flute",
      "family": "woodwinds",
      "xz": [
-      1.05,
-      -4.99
+      0.95,
+      -4.49
      ],
      "y": 0
     },
@@ -354,8 +259,8 @@
      "name": "Oboe",
      "family": "woodwinds",
      "xz": [
-      3.62,
-      -4.86
+      3.26,
+      -4.37
      ],
      "y": 0
     },
@@ -364,8 +269,8 @@
      "name": "Trumpet",
      "family": "brass",
      "xz": [
-      -3.52,
-      -3.52
+      -3.17,
+      -3.17
      ],
      "y": 0
     },
@@ -374,8 +279,8 @@
      "name": "Trumpet",
      "family": "brass",
      "xz": [
-      3.55,
-      -3.52
+      3.19,
+      -3.17
      ],
      "y": 0
     },
@@ -384,8 +289,8 @@
      "name": "Clarinet",
      "family": "woodwinds",
      "xz": [
-      -3.78,
-      -1.13
+      -3.4,
+      -1.02
      ],
      "y": 0
     },
@@ -394,8 +299,8 @@
      "name": "Clarinet",
      "family": "woodwinds",
      "xz": [
-      4.01,
-      -1.26
+      3.61,
+      -1.13
      ],
      "y": 0
     },
@@ -404,8 +309,8 @@
      "name": "Viola",
      "family": "strings",
      "xz": [
-      -3.91,
-      0.21
+      -3.52,
+      0.19
      ],
      "y": 0
     },
@@ -414,8 +319,8 @@
      "name": "Viola",
      "family": "strings",
      "xz": [
-      3.86,
-      0.15
+      3.47,
+      0.14
      ],
      "y": 0
     },
@@ -424,8 +329,8 @@
      "name": "Horn",
      "family": "brass",
      "xz": [
-      -3.44,
-      2.08
+      -3.1,
+      1.87
      ],
      "y": 0
     },
@@ -434,8 +339,8 @@
      "name": "Horn",
      "family": "brass",
      "xz": [
-      3.42,
-      2.08
+      3.08,
+      1.87
      ],
      "y": 0
     },
@@ -444,8 +349,8 @@
      "name": "Cello",
      "family": "strings",
      "xz": [
-      -4.16,
-      3.75
+      -3.74,
+      3.38
      ],
      "y": 0
     },
@@ -454,8 +359,8 @@
      "name": "Cello",
      "family": "strings",
      "xz": [
-      3.34,
-      3.75
+      3.01,
+      3.38
      ],
      "y": 0
     },
@@ -465,7 +370,7 @@
      "family": "strings",
      "xz": [
       0.03,
-      4.01
+      3.61
      ],
      "y": 0
     },
@@ -474,8 +379,8 @@
      "name": "Bassoon",
      "family": "woodwinds",
      "xz": [
-      -4.22,
-      5.55
+      -3.8,
+      5.0
      ],
      "y": 0
     },
@@ -484,8 +389,8 @@
      "name": "Tuba",
      "family": "brass",
      "xz": [
-      3.86,
-      5.55
+      3.47,
+      5.0
      ],
      "y": 0
     },
@@ -494,8 +399,8 @@
      "name": "Timpani",
      "family": "percussion",
      "xz": [
-      -4.16,
-      7.35
+      -3.74,
+      6.62
      ],
      "y": 0.4
     },
@@ -504,11 +409,122 @@
      "name": "Bass drum",
      "family": "percussion",
      "xz": [
-      3.86,
-      7.35
+      3.47,
+      6.62
      ],
      "y": 0.4
     }
+   ],
+   "seating": "closed",
+   "audience": [
+    [
+     -2.08,
+     -1.02
+    ],
+    [
+     -2.08,
+     -0.09
+    ],
+    [
+     -2.08,
+     0.84
+    ],
+    [
+     -2.08,
+     1.75
+    ],
+    [
+     -1.39,
+     -1.02
+    ],
+    [
+     -1.39,
+     -0.09
+    ],
+    [
+     -1.39,
+     0.84
+    ],
+    [
+     -1.39,
+     1.75
+    ],
+    [
+     -0.69,
+     -1.02
+    ],
+    [
+     -0.69,
+     -0.09
+    ],
+    [
+     -0.69,
+     0.84
+    ],
+    [
+     -0.69,
+     1.75
+    ],
+    [
+     0.0,
+     -1.02
+    ],
+    [
+     0.0,
+     0.84
+    ],
+    [
+     0.0,
+     1.75
+    ],
+    [
+     0.69,
+     -1.02
+    ],
+    [
+     0.69,
+     -0.09
+    ],
+    [
+     0.69,
+     0.84
+    ],
+    [
+     0.69,
+     1.75
+    ],
+    [
+     1.39,
+     -1.02
+    ],
+    [
+     1.39,
+     -0.09
+    ],
+    [
+     1.39,
+     0.84
+    ],
+    [
+     1.39,
+     1.75
+    ],
+    [
+     2.08,
+     -1.02
+    ],
+    [
+     2.08,
+     -0.09
+    ],
+    [
+     2.08,
+     0.84
+    ],
+    [
+     2.08,
+     1.75
+    ]
    ]
   },
   {
@@ -521,7 +537,8 @@
    "source": "Anechoic orchestra recordings: Aalto University (Pätynen, Pulkki, Lokki 2008); University of Bologna (D’Orazio 2020)",
    "scenarios": [],
    "audio": null,
-   "ready": false
+   "ready": false,
+   "seating": "open"
   },
   {
    "id": "beethoven-7",
@@ -533,7 +550,8 @@
    "source": "Anechoic orchestra recordings: Aalto University (Pätynen, Pulkki, Lokki 2008); University of Bologna (D’Orazio 2020)",
    "scenarios": [],
    "audio": null,
-   "ready": false
+   "ready": false,
+   "seating": "open"
   },
   {
    "id": "puccini-gianni-schicchi",
@@ -545,7 +563,8 @@
    "source": "Anechoic orchestra recordings: Aalto University (Pätynen, Pulkki, Lokki 2008); University of Bologna (D’Orazio 2020)",
    "scenarios": [],
    "audio": null,
-   "ready": false
+   "ready": false,
+   "seating": "open"
   },
   {
    "id": "verdi-il-trovatore",
@@ -557,7 +576,8 @@
    "source": "Anechoic orchestra recordings: Aalto University (Pätynen, Pulkki, Lokki 2008); University of Bologna (D’Orazio 2020)",
    "scenarios": [],
    "audio": null,
-   "ready": false
+   "ready": false,
+   "seating": "open"
   },
   {
    "id": "mahler-1",
@@ -569,7 +589,8 @@
    "source": "Anechoic orchestra recordings: Aalto University (Pätynen, Pulkki, Lokki 2008); University of Bologna (D’Orazio 2020)",
    "scenarios": [],
    "audio": null,
-   "ready": false
+   "ready": false,
+   "seating": "open"
   }
  ]
 }

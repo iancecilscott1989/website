@@ -86,6 +86,7 @@ set `"featured"` to:
 
 - Data: `spatial.json`. `room` holds the 16 loudspeakers (metres, origin at the centre, front = negative z). `presets` holds the works.
 - Each work has: `id`, `title`, `sub`, `year`, `text`, `source`, `instruments` (each with `id`, `name`, `family` = strings / woodwinds / brass / percussion / voice, `xz` in metres, optional `y` for a raised platform), optional `audio` (a binaural mp3, played with headphones) and `ready`.
+- `room.seating`: the retractable seating from the section drawing (six rows, heights in metres, `closed` = the folded block at the rear). Each work sets `"seating": "open"` or `"closed"`; visitors can switch it with the Seating button. `audience` (optional, per work) places audience blocks, e.g. in the middle for I Am Legend.
 - Only works with `"ready": true` appear. Mozart, Beethoven 7, Puccini, Verdi and Mahler are already listed with their parts, waiting for positions and audio.
 - Instruments that keep the same `id` from one work to the next move across the room; the others appear or fade.
 - Drawing: `assets/spatial.js`, with three.js r128 in `assets/vendor` (MIT licence).
