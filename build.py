@@ -1014,7 +1014,7 @@ RECORDS = [
     ("Strawberry Overdrive", "Album and video “Magoo Sounds Good” · assistant producer · Casalpiano Studios", "2017"),
     ("Drega, Da Perfetto Nessuno", "EP · producer · Casalpiano Studios", "2017"),
     ("L’Albero del Veleno, Tale of a Dark Fate", "Album · assistant producer · Black Widow Records", "2017"),
-    ("Steampunk", "Composer and producer · Flipper Music International", "2015"),
+    ("Steampunk", "Composer and producer · Flipper Music International", "2014"),
 ]
 PODCAST = [
     ("La canzone che crashava i computer?", "ScientificHi-Fi · author, mix", "2026"),
@@ -1893,7 +1893,7 @@ def ld_media():
     for t, d, y in GAMES:
         if "game" in d.lower(): nodes.append(_credit(t, d, y, "VideoGame", {"genre": "Video game"}))
     nodes += [
-        {"@type": "MusicAlbum", "name": "SteamPunk", "byArtist": ME_REF, "producer": ME_REF, "numTracks": 20,
+        {"@type": "MusicAlbum", "name": "SteamPunk", "byArtist": ME_REF, "producer": ME_REF, "numTracks": 20, "datePublished": "2014-02-26",
          "albumProductionType": "https://schema.org/StudioAlbum",
          "albumRelease": {"@type": "MusicRelease", "name": "SteamPunk", "catalogNumber": "DNB 791",
                           "recordLabel": {"@type": "Organization", "name": "Deneb Records", "parentOrganization": org("flipper")}},
