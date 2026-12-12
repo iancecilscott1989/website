@@ -1518,7 +1518,7 @@ def build_about():
 <section class="rec"><div class="c"><div class="cell g">
  <div class="l"><div><span class="idx">.02</span><span class="mono">Academic record</span><h2>Education &amp; appointments</h2></div>
   <div class="lang"><span class="mono">Languages</span><span>Italian, native</span><span>English, C1</span><span>French, basic</span></div>
-  <a class="btn" href="#contact-form">Request the full CV</a></div>
+  <a class="btn" href="files/Ian-Cecil-Scott-CV.pdf" target="_blank" rel="noopener">Download the CV (PDF)</a></div>
  <div class="r">{rows}</div>
 </div></div></section>
 <section class="con" id="contact-form"><div class="c"><div class="cell g">
