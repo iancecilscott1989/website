@@ -151,27 +151,76 @@ def head(title, desc, fname="index.html", extra=""):
 <link rel="stylesheet" href="assets/base.css?v={VER}">
 '''
 
-# Structured data for search engines. Location: Belfast only, never an address or phone number.
-PERSON = json.dumps({
-    "@context": "https://schema.org", "@type": "Person", "name": "Ian Cecil Scott",
+# ---------------------------------------------------------------- structured data (schema.org, JSON-LD)
+# Tells search engines and assistive tools what each page is about and which real organisations are involved,
+# so that "TU Dublin" on this site is the same TU Dublin everywhere else. Invisible on the page.
+# Location: Belfast only, never an address or phone number.
+ME = SITE + "#ian"
+ORGS = {  # official site and, where verified, the Wikipedia/ROR entry that identifies the organisation without ambiguity
+    "tud": {"@type": "CollegeOrUniversity", "name": "Technological University Dublin", "alternateName": "TU Dublin",
+            "url": "https://www.tudublin.ie", "sameAs": ["https://en.wikipedia.org/wiki/Technological_University_Dublin"]},
+    "cherubini": {"@type": "CollegeOrUniversity", "name": "Conservatorio Luigi Cherubini", "alternateName": "Florence Conservatory",
+                  "url": "https://www.consfi.it", "sameAs": ["https://en.wikipedia.org/wiki/Florence_Conservatory", "https://ror.org/02zkr7r20"]},
+    "irc": {"@type": "Organization", "name": "Irish Research Council", "url": "https://research.ie",
+            "sameAs": ["https://en.wikipedia.org/wiki/Irish_Research_Council"]},
+    "tcd": {"@type": "CollegeOrUniversity", "name": "Trinity College Dublin", "url": "https://www.tcd.ie",
+            "sameAs": ["https://en.wikipedia.org/wiki/Trinity_College_Dublin"]},
+    "passignano": {"@type": "Organization", "name": "Associazione Passignano"},
+    "flipper": {"@type": "Organization", "name": "Flipper Music", "alternateName": "Flipper Music International", "url": "https://www.flippermusic.it"},
+    "skyarte": {"@type": "Organization", "name": "Sky Arte", "parentOrganization": {"@type": "Organization", "name": "Sky Italia"}},
+    "sky": {"@type": "Organization", "name": "Sky"},
+}
+
+def org(key_or_name):
+    """A known organisation by key, or a plain Organization for any other name (Trinity units get their parent)."""
+    if key_or_name in ORGS:
+        return dict(ORGS[key_or_name])
+    o = {"@type": "Organization", "name": key_or_name}
+    if "Trinity College" in key_or_name and key_or_name != "Trinity College Dublin":
+        o["parentOrganization"] = dict(ORGS["tcd"])
+    return o
+
+PERSON = {
+    "@type": "Person", "@id": ME, "name": "Ian Cecil Scott", "alternateName": "Ian C. Scott",
     "url": SITE, "image": SITE + "img/portrait.jpg",
     "jobTitle": "Composer, orchestrator and researcher in spatial and immersive audio",
     "description": "Composer, orchestrator and researcher in spatial and immersive audio, based in Belfast. PhD in Music Composition, Technological University Dublin.",
     "homeLocation": {"@type": "Place", "name": "Belfast"},
-    "alumniOf": {"@type": "CollegeOrUniversity", "name": "Technological University Dublin"},
-    "knowsAbout": ["Music composition", "Orchestration", "Spatial audio", "Immersive audio", "Ambisonics", "Electroacoustic music", "Film music"],
+    "alumniOf": [org("tud"), org("cherubini")],
+    "hasCredential": [
+        {"@type": "EducationalOccupationalCredential", "credentialCategory": "degree", "name": "PhD in Music Composition", "recognizedBy": org("tud")},
+        {"@type": "EducationalOccupationalCredential", "credentialCategory": "degree", "name": "Master’s degree in composition", "recognizedBy": org("cherubini")},
+        {"@type": "EducationalOccupationalCredential", "credentialCategory": "degree", "name": "Bachelor’s degree in composition", "recognizedBy": org("cherubini")},
+    ],
+    "knowsAbout": ["Music composition", "Orchestration", "Spatial audio", "Immersive audio", "Ambisonics", "3D orchestration",
+                   "Electroacoustic music", "Film music", "Sound design", "Science communication"],
+    "knowsLanguage": ["en", "it"],
     "identifier": {"@type": "PropertyValue", "propertyID": "ORCID", "value": "0000-0003-2292-9382"},
     "sameAs": ["https://orcid.org/0000-0003-2292-9382", "https://www.linkedin.com/in/ian-cecil-scott-2663424b", "https://www.instagram.com/ianc.scott"],
-}, ensure_ascii=False)
-PERSON_LD = f'<script type="application/ld+json">{PERSON}</script>\n'
+}
+ME_REF = {"@type": "Person", "@id": ME, "name": "Ian Cecil Scott", "url": SITE}
 
-def header(active):
+def ld(*nodes):
+    """One <script type="application/ld+json"> block holding the given nodes."""
+    data = {"@context": "https://schema.org", "@graph": [n for n in nodes if n]}
+    txt = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    return f'<script type="application/ld+json">{txt}</script>\n'
+
+WEBSITE = {"@type": "WebSite", "@id": SITE + "#site", "name": "Ian Cecil Scott", "url": SITE, "inLanguage": "en", "publisher": {"@id": ME}}
+PERSON_LD = ld(WEBSITE, PERSON)
+
+def year_of(s):
+    m = re.search(r"(19|20)\d\d", s or "")
+    return m.group(0) if m else None
+
+def header(active, target="content"):
     items = "".join(f'<li><a href="{h}"{" aria-current=\"page\"" if k == active else ""}>{t}</a></li>' for k, t, h in NAV)
-    return f'''<header class="hd">
+    return f'''<a class="skip" href="#{target}">Skip to content</a>
+<header class="hd">
  <div class="c">
   <div class="brand"><a href="index.html">Ian Cecil Scott</a><span class="mono"><span class="dot" aria-hidden="true"></span>PhD · Composer &amp; Researcher</span></div>
   <button class="mbtn" id="mbtn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-  <ul class="nav" id="nav">{items}</ul>
+  <nav class="navw" aria-label="Main"><ul class="nav" id="nav">{items}</ul></nav>
  </div>
 </header>
 '''
@@ -179,7 +228,7 @@ def header(active):
 FOOTER = f'''<footer class="sf" id="contact">
  <div class="c"><div class="cell fg">
   <div><b>Ian Cecil Scott</b><p>PhD, composer and researcher in spatial and immersive audio, and photographer. Archive of scores, lab instruments and photographs.</p></div>
-  <div><span class="mono">Directory</span><ul class="two"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="music.html">Music</a></li><li><a href="research.html">Research</a></li><li><a href="lab.html">Theory Lab</a></li><li><a href="photo.html">Photo</a></li></ul></div>
+  <nav aria-label="Directory"><span class="mono">Directory</span><ul class="two"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="music.html">Music</a></li><li><a href="research.html">Research</a></li><li><a href="podcast.html">Podcast</a></li><li><a href="lab.html">Theory Lab</a></li><li><a href="photo.html">Photo</a></li></ul></nav>
   <div><span class="mono">Connect</span><ul><li><a href="{FORM}" target="_blank" rel="noopener">Contact form</a></li><li><a href="https://orcid.org/0000-0003-2292-9382" target="_blank" rel="noopener me">ORCID</a></li><li><a href="https://www.linkedin.com/in/ian-cecil-scott-2663424b" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.instagram.com/ianc.scott" target="_blank" rel="noopener">Instagram @ianc.scott</a></li></ul></div>
  </div></div>
  <div class="fb"><div class="c"><span class="mono">© Ian Cecil Scott 2026</span><span class="mono">Swiss Galleria</span></div></div>
@@ -193,7 +242,20 @@ PAGES = []  # filled as pages are written, for the sitemap
 
 def page(fname, active, title, desc, style, body, extra=""):
     PAGES.append(fname)
-    (ROOT / fname).write_text(head(title, desc, fname, extra) + (f"<style>\n{style}\n</style>\n" if style else "") + "</head>\n<body>\n" + header(active) + body + FOOTER)
+    if fname in LD_PAGES:
+        extra += LD_PAGES[fname]()
+    work = next((w for w in WORKS if w["slug"] + ".html" == fname), None)
+    if work:
+        extra += ld_work(work)
+    # the "Skip to content" link jumps to the page's <main>, whatever its id
+    m = re.search(r'<main id="([^"]+)"', body)
+    if m:
+        target = m.group(1)
+    else:
+        target = "content"
+        body = body.replace("<main", '<main id="content"', 1)
+    body = body.replace("<main", '<main tabindex="-1"', 1)
+    (ROOT / fname).write_text(head(title, desc, fname, extra) + (f"<style>\n{style}\n</style>\n" if style else "") + "</head>\n<body>\n" + header(active, target) + body + FOOTER)
 
 # ---------------------------------------------------------------- home (from the Stitch "Home" screen)
 def build_home():
@@ -1396,7 +1458,7 @@ def build_about():
 """
     page("about.html", "about", "About — Ian Cecil Scott",
          "About Ian Cecil Scott, composer, orchestrator and researcher in spatial audio based in Belfast: biography, education and appointments, contact.",
-         ABOUT_CSS, body, PERSON_LD)
+         ABOUT_CSS, body, ld_about())
 
 
 # ---------------------------------------------------------------- photo
@@ -1743,8 +1805,8 @@ LATEST_CSS = """
 .latest .p{grid-column:span 8;padding:28px 32px;display:flex;flex-direction:column;gap:14px;border-right:1px solid var(--line)}
 .latest .hd2{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .latest .hd2 span{display:inline-flex;align-items:center;gap:10px}
-.latest h3{font:600 28px/34px var(--disp);letter-spacing:-.6px;margin:0;text-wrap:balance}
-.latest h3 a:hover{color:var(--red)}
+.latest h2{font:600 28px/34px var(--disp);letter-spacing:-.6px;margin:0;text-wrap:balance}
+.latest h2 a:hover{color:var(--red)}
 .latest .mt{font-size:14px;line-height:21px;color:var(--ink2);margin:0}
 .latest .b{grid-column:span 4;padding:28px 32px;display:flex;align-items:center;gap:20px;background:var(--lowest)}
 .latest .b .bi{width:96px;height:96px;flex:none;background:#0b0b0b;box-shadow:8px 8px 0 var(--accent);transition:box-shadow .6s cubic-bezier(.2,0,0,1);overflow:hidden}
@@ -1752,7 +1814,7 @@ LATEST_CSS = """
 .latest .b .bi img{width:100%;height:100%;object-fit:cover}
 .latest .b b{display:block;font:600 22px/26px var(--disp);letter-spacing:-.4px;margin:4px 0 8px}
 @media(max-width:1000px){.latest .p,.latest .b{grid-column:span 12;border-right:0}.latest .b{border-top:1px solid var(--line)}}
-@media(max-width:760px){.latest .p,.latest .b{padding:24px 20px}.latest h3{font-size:22px;line-height:28px}}
+@media(max-width:760px){.latest .p,.latest .b{padding:24px 20px}.latest h2{font-size:22px;line-height:28px}}
 """
 
 def latest_html():
@@ -1760,7 +1822,7 @@ def latest_html():
     return f"""<style>{LATEST_CSS}</style>
 <section class="latest" aria-label="Latest"><div class="c"><div class="cell g">
  <div class="p"><div class="hd2"><span class="mono">{SCL.replace('class="scl"', 'class="scl s"')}Latest · ScientificHi-Fi {L['n']:02d}</span><a class="more" href="podcast.html">All episodes {AR}</a></div>
-  <h3><a href="podcast.html#ep-{L['n']:02d}">{E(L['topic'])}</a></h3><p class="mt">{_meta(L)}</p>{_player(L)}</div>
+  <h2><a href="podcast.html#ep-{L['n']:02d}">{E(L['topic'])}</a></h2><p class="mt">{_meta(L)}</p>{_player(L)}</div>
  <a class="b" href="photo.html#zine"><span class="bi"><img data-fb src="{ZINE_COVER}" alt=""></span><span><span class="mono">Latest book</span><b>Structured structures</b><span class="more">Read online {AR}</span></span></a>
 </div></div></section>
 <script>document.querySelectorAll('.latest img[data-fb]').forEach(function(i){{function k(){{i.remove()}}if(i.complete&&!i.naturalWidth)k();else i.addEventListener('error',k)}});</script>
@@ -1768,6 +1830,124 @@ def latest_html():
 
 PODROW = ("2026–", "ScientificHi-Fi, podcast segment on Scientificast",
           f"Monthly segment on sound in the Italian science podcast Scientificast, with references for every episode. {len(EPS)} episodes so far.", "Podcast")
+
+# ---------------------------------------------------------------- structured data, page by page
+def ld_work(w):
+    url = SITE + w["slug"] + ".html"
+    node = {"@type": "MusicComposition", "@id": url + "#work", "name": w["title"], "url": url,
+            "composer": ME_REF, "description": w["p1"], "genre": "Contemporary classical music", "keywords": w.get("instr", "")}
+    if year_of(w["year"]): node["dateCreated"] = year_of(w["year"])
+    if w.get("hero"): node["image"] = SITE + w["hero"]
+    if w.get("premiere"):
+        node["firstPerformance"] = {"@type": "Event", "name": f'{w["title"]}, first performance', "description": w["premiere"]}
+    ctx = w.get("context", "")
+    if "TU Dublin" in ctx: node["sourceOrganization"] = org("tud")
+    if "Passignano" in ctx: node["funder"] = org("passignano")
+    return ld(node)
+
+def ld_music():
+    return ld({"@type": "ItemList", "name": "Selected works by Ian Cecil Scott",
+               "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": w["title"], "url": SITE + w["slug"] + ".html"}
+                                   for i, w in enumerate(WORKS)]})
+
+def ld_research():
+    return ld({"@type": "Thesis", "name": "Sculpting sound through space and tempo",
+               "alternativeHeadline": "3D Orchestration: Immersive Analogue Composition Applied to Theatre and Media",
+               "author": ME_REF, "inSupportOf": "PhD in Music Composition", "sourceOrganization": org("tud"), "funder": org("irc"),
+               "url": THESIS, "inLanguage": "en", "about": ["Spatial audio", "Immersive audio", "Orchestration", "3D orchestration"]})
+
+# for the credits on the Media page: which names are TV channels, which are production companies
+CHANNELS = {"TeleRegione Toscana", "RTV38"}
+PRODUCERS = ("Pagliai Film Group", "Ecoframes Film & TV", "Ecoframes", "The Branding Crew", "Casalpiano Studios",
+             "Film in Tuscany", "Fair Play Productions", "Centro Il Garage", "Scuola Internazionale Comics", "Bomba Production & Helios Film")
+CLIENTS = {"TCIN": "Trinity College Institute of Neuroscience", "Neuroscience Ireland": "Neuroscience Ireland",
+           "FoundCog": "Trinity College Dublin", "Ferretti Singapore": "Ferretti Group", "Ferretti Yachts": "Ferretti Group",
+           "Riva Yachts": "Riva", "Riva": "Riva", "Vetreria Etrusca": "Vetreria Etrusca", "La nostra vacanza": "Solo Affitti",
+           "Villa Monsoglio": "Villa Monsoglio", "Veneto Banca": "Veneto Banca", "Senzatomica": "Senzatomica"}
+
+def _credit(t, d, y, typ, extra=None):
+    parts = [p.strip() for p in d.split("·")]
+    node = {"@type": typ, "name": t, "musicBy": ME_REF, "genre": re.sub(r"\s+for\s+.*$", "", parts[0])}
+    if year_of(y): node["dateCreated"] = year_of(y)
+    dirs = [n.strip() for p in parts if p.startswith("dir. ") for n in p[5:].split(",")]
+    if dirs: node["director"] = [{"@type": "Person", "name": n} for n in dirs]
+    prods = [p for p in parts if p in PRODUCERS or p.startswith("Ecoframes")]
+    if prods: node["productionCompany"] = [org(p) for p in prods]
+    chans = [p for p in parts if p in CHANNELS]
+    if "for Sky Arte" in parts[0]: chans.append("skyarte")
+    if chans: node["publisher"] = [org(c) for c in chans]
+    node.update(extra or {})
+    return node
+
+def ld_media():
+    nodes = []
+    for t, d, y in FILMS:
+        nodes.append(_credit(t, d, y, "Movie", {"publisher": [org("sky")]} if t.startswith("Paolo Rossi") else None))
+    for t, d, y in CAMPAIGNS:
+        n = _credit(t, d, y, "CreativeWork", {"genre": "Campaign film"})
+        if t in CLIENTS: n["sponsor"] = org(CLIENTS[t])
+        if "author, composer, director" in d: n["author"] = ME_REF; n["director"] = ME_REF
+        nodes.append(n)
+    for t, d, y in FORMATS:
+        nodes.append(_credit(t, d, y, "TVSeries", {"genre": "Television format"}))
+    for t, d, y in GAMES:
+        if "game" in d.lower(): nodes.append(_credit(t, d, y, "VideoGame", {"genre": "Video game"}))
+    nodes += [
+        {"@type": "MusicAlbum", "name": "SteamPunk", "byArtist": ME_REF, "producer": ME_REF, "numTracks": 20,
+         "albumProductionType": "https://schema.org/StudioAlbum",
+         "albumRelease": {"@type": "MusicRelease", "name": "SteamPunk", "catalogNumber": "DNB 791",
+                          "recordLabel": {"@type": "Organization", "name": "Deneb Records", "parentOrganization": org("flipper")}},
+         "sameAs": ["https://music.apple.com/us/album/steampunk/838748387", "https://www.youtube.com/watch?v=kH9T8km45jY"]},
+        {"@type": "MusicAlbum", "name": "Tale of a Dark Fate", "dateCreated": "2017",
+         "byArtist": {"@type": "MusicGroup", "name": "L’Albero del Veleno"}, "contributor": ME_REF,
+         "albumRelease": {"@type": "MusicRelease", "name": "Tale of a Dark Fate", "recordLabel": {"@type": "Organization", "name": "Black Widow Records"}}},
+        {"@type": "MusicAlbum", "name": "Da Perfetto Nessuno", "dateCreated": "2017", "albumReleaseType": "https://schema.org/EPRelease",
+         "byArtist": {"@type": "MusicGroup", "name": "Drega"}, "producer": ME_REF},
+        {"@type": "MusicRecording", "name": "Magoo Sounds Good", "dateCreated": "2017",
+         "byArtist": {"@type": "MusicGroup", "name": "Strawberry Overdrive"}, "contributor": ME_REF},
+    ]
+    return ld(*nodes)
+
+def ld_podcast():
+    show = POD["show"]
+    series_id = SITE + "podcast.html#scientificast"
+    series = {"@type": "PodcastSeries", "@id": series_id, "name": show["parent"], "url": show["site"], "inLanguage": "it",
+              "sameAs": [u for u in (show.get("spreaker"), show.get("apple")) if u]}
+    segment = {"@type": "CreativeWorkSeries", "name": show["name"], "url": SITE + "podcast.html", "author": ME_REF,
+               "isPartOf": {"@id": series_id}, "inLanguage": "it", "about": "Sound, music and science"}
+    eps = []
+    for e in EPS:
+        ep = {"@type": "PodcastEpisode", "name": f'Scientificast {e["ep"]}: {e["ep_title"]}', "episodeNumber": str(e["ep"]),
+              "datePublished": e["date"], "url": e["link"], "partOfSeries": {"@id": series_id}, "inLanguage": "it",
+              "about": e["topic"], "contributor": ME_REF}
+        if e.get("mp3"):
+            ep["associatedMedia"] = {"@type": "MediaObject", "contentUrl": e["mp3"], "encodingFormat": "audio/mpeg",
+                                     **({"duration": f'PT{int(e["dur"])}S'} if str(e.get("dur", "")).isdigit() else {})}
+        eps.append(ep)
+    return ld(series, segment, *eps)
+
+def ld_lab():
+    nodes = []
+    for L in LAB:
+        url = next((h for t, h in L["links"] if h.startswith("lab/")), None)
+        n = {"@type": "SoftwareApplication", "name": L["name"], "applicationCategory": "MultimediaApplication",
+             "operatingSystem": "Web browser" if url else "Windows, macOS", "author": ME_REF, "description": L["what"],
+             "url": SITE + (url or f'lab.html#{L["id"]}'), "isAccessibleForFree": True}
+        if year_of(L.get("year")): n["dateCreated"] = year_of(L["year"])
+        code = [h for t, h in L["links"] if h.startswith("https://github.com/")]
+        if code: n["sameAs"] = code
+        nodes.append(n)
+    return ld(*nodes)
+
+def ld_photo():
+    return ld({"@type": "Book", "name": "Structured structures", "author": ME_REF, "url": ZINE, "genre": "Photography"},
+              {"@type": "CollectionPage", "name": "Photography by Ian Cecil Scott", "url": SITE + "photo.html", "author": ME_REF})
+
+def ld_about():
+    return ld(WEBSITE, {"@type": "ProfilePage", "url": SITE + "about.html", "mainEntity": {"@id": ME}}, PERSON)
+
+LD_PAGES = {"music.html": ld_music, "research.html": ld_research, "media.html": ld_media, "podcast.html": ld_podcast,
+            "lab.html": ld_lab, "photo.html": ld_photo}
 
 # ---------------------------------------------------------------- 404, sitemap, robots
 NOTFOUND_CSS = """

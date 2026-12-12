@@ -66,3 +66,18 @@ set `"featured"` to:
 - **Share image:** `img/og.jpg` (1200 × 630), shown when a page is shared on LinkedIn, WhatsApp and similar. Icons: `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`.
 - **Search engines:** `sitemap.xml` and `robots.txt` are written by `build.py`; Home and About carry structured data (Person, location Belfast only).
 - **Contact address:** not written in the code. It comes from the repository variable `SITE_EMAIL` (Settings → Secrets and variables → Actions → Variables), which the daily build reads. Without it, About shows the contact form only.
+
+## Accessibility and structured data
+
+- Every page: a "Skip to content" link (visible only with the keyboard), the menu inside a `<nav>` landmark, one `<h1>` and headings in order. Keep this when adding sections: a new section starts with an `<h2>`, its parts with `<h3>`.
+- Structured data (schema.org, invisible on the page) is written by the `ld_*` functions in `build.py`:
+  - Home and About: Person, with degrees, ORCID and organisations;
+  - each work page: MusicComposition;
+  - Music: list of works;
+  - Research: Thesis;
+  - Media: films, campaigns, TV formats, games and records, with production companies and channels;
+  - Podcast: series and episodes;
+  - Theory Lab: software;
+  - Photo: the book.
+- Organisations are defined once in `ORGS`, with their official site and, where verified, a Wikipedia/ROR link. Add new ones there.
+- To check a page: https://search.google.com/test/rich-results or https://validator.schema.org (paste the page address).

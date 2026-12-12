@@ -97,9 +97,9 @@
 </style>
 </head>
 <body>
-<div class="wrap">
+<main class="wrap">
   <div class="bh-header">
-    <span class="bh-title">Pitch Class Set Matrix</span>
+    <h1 class="bh-title" style="margin:0">Pitch Class Set Matrix</h1>
     <span class="bh-sub">Compositional Navigation Tool</span>
   </div>
   <div class="section-label">Select pitch classes</div>
@@ -136,7 +136,7 @@
   <div class="matrix-outer"><table class="matrix" id="matrixTable"></table></div>
   <div class="info-panel" id="infoPanel">Click any coloured cell to explore common-tone connections.</div>
   <div class="legend" id="legend"></div>
-</div>
+</main>
 
 <div class="modal-overlay" id="modalOverlay" onclick="overlayClick(event)">
   <div class="modal-box">
@@ -145,7 +145,7 @@
       <button class="modal-close" onclick="closeModal()">✕</button>
     </div>
     <div class="modal-search">
-      <input type="text" id="modalSearch" placeholder="Search Forte number, prime form, interval vector, note name…" oninput="filterModal()">
+      <input type="text" id="modalSearch" aria-label="Search pitch-class sets" placeholder="Search Forte number, prime form, interval vector, note name…" oninput="filterModal()">
     </div>
     <div class="modal-filter" id="modalFilter"></div>
     <div class="modal-list" id="modalList"></div>
