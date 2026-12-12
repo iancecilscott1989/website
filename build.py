@@ -1277,8 +1277,8 @@ def build_media():
   <div class="bar"><span class="mono">Film, spots, campaigns</span><a class="mono" href="https://vimeo.com/925869479" target="_blank" rel="noopener">Open on Vimeo ↗</a></div>
  </div></div></div></section>
 {_sec(".01", "Selected work", "Nine to start with", '<div class="sel">' + "".join('<div class="selrow">' + "".join(sel[k:k + 3]) + '</div>' for k in range(0, len(sel), 3)) + "</div>")}
-{_sec(".02", "Every video", f"The wall, {len(VIDEOS)} films and spots", '<div class="wall">' + "".join(wall) + "</div>")}
-{_sec(".03", "Complete credits", "Everything, by category", '<div class="flt" role="group" aria-label="Filter credits">' + "".join(btns) + '</div><div class="crd">' + "".join(rows) + "</div>")}
+{_sec(".02", "Every video", f"The wall: {len(VIDEOS)} on video, of {len(rows)} credits", '<div class="wall">' + "".join(wall) + "</div>")}
+{_sec(".03", "Complete credits", f"All {len(rows)}, by category", '<div class="flt" role="group" aria-label="Filter credits">' + "".join(btns) + '</div><div class="crd">' + "".join(rows) + "</div>")}
 {_sec(".04", "Elsewhere", "Listen and play", '<div class="els">' + els + '</div>')}
 </main>
 {MEDIA_JS}
