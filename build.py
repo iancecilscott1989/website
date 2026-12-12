@@ -776,8 +776,7 @@ SPATIAL_CSS = """
 .spx-audio{display:flex;flex-direction:column;gap:8px}.spx-audio[hidden]{display:none}.spx-audio audio{width:100%;max-width:560px}
 .spx-legend{display:flex;flex-wrap:wrap;gap:8px 18px;list-style:none;padding:0;margin:4px 0 0;font:400 12px/16px var(--mono);letter-spacing:.6px;text-transform:uppercase;color:var(--ink2)}
 .gl{display:inline-block;width:10px;height:10px;margin-right:7px;vertical-align:-1px;box-sizing:border-box}
-.gl.strings{background:var(--accent);border-radius:50%}.gl.woodwinds{border:2px solid var(--accent);border-radius:50%}
-.gl.brass{background:var(--ink)}.gl.percussion{border:2px solid var(--ink)}
+.gl{border-radius:50%}.gl.strings{background:#D85A30}.gl.woodwinds{background:#1D9E75}.gl.brass{background:#BA7517}.gl.percussion{background:#7F77DD}.gl.voice{background:#D4537E}.gl.speaker{background:#5E5E5E;border-radius:0}
 .spx-note,.spx-src{margin:0;font-size:13px;line-height:20px;color:var(--ink2)}
 .spx-tbl summary{cursor:pointer;font:600 13px/18px var(--body);letter-spacing:1.6px;text-transform:uppercase;padding:6px 0}
 .spx-tbl table{width:100%;max-width:560px;border-collapse:collapse;font-size:14px;line-height:20px;margin-top:8px}
@@ -821,7 +820,7 @@ def spatial_html():
   <p class="mono spx-sub">{E(first.get("sub", ""))} · {E(first.get("year", ""))}</p>
   <p class="spx-text">{E(first.get("text", ""))}</p>
   <div class="spx-audio" hidden></div>
-  <ul class="spx-legend" aria-label="Legend"><li><span class="gl strings" aria-hidden="true"></span>Strings</li><li><span class="gl woodwinds" aria-hidden="true"></span>Woodwinds</li><li><span class="gl brass" aria-hidden="true"></span>Brass</li><li><span class="gl percussion" aria-hidden="true"></span>Percussion</li></ul>
+  <ul class="spx-legend" aria-label="Legend"><li><span class="gl speaker" aria-hidden="true"></span>Loudspeakers</li><li><span class="gl strings" aria-hidden="true"></span>Strings</li><li><span class="gl woodwinds" aria-hidden="true"></span>Woodwinds</li><li><span class="gl brass" aria-hidden="true"></span>Brass</li><li><span class="gl percussion" aria-hidden="true"></span>Percussion</li><li><span class="gl voice" aria-hidden="true"></span>Voice</li></ul>
   <details class="spx-tbl"><summary>Players and loudspeakers</summary><table><thead><tr><th scope="col">Instrument</th><th scope="col">Family</th><th scope="col">Nearest speaker</th></tr></thead><tbody class="spx-rows">{rows}</tbody></table></details>
   <p class="spx-note">{E(room.get("note", ""))}</p>
   <p class="mono spx-src">{E(first.get("source", ""))}</p>

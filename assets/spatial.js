@@ -18,20 +18,24 @@
   probe.style.display = "none"; root.appendChild(probe);
   function cssColor(v) { probe.style.color = `var(${v})`; return getComputedStyle(probe).color; }
   let C = {};
-  function readColors() { C = { ink: cssColor("--ink"), ink2: cssColor("--ink2"), line: cssColor("--line"), accent: cssColor("--accent"), red: cssColor("--red"), bg: cssColor("--lowest") }; }
+  function readColors() { C = { ink: cssColor("--ink"), ink2: cssColor("--ink2"), line: cssColor("--line"), accent: cssColor("--accent"), red: cssColor("--red"), bg: cssColor("--lowest"), low: cssColor("--low"), outline: cssColor("--outline") }; }
+  /* instrument families: one colour each, the same as the legend under the room */
+  const FAM = { strings: 0xD85A30, woodwinds: 0x1D9E75, brass: 0xBA7517, percussion: 0x7F77DD, voice: 0xD4537E };
 
   /* renderer, camera, controls */
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 200);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x777777, 0.72));
+  const sun = new THREE.DirectionalLight(0xffffff, 0.38); sun.position.set(6, 14, 9); scene.add(sun);
   const controls = new THREE.OrbitControls(camera, canvas);
   controls.enablePan = false; controls.enableZoom = false; controls.enableDamping = false;
-  controls.target.set(0, 0.8, 1);
+  controls.target.set(0, 1.2, 0.6);
   controls.maxPolarAngle = Math.PI / 2 - 0.02;
   canvas.style.touchAction = "pan-y"; /* vertical swipes scroll the page, horizontal drags turn the room */
-  const VIEWS = { "3d": [11, 10.5, 17.5], top: [0, 27, 1.001], side: [22, 2.6, 1] };
-  function setView(v) { const p = VIEWS[v]; camera.position.set(p[0], p[1], p[2]); controls.target.set(0, 0.8, 1); controls.update(); render(); }
+  const VIEWS = { "3d": [10, 9.5, 16], top: [0, 27, 1.001], side: [22, 3, 1] };
+  function setView(v) { const p = VIEWS[v]; camera.position.set(p[0], p[1], p[2]); controls.target.set(0, 1.2, 0.6); controls.update(); render(); }
 
   let pending = false;
   function render() { if (pending) return; pending = true; requestAnimationFrame(() => { pending = false; renderer.render(scene, camera); }); }
@@ -62,18 +66,8 @@
     const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false }));
     s.scale.set(h * w / 64, h, 1); return s;
   }
-  /* instrument families: shape and colour, the same as the legend under the room */
-  function glyph(family) {
-    const c = document.createElement("canvas"); c.width = c.height = 96; const x = c.getContext("2d");
-    const acc = C.accent, ink = C.ink; x.lineWidth = 12;
-    if (family === "strings") { x.fillStyle = acc; x.beginPath(); x.arc(48, 48, 34, 0, 7); x.fill(); }
-    else if (family === "woodwinds") { x.strokeStyle = acc; x.beginPath(); x.arc(48, 48, 30, 0, 7); x.stroke(); }
-    else if (family === "brass") { x.fillStyle = ink; x.fillRect(16, 16, 64, 64); }
-    else if (family === "percussion") { x.strokeStyle = ink; x.strokeRect(20, 20, 56, 56); }
-    else { x.fillStyle = acc; x.beginPath(); x.moveTo(48, 8); x.lineTo(88, 48); x.lineTo(48, 88); x.lineTo(8, 48); x.closePath(); x.fill(); }
-    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false }));
-    s.scale.set(0.5, 0.5, 1); return s;
-  }
+  const solid = (c, o) => new THREE.MeshLambertMaterial({ color: c, transparent: o < 1, opacity: o === undefined ? 1 : o });
+  function box(w, h, d, mat, x, y, z) { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); return m; }
 
   /* the room: floor outline, 1 m grid, loudspeakers on the catwalk supports, the ring that joins them, the listener */
   const roomGroup = new THREE.Group(); scene.add(roomGroup);
@@ -81,25 +75,44 @@
   const SPK = {}; ROOM.speakers.forEach(s => SPK[s.n] = s.xz);
   function buildRoom() {
     roomGroup.clear();
-    const [x0, z0, x1, z1] = ROOM.outline;
-    roomGroup.add(line([V(x0, 0, z0), V(x1, 0, z0), V(x1, 0, z1), V(x0, 0, z1), V(x0, 0, z0)], C.ink2, 0.7));
-    for (let x = Math.ceil(x0); x <= x1; x++) roomGroup.add(line([V(x, 0, z0), V(x, 0, z1)], C.line, 0.55));
-    for (let z = Math.ceil(z0); z <= z1; z++) roomGroup.add(line([V(x0, 0, z), V(x1, 0, z)], C.line, 0.55));
+    const [x0, z0, x1, z1] = ROOM.outline, W = x1 - x0, D = z1 - z0, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
+    const CEIL = ROOM.ceiling || 7;
+    const dark = document.documentElement.dataset.scheme === "dark";
+    /* warm greys so floor, stage, stairs and seats read as solid blocks in both themes */
+    const floorMat = solid(dark ? 0x2B2724 : 0xBDB5A8), blockMat = solid(dark ? 0x57514A : 0xF8F5EF), seatMat = solid(dark ? 0x77706A : 0x9A938A, 0.55);
+    roomGroup.add(box(W, 0.06, D, floorMat, cx, -0.03, cz));
+    for (let x = Math.ceil(x0); x <= x1; x++) roomGroup.add(line([V(x, 0.005, z0), V(x, 0.005, z1)], dark ? 0x3D3833 : 0xA39B8E, 0.9));
+    for (let z = Math.ceil(z0); z <= z1; z++) roomGroup.add(line([V(x0, 0.005, z), V(x1, 0.005, z)], dark ? 0x3D3833 : 0xA39B8E, 0.9));
+    /* the room as a wire box up to the ceiling */
+    const e = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(W, CEIL, D)), new THREE.LineBasicMaterial({ color: C.ink2, transparent: true, opacity: 0.45 }));
+    e.position.set(cx, CEIL / 2, cz); roomGroup.add(e);
+    /* stage platform at the rear, and the two staircases */
+    if (ROOM.platform) {
+      const [a0, b0, a1, b1] = ROOM.platform.rect, h = ROOM.platform.h;
+      roomGroup.add(box(a1 - a0, h, b1 - b0, blockMat, (a0 + a1) / 2, h / 2, (b0 + b1) / 2));
+    }
+    (ROOM.stairs || []).forEach(st => {
+      const [a0, b0, a1, b1] = st.rect, n = st.steps, dz = (b1 - b0) / n;
+      for (let i = 0; i < n; i++) { const h = (n - i) * st.rise; roomGroup.add(box(a1 - a0, h, dz, blockMat, (a0 + a1) / 2, h / 2, b0 + dz * (i + 0.5))); }
+    });
+    /* the audience in the middle */
+    (ROOM.seats || []).forEach(([x, z]) => roomGroup.add(box(0.45, 0.45, 0.45, seatMat, x, 0.225, z)));
+    /* loudspeakers on the catwalk supports, joined by the ring */
     roomGroup.add(line(ORDER.map(n => V(SPK[n][0], H, SPK[n][1])), C.ink2, 0.8));
-    const boxMat = new THREE.MeshBasicMaterial({ color: C.ink });
+    const boxMat = solid(0x5E5E5E);
     const coneMat = new THREE.MeshBasicMaterial({ color: C.accent });
     ROOM.speakers.forEach(s => {
       const [x, z] = s.xz;
-      roomGroup.add(line([V(x, 0, z), V(x, H, z)], C.ink2, 0.5));
-      const b = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.4, 0.26), boxMat);
+      roomGroup.add(line([V(x, 0, z), V(x, H, z)], C.ink2, 0.55));
+      const b = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.45, 0.3), boxMat);
       b.position.set(x, H, z); b.lookAt(0, 1.2, 1); roomGroup.add(b);
-      const d = new THREE.Mesh(new THREE.CircleGeometry(0.07, 20), coneMat);
-      d.position.set(0, 0.05, 0.131); b.add(d);
-      const n = textSprite(String(s.n), C.red, 0.42, 600); n.position.set(x, H + 0.55, z); roomGroup.add(n);
+      const d = new THREE.Mesh(new THREE.CircleGeometry(0.08, 20), new THREE.MeshBasicMaterial({ color: 0x2C2C2C }));
+      d.position.set(0, 0.04, 0.151); b.add(d);
+      const n = textSprite(String(s.n), C.red, 0.42, 600); n.position.set(x, H + 0.6, z); roomGroup.add(n);
     });
-    const head = new THREE.Mesh(new THREE.SphereGeometry(0.2, 24, 16), coneMat); head.position.set(0, 1.2, 1); roomGroup.add(head);
-    const nose = new THREE.Mesh(new THREE.ConeGeometry(0.08, 0.22, 16), coneMat); nose.rotation.x = -Math.PI / 2; nose.position.set(0, 1.2, 0.72); roomGroup.add(nose);
-    const you = textSprite("LISTENER", C.ink2, 0.26); you.position.set(0, 0.75, 1); roomGroup.add(you);
+    /* the listener, facing speaker 1 */
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.22, 24, 16), solid(C.accent)); head.position.set(0, 1.2, 0.9); roomGroup.add(head);
+    const nose = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.25, 16), solid(C.accent)); nose.rotation.x = -Math.PI / 2; nose.position.set(0, 1.2, 0.6); roomGroup.add(nose);
   }
 
   /* instruments: one group per instrument id, so the same player moves when the work changes */
@@ -108,9 +121,9 @@
   let labels = false, current = null, anim = null;
   function makePlayer(ins) {
     const g = new THREE.Group();
-    const gl = glyph(ins.family); g.add(gl);
+    const ball = new THREE.Mesh(new THREE.SphereGeometry(0.22, 24, 16), solid(FAM[ins.family] || FAM.voice)); g.add(ball);
     const stem = line([V(0, -1, 0), V(0, 0, 0)], C.line, 0.9); g.add(stem);
-    const lab = textSprite(ins.name.toUpperCase(), C.ink, 0.28); lab.position.set(0, 0.45, 0); lab.visible = labels; g.add(lab);
+    const lab = textSprite(ins.name.toUpperCase(), C.ink, 0.3); lab.position.set(0, 0.5, 0); lab.visible = labels; g.add(lab);
     g.userData = { lab, stem };
     return g;
   }
