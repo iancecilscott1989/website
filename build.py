@@ -1309,7 +1309,7 @@ LAB = [
     dict(id="perfect-pitcher", name="Perfect Pitcher", year="", status="In development",
          what="An ambient sound separator: it isolates single sources from a recording of a room.",
          steps=["Record a room.", "Choose the sources to keep.", "Export each one as a separate track."],
-         who="Ian Cecil Scott", links=[], src="", note="Video demonstration to come."),
+         who="Ian Cecil Scott", links=[("Watch the demonstration (video)", "https://drive.google.com/file/d/1rT2yvlIYKTK42OYd6futQPrT8TCXsBo6/view")], src="", note=""),
     dict(id="fotosintetizzatore", name="Il Fotosintetizzatore", year="2026", status="Live",
          what="A playful simulator of the gadgets that clip onto leaves and turn a plant’s conductance into music. Made for the Scientificast podcast.",
          steps=["Press Play: the plant starts to “sing”.", "Choose another plant with the arrows, or water it and dry it: the music changes.", "Pick the instruments, the scale and the tempo."],
