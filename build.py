@@ -983,7 +983,7 @@ TEACH = [
     ("2015–16", "Teaching assistant, History of Music", "Conservatorio Luigi Cherubini, Florence."),
 ]
 TEACH_EARLY = [
-    ("", "Instructor, PMI Independent Music Project workshops", "Ecoframes Film and TV. Workshops on music production and media strategy in Florence and Siena."),
+    ("2014", "Instructor, PMI Independent Music Project workshops", "Ecoframes Film and TV. Workshops on music production and media strategy in Florence and Siena."),
     ("2013–17", "Music theory and instrument instructor", "Lizard Academy / Casalpiano Studios. Piano, guitar, solfeggio and music theory for primary-level students."),
     ("2013", "Lizard Academy teaching certification", "CERDIM. Certified instructor, guitar and piano, primary level."),
 ]
