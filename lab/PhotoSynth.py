@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
 """
+PhotoSynth - il sintetizzatore del Fotosintetizzatore.
+Copyright (c) 2026 Ian Cecil Scott
+Rilasciato con licenza MIT: libero di usarlo, modificarlo e condividerlo,
+lasciando questa nota. Testo completo: https://opensource.org/license/mit
+
 Due handpan generativi finti (drunken walk + scala pentatonica, sintesi
 additiva, stereo, delay + riverbero) - versione SEMPLICE.
 

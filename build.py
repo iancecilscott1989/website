@@ -1400,7 +1400,7 @@ def build_lab():
             b3 = "".join(f'<a class="btn{"" if dl else " p"}" href="{h}" download>{E(l)} {DL}</a>' for l, h in t.get("extra", []))
             b2 = (f'<a class="btn" href="{t["code"]}" target="_blank" rel="noopener">Code on GitHub {AR}</a>' if t.get("code") else "")
             txt = t.get("oss") or f"{dln}. The code is public: read it, change it, use it."
-            screen += (f'<div class="oss"><div><span class="mono">Open source · free</span><p>{E(txt)}</p></div>'
+            screen += (f'<div class="oss"><div><span class="mono">Open source · {E(t.get("lic", "MIT licence"))} · free</span><p>{E(txt)}</p></div>'
                        f'<div class="ob">{b1}{b3}{b2}</div></div>')
         if t.get("widget"):
             screen += (f'<div class="itchw"><span class="mono">On itch.io, by Jamie Clarke</span><iframe src="{t["widget"]}" width="552" height="167" '
@@ -1414,7 +1414,7 @@ def build_lab():
   <h1>Theory Lab</h1>
   <p>Instruments built during my research, for composers, students and the curious. Most of them run here in the browser, with nothing to install. Every released instrument is open source: download it, or read the code on GitHub.</p></div>
  <div class="r"><div><span class="mono">Bench</span><b>Five instruments</b></div>
-  <div class="stats"><div><span class="mono">Runs in</span><span>Browser, VR</span></div><div><span class="mono">Licence</span><span>Open source</span></div></div></div>
+  <div class="stats"><div><span class="mono">Runs in</span><span>Browser, VR</span></div><div><span class="mono">Licence</span><span>MIT, open source</span></div></div></div>
 </div></div></section>
 <section class="rs"><div class="c"><div class="cell"><div class="lidx">{idx}</div></div></div></section>
 {"".join(benches)}

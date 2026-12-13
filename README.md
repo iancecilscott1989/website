@@ -90,3 +90,7 @@ set `"featured"` to:
 - Only works with `"ready": true` appear. Mozart, Beethoven 7, Puccini, Verdi and Mahler are already listed with their parts, waiting for positions and audio.
 - Instruments that keep the same `id` from one work to the next move across the room; the others appear or fade.
 - Drawing: `assets/spatial.js`, with three.js r128 in `assets/vendor` (MIT licence).
+
+## Licence
+
+The code (build script, styles, scripts and the instruments in `lab/`) is under the MIT License. Photographs, scores, audio, video, the CV and the texts are (c) Ian Cecil Scott, all rights reserved. See `LICENSE`.
