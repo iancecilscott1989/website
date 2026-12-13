@@ -978,6 +978,16 @@ TEACH = [
     ("2024", "Co-supervisor, final-year project", "TU Dublin: a digital 3D orchestration environment in virtual reality."),
     ("2015–16", "Teaching assistant, History of Music", "Conservatorio Luigi Cherubini, Florence."),
 ]
+TEACH_EARLY = [
+    ("", "Instructor, PMI Independent Music Project workshops", "Ecoframes Film and TV. Workshops on music production and media strategy in Florence and Siena."),
+    ("2013–17", "Music theory and instrument instructor", "Lizard Academy / Casalpiano Studios. Piano, guitar, solfeggio and music theory for primary-level students."),
+    ("2013", "Lizard Academy teaching certification", "CERDIM. Certified instructor, guitar and piano, primary level."),
+]
+TEACH_HTML = ('<div class="cat">' + "".join(
+    f'<div class="rw"><span class="mono">{y}</span><div><h3>{t}</h3><p>{m}</p></div><span></span></div>' for y, t, m in TEACH)
+    + '<div class="ear"><span class="mono">Earlier teaching</span>' + "".join(
+    f'<div class="rw"><span class="mono">{y}</span><div><h3>{t}</h3><p>{m}</p></div><span></span></div>' for y, t, m in TEACH_EARLY)
+    + '</div></div>')
 RESEARCH_CSS = MUSIC_CSS + """
 .doc{border-top:1px solid var(--line)}
 .doc .g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
@@ -1007,6 +1017,13 @@ RESEARCH_CSS = MUSIC_CSS + """
 .cat p{margin:0;color:var(--ink2);font-size:14px;line-height:21px;max-width:72ch}
 .cat .tg{justify-self:end;font:400 12px/16px var(--mono);letter-spacing:.6px;text-transform:uppercase;padding:4px 8px;border:1px solid var(--line);white-space:nowrap}
 .cat .tg.a{color:var(--red);border-color:currentColor}
+.cat .ear{border-top:1px solid var(--line)}
+.cat .ear>.mono{display:block;padding:16px 32px 4px;color:var(--ink2)}
+.cat .ear .rw{padding:10px 32px;border-bottom:0}
+.cat .ear h3{font:600 15px/20px var(--disp);letter-spacing:0;margin:0 0 2px}
+.cat .ear p{font-size:13px;line-height:19px}
+.cat .ear .rw:last-child{padding-bottom:20px}
+@media(max-width:760px){.cat .ear>.mono{padding:16px 20px 4px}.cat .ear .rw{padding:8px 20px}}
 @media(max-width:1000px){.doc .l,.doc .r{grid-column:span 12;border-right:0}.doc .r{border-top:1px solid var(--line)}.pfg{grid-template-columns:1fr 1fr}.pfg>div:nth-child(3){border-left:0}.pfg>div:nth-child(n+3){border-top:1px solid var(--line)}}
 @media(max-width:760px){.doc .l,.doc .r,.shd{padding:24px 20px}.doc .l h2{font-size:30px;line-height:34px}.pfg{grid-template-columns:1fr}.pfg>div+div{border-left:0;border-top:1px solid var(--line)}.pfg h3{min-height:0}.cat .rw{grid-template-columns:1fr;gap:6px;padding:18px 20px}.cat .tg{justify-self:start}.shd{flex-wrap:wrap}}
 """
@@ -1423,7 +1440,7 @@ def build_research_preview():
 {_stk(3, "Notebook", "Latest in the research", '<div class="nb">' + nb + '</div>', sid="notebook")}
 {_stk(4, "Doctoral thesis", "The thesis", thesis, sid="thesis")}
 {_stk(5, "Publications &amp; conferences", "Papers &amp; dissemination", '<div class="cat">' + _rows(PUBS) + '</div>', sid="publications")}
-{_stk(6, "Teaching &amp; supervision", "Teaching", '<div class="cat">' + _rows([(y, t, m, "") for y, t, m in TEACH]) + '</div>', sid="teaching")}
+{_stk(6, "Teaching &amp; supervision", "Teaching", TEACH_HTML, sid="teaching")}
 {_stk(7, "Tools", "Software", '<div class="thx"><p>The instruments built during the research are open source and run in the browser: the pitch-class set matrix, the beat frequency calculator, 3D Orchestration and more.</p><div class="acts"><a class="btn p" href="lab.html">Go to the Open Lab {AR}</a></div></div>', sid="software")}
 </main>
 """
