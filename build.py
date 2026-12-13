@@ -409,7 +409,7 @@ def build_music():
  <div class="l"><div class="row1"><span class="mono">Archive / compositions</span><span class="plus" aria-hidden="true">+</span></div>
   <h1>Music</h1>
   <p>Concert works for chamber ensemble, wind ensemble, voice and spatial electronics, and more than a decade of music for film, documentary, advertising and games.</p></div>
- <div class="r"><div><span class="mono">On this page</span><nav class="jmp" aria-label="On this page"><a href="#music-works">Compositions &amp; scores <span class="mono">{len(WORKS) + len(MORE)}</span></a><a href="#media">Film, advertising &amp; games</a><a href="media.html">All videos <span class="mono">{len(VIDEOS)}</span></a></nav></div>
+ <div class="r"><div><span class="mono">On this page</span><nav class="jmp" aria-label="On this page"><a href="#music-works">Compositions &amp; scores <span class="mono">{len(WORKS) + len(MORE)}</span></a><a href="#media">Film, advertising &amp; games</a><a href="media.html">All videos <span class="mono">{sum(1 for v in VIDEOS if v[0][0] != "gone")}</span></a></nav></div>
   <div class="stats"><div><span class="mono">Concert</span><span>Scores &amp; recordings</span></div><div><span class="mono">Screen</span><span>Film, spots, games</span></div></div></div>
 </div></div></section>
 <section class="rep" id="music-works"><div class="c"><div class="cell g">
@@ -1472,6 +1472,8 @@ VIDEOS = [
     (("mp4", "https://www.ecoframes.net/wp-content/uploads/EcoFrames-SHOWREEL-1080p-with-25fps.mp4"), "EcoFrames, showreel"),
     (("mp4", "https://www.ecoframes.net/wp-content/uploads/solo-affitti-vacanze-ecoframes-commercial-sky.mp4"), "Solo Affitti Vacanze: commercial for Sky"),
     (("mp4", "https://www.ecoframes.net/wp-content/uploads/Sky-Arte-Firenze-Opera-del-Duomo-trailer.mp4"), "Sky Arte, Opera del Duomo, Florence: documentary trailer"),
+    (("gone", "img/v-riflesso.jpg"), "Il Riflesso dell’Abisso, short film, dir. Matteo Giulio Pagliai (2015)"),
+    (("gone", "img/v-lovers.jpg"), "Gli amanti / The Lovers, short film after Harold Pinter, dir. Matteo Giulio Pagliai (2015)"),
     (_yt("QfMr5dNZAvA"), "Paolo Rossi: Un campione è un sognatore che non si arrende mai"),
     (_dr("1vMxusXOHNhuE-L7wfJMRwbqq5Ns0O1C2"), ""), (_yt("Po4TaxEnlkg"), "Star Wars Costume Play, Jazwares"),
     (_dr("1_MCIEJ0Rk8kF5l_ygZHIizpBEhA_qxS_"), ""), (_yt("5YpJAzEmdKU"), "Marvel Costume Play, Jazwares"),
@@ -1776,6 +1778,11 @@ MEDIA_CSS = RESEARCH_CSS + """
 .wall a{transition:transform .38s cubic-bezier(.2,0,0,1)}
 .wall .pw{position:absolute;left:50%;top:44%;width:26px;height:26px;margin:-13px 0 0 -13px;display:grid;place-items:center;background:var(--accent);color:var(--onaccent);opacity:0;transition:opacity .2s;z-index:2}
 .wall .pw svg{width:10px;height:10px;fill:currentColor}
+.wall a.na{cursor:default}
+.wall a.na .pw{opacity:1;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.85)}
+.wall a.na .pw::after{content:"";position:absolute;left:50%;top:-5px;width:1.5px;height:36px;margin-left:-.75px;background:currentColor;transform:rotate(45deg)}
+.wall a.na img{filter:grayscale(1) brightness(.62)}
+.wall a.na:hover img{transform:none;filter:grayscale(1) brightness(.62)}
 @media(hover:hover) and (min-width:761px){.wall a:hover{transform:scale(2);z-index:6;outline:1px solid var(--prim);outline-offset:0}.wall a:hover .pw{opacity:1}.wall a:hover .n{opacity:0}.wall a:hover .tt{transform:none;font-size:7px;line-height:10px;padding:4px 6px}}
 .wall a:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;z-index:1}
 .wall .tt{position:absolute;inset:auto 0 0 0;padding:6px 8px;background:var(--ink);color:var(--bg);font-size:12px;line-height:16px;transform:translateY(100%);transition:transform .16s}
@@ -1836,6 +1843,10 @@ def build_media():
                    f'<div class="m"><h3>{E(t)}</h3><span class="mono">{E(y)}</span></div><p>{E(c)} · {E(k)}</p></a>')
     wall = []
     for n, (src, t) in enumerate(VIDEOS, 1):
+        if src[0] == "gone":  # film no longer online: poster, crossed-out play, not a link
+            wall.append(f'<a class="na" role="img" aria-label="Video {n:03d}: {E(t)}, no longer available online">'
+                        f'<span class="n">{n:03d}</span><img src="{src[1]}" alt="" loading="lazy"><span class="pw">{PLAY}</span><span class="tt">{E(t)} · no longer available</span></a>')
+            continue
         th = vthumb(src)
         img = f'<img data-fb src="{th}" alt="" loading="lazy">' if th else ""
         if src[0] == "mp4":  # no thumbnail service for plain video files: show a frame of the video itself
@@ -1862,7 +1873,7 @@ def build_media():
   <h1>Screen &amp; media</h1>
   <p>Music for documentaries and short films, brand campaigns, more than a hundred TV spots broadcast across Europe and the United States, television formats, games and podcasts.</p></div>
  <div class="r"><div><span class="mono">Credits</span><span class="cnt">{total}</span></div>
-  <div class="stats"><div><span class="mono">Videos</span><span>{len(VIDEOS)} online</span></div><div><span class="mono">Years</span><span>2012–2026</span></div></div></div>
+  <div class="stats"><div><span class="mono">Videos</span><span>{sum(1 for v in VIDEOS if v[0][0] != "gone")} online</span></div><div><span class="mono">Years</span><span>2012–2026</span></div></div></div>
 </div></div></section>
 <section class="reel" id="showreel"><div class="c"><div class="cell">
  <div class="vid reelv" data-title="Showreel" data-video="https://player.vimeo.com/video/925869479?autoplay=1&amp;title=0&amp;byline=0&amp;portrait=0">
@@ -1878,7 +1889,7 @@ def build_media():
 </main>
 {MEDIA_JS}
 """
-    page("media.html", "music", "Screen & media — Ian Cecil Scott",
+    page("media.html", "media", "Screen & media — Ian Cecil Scott",
          "Music for film, documentary, brand campaigns, TV spots, television formats, games and podcasts by composer Ian Cecil Scott.",
          MEDIA_CSS, body)
 
