@@ -1470,6 +1470,7 @@ def _vm(i): return ("vimeo", i)
 VIDEOS = [
     (("mp4", "https://www.tcd.ie/Neuroscience/assets/images/TCIN-Long-Film.mp4"), "TCIN, Trinity College Institute of Neuroscience"),
     (("mp4", "https://www.ecoframes.net/wp-content/uploads/EcoFrames-SHOWREEL-1080p-with-25fps.mp4"), "EcoFrames, showreel"),
+    (("mp4", "https://www.ecoframes.net/wp-content/uploads/u-boat-ecoframes.mp4"), "U-Boat, Italo Fontana: commercial"),
     (_yt("QfMr5dNZAvA"), "Paolo Rossi: Un campione è un sognatore che non si arrende mai"),
     (_dr("1vMxusXOHNhuE-L7wfJMRwbqq5Ns0O1C2"), ""), (_yt("Po4TaxEnlkg"), "Star Wars Costume Play, Jazwares"),
     (_dr("1_MCIEJ0Rk8kF5l_ygZHIizpBEhA_qxS_"), ""), (_yt("5YpJAzEmdKU"), "Marvel Costume Play, Jazwares"),
