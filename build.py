@@ -19,7 +19,7 @@ BASE = "/" + SITE.split("/", 3)[3]  # path of the site on its host, for the 404 
 SHARE = "img/og.jpg"  # image shown when a page is shared (1200 x 630)
 FORM = "https://docs.google.com/forms/d/e/1FAIpQLSdXKj0rUi1263i6_4mICHJiOPkB_OI9S_hbMTtZL4k-lpKZRg/viewform"
 
-NAV = [("home", "Home", "index.html"), ("about", "About", "about.html"), ("music", "Music", "music.html"), ("media", "Media", "media.html"),
+NAV = [("home", "Home", "index.html"), ("about", "About", "about.html"), ("music", "Scores", "music.html"), ("media", "Media", "media.html"),
        ("research", "Research", "research.html"), ("podcast", "Podcast", "podcast.html"),
        ("lab", "Open Lab", "lab.html"), ("photo", "Photo", "photo.html")]
 
@@ -271,7 +271,7 @@ def header(active, target="content"):
 FOOTER = f'''<footer class="sf" id="contact">
  <div class="c"><div class="cell fg">
   <div><b>Ian Cecil Scott</b><p>PhD, composer and researcher in spatial and immersive audio, and photographer. Archive of scores, lab instruments and photographs.</p></div>
-  <nav aria-label="Directory"><span class="mono">Directory</span><ul class="two"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="music.html">Music</a></li><li><a href="research.html">Research</a></li><li><a href="podcast.html">Podcast</a></li><li><a href="lab.html">Open Lab</a></li><li><a href="photo.html">Photo</a></li></ul></nav>
+  <nav aria-label="Directory"><span class="mono">Directory</span><ul class="two"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="music.html">Scores</a></li><li><a href="media.html">Media</a></li><li><a href="research.html">Research</a></li><li><a href="podcast.html">Podcast</a></li><li><a href="lab.html">Open Lab</a></li><li><a href="photo.html">Photo</a></li></ul></nav>
   <div><span class="mono">Connect</span><ul><li><a href="{FORM}" target="_blank" rel="noopener">Contact form</a></li><li><a href="https://orcid.org/0000-0003-2292-9382" target="_blank" rel="noopener me">ORCID</a></li><li><a href="https://www.linkedin.com/in/ian-cecil-scott-2663424b" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.instagram.com/ianc.scott" target="_blank" rel="noopener">Instagram @ianc.scott</a></li></ul></div>
  </div></div>
  <div class="fb"><div class="c"><span class="mono">© Ian Cecil Scott 2026</span><span class="mono">Swiss Galleria</span></div></div>
@@ -454,11 +454,11 @@ def build_music():
         rows.append(f'<li><div class="x"><div class="n"><span class="mono">{i:02d}</span><div><h3>{E(t)}</h3><p>{E(d)}</p></div></div><div class="m"><span class="tag">{E(y) if y else "Catalogue"}</span></div></div></li>')
     body = f'''<main id="music">
 <section><div class="c"><div class="cell mast">
- <div class="l"><div class="row1"><span class="mono">Archive / compositions</span><span class="plus" aria-hidden="true">+</span></div>
-  <h1>Music</h1>
-  <p>Concert works for chamber ensemble, wind ensemble, voice and spatial electronics, and more than a decade of music for film, documentary, advertising and games.</p></div>
- <div class="r"><div><span class="mono">On this page</span><nav class="jmp" aria-label="On this page"><a href="#music-works">Selected scores</a><a href="#media">Film, advertising &amp; games</a><a href="#album">Album: SteamPunk</a><a href="media.html">Videos</a></nav></div>
-  <div class="stats"><div><span class="mono">Concert</span><span>Scores &amp; recordings</span></div><div><span class="mono">Screen</span><span>Film, spots, games</span></div></div></div>
+ <div class="l"><div class="row1"><span class="mono">Archive / scores</span><span class="plus" aria-hidden="true">+</span></div>
+  <h1>Scores</h1>
+  <p>A selection of concert and stage works, for orchestra, chamber and wind ensemble, voice and spatial electronics, each with score excerpts and a recording. Music for film, advertising and games is in <a href="media.html">Media</a>.</p></div>
+ <div class="r"><div><span class="mono">On this page</span><nav class="jmp" aria-label="On this page"><a href="#music-works">Selected scores</a><a href="research.html">The research behind the works</a><a href="media.html">Film, advertising &amp; games</a></nav></div>
+  <div class="stats"><div><span class="mono">Concert</span><span>Scores &amp; recordings</span></div><div><span class="mono">Stage</span><span>Theatre &amp; 3D sound</span></div></div></div>
 </div></div></section>
 <section class="rep" id="music-works"><div class="c"><div class="cell g">
  <div class="l"><div><span class="idx">.01</span><span class="mono">Selected repertoire</span><h2 class="h2">Compositions &amp; scores</h2><p>From orchestra to two bowed guitars: works on space, interference and beating, sustained clusters, extended techniques and the instrument itself as material. Works with an arrow open their own page, with score excerpts and a performance video; the rest of the catalogue follows.</p></div>
@@ -467,23 +467,9 @@ def build_music():
   <div class="wlx" id="more-works"><div><ul class="wl">{"".join(rows[3:])}</ul></div></div>
   <button class="wlbtn" type="button" aria-expanded="false" aria-controls="more-works"><span class="t">More works</span><span class="mono"></span><span class="ic" aria-hidden="true"></span></button></div>
 </div></div></section>
-<section class="res" id="media"><div class="c"><div class="cell g">
- <div class="l"><div><div class="t"><span class="idx">.02</span><div><span class="mono">Screen &amp; media</span><h2 class="h2">Film, advertising &amp; games</h2></div></div>
-  <div class="blocks">
-   <div><span class="mono">Film &amp; documentary</span><h3>Documentaries, feature and short films</h3><p>Paolo Rossi: A Champion Is a Dreamer Who Never Gives Up (Film in Tuscany), Nascita di un Museo (Sky Arte), One Less Breath, Mare di Grano, animated shorts.</p></div>
-   <div><span class="mono">Brand &amp; institutional</span><h3>Campaign films</h3><p>Ferretti Yachts, Riva, Trinity College Institute of Neuroscience, FoundCog (Cusack Lab), Senzatomica for ICAN.</p></div>
-   <div><span class="mono">TV spots</span><h3>More than 100 commercials</h3><p>For Jazwares, Goliath, Panini, Sbabam, Diramix, VTech and others, produced by Diaframma ADV, 2013–2023.</p></div>
-   <div><span class="mono">Games &amp; TV formats</span><h3>Music for games and television</h3><p>Feathered Homes, Ziggy; theme music for the TV formats RIT – Rock in Tuscany and WTR – What the Rap.</p></div>
-  </div></div>
-  <div><a class="btn p" href="media.html">See all screen work {AR}</a></div></div>
- <div class="r"><div class="row1" style="border:0;padding:0"><span class="mono">Plate — the mix</span><span class="plus" aria-hidden="true">+</span></div>
-  <div class="plate"><img src="img/studio-mix.jpg" alt="Ian Cecil Scott at the mixing console in the studio, wearing headphones, with the title of an Ecoframes production on the screen" loading="lazy" style="object-position:25% 50%"></div>
-  <span class="mono">Screen work, 2012–2023</span></div>
-</div></div></section>
-{album_html()}
 </main>
 ''' + MUSIC_JS
-    page("music.html", "music", "Music — Ian Cecil Scott",
+    page("music.html", "music", "Scores — Ian Cecil Scott",
          "Catalogue of compositions and research by a composer in spatial audio: a numbered list of works with durations, each opening its own page, and research projects in VR spatialisation, pitch-class tools and sound separation.",
          MUSIC_CSS, body)
 
@@ -879,7 +865,7 @@ ROOM_CSS = """
 @media(max-width:760px){.rrs{padding:24px 20px}.cnd{grid-template-columns:1fr}.cnd figure{max-width:300px}.sch thead{display:none}.sch tr{display:grid;grid-template-columns:1fr;padding:10px 0;border-bottom:1px solid var(--line)}.sch td{border:0;padding:2px 0}}
 """
 
-def room_results_html():
+def room_results_html(n=2):
     lst = "".join(f'<div class="rw"><span>{E(t)}</span><span class="ab">' + "".join(f'<a href="https://drive.google.com/file/d/{f}/view" target="_blank" rel="noopener" aria-label="{E(t)}, scenario {"ABC"[k]}">{"ABC"[k]}</a>' for k, f in enumerate(ids)) + '</span></div>' for t, ids in ROOM_AUDIO)
     rows = "".join(f'<tr><td>{E(a)}</td><td>{E(b)}</td><td>{E(c)}</td><td>{E(d)}</td></tr>' for a, b, c, d in ROOM_SCHEMA)
     inner = f'''<div class="rrs">
@@ -892,7 +878,7 @@ def room_results_html():
   <figure><img src="img/research/room-layout.jpg" alt="Four seating diagrams: conductor in the centre, four conductors, conductor on the perimeter, audience in the centre" loading="lazy"><figcaption class="mono">a centre · b four conductors · c perimeter · d audience in the centre</figcaption></figure></div>
  <div><a class="btn" href="{THESIS}" target="_blank" rel="noopener">Read it in the thesis, sections 2.4.2–2.4.3 {AR}</a></div>
 </div>'''
-    return _stk(2, "Spatial study · results", "What the room showed", inner, sid="room-results")
+    return _stk(n, "Spatial study · results", "What the room showed", inner, sid="room-results")
 
 
 RSR_CSS = """
@@ -955,7 +941,7 @@ def research_html(w):
 '''
 
 
-def build_work(i, w, seq=None, back=("Music", "music.html"), head=("Catalogue of compositions", "Score &amp; performance archive"), numlab="Work no."):
+def build_work(i, w, seq=None, back=("Scores", "music.html"), head=("Catalogue of compositions", "Score &amp; performance archive"), numlab="Work no."):
     seq = seq or WORKS
     prev_w, next_w = seq[(i - 1) % len(seq)], seq[(i + 1) % len(seq)]
     perf = E(w["performers"]) if w["performers"] else '<span class="todo">Performers to add</span>'
@@ -1534,15 +1520,15 @@ def build_research_preview():
  <div class="l"><div class="row1"><span class="mono">Research</span><span class="plus" aria-hidden="true">+</span></div>
   <h1>Research</h1>
   <p>Space as a compositional material. Four lines of practice-based research: composing for space, finding new sounds in familiar instruments, rethinking the score, and letting natural and mathematical systems shape the music.</p></div>
- <div class="r"><div><span class="mono">On this page</span><nav class="jmp" aria-label="On this page"><a href="#line-spatial">Four research lines</a><a href="#spatial">The 16.1 room &amp; results</a><a href="#notebook">Notebook</a><a href="#thesis">Thesis</a><a href="#publications">Publications</a><a href="#teaching">Teaching</a><a href="#software">Software</a></nav></div>
+ <div class="r"><div><span class="mono">On this page</span><nav class="jmp" aria-label="On this page"><a href="#thesis">Thesis</a><a href="#publications">Publications</a><a href="#line-spatial">Four research lines</a><a href="#spatial">The 16.1 room &amp; results</a><a href="#notebook">Notebook</a><a href="#teaching">Teaching</a><a href="#software">Software</a></nav></div>
   <div class="stats"><div><span class="mono">Doctorate</span><span>PhD, TU Dublin</span></div><div><span class="mono">Since</span><span>2021</span></div></div></div>
 </div></div></div></section>
+{_stk(1, "Doctoral thesis", "The thesis", thesis, sid="thesis")}
+{_stk(2, "Publications &amp; conferences", "Papers &amp; dissemination", '<div class="cat">' + _rows(PUBS) + '</div>', sid="publications")}
 <section class="rs"><div class="c"><div class="cell"><div class="lines">{"".join(cards)}</div></div></div></section>
-{_stk(1, "Spatial study", "The 16.1 room", spx_inner, spx_extra, "spatial").replace('class="stk"', 'class="stk spx"', 1)}
-{room_results_html()}
-{_stk(3, "Notebook", "Latest in the research", '<div class="nb">' + nb + '</div>', sid="notebook")}
-{_stk(4, "Doctoral thesis", "The thesis", thesis, sid="thesis")}
-{_stk(5, "Publications &amp; conferences", "Papers &amp; dissemination", '<div class="cat">' + _rows(PUBS) + '</div>', sid="publications")}
+{_stk(3, "Spatial study", "The 16.1 room", spx_inner, spx_extra, "spatial").replace('class="stk"', 'class="stk spx"', 1)}
+{room_results_html(4)}
+{_stk(5, "Notebook", "Latest in the research", '<div class="nb">' + nb + '</div>', sid="notebook")}
 {_stk(6, "Teaching &amp; supervision", "Teaching", TEACH_HTML, sid="teaching")}
 {_stk(7, "Tools", "Software", '<div class="thx"><p>The instruments built during the research are open source and run in the browser: the pitch-class set matrix, the beat frequency calculator, 3D Orchestration and more.</p><div class="acts"><a class="btn p" href="lab.html">Go to the Open Lab {AR}</a></div></div>', sid="software")}
 </main>
@@ -1827,6 +1813,9 @@ CATS = [("film", "Film & documentary", FILMS), ("campaign", "Campaigns", CAMPAIG
         ("podcast", "Podcast & audiobooks", PODCAST)]
 
 MEDIA_CSS = RESEARCH_CSS + """
+.mast .r .mp{aspect-ratio:16/10;overflow:hidden;border:1px solid var(--line)}
+.mast .r .mp img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1);transition:filter .3s}
+.mast .r .mp:hover img{filter:none}
 .reel{border-top:1px solid var(--line)}
 .reelv{aspect-ratio:16/9;border:0;cursor:pointer}
 .reelv .rt{position:absolute;left:32px;top:28px;display:flex;flex-direction:column;gap:10px;color:#fff;pointer-events:none}
@@ -1934,6 +1923,7 @@ CREDIT_LINKS = {  # credit title: (label, url) — links found on the old iancec
     "L’Albero del Veleno, Tale of a Dark Fate": ("Listen", "https://alberodelveleno.bandcamp.com/album/tale-of-a-dark-fate"),
 }
 ELSEWHERE = [
+    ("Spotify", "SteamPunk", "Album, 2014 · fantasy rock for Flipper Music · composer and producer", "https://open.spotify.com/album/28tZ2JYkzDF9w5XLHcvX7w"),
     ("Spotify", "Drega, Da perfetto nessuno", "EP, 2017 · producer", "https://open.spotify.com/intl-it/album/0aGdIEgfHC9WGjlqj3IPc8"),
     ("Spotify", "Francesca Orlando, La rondine", "from Il mio passo, 2012 · production assistant and arranger", "https://open.spotify.com/intl-it/track/7CkgeXaqXbDh3E0VbNrh1k"),
     ("Bandcamp", "L’Albero del Veleno, Tale of a Dark Fate", "Album, 2017 · assistant producer", "https://alberodelveleno.bandcamp.com/album/tale-of-a-dark-fate"),
@@ -1982,10 +1972,10 @@ def build_media():
     els = "".join(f'<a href="{u}" target="_blank" rel="noopener"><span class="mono">{E(p)}</span><b>{E(t)}</b><span class="d">{E(d)}</span>{AR}</a>' for p, t, d, u in ELSEWHERE)
     body = f"""<main id="media">
 <section><div class="c"><div class="cell mast">
- <div class="l"><div class="row1"><a class="mono" href="music.html">{BACK}Music</a><span class="plus" aria-hidden="true">+</span></div>
+ <div class="l"><div class="row1"><span class="mono">Archive / screen &amp; media</span><span class="plus" aria-hidden="true">+</span></div>
   <h1>Screen &amp; media</h1>
   <p>Music for documentaries and short films, brand campaigns, more than a hundred TV spots broadcast across Europe and the United States, television formats, games and podcasts.</p></div>
- <div class="r"><div><span class="mono">Credits</span><span class="cnt">{total}</span></div>
+ <div class="r"><div class="plate mp"><img src="img/studio-mix.jpg" alt="Ian Cecil Scott at the mixing console in the studio, wearing headphones, with the title of an Ecoframes production on the screen" style="object-position:25% 50%"></div><div><span class="mono">Credits</span><span class="cnt">{total}</span></div>
   <div class="stats"><div><span class="mono">Videos</span><span>{sum(1 for v in VIDEOS if v[0][0] != "gone")} online</span></div><div><span class="mono">Years</span><span>2012–2026</span></div></div></div>
 </div></div></section>
 <section class="reel" id="showreel"><div class="c"><div class="cell">
