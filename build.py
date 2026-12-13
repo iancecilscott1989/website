@@ -416,7 +416,7 @@ def build_music():
  <div class="l"><div class="row1"><span class="mono">Archive / compositions</span><span class="plus" aria-hidden="true">+</span></div>
   <h1>Music</h1>
   <p>Concert works for chamber ensemble, wind ensemble, voice and spatial electronics, and more than a decade of music for film, documentary, advertising and games.</p></div>
- <div class="r"><div><span class="mono">On this page</span><nav class="jmp" aria-label="On this page"><a href="#music-works">Compositions &amp; scores <span class="mono">{len(WORKS) + len(MORE)}</span></a><a href="#media">Film, advertising &amp; games</a><a href="media.html">All videos <span class="mono">{sum(1 for v in VIDEOS if v[0][0] != "gone")}</span></a></nav></div>
+ <div class="r"><div><span class="mono">On this page</span><nav class="jmp" aria-label="On this page"><a href="#music-works">Selected scores</a><a href="#media">Film, advertising &amp; games</a><a href="media.html">Videos</a></nav></div>
   <div class="stats"><div><span class="mono">Concert</span><span>Scores &amp; recordings</span></div><div><span class="mono">Screen</span><span>Film, spots, games</span></div></div></div>
 </div></div></section>
 <section class="rep" id="music-works"><div class="c"><div class="cell g">
