@@ -16,3 +16,9 @@
 4	2026-08-31	start 15:04 (904 s)	theme at 73 s in the opening	score 0.508	margin 0.019	UNSURE, not saved	top 904s:0.51 1501s:0.49 1569s:0.49
 5	2026-10-05	start 27:38 (1658 s)	theme at 96 s in the opening	score 0.461	margin 0.008	UNSURE, not saved	top 1658s:0.46 709s:0.45 1767s:0.45
 6	2026-11-23	start 10:16 (616 s)	theme at 113 s in the opening	score 0.533	margin 0.010	UNSURE, not saved	top 616s:0.53 708s:0.52 494s:0.51
+1	2026-05-04	start 15:44 (944 s)	vs 2: 944s score 0.73 next 0.53	OK
+2	2026-06-08	start 12:27 (747 s)	vs 1: 747s score 0.73 next 0.71  vs 3: 747s score 0.79 next 0.59	UNSURE, not saved
+3	2026-07-27	start 17:41 (1061 s)	vs 2: 1061s score 0.79 next 0.59  vs 4: 1063s score 0.81 next 0.48	OK
+4	2026-08-31	start 20:09 (1209 s)	vs 3: 1211s score 0.81 next 0.49  vs 5: 1209s score 0.80 next 0.47	OK
+5	2026-10-05	start 16:14 (974 s)	vs 4: 974s score 0.80 next 0.47  vs 6: 974s score 0.95 next 0.49	OK
+6	2026-11-23	start 16:11 (971 s)	vs 5: 971s score 0.95 next 0.47  vs 4: 971s score 0.90 next 0.51	OK
