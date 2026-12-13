@@ -313,6 +313,21 @@ def build_home():
 
 # ---------------------------------------------------------------- music & research (from the Stitch "Music & Research" screen)
 MUSIC_CSS = """
+.alb .g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border-top:1px solid var(--line)}
+.alb .cv{padding:32px;border-right:1px solid var(--line);background:var(--lowest)}
+.alb .cv img{display:block;width:100%;aspect-ratio:1;object-fit:cover;filter:grayscale(1);transition:filter .3s}
+.alb .cv:hover img{filter:none}
+.alb .tx{padding:32px;display:flex;flex-direction:column;gap:20px}
+.alb .t{display:flex;gap:16px;align-items:baseline}
+.alb .tx>p{margin:0;max-width:62ch;color:var(--ink2);font-size:16px;line-height:25px}
+.alb .meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.alb .meta dd{margin:4px 0 0;font-size:14px;line-height:20px}
+.alb .acts{display:flex;flex-wrap:wrap;gap:12px}
+.alb .trk summary{cursor:pointer;padding:8px 0;border-bottom:1px solid var(--line);list-style:none}
+.alb .trk summary::before{content:"+ "}.alb .trk[open] summary::before{content:"− "}
+.alb .trk ol{list-style:none;margin:12px 0 0;padding:0;columns:2;column-gap:32px;font-size:14px;line-height:28px}
+.alb .trk li .mono{display:inline-block;width:2.6em;color:var(--ink2)}
+@media(max-width:900px){.alb .g{grid-template-columns:1fr}.alb .cv{border-right:0;border-bottom:1px solid var(--line);padding:24px 20px}.alb .cv img{max-width:420px;margin:0 auto}.alb .tx{padding:24px 20px}.alb .meta{grid-template-columns:1fr}.alb .trk ol{columns:1}}
 .mast{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
 .mast .l{grid-column:span 8;padding:32px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:16px}
 .mast h1{font:700 64px/66px var(--disp);letter-spacing:-2px;margin:8px 0 0}
@@ -402,6 +417,32 @@ document.querySelectorAll('.wl li.pv').forEach(function(li){var b=li.querySelect
   cur=li;li.classList.add('on');b.setAttribute('aria-pressed','true');au.play().catch(stop);raf=requestAnimationFrame(tick)})})})();</script>
 """
 
+ALBUM = dict(  # Ian's own album, production music for Flipper Music (Deneb Records)
+    title="SteamPunk", genre="Fantasy rock", year="2014", date="26 February 2014", label="Deneb Records · Flipper Music International",
+    cat="DNB 791", length="20 tracks · 1 h 5′", cover="img/steampunk-cover.jpg",
+    tracks=["Wall of Ice", "Ancient World", "In the Cage", "Root of All Evil", "Dead King", "Disloyalty", "Witchcraft",
+            "Witchcraft (Gramophone Version)", "Witchcraft (Toy Version)", "Arcadia", "Smoke & Mirrors", "Face the Darkness",
+            "Creatures of the Night", "Rubber Game", "Mutiny", "Crusaders", "Razor Sharp", "Mortal Engines", "Steam Rocket", "End of Eternity"],
+    spotify="https://open.spotify.com/album/28tZ2JYkzDF9w5XLHcvX7w",
+    apple="https://music.apple.com/us/album/steampunk/838748387",
+    youtube="kH9T8km45jY",
+)
+
+
+def album_html():
+    a = ALBUM
+    tr = "".join(f'<li><span class="mono">{k:02d}</span>{E(t)}</li>' for k, t in enumerate(a["tracks"], 1))
+    return f'''<section class="alb" id="album"><div class="c"><div class="cell g">
+ <div class="cv"><img src="{a["cover"]}" alt="Cover of the album SteamPunk, Fantasy Rock: gears, an eye and hot-air balloons around a Victorian title frame" loading="lazy"></div>
+ <div class="tx"><div class="t"><span class="idx">.03</span><div><span class="mono">Album · {E(a["genre"])}</span><h2 class="h2">{E(a["title"])}</h2></div></div>
+  <p>A fantasy-rock album of twenty tracks, composed and produced by Ian Cecil Scott for the production-music catalogue of Flipper Music: machines, myths and steam, written to be placed under pictures.</p>
+  <dl class="meta"><div><dt class="mono">Label</dt><dd>{E(a["label"])}</dd></div><div><dt class="mono">Released</dt><dd>{E(a["date"])} · {E(a["cat"])}</dd></div><div><dt class="mono">Length</dt><dd>{E(a["length"])}</dd></div></dl>
+  <div class="acts"><a class="btn p" href="{a["spotify"]}" target="_blank" rel="noopener">Listen on Spotify {AR}</a><a class="btn" href="{a["apple"]}" target="_blank" rel="noopener">Apple Music {AR}</a><button class="btn" type="button" data-play="https://www.youtube-nocookie.com/embed/{a["youtube"]}?autoplay=1&amp;rel=0" data-title="SteamPunk, Ian Cecil Scott">Watch on YouTube</button></div>
+  <details class="trk"><summary class="mono">Track list</summary><ol>{tr}</ol></details>
+ </div>
+</div></div></section>'''
+
+
 def build_music():
     rows = []
     for w in WORKS:
@@ -416,7 +457,7 @@ def build_music():
  <div class="l"><div class="row1"><span class="mono">Archive / compositions</span><span class="plus" aria-hidden="true">+</span></div>
   <h1>Music</h1>
   <p>Concert works for chamber ensemble, wind ensemble, voice and spatial electronics, and more than a decade of music for film, documentary, advertising and games.</p></div>
- <div class="r"><div><span class="mono">On this page</span><nav class="jmp" aria-label="On this page"><a href="#music-works">Selected scores</a><a href="#media">Film, advertising &amp; games</a><a href="media.html">Videos</a></nav></div>
+ <div class="r"><div><span class="mono">On this page</span><nav class="jmp" aria-label="On this page"><a href="#music-works">Selected scores</a><a href="#media">Film, advertising &amp; games</a><a href="#album">Album: SteamPunk</a><a href="media.html">Videos</a></nav></div>
   <div class="stats"><div><span class="mono">Concert</span><span>Scores &amp; recordings</span></div><div><span class="mono">Screen</span><span>Film, spots, games</span></div></div></div>
 </div></div></section>
 <section class="rep" id="music-works"><div class="c"><div class="cell g">
@@ -439,6 +480,7 @@ def build_music():
   <div class="plate"><img src="img/studio-mix.jpg" alt="Ian Cecil Scott at the mixing console in the studio, wearing headphones, with the title of an Ecoframes production on the screen" loading="lazy" style="object-position:25% 50%"></div>
   <span class="mono">Screen work, 2012–2023</span></div>
 </div></div></section>
+{album_html()}
 </main>
 ''' + MUSIC_JS
     page("music.html", "music", "Music — Ian Cecil Scott",
@@ -2772,7 +2814,7 @@ def ld_media():
          "albumProductionType": "https://schema.org/StudioAlbum",
          "albumRelease": {"@type": "MusicRelease", "name": "SteamPunk", "catalogNumber": "DNB 791",
                           "recordLabel": {"@type": "Organization", "name": "Deneb Records", "parentOrganization": org("flipper")}},
-         "sameAs": ["https://music.apple.com/us/album/steampunk/838748387", "https://www.youtube.com/watch?v=kH9T8km45jY"]},
+         "sameAs": ["https://music.apple.com/us/album/steampunk/838748387", "https://open.spotify.com/album/28tZ2JYkzDF9w5XLHcvX7w", "https://www.youtube.com/watch?v=kH9T8km45jY"]},
         {"@type": "MusicAlbum", "name": "Tale of a Dark Fate", "dateCreated": "2017",
          "byArtist": {"@type": "MusicGroup", "name": "L’Albero del Veleno"}, "contributor": ME_REF,
          "albumRelease": {"@type": "MusicRelease", "name": "Tale of a Dark Fate", "recordLabel": {"@type": "Organization", "name": "Black Widow Records"}}},

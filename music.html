@@ -28,6 +28,21 @@
 <link rel="stylesheet" href="assets/base.css?v=acf5b7a2">
 <style>
 
+.alb .g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border-top:1px solid var(--line)}
+.alb .cv{padding:32px;border-right:1px solid var(--line);background:var(--lowest)}
+.alb .cv img{display:block;width:100%;aspect-ratio:1;object-fit:cover;filter:grayscale(1);transition:filter .3s}
+.alb .cv:hover img{filter:none}
+.alb .tx{padding:32px;display:flex;flex-direction:column;gap:20px}
+.alb .t{display:flex;gap:16px;align-items:baseline}
+.alb .tx>p{margin:0;max-width:62ch;color:var(--ink2);font-size:16px;line-height:25px}
+.alb .meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.alb .meta dd{margin:4px 0 0;font-size:14px;line-height:20px}
+.alb .acts{display:flex;flex-wrap:wrap;gap:12px}
+.alb .trk summary{cursor:pointer;padding:8px 0;border-bottom:1px solid var(--line);list-style:none}
+.alb .trk summary::before{content:"+ "}.alb .trk[open] summary::before{content:"− "}
+.alb .trk ol{list-style:none;margin:12px 0 0;padding:0;columns:2;column-gap:32px;font-size:14px;line-height:28px}
+.alb .trk li .mono{display:inline-block;width:2.6em;color:var(--ink2)}
+@media(max-width:900px){.alb .g{grid-template-columns:1fr}.alb .cv{border-right:0;border-bottom:1px solid var(--line);padding:24px 20px}.alb .cv img{max-width:420px;margin:0 auto}.alb .tx{padding:24px 20px}.alb .meta{grid-template-columns:1fr}.alb .trk ol{columns:1}}
 .mast{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
 .mast .l{grid-column:span 8;padding:32px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:16px}
 .mast h1{font:700 64px/66px var(--disp);letter-spacing:-2px;margin:8px 0 0}
@@ -117,7 +132,7 @@
  <div class="l"><div class="row1"><span class="mono">Archive / compositions</span><span class="plus" aria-hidden="true">+</span></div>
   <h1>Music</h1>
   <p>Concert works for chamber ensemble, wind ensemble, voice and spatial electronics, and more than a decade of music for film, documentary, advertising and games.</p></div>
- <div class="r"><div><span class="mono">On this page</span><nav class="jmp" aria-label="On this page"><a href="#music-works">Selected scores</a><a href="#media">Film, advertising &amp; games</a><a href="media.html">Videos</a></nav></div>
+ <div class="r"><div><span class="mono">On this page</span><nav class="jmp" aria-label="On this page"><a href="#music-works">Selected scores</a><a href="#media">Film, advertising &amp; games</a><a href="#album">Album: SteamPunk</a><a href="media.html">Videos</a></nav></div>
   <div class="stats"><div><span class="mono">Concert</span><span>Scores &amp; recordings</span></div><div><span class="mono">Screen</span><span>Film, spots, games</span></div></div></div>
 </div></div></section>
 <section class="rep" id="music-works"><div class="c"><div class="cell g">
@@ -139,6 +154,15 @@
  <div class="r"><div class="row1" style="border:0;padding:0"><span class="mono">Plate — the mix</span><span class="plus" aria-hidden="true">+</span></div>
   <div class="plate"><img src="img/studio-mix.jpg" alt="Ian Cecil Scott at the mixing console in the studio, wearing headphones, with the title of an Ecoframes production on the screen" loading="lazy" style="object-position:25% 50%"></div>
   <span class="mono">Screen work, 2012–2023</span></div>
+</div></div></section>
+<section class="alb" id="album"><div class="c"><div class="cell g">
+ <div class="cv"><img src="img/steampunk-cover.jpg" alt="Cover of the album SteamPunk, Fantasy Rock: gears, an eye and hot-air balloons around a Victorian title frame" loading="lazy"></div>
+ <div class="tx"><div class="t"><span class="idx">.03</span><div><span class="mono">Album · Fantasy rock</span><h2 class="h2">SteamPunk</h2></div></div>
+  <p>A fantasy-rock album of twenty tracks, composed and produced by Ian Cecil Scott for the production-music catalogue of Flipper Music: machines, myths and steam, written to be placed under pictures.</p>
+  <dl class="meta"><div><dt class="mono">Label</dt><dd>Deneb Records · Flipper Music International</dd></div><div><dt class="mono">Released</dt><dd>26 February 2014 · DNB 791</dd></div><div><dt class="mono">Length</dt><dd>20 tracks · 1 h 5′</dd></div></dl>
+  <div class="acts"><a class="btn p" href="https://open.spotify.com/album/28tZ2JYkzDF9w5XLHcvX7w" target="_blank" rel="noopener">Listen on Spotify <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn" href="https://music.apple.com/us/album/steampunk/838748387" target="_blank" rel="noopener">Apple Music <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><button class="btn" type="button" data-play="https://www.youtube-nocookie.com/embed/kH9T8km45jY?autoplay=1&amp;rel=0" data-title="SteamPunk, Ian Cecil Scott">Watch on YouTube</button></div>
+  <details class="trk"><summary class="mono">Track list</summary><ol><li><span class="mono">01</span>Wall of Ice</li><li><span class="mono">02</span>Ancient World</li><li><span class="mono">03</span>In the Cage</li><li><span class="mono">04</span>Root of All Evil</li><li><span class="mono">05</span>Dead King</li><li><span class="mono">06</span>Disloyalty</li><li><span class="mono">07</span>Witchcraft</li><li><span class="mono">08</span>Witchcraft (Gramophone Version)</li><li><span class="mono">09</span>Witchcraft (Toy Version)</li><li><span class="mono">10</span>Arcadia</li><li><span class="mono">11</span>Smoke &amp; Mirrors</li><li><span class="mono">12</span>Face the Darkness</li><li><span class="mono">13</span>Creatures of the Night</li><li><span class="mono">14</span>Rubber Game</li><li><span class="mono">15</span>Mutiny</li><li><span class="mono">16</span>Crusaders</li><li><span class="mono">17</span>Razor Sharp</li><li><span class="mono">18</span>Mortal Engines</li><li><span class="mono">19</span>Steam Rocket</li><li><span class="mono">20</span>End of Eternity</li></ol></details>
+ </div>
 </div></div></section>
 </main>
 
