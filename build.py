@@ -1290,6 +1290,7 @@ def build_media():
 
 
 # ---------------------------------------------------------------- theory lab
+FOTO_FULL = "lab/fotosintetizzatore.html"  # full-screen version: put the Netlify address here when available
 LAB = [
     dict(id="pcs-matrix", name="Pitch Class Set Matrix", year="2026", status="Live",
          what="An interactive matrix for moving between the transpositions of a pitch-class set through their common tones, while the interval vector stays intact.",
@@ -1317,10 +1318,10 @@ LAB = [
     dict(id="fotosintetizzatore", name="Il Fotosintetizzatore", year="2026", status="Live",
          what="A playful simulator of the gadgets that clip onto leaves and turn a plant’s conductance into music. Made for the Scientificast podcast.",
          steps=["Press Play: the plant starts to “sing”.", "Choose another plant with the arrows, or water it and dry it: the music changes.", "Pick the instruments, the scale and the tempo."],
-         who="Ian Cecil Scott for Scientificast, episode 645 · the interface is in Italian", links=[("Open full screen", "lab/fotosintetizzatore.html"), ("Scientificast", "https://www.scientificast.it")],
+         who="Ian Cecil Scott for Scientificast, episode 645 · the interface is in Italian", links=[("Open full screen", FOTO_FULL), ("Scientificast", "https://www.scientificast.it")],
          src="foto", note="",
-         download=("lab/fotosintetizzatore.html", "One HTML file, runs offline in any browser"), code="https://github.com/iancecilscott1989/website/blob/main/lab/fotosintetizzatore.html",
-         extra=[("Python synth (.py)", "lab/PhotoSynth.py", "The original synthesiser is also here in Python: two generative handpans, a drunken walk over the minor pentatonic, delay and reverb. It plays in a loop, or saves a WAV file")]),
+         oss="Use it here, or full screen online. The original synthesiser behind it is free to download, in Python: two generative handpans, a drunken walk over the minor pentatonic, delay and reverb. It plays in a loop, or saves a WAV file.",
+         extra=[("Download the Python synth (.py)", "lab/PhotoSynth.py")]),
 ]
 
 LAB_CSS = RESEARCH_CSS + """
@@ -1375,7 +1376,8 @@ def build_lab():
         elif t["src"] == "beat":
             screen = '<div class="screen app mid"><iframe src="lab/beat-frequency.html" title="Beat Frequency Calculator, interactive" loading="lazy"></iframe></div>'
         elif t["src"] == "foto":
-            screen = '<div class="screen app tall"><iframe src="lab/fotosintetizzatore.html" title="Il Fotosintetizzatore, interactive" loading="lazy" allow="autoplay"></iframe></div>'
+            screen = (f'<div class="screen app tall"><iframe src="lab/fotosintetizzatore.html" title="Il Fotosintetizzatore, interactive" loading="lazy" allow="autoplay"></iframe>'
+                      f'<a class="fsb mono" href="{FOTO_FULL}"{" target=_blank rel=noopener" if FOTO_FULL.startswith("http") else ""}>Open full screen {AR}</a></div>')
         else:
             screen = f'<div class="screen ph"><span class="mono">{E(t["note"])}</span></div>'
         steps = "".join(f"<li>{E(s)}</li>" for s in t["steps"])
@@ -1387,14 +1389,14 @@ def build_lab():
         side = (f'<div class="bx"><div><span class="mono">How to use it</span><ol aria-label="How to use it">{steps}</ol></div>'
                 f'<div class="bxr"><p class="who">{E(t["who"])}</p><div class="lk">{links}</div></div></div>')
         extra = f'{_st(t["status"])}<p class="what">{E(t["what"])}</p>'
-        if t.get("download") or t.get("code"):
+        if t.get("download") or t.get("code") or t.get("extra"):
             dl, dln = t.get("download") or (None, "")
             ext = dl and dl.startswith("http")
             b1 = (f'<a class="btn p" href="{dl}"{" target=_blank rel=noopener" if ext else " download"}>Download {DL}</a>' if dl else "")
+            b3 = "".join(f'<a class="btn{"" if dl else " p"}" href="{h}" download>{E(l)} {DL}</a>' for l, h in t.get("extra", []))
             b2 = (f'<a class="btn" href="{t["code"]}" target="_blank" rel="noopener">Code on GitHub {AR}</a>' if t.get("code") else "")
-            b3 = "".join(f'<a class="btn" href="{h}" download>{E(l)} {DL}</a>' for l, h, _ in t.get("extra", []))
-            xt = "".join(f" {E(d)}." for _, _, d in t.get("extra", []))
-            screen += (f'<div class="oss"><div><span class="mono">Open source · free</span><p>{E(dln)}. The code is public: read it, change it, use it.{xt}</p></div>'
+            txt = t.get("oss") or f"{dln}. The code is public: read it, change it, use it."
+            screen += (f'<div class="oss"><div><span class="mono">Open source · free</span><p>{E(txt)}</p></div>'
                        f'<div class="ob">{b1}{b3}{b2}</div></div>')
         if t.get("widget"):
             screen += (f'<div class="itchw"><span class="mono">On itch.io, by Jamie Clarke</span><iframe src="{t["widget"]}" width="552" height="167" '
@@ -1448,8 +1450,11 @@ LAB_STK_CSS = """
 .lbn .who{margin:0;font-size:13px;line-height:19px;color:var(--ink2)}
 .lbn .lk{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
 @media(max-width:1000px){.lbn .sn .what{width:100%}.lbn .sn .st{display:none}}
-@media(max-width:860px){.lbn .screen.app.tall{height:1560px}}
-@media(max-width:760px){.lbn .screen{min-height:280px}.lbn .screen.app{height:720px}.lbn .screen.app.tall{height:1560px}.lbn .screen.app.mid{height:1060px}.lbn .bx{grid-template-columns:1fr;padding:20px}.lbn .bar{padding:12px 20px}}
+.lbn .fsb{display:none}
+@media(max-width:860px){.lbn .screen.app.tall{height:600px;position:relative}
+ .lbn .screen.app.tall iframe{height:calc(100% - 46px)}
+ .lbn .screen.app.tall .fsb{display:flex;align-items:center;justify-content:center;gap:8px;position:absolute;left:0;right:0;bottom:0;padding:14px;background:var(--prim);color:var(--onprim);letter-spacing:.8px}}
+@media(max-width:760px){.lbn .screen{min-height:280px}.lbn .screen.app{height:720px}.lbn .screen.app.tall{height:600px}.lbn .screen.app.mid{height:1060px}.lbn .bx{grid-template-columns:1fr;padding:20px}.lbn .bar{padding:12px 20px}}
 """
 
 
@@ -1640,13 +1645,19 @@ a.bkn:hover .ar:not(.bkar){transform:translateY(3px)}
 .reel.run .th.on i{transform:scaleX(0);animation:prog var(--dur,7s) linear forwards}
 .reel.hold .th.on i{animation-play-state:paused}
 @keyframes prog{to{transform:scaleX(1)}}
-.stg{position:relative;height:clamp(360px,calc(100vh - 190px),940px);background:#0b0b0b;overflow:hidden;touch-action:pan-y}
+.stg{position:relative;z-index:51;height:clamp(360px,calc(100vh - 190px),940px);background:#0b0b0b;overflow:hidden;touch-action:pan-y}
+/* the photographs sit above the paper grain of the page, so a still photo is clean; the header stays on top */
+.hd{z-index:52}
 .sl{position:absolute;inset:0;margin:0;opacity:0;filter:blur(18px) brightness(.55);transform:scale(1.06);transition:opacity 1.9s cubic-bezier(.4,0,.2,1),filter 2.4s cubic-bezier(.4,0,.2,1),transform 9s cubic-bezier(.2,0,.2,1);pointer-events:none}
 .sl.on{opacity:1;filter:none;transform:scale(1);pointer-events:auto}
 .sl button{all:unset;display:block;width:100%;height:100%;cursor:zoom-in}
 .sl button:focus-visible{outline:2px solid var(--accent);outline-offset:-6px}
 .sl img{width:100%;height:100%;object-fit:contain;display:block}
-.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(11,11,11,.55) 100%)}
+.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 50%,rgba(11,11,11,.6) 100%);opacity:0;transition:opacity 1.2s ease-out}
+.grn{position:absolute;inset:-60px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.6 -.45'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:0;transition:opacity 1.2s ease-out}
+.stg.tr .vig{opacity:1;transition-duration:.3s}
+.stg.tr .grn{opacity:.35;transition-duration:.3s;animation:grn .4s steps(4) infinite}
+@keyframes grn{0%{transform:translate(0,0)}25%{transform:translate(-23px,17px)}50%{transform:translate(19px,-29px)}75%{transform:translate(-11px,-13px)}100%{transform:translate(0,0)}}
 .cap{position:absolute;left:24px;bottom:20px;display:flex;flex-direction:column;gap:4px;color:#fff;pointer-events:none;text-shadow:0 1px 12px rgba(0,0,0,.6);transition:opacity .8s}
 .cap b{font:600 22px/26px var(--disp);letter-spacing:-.3px}
 .cap .mono{color:rgba(255,255,255,.75)}
@@ -1655,7 +1666,7 @@ a.bkn:hover .ar:not(.bkar){transform:translateY(3px)}
 .pz:hover{border-color:#fff}
 .pz:focus-visible{outline:2px solid var(--accent)}
 .reel .ixn{padding:16px 24px 24px;margin:0}
-@media(prefers-reduced-motion:reduce){.sl{transition:opacity .6s;filter:none;transform:none}}
+@media(prefers-reduced-motion:reduce){.sl{transition:opacity .6s;filter:none;transform:none}.stg.tr .grn{animation:none}}
 @media(max-width:760px){.ths{gap:10px;padding:14px 20px}.th{width:66px;height:46px}.stg{height:clamp(280px,92vw,620px)}.cap{left:16px;bottom:14px}.cap b{font-size:18px;line-height:22px}.pz{right:12px;bottom:12px}.reel .ixn{padding:14px 20px 20px}}
 /* index, held in place while the zine slides over it */
 .ix{position:sticky;top:60px;z-index:0;border-top:1px solid var(--line);background:var(--bg)}
@@ -1736,6 +1747,7 @@ function go(i,user){i=(i+sl.length)%sl.length;if(i===cur&&!user)return;
   var b=f.querySelector('button');if(on)b.removeAttribute('tabindex');else b.setAttribute('tabindex','-1');
   var im=f.querySelector('img');if(k===(i+1)%sl.length)im.loading='eager'});
  th.forEach(function(b,k){b.classList.toggle('on',k===i);b.setAttribute('aria-current',String(k===i))});
+ stg.classList.add('tr');clearTimeout(go.t);go.t=setTimeout(function(){stg.classList.remove('tr')},RM?600:2000);
  cap.classList.add('out');setTimeout(function(){cap.querySelector('b').textContent=sl[i].dataset.t;cap.querySelector('.mono').textContent=sl[i].dataset.s;cap.classList.remove('out')},700);
  var t=th[i];t.parentNode.scrollTo({left:t.offsetLeft-t.parentNode.clientWidth/2+t.offsetWidth/2,behavior:RM?'auto':'smooth'});
  cur=i;restart()}
@@ -1796,7 +1808,7 @@ def build_photo():
 <section class="reel" id="reel" aria-roledescription="carousel" aria-label="Photographs"><div class="c"><div class="cell">
  <h2 class="sr-only">Photographs</h2>
  <div class="ths" role="group" aria-label="Choose a photograph">{"".join(thumbs)}</div>
- <div class="stg">{"".join(slides)}<div class="vig" aria-hidden="true"></div>
+ <div class="stg">{"".join(slides)}<div class="vig" aria-hidden="true"></div><div class="grn" aria-hidden="true"></div>
   <div class="cap" aria-live="polite"><b>{E(PH[ORDER[0]][0])}</b><span class="mono">{E(PH[ORDER[0]][1])}</span></div>
   <button class="pz mono" type="button" aria-pressed="false">Pause</button></div>
  <p class="ixn">Click a photograph to see it full screen. Fine-art prints are available: <a href="about.html#contact-form">ask for sizes and prices</a>.</p>
