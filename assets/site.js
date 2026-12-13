@@ -108,6 +108,7 @@ const back=el=>el.scrollIntoView({block:"center",behavior:reduce?"auto":"smooth"
    k=e=>{if(e.key==="Escape")close()};
   m.addEventListener("click",e=>{if(e.target===m)close()});$(".vclose",m).onclick=close;document.addEventListener("keydown",k);
   document.body.appendChild(m);document.documentElement.classList.add("vlock");$(".vclose",m).focus()};
+ $$("[data-play]").forEach(b=>b.addEventListener("click",()=>{MEDIA.stopAudio();openBig({dataset:{video:b.dataset.play,title:b.dataset.title}})}));
  $$(".vid[data-video]").forEach(v=>{const b=$(".pl",v);if(!b)return;
   const sp=document.createElement("div");sp.className="vsp";sp.setAttribute("aria-hidden","true");sp._v=v;v._sp=sp;v.after(sp);if(io)io.observe(sp);
   b.onclick=()=>{MEDIA.stopAudio();if(live)stop(live);openBig(v)};

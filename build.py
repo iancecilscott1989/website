@@ -136,7 +136,7 @@ WORKS = [
       instr="Voices, piano, strings, organ, harp, bells and electronic sound design, spatialised on eight loudspeakers", dur="c. 2h 30′ (the play)", dur_short="Theatre",
       list_line="Music and immersive sound for Joyce on stage, with the audience inside the scene.",
       context="TU Dublin Drama, adaptation by Arthur Riordan, directed by Prof. Peter McDermott. Black Box Theatre, TU Dublin. Doctoral portfolio (3.2 Media and applied works).",
-      premiere="TU Dublin Drama Department, Black Box Theatre, TU Dublin, 2023", performers="TU Dublin Drama · director Peter McDermott",
+      premiere="TU Dublin Conservatoire, final-year B.A. Drama (Performance); Black Box Theatre, TU Dublin, 14–16 December 2023", performers="TU Dublin Drama · director Peter McDermott",
       p1="Music and the complete sound of a two-and-a-half-hour staging of Joyce’s novel: original songs and arrangements, from Brigid’s Song to Thomas Moore’s melodies, and a sound design that moves from rain, bells and crowds to the universe, and to waves that turn from sea into fire.",
       p2="Eight loudspeakers around the Black Box Theatre put the audience inside the scene rather than in front of it. Every cue was built in layers that could be reorchestrated and moved around the room during rehearsals.",
       form="",
@@ -656,6 +656,31 @@ def _sc(track, secret, title):
     src = f"https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/{track}%3Fsecret_token%3D{secret}&color=%23de5138&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false"
     return f'<div class="aud"><span class="mono">{E(title)}</span><iframe title="{E(title)}" src="{src}" height="120" loading="lazy" allow="autoplay"></iframe></div>'
 
+PORT_CUES = [
+    ("2", "Universe", "1YyDvGHQrcJquYM63RjIl8J5u98g1ZUUV"),
+    ("4", "Brigid’s Song, with voice", "1WEUo5mNbdIk4QdlWOsBGd4yU1vsPoCSr"),
+    ("5", "Fire waves", "1qvnjjy2WtoNUbLarYiq0GVE5NrTX74NY"),
+    ("7", "Class bells", "1sa8ryHcIf20FoSR9-4EmN_0CrxGzGXbP"),
+    ("10", "Cricket bat, to drops, to water", "14EWqSzDb6AuWavyeiDnWlFdQlPjpkUeC"),
+    ("12", "Emma motif", "1IgpkimJwongCgjfjWCX-C03NZ_YRktOO"),
+    ("12–13", "Carriage and horse", "1oXFtUNFkS6j2KKWHE5hTw99-Cqz-KqPH"),
+    ("14", "Downhill run", "1pPDfhuzsqUJbSRiwG3L7Y9Oc9uCTOGqF"),
+    ("15", "Love Is Teasing", "1oY8GY32tmiIJDJH61BYOQern2kdRnKYx"),
+    ("16", "The pub", "1Qadeg6SNciK3Ca0V2zKOX6HkjuRHfy1w"),
+    ("17", "Red district", "10yyT96gNu7oRT4ayYgt2lvxgVTBJ9pZJ"),
+    ("20", "Oft in the Stilly Night", "1ahnD8VNaRoQ3wmkYThwLw3UB2qmcmIuC"),
+    ("21", "The beach", "1eBBdVncyPXOn9MZbS3OigvgaOJXU58fu"),
+    ("24", "The ball", "1YqGWYCdan5eJirTHpskPsajURAqY1vgx"),
+    ("25", "Rain, interior", "1Tv9S5yc0n3Olyb3XVS2YlOWkYVv8gfq-"),
+    ("27", "Final scene", "1lageT1RvZSqeCuCjrYqrVfHo3zXD9Y-9"),
+]
+
+
+def _cues(items):
+    rows = "".join(f'<li><span class="mono">{E(n)}</span><span>{E(t)}</span><button type="button" class="lsn" data-play="https://drive.google.com/file/d/{i}/preview" data-title="Cue {E(n)} · {E(t)}">Listen</button></li>' for n, t, i in items)
+    return f'<ol class="cues">{rows}</ol>'
+
+
 def _dra(fid, title):
     return f'<div class="aud"><span class="mono">{E(title)}</span><iframe title="{E(title)}" src="https://drive.google.com/file/d/{fid}/preview" height="96" loading="lazy" allow="autoplay"></iframe></div>'
 
@@ -718,6 +743,10 @@ WORK_RESEARCH.update({
         title="Theatre in 3D", section="3.2.1 and 2.4.2", pages="65–70, 114–118",
         intro="The production put the spatial research to work in a real theatre, under the time pressure of a staging, and led to the permanent 16.1 system in the Black Box Theatre.",
         blocks=[
+            ("The production",
+             '<div class="rbg"><div><p>James Joyce’s novel, adapted for the stage by Arthur Riordan and directed by Peter McDermott, performed by the final-year students of the B.A. (Hons) in Drama (Performance) of TU Dublin Conservatoire: Black Box Theatre, East Quad, Grangegorman, 14–16 December 2023.</p>'
+             '<p>The music and the whole sound of the play, from the pre-show to the final scene, were written, recorded and spatialised for the room.</p></div>'
+             + _fig("port-poster.jpg", "Poster of the production: a boy in a sailor suit beside a chair, with the title and credits", "The poster", "wht") + '</div>'),
             ("Sound mapping",
              '<div class="rbg"><div><p>Six loudspeakers and two subwoofers under the seats, placed around the room with the head technician, Eamon Fox, put the audience inside the scene, standing on the beach beside the actors rather than watching from a distance. Sounds moved through the room and changed character with their position.</p></div>'
              + _fig("port-speakers.jpg", "Plan of the theatre with the loudspeakers around the audience and the stage", "The speakers for the play", "wht") + '</div>'),
@@ -725,6 +754,12 @@ WORK_RESEARCH.update({
              '<div class="rbg"><div><p>Technical rehearsals in theatre are short, so every cue was built in synchronised stems: a solo piano could become a string ensemble or a harp on the spot, and each layer could go to a different part of the room. A cue sheet kept track of every version and variation the director asked for.</p>'
              '<p>' + _drive("1vPr2zct9U308DhNzdUdldUfNLV6vx6EJ", "Open the cue list") + '</p></div>'
              + _fig("port-cues.jpg", "The cue sheet of the production, with stereo and 3D settings for each cue", "The cue sheet") + '</div>'),
+            ("Running the show in QLab",
+             '<div class="rbg"><div><p>The show was run from QLab, the theatre playback software built around cues grouped into cue lists. Each cue of the script started its own sounds, already prepared in a stereo and a 3D setting, so the sound could follow the actors scene by scene and be changed on the spot in rehearsal. Transitions, writing sounds and back-pocket options sat in their own lists, ready if the director asked for them.</p></div>'
+             + _fig("port-qlab.jpg", "QLab on the laptop at the sound desk, with the cue list of the play", "QLab at the desk") + '</div>'),
+            ("The show, cue by cue",
+             '<p>Mock-up previews of the cues, as they were prepared for the director before the technical rehearsals: music, sound design, and the two together.</p>'
+             + _cues(PORT_CUES)),
             ("What it led to",
              '<p>The production convinced the theatre to install the permanent sixteen-loudspeaker system, which became the instrument of the rest of the research: <a href="research.html#room-results">what the room showed</a>.</p>'),
         ]),
@@ -846,6 +881,12 @@ RSR_CSS = """
 .rz .sg img{max-width:34px;max-height:28px}
 .rz .sg.tx{font:italic 12px/1 Georgia,serif;color:#111}
 .rbg{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:24px;align-items:start}
+.cues{list-style:none;margin:16px 0 0;padding:0;border-top:1px solid var(--line);columns:2;column-gap:32px}
+.cues li{display:grid;grid-template-columns:3.6em minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);break-inside:avoid;font-size:15px;line-height:20px}
+.cues .mono{color:var(--ink2)}
+.cues .lsn{font:500 11px/14px var(--mono);letter-spacing:.6px;text-transform:uppercase;padding:6px 10px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer}
+.cues .lsn:hover,.cues .lsn:focus-visible{background:var(--accent);border-color:var(--accent);color:var(--onaccent)}
+@media(max-width:760px){.cues{columns:1}}
 .rbg>div{display:flex;flex-direction:column;gap:12px}
 .rf2{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
 .rsr figure.wht>img{background:#fff;padding:10px;border:1px solid var(--line);box-sizing:border-box}
