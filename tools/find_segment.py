@@ -84,36 +84,7 @@ def find(x):
     return round((B0 + j) / fps), round(i / fps), float(col[j]), margin
 
 
-def features():
-    """Diagnostic mode: save the raw log-mel spectrogram of each episode (no audio) for analysis elsewhere."""
-    out = ROOT / "features"; out.mkdir(exist_ok=True)
-    for e in json.loads(DATA.read_text())["episodes"]:
-        with tempfile.NamedTemporaryFile(suffix=".mp3") as f:
-            req = urllib.request.Request(e["mp3"], headers={"User-Agent": "iancecilscott.com segment finder"})
-            f.write(urllib.request.urlopen(req, timeout=300).read()); f.flush()
-            x = decode(f.name)
-        n = 1 + (len(x) - NFFT) // HOP
-        win = np.hanning(NFFT).astype(np.float32)
-        spec = np.empty((n, NFFT // 2 + 1), dtype=np.float32)
-        for s0 in range(0, n, 2000):
-            e0 = min(n, s0 + 2000)
-            idx = np.arange(NFFT)[None, :] + HOP * np.arange(s0, e0)[:, None]
-            spec[s0:e0] = np.abs(np.fft.rfft(x[idx] * win, axis=1)) ** 2
-        hz = lambda m: 700 * (10 ** (m / 2595) - 1)
-        mel = lambda f: 2595 * np.log10(1 + f / 700)
-        pts = hz(np.linspace(mel(60), mel(7000), 66)); bins = np.floor((NFFT + 1) * pts / SR).astype(int)
-        fb = np.zeros((64, spec.shape[1]), dtype=np.float32)
-        for m in range(1, 65):
-            a, b, c = bins[m - 1], bins[m], bins[m + 1]
-            if b > a: fb[m - 1, a:b] = (np.arange(a, b) - a) / (b - a)
-            if c > b: fb[m - 1, b:c] = (c - np.arange(b, c)) / (c - b)
-        np.save(out / f'ep{e["n"]}.npy', np.log(spec @ fb.T + 1e-6).astype(np.float16))
-        print("features", e["n"], n, flush=True)
-
-
 def main():
-    if "--features" in sys.argv:
-        return features()
     force = "--force" in sys.argv
     dry = "--dry" in sys.argv                     # only write the log, leave podcast.json alone
     data = json.loads(DATA.read_text())

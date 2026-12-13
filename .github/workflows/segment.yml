@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "dry (log only), save, or features (spectrograms only, for analysis)"
+        description: "dry (log only), save, or diag (which stretches recur across episodes)"
         default: "dry"
   push:
     branches: [main]
@@ -34,23 +34,15 @@ jobs:
         run: |
           case "${{ github.event.inputs.mode }}" in
             save) python tools/find_segment.py ;;
-            features) python tools/find_segment.py --features ;;
+            diag) python tools/segment_diag.py ;;
             *) python tools/find_segment.py --force --dry ;;
           esac
-      - name: Keep the spectrograms (features mode only)
-        if: github.event.inputs.mode == 'features'
-        uses: actions/upload-artifact@v4
-        with:
-          name: features
-          path: features/
-          retention-days: 3
       - name: Commit the results
-        if: github.event.inputs.mode != 'features'
         run: |
           if [ -n "$(git status --porcelain)" ]; then
             git config user.name "podcast-bot"
             git config user.email "podcast-bot@users.noreply.github.com"
-            git add tools/segment_log.txt podcast.json
+            git add tools/segment_log.txt tools/segment_diag.txt podcast.json 2>/dev/null || git add -A tools podcast.json
             git commit -m "Podcast: segment start search"
             git push
           fi
