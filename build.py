@@ -10,6 +10,7 @@ import hashlib as _h, pathlib as _p
 # version stamp from the shared files' contents, so browsers fetch them again whenever they change
 VER = _h.sha1(b"".join(_p.Path(__file__).with_name("assets").joinpath(f).read_bytes() for f in ("base.css", "site.js"))).hexdigest()[:8]
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Red+Hat+Display:wght@500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">'
+DL = '<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>'
 AR = '<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>'
 BACK = '<svg class="ar bkar" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>'
 # Public address of the site. When iancecilscott.com points to GitHub Pages, change this line to "https://iancecilscott.com/"
@@ -1293,19 +1294,22 @@ LAB = [
     dict(id="pcs-matrix", name="Pitch Class Set Matrix", year="2026", status="Live",
          what="An interactive matrix for moving between the transpositions of a pitch-class set through their common tones, while the interval vector stays intact.",
          steps=["Enter a set, or pick one by its Forte number.", "Move across the matrix to a transposition that shares notes with the one you are on.", "Listen to each step and read its interval vector."],
-         who="Ian Cecil Scott", links=[("Open full screen", "lab/pcs-matrix.html"), ("Source code on GitHub", "https://github.com/iancecilscott1989/pitch-class-set-matrix"), ("Article in revision, Journal of Music Theory", "research.html#publications")],
-         src="pcs", note=""),
+         who="Ian Cecil Scott", links=[("Open full screen", "lab/pcs-matrix.html"), ("Article in revision, Journal of Music Theory", "research.html#publications")],
+         src="pcs", note="",
+         download=("lab/pcs-matrix.html", "One HTML file, runs offline in any browser"), code="https://github.com/iancecilscott1989/pitch-class-set-matrix"),
     dict(id="beat-frequency", name="Beat Frequency Calculator", year="2025", status="Live",
          what="Calculates and plays the beating between two close frequencies, and turns it into tempo, pulse and rhythmic speed for use in a score.",
          steps=["Choose a reference pitch.", "Detune a second voice by a few cents or hertz.", "Read the beat rate as tempo and note value, and hear it."],
          who="Ian Cecil Scott", links=[("Open full screen", "lab/beat-frequency.html"), ("Used in Interference", "interference.html")],
-         src="beat", note=""),
+         src="beat", note="",
+         download=("lab/beat-frequency.html", "One HTML file, runs offline in any browser"), code="https://github.com/iancecilscott1989/website/blob/main/lab/beat-frequency.html"),
     dict(id="3d-orchestration", name="3D Orchestration", year="2023", status="Download",
          what="Virtual-reality software for placing the instruments of an orchestra in space and moving them in real time, to try layouts that a concert hall cannot offer. Sources react to nearby surfaces and to the audience.",
          steps=["Open it on itch.io and press “Run tool” to try it in the browser, or download it for Windows or Mac.", "Place instruments as sound sources in the room, around the listener.", "Move them, change the room, and listen to how the sound responds."],
          who="Ian Cecil Scott, Jamie Clarke, Seán Dunne, Brian Duggan · TU Dublin · made with Unity",
-         links=[("Try it in your browser", "https://jamie-clarke.itch.io/3d-sound-environment"), ("Source code on GitHub", "https://github.com/genericvillager/3D-Orchestration-Project"), ("Paper, Linux Audio Conference 2026", "research.html#publications")],
-         src="sphere", note="", widget="https://itch.io/embed/2709720"),
+         links=[("Try it in your browser", "https://jamie-clarke.itch.io/3d-sound-environment"), ("Paper, Linux Audio Conference 2026", "research.html#publications")],
+         src="video", video="EF6ugf2otz8", note="", widget="https://itch.io/embed/2709720",
+         download=("https://jamie-clarke.itch.io/3d-sound-environment", "Windows and Mac, free on itch.io"), code="https://github.com/genericvillager/3D-Orchestration-Project"),
     dict(id="perfect-pitcher", name="Perfect Pitcher", year="", status="In development",
          what="An ambient sound separator: it isolates single sources from a recording of a room.",
          steps=["Record a room.", "Choose the sources to keep.", "Export each one as a separate track."],
@@ -1314,7 +1318,8 @@ LAB = [
          what="A playful simulator of the gadgets that clip onto leaves and turn a plant’s conductance into music. Made for the Scientificast podcast.",
          steps=["Press Play: the plant starts to “sing”.", "Choose another plant with the arrows, or water it and dry it: the music changes.", "Pick the instruments, the scale and the tempo."],
          who="Ian Cecil Scott for Scientificast, episode 645 · the interface is in Italian", links=[("Open full screen", "lab/fotosintetizzatore.html"), ("Scientificast", "https://www.scientificast.it")],
-         src="foto", note=""),
+         src="foto", note="",
+         download=("lab/fotosintetizzatore.html", "One HTML file, runs offline in any browser"), code="https://github.com/iancecilscott1989/website/blob/main/lab/fotosintetizzatore.html"),
 ]
 
 LAB_CSS = RESEARCH_CSS + """
@@ -1359,8 +1364,11 @@ def build_lab():
                   for n, t in enumerate(LAB, 1))
     benches = []
     for n, t in enumerate(LAB, 1):
-        if t["src"] == "sphere":
-            screen = '<div class="screen"><canvas id="sphere" aria-label="A field of points rotating in space, with one moving sound source"></canvas></div>'
+        if t["src"] == "video":
+            v = t["video"]
+            screen = (f'<div class="screen vid16"><iframe src="https://www.youtube-nocookie.com/embed/{v}?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist={v}&amp;playsinline=1&amp;rel=0&amp;modestbranding=1" '
+                      f'title="{E(t["name"])}, demonstration video (muted)" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>'
+                      f'<span class="vtag mono">Demonstration · sound off</span></div>')
         elif t["src"] == "pcs":
             screen = '<div class="screen app"><iframe src="lab/pcs-matrix.html" title="Pitch Class Set Matrix, interactive" loading="lazy"></iframe></div>'
         elif t["src"] == "beat":
@@ -1378,6 +1386,13 @@ def build_lab():
         side = (f'<div class="bx"><div><span class="mono">How to use it</span><ol aria-label="How to use it">{steps}</ol></div>'
                 f'<div class="bxr"><p class="who">{E(t["who"])}</p><div class="lk">{links}</div></div></div>')
         extra = f'{_st(t["status"])}<p class="what">{E(t["what"])}</p>'
+        if t.get("download") or t.get("code"):
+            dl, dln = t.get("download") or (None, "")
+            ext = dl and dl.startswith("http")
+            b1 = (f'<a class="btn p" href="{dl}"{" target=_blank rel=noopener" if ext else " download"}>Download {DL}</a>' if dl else "")
+            b2 = (f'<a class="btn" href="{t["code"]}" target="_blank" rel="noopener">Code on GitHub {AR}</a>' if t.get("code") else "")
+            screen += (f'<div class="oss"><div><span class="mono">Open source · free</span><p>{E(dln)}. The code is public: read it, change it, use it.</p></div>'
+                       f'<div class="ob">{b1}{b2}</div></div>')
         if t.get("widget"):
             screen += (f'<div class="itchw"><span class="mono">On itch.io, by Jamie Clarke</span><iframe src="{t["widget"]}" width="552" height="167" '
                        f'title="3D Sound Environment on itch.io" loading="lazy"></iframe></div>')
@@ -1388,7 +1403,7 @@ def build_lab():
 <section><div class="c"><div class="cell mast">
  <div class="l"><div class="row1"><span class="mono">Archive / instruments</span><span class="plus" aria-hidden="true">+</span></div>
   <h1>Theory Lab</h1>
-  <p>Instruments built during my research, for composers, students and the curious. Most of them run here in the browser, with nothing to install.</p></div>
+  <p>Instruments built during my research, for composers, students and the curious. Most of them run here in the browser, with nothing to install. Every released instrument is open source: download it, or read the code on GitHub.</p></div>
  <div class="r"><div><span class="mono">Bench</span><b>Five instruments</b></div>
   <div class="stats"><div><span class="mono">Runs in</span><span>Browser, VR</span></div><div><span class="mono">Licence</span><span>Open source</span></div></div></div>
 </div></div></section>
@@ -1414,6 +1429,12 @@ LAB_STK_CSS = """
 .lbn .screen.app iframe{display:block;width:100%;height:100%;border:0}
 .lbn .screen.app.tall{height:1180px;background:#fff}
 .lbn .screen.app.mid{height:760px;background:var(--bg)}
+.lbn .screen.vid16{display:block;min-height:0;aspect-ratio:16/9;background:#000}
+.lbn .screen.vid16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.lbn .vtag{position:absolute;left:12px;top:12px;background:var(--bg);color:var(--ink);padding:4px 8px;border:1px solid var(--line);pointer-events:none}
+.lbn .oss{display:flex;justify-content:space-between;align-items:center;gap:20px 32px;flex-wrap:wrap;padding:20px 24px;border-bottom:1px solid var(--line);background:var(--low)}
+.lbn .oss p{margin:4px 0 0;font-size:14px;line-height:20px;color:var(--ink2);max-width:46ch}
+.lbn .oss .ob{display:flex;gap:12px;flex-wrap:wrap}
 .lbn .itchw{display:flex;flex-direction:column;gap:10px;align-items:flex-start;padding:20px 24px;border-bottom:1px solid var(--line);background:var(--low)}
 .lbn .itchw iframe{border:0;max-width:100%;display:block}
 .lbn .bx{display:grid;grid-template-columns:3fr 2fr;gap:32px;padding:28px 24px}
@@ -2019,8 +2040,10 @@ def ld_lab():
              "operatingSystem": "Web browser" if url else "Windows, macOS", "author": ME_REF, "description": L["what"],
              "url": SITE + (url or f'lab.html#{L["id"]}'), "isAccessibleForFree": True}
         if year_of(L.get("year")): n["dateCreated"] = year_of(L["year"])
-        code = [h for t, h in L["links"] if h.startswith("https://github.com/")]
-        if code: n["sameAs"] = code
+        if L.get("download"):
+            d = L["download"][0]
+            n["downloadUrl"] = d if d.startswith("http") else SITE + d
+        if L.get("code"): n["sameAs"] = [L["code"]]
         nodes.append(n)
     return ld(*nodes)
 
