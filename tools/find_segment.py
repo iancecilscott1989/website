@@ -4,14 +4,20 @@ Every Scientificast episode opens with the same theme ("Investigation Short"), a
 same theme comes back, in a short version, when the show hands over to Ian's segment
 (the "esterna"), roughly 12 to 25 minutes in. This script listens for that return:
 
-1. decode the episode (ffmpeg, mono, 16 kHz) and turn it into a log-mel spectrogram;
-2. compare every 3-second window of the first two minutes (where the opening theme is)
-   with every window between FROM and TO minutes, using cosine similarity of frames;
-3. the best-matching later window is the theme coming back: its time is the start.
-   It is saved only if it clearly beats the runner-up (MIN_MARGIN); otherwise it is logged as unsure.
+1. decode each episode (ffmpeg, mono, 16 kHz) and turn it into a log-mel spectrogram;
+2. compare the middle (FROM to TO minutes) of the episode with the middle of a neighbouring
+   episode: the theme is the same recording every time while the talk never is, so the one
+   4-second stretch that occurs in both is the theme;
+3. walk back along that match to where the two episodes stop sounding the same: that is
+   where the theme, and the segment, begins.
+   Two neighbours are used; the result is saved only if both agree (within 6 s) and each
+   match is strong and clearly beats the runner-up. Otherwise it is logged as unsure.
+
+The audio is downloaded only onto GitHub's temporary machine to be analysed, never kept or
+published: the site keeps playing every episode from Spreaker, the official host.
 
 It only fills episodes whose "start" is empty, unless --force is given, so a start
-second set by hand is never overwritten. Results, scores and margins go to tools/segment_log.txt.
+second set by hand is never overwritten. Results and scores go to tools/segment_log.txt.
 
 Run by .github/workflows/podcast.yml (the site's own machine has no access to the
 audio host). Needs ffmpeg and numpy.
@@ -23,9 +29,9 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "podcast.json"
 LOG = ROOT / "tools" / "segment_log.txt"
 SR, HOP, NFFT, MELS = 16000, 1600, 2048, 48   # 10 frames per second
-OPEN_S, WIN_S = 120, 3                       # opening theme looked for in the first 2 minutes; 3-second windows
-FROM_S, TO_S = 8 * 60, 35 * 60               # where the segment can start
-MIN_MARGIN = 0.08                            # how clearly the best match beats the runner-up; below this it is not trusted
+WIN_S = 4                                    # 4-second stretches
+FROM_S, TO_S = 6 * 60, 36 * 60               # where the segment can start
+MIN_SCORE, MIN_MARGIN = 0.65, 0.12            # the theme must match well and clearly beat the runner-up
 
 
 def decode(src):
@@ -59,46 +65,73 @@ def melspec(x):
     return S.astype(np.float32)
 
 
-def find(x):
-    S = melspec(x)
+def top_pair(A, B, W, block=1500):
+    """Best diagonal match between two feature sequences: (i, j, score, runner-up score)."""
+    n1, n2 = A.shape[0] - W, B.shape[0] - W
+    best = np.full(n2, -1.0, np.float32); arg = np.zeros(n2, np.int64)
+    for s0 in range(0, n1, block):
+        e0 = min(n1, s0 + block)
+        M = A[s0:e0 + W] @ B.T
+        acc = np.zeros((e0 - s0, n2), np.float32)
+        for q in range(W):
+            acc += M[q:q + e0 - s0, q:q + n2]
+        acc /= W
+        r = acc.argmax(axis=0); v = acc[r, np.arange(n2)]
+        upd = v > best; best[upd] = v[upd]; arg[upd] = r[upd] + s0
+    j = int(best.argmax()); c = best.copy()
+    c[max(0, j - int(30 * SR / HOP)):j + int(30 * SR / HOP)] = -1
+    return int(arg[j]), j, float(best[j]), float(c.max())
+
+
+def find(X, R):
+    """Where the theme returns in episode X, found by matching it against another episode R.
+
+    The theme is the same recording in every episode and the talk never is, so the one stretch
+    of X's middle that also occurs in R's middle is the theme. Then walk back along the match
+    to the first frame where the two still sound the same: that is where the theme starts.
+    Returns (start second, score, runner-up)."""
     fps = SR / HOP
-    A = S[: int(OPEN_S * fps)]
-    B0 = int(FROM_S * fps)
-    B = S[B0: int(TO_S * fps)]
+    a0, a1 = int(FROM_S * fps), int(TO_S * fps)
     W = int(WIN_S * fps)
-    M = A @ B.T                                   # frame-by-frame similarity
-    n1, n2 = M.shape[0] - W, M.shape[1] - W
-    acc = np.zeros((n1, n2), dtype=np.float32)
-    for k in range(W):                            # average along diagonals: a 3-second stretch that matches in order
-        acc += M[k:k + n1, k:k + n2]
-    acc /= W
-    col = acc.max(axis=0)                         # best match for every later moment
-    j = int(np.argmax(col)); i = int(np.argmax(acc[:, j]))
-    away = np.abs(np.arange(n2) - j) > 30 * fps   # the runner-up, at least 30 s away
-    margin = float(col[j] - col[away].max()) if away.any() else 1.0
-    c, top = col.copy(), []
-    for _ in range(3):                            # the three best candidates, for the log
-        k = int(np.argmax(c)); top.append(f"{round((B0 + k) / fps)}s:{c[k]:.2f}")
-        c[max(0, k - int(30 * fps)):k + int(30 * fps)] = -1
-    find.top = " ".join(top)
-    return round((B0 + j) / fps), round(i / fps), float(col[j]), margin
+    i, j, score, second = top_pair(X[a0:a1], R[a0:a1], W)
+    i += a0; j += a0
+    sim = lambda k: float(np.mean(np.sum(X[i - k:i - k + 5] * R[j - k:j - k + 5], axis=1)))
+    k = 0
+    while i - k - 1 >= 0 and j - k - 1 >= 0 and k < 60 * fps and sim(k + 1) > 0.6:
+        k += 1
+    return round((i - k) / fps), score, second
+
+
+def load(url):
+    with tempfile.NamedTemporaryFile(suffix=".mp3") as f:
+        req = urllib.request.Request(url, headers={"User-Agent": "iancecilscott.com segment finder"})
+        f.write(urllib.request.urlopen(req, timeout=300).read()); f.flush()
+        return melspec(decode(f.name))
 
 
 def main():
     force = "--force" in sys.argv
     dry = "--dry" in sys.argv                     # only write the log, leave podcast.json alone
     data = json.loads(DATA.read_text())
+    eps = data["episodes"]
+    todo = [e for e in eps if force or e.get("start") in (None, "", 0)]
+    if not todo or len(eps) < 2:
+        return
+    F = {}
+    def feats(e):
+        if e["n"] not in F: F[e["n"]] = load(e["mp3"])
+        return F[e["n"]]
     lines = []
-    for e in data["episodes"]:
-        if e.get("start") not in (None, "", 0) and not force:
-            continue
-        with tempfile.NamedTemporaryFile(suffix=".mp3") as f:
-            req = urllib.request.Request(e["mp3"], headers={"User-Agent": "iancecilscott.com segment finder"})
-            f.write(urllib.request.urlopen(req, timeout=300).read()); f.flush()
-            start, ref, score, margin = find(decode(f.name))
-        ok = margin >= MIN_MARGIN
-        lines.append(f'{e.get("n")}\t{e.get("date")}\tstart {start // 60}:{start % 60:02d} ({start} s)\t'
-                     f'theme at {ref} s in the opening\tscore {score:.3f}\tmargin {margin:.3f}\t{"OK" if ok else "UNSURE, not saved"}\ttop {find.top}')
+    for e in todo:
+        k = eps.index(e)
+        refs = [eps[r] for r in (k - 1, k + 1, k - 2) if 0 <= r < len(eps) and r != k][:2]
+        res = [find(feats(e), feats(r)) for r in refs]
+        starts = [r[0] for r in res]
+        ok = all(sc >= MIN_SCORE and sc - sec >= MIN_MARGIN for _, sc, sec in res) and max(starts) - min(starts) <= 6
+        start = min(starts)
+        lines.append(f'{e["n"]}\t{e.get("date")}\tstart {start // 60}:{start % 60:02d} ({start} s)\t'
+                     + "  ".join(f"vs {r['n']}: {st}s score {sc:.2f} next {sec:.2f}" for r, (st, sc, sec) in zip(refs, res))
+                     + f'\t{"OK" if ok else "UNSURE, not saved"}')
         print(lines[-1], flush=True)
         if ok and not dry:
             e["start"] = start
