@@ -1361,6 +1361,10 @@ def _st(s):
     return f'<span class="st {cls}">{E(s)}</span>'
 
 
+def _lv(f):
+    return f"{f}?v={_h.md5((ROOT / f).read_bytes()).hexdigest()[:8]}"
+
+
 def build_lab():
     idx = "".join(f'<a href="#{t["id"]}"><span class="mono">{n:02d}</span><b>{E(t["name"])}</b>{_st(t["status"])}</a>'
                   for n, t in enumerate(LAB, 1))
@@ -1372,11 +1376,11 @@ def build_lab():
                       f'title="{E(t["name"])}, demonstration video (muted)" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>'
                       f'<span class="vtag mono">Demonstration · sound off</span></div>')
         elif t["src"] == "pcs":
-            screen = '<div class="screen app"><iframe src="lab/pcs-matrix.html" title="Pitch Class Set Matrix, interactive" loading="lazy"></iframe></div>'
+            screen = f'<div class="screen app"><iframe src="{_lv("lab/pcs-matrix.html")}" title="Pitch Class Set Matrix, interactive" loading="lazy"></iframe></div>'
         elif t["src"] == "beat":
-            screen = '<div class="screen app mid"><iframe src="lab/beat-frequency.html" title="Beat Frequency Calculator, interactive" loading="lazy"></iframe></div>'
+            screen = f'<div class="screen app mid"><iframe src="{_lv("lab/beat-frequency.html")}" title="Beat Frequency Calculator, interactive" loading="lazy"></iframe></div>'
         elif t["src"] == "foto":
-            screen = (f'<div class="screen app tall"><iframe src="lab/fotosintetizzatore.html" title="Il Fotosintetizzatore, interactive" loading="lazy" allow="autoplay"></iframe>'
+            screen = (f'<div class="screen app tall"><iframe src="{_lv("lab/fotosintetizzatore.html")}" title="Il Fotosintetizzatore, interactive" loading="lazy" allow="autoplay"></iframe>'
                       f'<a class="fsb mono" href="{FOTO_FULL}"{" target=_blank rel=noopener" if FOTO_FULL.startswith("http") else ""}>Open full screen {AR}</a></div>')
         else:
             screen = f'<div class="screen ph"><span class="mono">{E(t["note"])}</span></div>'
