@@ -1137,7 +1137,7 @@ CATS = [("film", "Film & documentary", FILMS), ("campaign", "Campaigns", CAMPAIG
         ("podcast", "Podcast & audiobooks", PODCAST)]
 
 MEDIA_CSS = RESEARCH_CSS + """
-.reel{border-top:1px solid var(--line);scroll-margin-top:72px}
+.reel{border-top:1px solid var(--line)}
 .reelv{aspect-ratio:16/9;border:0;cursor:pointer}
 .reelv .rt{position:absolute;left:32px;top:28px;display:flex;flex-direction:column;gap:10px;color:#fff;pointer-events:none}
 .reelv .rt .mono{color:#ddd}
