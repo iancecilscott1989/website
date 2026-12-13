@@ -1507,6 +1507,14 @@ def vurl(src):
             "vimeo": f"https://vimeo.com/{i}", "mp4": i, "fb": f"https://www.facebook.com/watch/?v={i}"}[k]
 
 
+def vembed(src):
+    """Player URL for the in-page wall player ("" for plain video files, played with <video>)."""
+    k, i = src
+    return {"yt": f"https://www.youtube-nocookie.com/embed/{i}?autoplay=1&rel=0", "drive": f"https://drive.google.com/file/d/{i}/preview",
+            "vimeo": f"https://player.vimeo.com/video/{i}?autoplay=1", "mp4": "",
+            "fb": f"https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Fwatch%2F%3Fv%3D{i}&show_text=false"}[k]
+
+
 def vthumb(src):
     k, i = src
     return {"yt": f"https://i.ytimg.com/vi/{i}/hqdefault.jpg", "drive": f"https://drive.google.com/thumbnail?id={i}&sz=w640",
@@ -1769,7 +1777,7 @@ MEDIA_CSS = RESEARCH_CSS + """
 .sel .m{display:flex;justify-content:space-between;gap:12px}
 .wall{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:var(--lowest)}
 .wall a{position:relative;aspect-ratio:16/9;background:var(--lowest);overflow:hidden;border-bottom:1px solid var(--line)}
-.wall a:not(:nth-child(6n)){border-right:1px solid var(--line)}
+.wall a:not(:nth-of-type(6n)){border-right:1px solid var(--line)}
 .wall .n{position:absolute;left:8px;bottom:6px;font:400 11px/14px var(--mono);color:var(--ink2)}
 .wall a::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 6px,var(--line) 6px 7px);opacity:.5}
 .wall img,.wall video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:filter .24s,transform .9s cubic-bezier(.2,0,0,1)}
@@ -1779,9 +1787,24 @@ MEDIA_CSS = RESEARCH_CSS + """
 .wall .pw{position:absolute;left:50%;top:44%;width:26px;height:26px;margin:-13px 0 0 -13px;display:grid;place-items:center;background:var(--accent);color:var(--onaccent);opacity:0;transition:opacity .2s;z-index:2}
 .wall .pw svg{width:10px;height:10px;fill:currentColor}
 .wall a.na{cursor:default}
-.wall a.na .pw{opacity:1;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.85)}
+.wall a.na .pw{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.85)}
 .wall a.na .pw::after{content:"";position:absolute;left:50%;top:-5px;width:1.5px;height:36px;margin-left:-.75px;background:currentColor;transform:rotate(45deg)}
 .wall a.na img{filter:grayscale(1) brightness(.62)}
+.wall a.na:hover .pw,.wall a.na:focus-visible .pw{opacity:1}
+.wall .vp{grid-column:1/-1;position:relative;background:var(--ink);color:var(--bg);padding:24px 32px 28px;border-bottom:1px solid var(--line);animation:vpin .35s cubic-bezier(.2,0,0,1)}
+.wall .vp{z-index:51}.hd{z-index:52}
+@keyframes vpin{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.wall .vp .fr{position:relative;max-width:1040px;margin:0 auto;aspect-ratio:16/9;background:#000}
+.wall .vp iframe,.wall .vp video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.wall .vp .bar{max-width:1040px;margin:14px auto 0;display:flex;gap:16px;align-items:baseline;justify-content:space-between;font-size:14px;line-height:20px}
+.wall .vp .bar a{all:unset;cursor:pointer;color:inherit;font:400 12px/16px var(--mono);letter-spacing:.6px;text-transform:uppercase;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
+.wall .vp .bar a::before{content:none}
+.wall .vp .bar a:hover{color:var(--accent);transform:none}
+.wall .vp .bar a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wall .vp .x{position:absolute;right:12px;top:10px;width:36px;height:36px;border:1px solid currentColor;background:transparent;color:inherit;font-size:20px;line-height:1;cursor:pointer}
+.wall .vp .x:hover{background:var(--accent);border-color:var(--accent);color:var(--onaccent)}
+.wall a.on{outline:2px solid var(--accent);outline-offset:-2px}
+@media(max-width:760px){.wall .vp{padding:52px 0 16px}.wall .vp .bar{padding:0 16px;flex-direction:column;gap:6px}}
 .wall a.na:hover img{transform:none;filter:grayscale(1) brightness(.62)}
 @media(hover:hover) and (min-width:761px){.wall a:hover{transform:scale(2);z-index:6;outline:1px solid var(--prim);outline-offset:0}.wall a:hover .pw{opacity:1}.wall a:hover .n{opacity:0}.wall a:hover .tt{transform:none;font-size:7px;line-height:10px;padding:4px 6px}}
 .wall a:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;z-index:1}
@@ -1800,8 +1823,8 @@ MEDIA_CSS = RESEARCH_CSS + """
 .crd .v{color:var(--red);font:500 12px/16px var(--mono);text-decoration:underline;text-underline-offset:3px}
 .crd .rw[hidden]{display:none}
 .cnt{font:700 64px/64px var(--disp);letter-spacing:-2px}
-@media(max-width:1000px){.selrow{flex-wrap:wrap}.selrow>a{flex:1 1 50%}.selrow>a+a{border-left:0!important}.selrow>a:nth-child(2){border-left:1px solid var(--line)!important}.selrow>a:nth-child(3){border-top:1px solid var(--line)}.wall{grid-template-columns:repeat(5,minmax(0,1fr))}.wall a:not(:nth-child(6n)){border-right:0}.wall a:not(:nth-child(5n)){border-right:1px solid var(--line)}.crd{columns:1}}
-@media(max-width:760px){.selrow>a{flex:1 1 100%}.selrow>a:nth-child(2){border-left:0!important;border-top:1px solid var(--line)}.sel a{padding:20px}.wall{grid-template-columns:repeat(3,minmax(0,1fr))}.wall a:not(:nth-child(5n)){border-right:0}.wall a:not(:nth-child(3n)){border-right:1px solid var(--line)}.flt{padding:16px 20px}.crd .rw{padding:10px 20px;grid-template-columns:2.6em minmax(0,1fr)}.crd .y{grid-column:2}}
+@media(max-width:1000px){.selrow{flex-wrap:wrap}.selrow>a{flex:1 1 50%}.selrow>a+a{border-left:0!important}.selrow>a:nth-child(2){border-left:1px solid var(--line)!important}.selrow>a:nth-child(3){border-top:1px solid var(--line)}.wall{grid-template-columns:repeat(5,minmax(0,1fr))}.wall a:not(:nth-of-type(6n)){border-right:0}.wall a:not(:nth-of-type(5n)){border-right:1px solid var(--line)}.crd{columns:1}}
+@media(max-width:760px){.selrow>a{flex:1 1 100%}.selrow>a:nth-child(2){border-left:0!important;border-top:1px solid var(--line)}.sel a{padding:20px}.wall{grid-template-columns:repeat(3,minmax(0,1fr))}.wall a:not(:nth-of-type(5n)){border-right:0}.wall a:not(:nth-of-type(3n)){border-right:1px solid var(--line)}.flt{padding:16px 20px}.crd .rw{padding:10px 20px;grid-template-columns:2.6em minmax(0,1fr)}.crd .y{grid-column:2}}
 """
 
 MEDIA_JS = """<script>
@@ -1852,7 +1875,7 @@ def build_media():
         if src[0] == "mp4":  # no thumbnail service for plain video files: show a frame of the video itself
             img = f'<video src="{src[1]}#t=8" muted playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>'
         label = t or {"yt": "YouTube", "drive": "Google Drive", "vimeo": "Vimeo", "mp4": "Video", "fb": "Facebook"}[src[0]]
-        wall.append(f'<a href="{vurl(src)}" target="_blank" rel="noopener" aria-label="Video {n:03d}: {E(label)}">'
+        wall.append(f'<a href="{vurl(src)}" target="_blank" rel="noopener" data-embed="{E(vembed(src))}" data-kind="{src[0]}" data-title="{E(label)}" aria-label="Video {n:03d}: {E(label)}">'
                     f'<span class="n">{n:03d}</span>{img}<span class="pw">{PLAY}</span><span class="tt">{E(label)}</span></a>')
     total = sum(len(x[2]) for x in CATS)
     btns = [f'<button type="button" data-c="all" aria-pressed="true">All<sup>{total}</sup></button>']

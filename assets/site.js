@@ -181,3 +181,58 @@ const paint=()=>{const d=cur()==="dark";root.dataset.scheme=d?"dark":"light";
 paint();mq.addEventListener("change",paint);
 if(tb)tb.addEventListener("click",()=>{const n=cur()==="dark"?"light":"dark";root.dataset.theme=n;try{localStorage.setItem("theme",n)}catch(e){}paint()});
 }
+
+/* Media wall: play a video inside the page. A wide player opens under the clicked tile's row and the rows below move down. */
+(function () {
+  var wall = document.querySelector(".wall");
+  if (!wall) return;
+  var panel = null, cur = null;
+  function close() {
+    if (panel) { panel.remove(); panel = null; }
+    if (cur) { cur.classList.remove("on"); cur = null; }
+  }
+  function cols() { return getComputedStyle(wall).gridTemplateColumns.split(" ").filter(Boolean).length || 1; }
+  function open(a) {
+    close();
+    var tiles = Array.prototype.filter.call(wall.children, function (e) { return e.tagName === "A"; });
+    var i = tiles.indexOf(a), c = cols();
+    var last = tiles[Math.min(tiles.length, Math.ceil((i + 1) / c) * c) - 1];
+    panel = document.createElement("div");
+    panel.className = "vp";
+    panel.setAttribute("role", "region");
+    panel.setAttribute("aria-label", "Player: " + a.dataset.title);
+    var fr = document.createElement("div"); fr.className = "fr";
+    if (a.dataset.kind === "mp4") {
+      var v = document.createElement("video");
+      v.src = a.getAttribute("href"); v.controls = true; v.autoplay = true; v.playsInline = true;
+      fr.appendChild(v);
+    } else {
+      var f = document.createElement("iframe");
+      f.src = a.dataset.embed; f.title = a.dataset.title;
+      f.allow = "autoplay; fullscreen; picture-in-picture; encrypted-media"; f.allowFullscreen = true;
+      fr.appendChild(f);
+    }
+    var bar = document.createElement("div"); bar.className = "bar";
+    var t = document.createElement("span"); t.textContent = a.dataset.title;
+    var ext = document.createElement("a"); ext.href = a.getAttribute("href"); ext.target = "_blank"; ext.rel = "noopener"; ext.textContent = "Open in a new tab \u2197";
+    bar.appendChild(t); bar.appendChild(ext);
+    var x = document.createElement("button"); x.type = "button"; x.className = "x"; x.setAttribute("aria-label", "Close player"); x.textContent = "\u00d7";
+    x.addEventListener("click", function () { var back = cur; close(); if (back) back.focus(); });
+    panel.appendChild(x); panel.appendChild(fr); panel.appendChild(bar);
+    last.after(panel);
+    cur = a; a.classList.add("on");
+    var top = a.getBoundingClientRect().top + window.scrollY - 84;
+    window.scrollTo({ top: top, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }
+  wall.addEventListener("click", function (e) {
+    var a = e.target.closest("a");
+    if (!a || !wall.contains(a) || a.closest(".vp")) return;
+    if (a.classList.contains("na")) { e.preventDefault(); return; }
+    if (!a.dataset.kind || e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
+    e.preventDefault();
+    if (a === cur) close(); else open(a);
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && panel) { var back = cur; close(); if (back) back.focus(); } });
+  var w = window.innerWidth;
+  window.addEventListener("resize", function () { if (panel && Math.abs(window.innerWidth - w) > 40) { w = window.innerWidth; var a = cur; open(a); } });
+})();
