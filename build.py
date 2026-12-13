@@ -476,6 +476,84 @@ WORK_CSS = """
 def dd(v, fallback="To add"):
     return f'<dd>{v}</dd>' if v else f'<dd class="todo">{fallback}</dd>'
 
+# ---------------------------------------------------------------- research on the work pages (summaries from the thesis)
+# One entry per work: shown under the score and the video as section "03 / Research". Blocks are (heading, html).
+WORK_RESEARCH = {
+    "studio-n1": dict(
+        title="The bowed guitar", section="3.3.2", pages="188–199",
+        intro="Studio N.1 grew out of a technique developed during the doctorate: playing the acoustic guitar with a violin bow, the instrument held upright like a cello. Bowed, the guitar recalls the warmth of the cello, the nasal drone of bagpipes, the breath of an organ, the viola da gamba and the hurdy-gurdy. They are not imitations but spectral suggestions, born from the friction of bow and string and amplified by the body of the guitar.",
+        blocks=[
+            ("Holding the guitar",
+             '<p>The guitar stands vertically, like a cello. Its base rests on the left foot and the left calf holds the body, so the instrument does not spin or tilt under the pressure of the bow, much as cellists held their instrument before the endpin arrived in the nineteenth century. The bow needs a generous amount of rosin to make the metal strings speak; the strings become slightly tacky, so plucked passages are best kept apart.</p>'
+             '<div class="rf3"><figure><img src="img/research/sn-posture-a.jpg" alt="Ian Cecil Scott bowing an acoustic guitar held upright, in the studio" loading="lazy"><figcaption class="mono">a · Posture</figcaption></figure>'
+             '<figure><img src="img/research/sn-posture-b.jpg" alt="The base of the guitar resting on the left foot" loading="lazy"><figcaption class="mono">b · The foot holds the guitar</figcaption></figure>'
+             '<figure><img src="img/research/sn-posture-c.jpg" alt="The foot under the guitar, seen from the floor" loading="lazy"><figcaption class="mono">c · Foot position</figcaption></figure></div>'),
+            ("Four bowing zones",
+             '<p>Each zone meets the strings and the body differently, from rich and full to thin and noisy. In order of preference:</p>'
+             '<div class="rz">'
+             '<figure><img src="img/research/sn-zone-a.jpg" alt="The bow across the strings directly over the sound hole" loading="lazy"><figcaption><span class="sg"><img src="img/research/sn-sym-a.png" alt="Score sign for zone A"></span><b>A</b> Directly over the sound hole</figcaption></figure>'
+             '<figure><img src="img/research/sn-zone-b.jpg" alt="The bow across the strings just below the sound hole" loading="lazy"><figcaption><span class="sg"><img src="img/research/sn-sym-b.png" alt="Score sign for zone B"></span><b>B</b> Just below the sound hole</figcaption></figure>'
+             '<figure><img src="img/research/sn-zone-c.jpg" alt="The bow across the strings near the bridge" loading="lazy"><figcaption><span class="sg tx"><i>pont.</i></span><b>C</b> Near the bridge: harsher and brittle, good for contrast, hard to control on the curved body</figcaption></figure>'
+             '<figure><img src="img/research/sn-zone-d.jpg" alt="The bow across the strings at the fourteenth fret, over the upper bout" loading="lazy"><figcaption><span class="sg"><img src="img/research/sn-sym-d.png" alt="Score sign for zone D"></span><b>D</b> At the 14th fret, across the upper bout</figcaption></figure>'
+             '</div><p>The bow can take all six strings together, the lower trio (E A D), the upper trio (G B E), or a single pair, such as B and E or E and A.</p>'),
+            ("Harmonics and the seagull",
+             '<p>The bow excites the overtone series so easily that the lightest touch on a node makes a harmonic sound. Brushing the strings while moving along the fingerboard gives the “seagull” glissando, possible on all six strings and strongest near the bridge. To avoid unwanted harmonics in ordinary passages, keep at least twelve frets between the stopped note and the point where the bow plays.</p>'),
+            ("Where it began",
+             '<div class="rbg"><div><p>The technique comes from earlier experiments on violin and cello. Bowing the cello tailpiece, with rosin added to it, gave a deep, nasal, whale-like resonance at three resonant points, but proved too invasive for players to accept on their instruments. On the violin, the “1.5” bowing divides the bow hair on both sides of the bridge, blending a metallic tone with unstable harmonics: it is heard in <a href="interference.html">Interference</a>.</p>'
+             '<p><a class="more" href="https://sites.google.com/view/iancecilscott/3-0-scores-sound-research/3-3-2-the-bow-as-instrument" target="_blank" rel="noopener">Video compendium of the bowing techniques ↗</a></p></div>'
+             '<figure><img src="img/research/bow-15.jpg" alt="Close-up of the bow hair divided on both sides of a bridge, the 1.5 technique" loading="lazy"><figcaption class="mono">The 1.5 bowing</figcaption></figure></div>'),
+        ]),
+}
+
+RSR_CSS = """
+.rsr{border-top:1px solid var(--line);scroll-margin-top:60px}
+.rsr .g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+.rsr .l{grid-column:span 4;padding:32px;border-right:1px solid var(--line)}
+.rsr .l>div{position:sticky;top:92px;display:flex;flex-direction:column;gap:14px}
+.rsr .l h2{font:700 40px/44px var(--disp);letter-spacing:-1.2px;margin:0;text-wrap:balance}
+.rsr .l p{margin:0;font-size:14px;line-height:21px;color:var(--ink2)}
+.rsr .r{grid-column:span 8;background:var(--lowest)}
+.rsr .lead{padding:32px;margin:0;font-size:19px;line-height:29px;max-width:62ch;border-bottom:1px solid var(--line)}
+.rsr .blk{padding:28px 32px 32px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:16px}
+.rsr .blk:last-child{border-bottom:0}
+.rsr .blk h3{font:600 24px/30px var(--disp);letter-spacing:-.4px;margin:0;display:flex;gap:14px;align-items:baseline}
+.rsr .blk h3 .mono{color:var(--red)}
+.rsr .blk p{margin:0;font-size:16px;line-height:25px;max-width:64ch}
+.rsr .blk p a{text-decoration:underline;text-underline-offset:3px}
+.rsr figure{margin:0;display:flex;flex-direction:column;gap:8px}
+.rsr figure>img{width:100%;display:block;filter:grayscale(1);transition:filter .24s}
+.rsr figure:hover>img{filter:none}
+.rf3{display:grid;grid-template-columns:1.4fr 1.5fr 1.05fr;gap:12px;align-items:start}
+.rf3 figure>img{aspect-ratio:auto;height:220px;object-fit:cover}
+.rz{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.rz figure>img{aspect-ratio:16/10;object-fit:cover}
+.rz figcaption{display:grid;grid-template-columns:44px 1.4em minmax(0,1fr);gap:10px;align-items:center;font-size:14px;line-height:20px}
+.rz figcaption b{font:700 18px/1 var(--disp);color:var(--red)}
+.rz .sg{width:44px;height:36px;background:#fff;border:1px solid var(--line);display:grid;place-items:center}
+.rz .sg img{max-width:34px;max-height:28px}
+.rz .sg.tx{font:italic 12px/1 Georgia,serif;color:#111}
+.rbg{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:24px;align-items:start}
+.rbg>div{display:flex;flex-direction:column;gap:12px}
+@media(max-width:1000px){.rsr .l,.rsr .r{grid-column:span 12;border-right:0}.rsr .l>div{position:static}.rsr .r{border-top:1px solid var(--line)}}
+@media(max-width:760px){.rsr .l,.rsr .lead,.rsr .blk{padding:24px 20px}.rsr .l h2{font-size:30px;line-height:34px}.rsr .lead{font-size:17px;line-height:26px}.rf3{grid-template-columns:1fr 1fr}.rf3 figure:first-child{grid-column:1 / -1}.rf3 figure>img{height:auto;aspect-ratio:4/3}.rf3 figure:first-child>img{aspect-ratio:auto}.rz{grid-template-columns:1fr}.rbg{grid-template-columns:1fr}.rbg figure{max-width:220px}}
+"""
+
+
+def research_html(w):
+    r = WORK_RESEARCH.get(w["slug"])
+    if not r:
+        return ""
+    blocks = "".join(f'<div class="blk"><h3><span class="mono">{k:02d}</span>{E(h)}</h3>{html}</div>' for k, (h, html) in enumerate(r["blocks"], 1))
+    return f'''<section class="rsr" id="research"><div class="g">
+ <div class="l"><div><span class="mono">03 / Research</span><h2>{E(r["title"])}</h2>
+  <p>A summary from the doctoral thesis <i>Sculpting sound through space and tempo</i>, section {E(r["section"])}.</p>
+  <div><a class="btn p" href="{THESIS}" target="_blank" rel="noopener">Read it in the thesis {AR}</a></div>
+  <p class="mono">Section {E(r["section"])} · pp. {E(r["pages"])}</p></div></div>
+ <div class="r"><p class="lead">{E(r["intro"])}</p>{blocks}</div>
+</div></section>
+'''
+
+
 def build_work(i, w):
     prev_w, next_w = WORKS[(i - 1) % len(WORKS)], WORKS[(i + 1) % len(WORKS)]
     perf = E(w["performers"]) if w["performers"] else '<span class="todo">Performers to add</span>'
@@ -542,7 +620,7 @@ def build_work(i, w):
   <div class="foot2"><span>{perf}</span><span class="mono">Video</span></div>
  </div>
 </div></section>
-<section style="border-top:1px solid var(--line)"><div class="c" style="display:flex;justify-content:space-between;gap:16px;padding-top:24px;padding-bottom:24px;flex-wrap:wrap">
+{research_html(w)}<section style="border-top:1px solid var(--line)"><div class="c" style="display:flex;justify-content:space-between;gap:16px;padding-top:24px;padding-bottom:24px;flex-wrap:wrap">
  <a class="more" href="{prev_w["slug"]}.html">{BACK}{E(prev_w["title"])}</a><a class="more" href="{next_w["slug"]}.html">{E(next_w["title"])}{AR}</a>
 </div></section>
 <div class="zoom" id="zoom" role="dialog" aria-modal="true" aria-label="Score page"><div class="zb"><span class="mono zl"></span><div><button type="button" data-z="prev">Prev</button><button type="button" data-z="next">Next</button><button type="button" data-z="size">Actual size</button><button type="button" data-z="close">Close</button></div></div><div class="zs"><img alt=""></div></div>
@@ -550,7 +628,7 @@ def build_work(i, w):
 '''
     page(f'{w["slug"]}.html', "music", f'{w["title"]} — Ian Cecil Scott',
          f'Page of the composition {w["title"]} by Ian Cecil Scott: programme note, work details, perusal score pages you can flip through and enlarge, and a performance video.',
-         WORK_CSS, body)
+         WORK_CSS + (RSR_CSS if w["slug"] in WORK_RESEARCH else ""), body)
 
 # ---------------------------------------------------------------- research (content from the CV and the doctoral e-portfolio)
 THESIS = "https://drive.google.com/file/d/1zZsfM925kwlZkIVnPPQTlP3uV80_JIax/view?usp=sharing"
@@ -895,7 +973,7 @@ LINES = [
          works=[("Interference", "interference.html"), ("Reverso", "reverso.html")]),
     dict(id="instruments", name="Instruments & extended techniques",
          q="What new sounds can familiar instruments make, and how can a player learn them?",
-         studies=[("The bowed guitar", "", "2022–25"), ("Multiphonics", "", "2024")],
+         studies=[("The bowed guitar", "studio-n1.html#research", "2022–25"), ("Multiphonics", "", "2024")],
          works=[("Studio N.1", "studio-n1.html"), ("Interference", "interference.html"), ("Reverso", "reverso.html")]),
     dict(id="score", name="The score as interface",
          q="How can a score show where the sound is, teach an unfamiliar sound, or move with the music?",
