@@ -901,7 +901,7 @@ LINES = [
          works=[("Interference", "interference.html")]),
     dict(id="systems", name="Systems & stochastic composition",
          q="Can natural processes and mathematical systems generate musical structure?",
-         studies=[("Waves as a stochastic generator", "study-waves.html", "2021–22"),
+         studies=[("Waves as a stochastic generator", "all-day-i-hear-the-noise-of-waters.html", "2021–22"),
                   ("Pitch-class sets: vector integrity and redundancy", "lab.html#pcs-matrix", "2023–26"),
                   ("Beat frequencies and acoustic interference", "lab.html#beat-frequency", "2025")],
          works=[("All Day I Hear the Noise of Waters", "all-day-i-hear-the-noise-of-waters.html"), ("Grey Light", "grey-light.html"), ("Interference", "interference.html")]),
@@ -2348,7 +2348,7 @@ def build_sitemap():
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n")
 
 if __name__ == "__main__":
-    build_home(); build_music(); build_research(); build_research_preview(); build_study_pages(); build_media(); build_lab(); build_about(); build_photo(); build_podcast()
+    build_home(); build_music(); build_research(); build_research_preview(); build_media(); build_lab(); build_about(); build_photo(); build_podcast()
     for i, w in enumerate(WORKS): build_work(i, w)
     build_404(); build_sitemap()
     print("built:", sorted(p.name for p in ROOT.glob("*.html")))
