@@ -2287,15 +2287,15 @@ a.bkn:hover .ar:not(.bkar){transform:translateY(3px)}
 .stg{position:relative;z-index:51;height:clamp(360px,calc(100vh - 190px),940px);background:#0b0b0b;overflow:hidden;touch-action:pan-y}
 /* the photographs sit above the paper grain of the page, so a still photo is clean; the header stays on top */
 .hd{z-index:52}
-.sl{position:absolute;inset:0;margin:0;opacity:0;filter:blur(18px) brightness(.55);transform:scale(1.06);transition:opacity 1.9s cubic-bezier(.4,0,.2,1),filter 2.4s cubic-bezier(.4,0,.2,1),transform 9s cubic-bezier(.2,0,.2,1);pointer-events:none}
+.sl{position:absolute;inset:0;margin:0;opacity:0;filter:blur(10px) brightness(.8);transform:scale(1.035);transition:opacity 2.8s cubic-bezier(.45,0,.2,1),filter 3.2s cubic-bezier(.45,0,.2,1),transform 10s cubic-bezier(.25,.1,.25,1);pointer-events:none;will-change:opacity,filter,transform}
 .sl.on{opacity:1;filter:none;transform:scale(1);pointer-events:auto}
 .sl button{all:unset;display:block;width:100%;height:100%;cursor:zoom-in}
 .sl button:focus-visible{outline:2px solid var(--accent);outline-offset:-6px}
 .sl img{width:100%;height:100%;object-fit:contain;display:block}
-.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 50%,rgba(11,11,11,.6) 100%);opacity:0;transition:opacity 1.2s ease-out}
-.grn{position:absolute;inset:-60px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.6 -.45'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:0;transition:opacity 1.2s ease-out}
-.stg.tr .vig{opacity:1;transition-duration:.3s}
-.stg.tr .grn{opacity:.35;transition-duration:.3s;animation:grn .4s steps(4) infinite}
+.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 50%,rgba(11,11,11,.5) 100%);opacity:0;transition:opacity 1.8s cubic-bezier(.45,0,.2,1)}
+.grn{position:absolute;inset:-60px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.6 -.45'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:0;transition:opacity 1.8s cubic-bezier(.45,0,.2,1)}
+.stg.tr .vig{opacity:1;transition-duration:1s}
+.stg.tr .grn{opacity:.22;transition-duration:1s;animation:grn .6s steps(6) infinite}
 @keyframes grn{0%{transform:translate(0,0)}25%{transform:translate(-23px,17px)}50%{transform:translate(19px,-29px)}75%{transform:translate(-11px,-13px)}100%{transform:translate(0,0)}}
 .cap{position:absolute;left:24px;bottom:20px;display:flex;flex-direction:column;gap:4px;color:#fff;pointer-events:none;text-shadow:0 1px 12px rgba(0,0,0,.6);transition:opacity .8s}
 .cap b{font:600 22px/26px var(--disp);letter-spacing:-.3px}
@@ -2386,7 +2386,7 @@ function go(i,user){i=(i+sl.length)%sl.length;if(i===cur&&!user)return;
   var b=f.querySelector('button');if(on)b.removeAttribute('tabindex');else b.setAttribute('tabindex','-1');
   var im=f.querySelector('img');if(k===(i+1)%sl.length)im.loading='eager'});
  th.forEach(function(b,k){b.classList.toggle('on',k===i);b.setAttribute('aria-current',String(k===i))});
- stg.classList.add('tr');clearTimeout(go.t);go.t=setTimeout(function(){stg.classList.remove('tr')},RM?600:2000);
+ stg.classList.add('tr');clearTimeout(go.t);go.t=setTimeout(function(){stg.classList.remove('tr')},RM?600:2600);
  cap.classList.add('out');setTimeout(function(){cap.querySelector('b').textContent=sl[i].dataset.t;cap.querySelector('.mono').textContent=sl[i].dataset.s;cap.classList.remove('out')},700);
  var t=th[i];t.parentNode.scrollTo({left:t.offsetLeft-t.parentNode.clientWidth/2+t.offsetWidth/2,behavior:RM?'auto':'smooth'});
  cur=i;restart()}
