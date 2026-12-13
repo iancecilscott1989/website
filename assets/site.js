@@ -9,7 +9,7 @@ const nav=$("#nav"),mb=$("#mbtn");
 if(nav&&mb){mb.onclick=()=>{const o=nav.classList.toggle("open");mb.setAttribute("aria-expanded",String(o))};
  nav.addEventListener("click",e=>{if(e.target.closest("a")){nav.classList.remove("open");mb.setAttribute("aria-expanded","false")}})}
 
-/* Theory Lab list (home) */
+/* Open Lab list (home) */
 const tl=$("#tools");
 if(tl){const T=[
  ["Pitch Class Set Matrix","Interactive matrix for moving between transpositions of a pitch-class set through their common tones.","lab.html#pcs-matrix"],

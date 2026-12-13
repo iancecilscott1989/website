@@ -21,7 +21,7 @@ FORM = "https://docs.google.com/forms/d/e/1FAIpQLSdXKj0rUi1263i6_4mICHJiOPkB_OI9
 
 NAV = [("home", "Home", "index.html"), ("about", "About", "about.html"), ("music", "Music", "music.html"),
        ("research", "Research", "research.html"), ("podcast", "Podcast", "podcast.html"),
-       ("lab", "Theory Lab", "lab.html"), ("photo", "Photo", "photo.html")]
+       ("lab", "Open Lab", "lab.html"), ("photo", "Photo", "photo.html")]
 
 # ---------------------------------------------------------------- works
 WORKS = [
@@ -233,7 +233,7 @@ def header(active, target="content"):
 FOOTER = f'''<footer class="sf" id="contact">
  <div class="c"><div class="cell fg">
   <div><b>Ian Cecil Scott</b><p>PhD, composer and researcher in spatial and immersive audio, and photographer. Archive of scores, lab instruments and photographs.</p></div>
-  <nav aria-label="Directory"><span class="mono">Directory</span><ul class="two"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="music.html">Music</a></li><li><a href="research.html">Research</a></li><li><a href="podcast.html">Podcast</a></li><li><a href="lab.html">Theory Lab</a></li><li><a href="photo.html">Photo</a></li></ul></nav>
+  <nav aria-label="Directory"><span class="mono">Directory</span><ul class="two"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="music.html">Music</a></li><li><a href="research.html">Research</a></li><li><a href="podcast.html">Podcast</a></li><li><a href="lab.html">Open Lab</a></li><li><a href="photo.html">Photo</a></li></ul></nav>
   <div><span class="mono">Connect</span><ul><li><a href="{FORM}" target="_blank" rel="noopener">Contact form</a></li><li><a href="https://orcid.org/0000-0003-2292-9382" target="_blank" rel="noopener me">ORCID</a></li><li><a href="https://www.linkedin.com/in/ian-cecil-scott-2663424b" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.instagram.com/ianc.scott" target="_blank" rel="noopener">Instagram @ianc.scott</a></li></ul></div>
  </div></div>
  <div class="fb"><div class="c"><span class="mono">© Ian Cecil Scott 2026</span><span class="mono">Swiss Galleria</span></div></div>
@@ -865,7 +865,7 @@ def build_research():
 {_stk(3, "Portfolio of works", "The doctoral portfolio", '<div class="pfg">' + "".join(pf) + '</div>', f'<a class="more" href="{EPORT}" target="_blank" rel="noopener">Full e-portfolio {AR}</a>', "portfolio")}
 {_stk(4, "Research studies", "Studies", _studies_html(), '<p style="margin:10px 0 0;color:var(--ink2);font-size:14px;line-height:21px;max-width:34ch">Short notebooks from the doctorate: a question, a method, and the work that came out of it.</p>', "studies")}
 {_stk(5, "Publications &amp; conferences", "Papers &amp; dissemination", '<div class="cat">' + _rows([PODROW] + PUBS) + '</div>', f'<a class="more" href="podcast.html">ScientificHi-Fi podcast {AR}</a>', "publications")}
-{_stk(6, "Tools &amp; infrastructure", "Software and systems", '<div class="cat">' + _rows(TOOLS) + '</div>', f'<a class="more" href="lab.html">Open Theory Lab {AR}</a>', "software")}
+{_stk(6, "Tools &amp; infrastructure", "Software and systems", '<div class="cat">' + _rows(TOOLS) + '</div>', f'<a class="more" href="lab.html">Go to the Open Lab {AR}</a>', "software")}
 {_stk(7, "Teaching &amp; supervision", "Teaching", '<div class="cat">' + _rows([(y, t, d, "") for y, t, d in TEACH]) + '</div>', sid="teaching")}
 </main>
 """
@@ -1289,7 +1289,7 @@ def build_media():
          MEDIA_CSS, body)
 
 
-# ---------------------------------------------------------------- theory lab
+# ---------------------------------------------------------------- open lab
 FOTO_FULL = "https://fotosintetizzatore.netlify.app/"  # full-screen version, on Netlify
 LAB = [
     dict(id="pcs-matrix", name="Pitch Class Set Matrix", year="2026", status="Live",
@@ -1411,7 +1411,7 @@ def build_lab():
     body = f"""<main id="lab">
 <section><div class="c"><div class="cell mast">
  <div class="l"><div class="row1"><span class="mono">Archive / instruments</span><span class="plus" aria-hidden="true">+</span></div>
-  <h1>Theory Lab</h1>
+  <h1>Open Lab</h1>
   <p>Instruments built during my research, for composers, students and the curious. Most of them run here in the browser, with nothing to install. Every released instrument is open source: download it, or read the code on GitHub.</p></div>
  <div class="r"><div><span class="mono">Bench</span><b>Five instruments</b></div>
   <div class="stats"><div><span class="mono">Runs in</span><span>Browser, VR</span></div><div><span class="mono">Licence</span><span>MIT, open source</span></div></div></div>
@@ -1420,8 +1420,8 @@ def build_lab():
 {"".join(benches)}
 </main>
 """
-    page("lab.html", "lab", "Theory Lab — Ian Cecil Scott",
-         "Theory Lab of composer Ian Cecil Scott: a pitch-class set matrix, a beat frequency calculator, VR spatial orchestration software, an ambient sound separator and a plant-music simulator.",
+    page("lab.html", "lab", "Open Lab — Ian Cecil Scott",
+         "Open Lab of composer Ian Cecil Scott: a pitch-class set matrix, a beat frequency calculator, VR spatial orchestration software, an ambient sound separator and a plant-music simulator.",
          LAB_CSS + LAB_STK_CSS, body)
 
 
@@ -1546,8 +1546,8 @@ def build_about():
   <h1>About</h1>
   <p class="lead">Ian Cecil Scott is a composer, orchestrator and researcher based in Belfast. His work treats space as a compositional material: immersive and spatial audio, electroacoustic writing and three-dimensional sound environments.</p>
   <p>He trained for ten years at the Conservatorio Luigi Cherubini in Florence, then completed a practice-based PhD at Technological University Dublin, funded by the Irish Research Council, on spatial audio as a compositional strategy. Alongside concert music he has spent more than a decade writing for film, documentary, advertising, television and games.</p>
-  <p>He builds open tools for composers in the Theory Lab, hosts the ScientificHi-Fi segment of the Italian science podcast Scientificast, and keeps a practice in photography, self-published zines and woodwork.</p></div>
-  <nav class="areas" aria-label="Areas of work"><a href="music.html"><span class="mono">01</span>Composition</a><a href="research.html"><span class="mono">02</span>Spatial audio</a><a href="lab.html"><span class="mono">03</span>Theory Lab</a><a href="photo.html"><span class="mono">04</span>Photography</a></nav></div>
+  <p>He builds open tools for composers in the Open Lab, hosts the ScientificHi-Fi segment of the Italian science podcast Scientificast, and keeps a practice in photography, self-published zines and woodwork.</p></div>
+  <nav class="areas" aria-label="Areas of work"><a href="music.html"><span class="mono">01</span>Composition</a><a href="research.html"><span class="mono">02</span>Spatial audio</a><a href="lab.html"><span class="mono">03</span>Open Lab</a><a href="photo.html"><span class="mono">04</span>Photography</a></nav></div>
 </div></div></section>
 <section class="rec"><div class="c"><div class="cell g">
  <div class="l"><div><span class="idx">.02</span><span class="mono">Academic record</span><h2>Education &amp; appointments</h2></div>
@@ -1566,7 +1566,7 @@ def build_about():
  <form id="mail" data-to="{EMAIL}" action="{FORM}" target="_blank">
   <div class="two"><label><span class="mono">Name</span><input name="name" autocomplete="name" required></label>
    <label><span class="mono">Email</span><input name="email" type="email" autocomplete="email" required></label></div>
-  <label><span class="mono">Subject</span><select name="subject"><option>Commission</option><option>Score request</option><option>Research collaboration</option><option>Teaching</option><option>Theory Lab</option><option>Photographic prints</option><option>Other</option></select></label>
+  <label><span class="mono">Subject</span><select name="subject"><option>Commission</option><option>Score request</option><option>Research collaboration</option><option>Teaching</option><option>Open Lab</option><option>Photographic prints</option><option>Other</option></select></label>
   <label><span class="mono">Message</span><textarea name="message" rows="6" required></textarea></label>
   <div class="acts"><button class="btn p" type="submit">Write the email {AR}</button><a class="more" href="{FORM}" target="_blank" rel="noopener">Or use the contact form {AR}</a></div>
   <p class="hint">This opens your email app with the message ready to send.</p>
