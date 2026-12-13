@@ -1290,7 +1290,7 @@ def build_media():
 
 
 # ---------------------------------------------------------------- theory lab
-FOTO_FULL = "lab/fotosintetizzatore.html"  # full-screen version: put the Netlify address here when available
+FOTO_FULL = "https://fotosintetizzatore.netlify.app/"  # full-screen version, on Netlify
 LAB = [
     dict(id="pcs-matrix", name="Pitch Class Set Matrix", year="2026", status="Live",
          what="An interactive matrix for moving between the transpositions of a pitch-class set through their common tones, while the interval vector stays intact.",
