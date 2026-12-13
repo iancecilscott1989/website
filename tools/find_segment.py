@@ -10,8 +10,8 @@ same theme comes back, in a short version, when the show hands over to Ian's seg
    4-second stretch that occurs in both is the theme;
 3. walk back along that match to where the two episodes stop sounding the same: that is
    where the theme, and the segment, begins.
-   Two neighbours are used; the result is saved only if both agree (within 6 s) and each
-   match is strong and clearly beats the runner-up. Otherwise it is logged as unsure.
+   Two neighbours are used; the result is saved only if they agree (within 6 s) and at least
+   one match is strong and clearly beats the runner-up. Otherwise it is logged as unsure.
 
 The audio is downloaded only onto GitHub's temporary machine to be analysed, never kept or
 published: the site keeps playing every episode from Spreaker, the official host.
@@ -127,7 +127,7 @@ def main():
         refs = [eps[r] for r in (k - 1, k + 1, k - 2) if 0 <= r < len(eps) and r != k][:2]
         res = [find(feats(e), feats(r)) for r in refs]
         starts = [r[0] for r in res]
-        ok = all(sc >= MIN_SCORE and sc - sec >= MIN_MARGIN for _, sc, sec in res) and max(starts) - min(starts) <= 6
+        ok = any(sc >= MIN_SCORE and sc - sec >= MIN_MARGIN for _, sc, sec in res) and max(starts) - min(starts) <= 6
         start = min(starts)
         lines.append(f'{e["n"]}\t{e.get("date")}\tstart {start // 60}:{start % 60:02d} ({start} s)\t'
                      + "  ".join(f"vs {r['n']}: {st}s score {sc:.2f} next {sec:.2f}" for r, (st, sc, sec) in zip(refs, res))

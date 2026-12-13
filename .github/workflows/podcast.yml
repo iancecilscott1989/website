@@ -21,6 +21,11 @@ jobs:
           python-version: "3.12"
       - name: Look for new episodes
         run: python tools/update_podcast.py
+      - name: Find where the ScientificHi-Fi segment starts in new episodes
+        run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg
+          pip install -q numpy
+          python tools/find_segment.py || echo "Segment search failed; the episode will play from the top."
       - name: Rebuild pages
         env:
           SITE_EMAIL: ${{ vars.SITE_EMAIL }}
