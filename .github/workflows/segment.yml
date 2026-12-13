@@ -1,0 +1,44 @@
+# Listen to the ScientificHi-Fi episodes and find where Ian's segment starts (see tools/find_segment.py).
+# The audio is only downloaded onto GitHub's temporary machine to be analysed; it is never saved
+# or published. The site keeps playing the episodes from Spreaker, the official host.
+# Run by hand from the Actions tab, or automatically when the script changes.
+# Mode "dry" only writes tools/segment_log.txt; "save" also fills the empty "start" fields in podcast.json.
+name: Find podcast segment
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "dry (log only) or save"
+        default: "dry"
+  push:
+    branches: [main]
+    paths: ["tools/find_segment.py"]
+
+permissions:
+  contents: write
+
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Tools
+        run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg
+          pip install -q numpy
+      - name: Find the segment
+        run: |
+          if [ "${{ github.event.inputs.mode }}" = "save" ]; then python tools/find_segment.py; else python tools/find_segment.py --force --dry; fi
+      - name: Commit the results
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "podcast-bot"
+            git config user.email "podcast-bot@users.noreply.github.com"
+            git add tools/segment_log.txt podcast.json
+            git commit -m "Podcast: segment start search"
+            git push
+          fi
