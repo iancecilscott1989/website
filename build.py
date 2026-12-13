@@ -2218,7 +2218,7 @@ def build_about():
 # ---------------------------------------------------------------- photo
 ZINE = "https://heyzine.com/flip-book/95f0a922d6.html"
 ZINE_COVER = "https://cdnm.heyzine.com/files/uploaded/95f0a922d6bf1911d6c6c431524e007f61d9fb74.pdf-thumb.jpg"
-ZINE_BUY = ""  # shop link: to add
+ZINE_BUY = "https://www.blurb.co.uk/b/12062969-structured-structures"  # Blurb shop
 PH = {  # file: (title, series, alt, w, h)
     3: ("Hum", "Structures", "A power pylon against a violet and orange evening sky", 2000, 1125),
     2: ("Between the Lines", "Frames", "An open book held up to the sky, the sea and clouds framed between its pages", 2000, 1333),
