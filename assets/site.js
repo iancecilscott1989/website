@@ -99,9 +99,19 @@ const back=el=>el.scrollIntoView({block:"center",behavior:reduce?"auto":"smooth"
  const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{const v=e.target._v;if(!v||!v.classList.contains("live"))return;
   if(!e.isIntersecting&&!v.classList.contains("float")){v._sp.style.height=v.offsetHeight+"px";v.classList.add("float")}
   else if(e.isIntersecting&&v.classList.contains("float")){v.classList.remove("float");v._sp.style.height="0"}})):null;
+ /* large centred player: the video opens over the page, the page dims behind it */
+ const openBig=v=>{const m=document.createElement("div");m.className="vmod";m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");m.setAttribute("aria-label",v.dataset.title||"Video");
+  m.innerHTML=`<div class="vbox"><div class="vfr"></div><div class="vbar"><span></span><button type="button" class="vclose" aria-label="Close the video">${IC_X}</button></div></div>`;
+  const f=document.createElement("iframe");f.src=v.dataset.video;f.allow="autoplay; fullscreen; picture-in-picture; encrypted-media";f.allowFullscreen=true;f.title=v.dataset.title||"Video";$(".vfr",m).appendChild(f);
+  $(".vbar span",m).textContent=v.dataset.title||"";
+  const prev=document.activeElement,close=()=>{m.remove();document.documentElement.classList.remove("vlock");document.removeEventListener("keydown",k);if(prev&&prev.focus)prev.focus()},
+   k=e=>{if(e.key==="Escape")close()};
+  m.addEventListener("click",e=>{if(e.target===m)close()});$(".vclose",m).onclick=close;document.addEventListener("keydown",k);
+  document.body.appendChild(m);document.documentElement.classList.add("vlock");$(".vclose",m).focus()};
  $$(".vid[data-video]").forEach(v=>{const b=$(".pl",v);if(!b)return;
   const sp=document.createElement("div");sp.className="vsp";sp.setAttribute("aria-hidden","true");sp._v=v;v._sp=sp;v.after(sp);if(io)io.observe(sp);
-  b.onclick=()=>{MEDIA.stopAudio();if(live&&live!==v)stop(live);
+  b.onclick=()=>{MEDIA.stopAudio();if(live)stop(live);openBig(v)};
+  b._inline=()=>{MEDIA.stopAudio();if(live&&live!==v)stop(live);
    const f=document.createElement("iframe");f.src=v.dataset.video;f.allow="autoplay; fullscreen; picture-in-picture";f.allowFullscreen=true;f.title="Video";v.appendChild(f);
    const c=document.createElement("div");c.className="vc";c.innerHTML=`<span class="mono"></span><button type="button" class="vb" aria-label="Back to the video">${IC_UP}</button><button type="button" class="vx" aria-label="Stop the video">${IC_X}</button>`;
    $(".mono",c).textContent=v.dataset.title||"Now playing";$(".vb",c).onclick=()=>back(sp);$(".vx",c).onclick=()=>stop(v);v.appendChild(c);
