@@ -2130,7 +2130,7 @@ def ld_lab():
     for L in LAB:
         url = next((h for t, h in L["links"] if h.startswith("lab/")), None)
         n = {"@type": "SoftwareApplication", "name": L["name"], "applicationCategory": "MultimediaApplication",
-             "operatingSystem": "Web browser" if url else "Windows, macOS", "author": ME_REF, "description": L["what"],
+             "operatingSystem": "Web browser" if (url or L["src"] == "foto") else "Windows, macOS", "author": ME_REF, "description": L["what"],
              "url": SITE + (url or f'lab.html#{L["id"]}'), "isAccessibleForFree": True}
         if year_of(L.get("year")): n["dateCreated"] = year_of(L["year"])
         if L.get("download"):
