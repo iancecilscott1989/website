@@ -35,6 +35,10 @@
 .mast .r{grid-column:span 4;padding:32px;background:var(--lowest);display:flex;flex-direction:column;justify-content:space-between;gap:24px}
 .mast .r>div:first-child{display:flex;flex-direction:column;gap:4px}
 .mast .r b{font:600 20px/26px var(--disp)}
+.jmp{display:flex;flex-direction:column;margin-top:8px}
+.jmp a{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font:500 15px/20px var(--disp);color:inherit;text-decoration:none}
+.jmp a:hover{color:var(--red)}
+.jmp a .mono{color:var(--ink2)}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:16px;border-top:1px solid var(--line);padding-top:16px}
 .stats div{display:flex;flex-direction:column;gap:4px}.stats div+div{border-left:1px solid var(--line);padding-left:16px}
 .stats span:last-child{font:500 13px/18px var(--body)}
@@ -248,7 +252,7 @@
 <header class="hd">
  <div class="c">
   <div class="brand"><a href="index.html">Ian Cecil Scott</a><span class="mono"><span class="dot" aria-hidden="true"></span>PhD · Composer &amp; Researcher</span></div>
-  <nav class="navw" aria-label="Main"><ul class="nav" id="nav"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="music.html" aria-current="page">Music</a></li><li><a href="research.html">Research</a></li><li><a href="podcast.html">Podcast</a></li><li><a href="lab.html">Open Lab</a></li><li><a href="photo.html">Photo</a></li></ul></nav>
+  <nav class="navw" aria-label="Main"><ul class="nav" id="nav"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="music.html" aria-current="page">Music</a></li><li><a href="media.html">Media</a></li><li><a href="research.html">Research</a></li><li><a href="podcast.html">Podcast</a></li><li><a href="lab.html">Open Lab</a></li><li><a href="photo.html">Photo</a></li></ul></nav>
   <div class="hact"><button class="tbtn" id="tbtn" type="button" aria-label="Switch to dark mode"><svg class="ar i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10z"/></svg><svg class="ar i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg></button><button class="mbtn" id="mbtn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
  </div>
 </header>

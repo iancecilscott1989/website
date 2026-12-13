@@ -19,7 +19,7 @@ BASE = "/" + SITE.split("/", 3)[3]  # path of the site on its host, for the 404 
 SHARE = "img/og.jpg"  # image shown when a page is shared (1200 x 630)
 FORM = "https://docs.google.com/forms/d/e/1FAIpQLSdXKj0rUi1263i6_4mICHJiOPkB_OI9S_hbMTtZL4k-lpKZRg/viewform"
 
-NAV = [("home", "Home", "index.html"), ("about", "About", "about.html"), ("music", "Music", "music.html"),
+NAV = [("home", "Home", "index.html"), ("about", "About", "about.html"), ("music", "Music", "music.html"), ("media", "Media", "media.html"),
        ("research", "Research", "research.html"), ("podcast", "Podcast", "podcast.html"),
        ("lab", "Open Lab", "lab.html"), ("photo", "Photo", "photo.html")]
 
@@ -313,6 +313,10 @@ MUSIC_CSS = """
 .mast .r{grid-column:span 4;padding:32px;background:var(--lowest);display:flex;flex-direction:column;justify-content:space-between;gap:24px}
 .mast .r>div:first-child{display:flex;flex-direction:column;gap:4px}
 .mast .r b{font:600 20px/26px var(--disp)}
+.jmp{display:flex;flex-direction:column;margin-top:8px}
+.jmp a{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font:500 15px/20px var(--disp);color:inherit;text-decoration:none}
+.jmp a:hover{color:var(--red)}
+.jmp a .mono{color:var(--ink2)}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:16px;border-top:1px solid var(--line);padding-top:16px}
 .stats div{display:flex;flex-direction:column;gap:4px}.stats div+div{border-left:1px solid var(--line);padding-left:16px}
 .stats span:last-child{font:500 13px/18px var(--body)}
@@ -397,7 +401,7 @@ def build_music():
         pv = w.get("preview")  # optional: path of a short mp3 excerpt, e.g. "audio/grey-light.mp3"
         btn = (f'<button class="pp" type="button" data-src="{E(pv)}" data-t="{w.get("preview_start", 0)}" aria-pressed="false" aria-label="Listen to an excerpt of {E(w["title"])}">'
                f'<svg class="i1" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5l7.5 4.5L3 10.5z"/></svg><svg class="i2" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.5h2.5v9H2.5zM7 1.5h2.5v9H7z"/></svg></button>') if pv else ""
-        rows.append(f'<li{" class=\"pv\"" if pv else ""}>{btn}<a href="{w["slug"]}.html"><div class="n"><span class="mono">{w["no"]}</span><div><h3>{E(w["title"])}</h3><p>{E(w["instr"])}. {E(w["list_line"])}</p></div></div><div class="m"><span class="mono">{E(w["dur_short"])}</span><span class="ib">{AR}</span></div></a></li>')
+        rows.append(f'<li{" class=\"pv\"" if pv else ""}>{btn}<a href="{w["slug"]}.html"><div class="n"><span class="mono">{w["no"]}</span><div><h3>{E(w["title"])}</h3><p>{E(w["instr"])}. {E(w["list_line"])}</p></div></div><div class="m"><span class="mono">{E(w["year"])}</span><span class="ib">{AR}</span></div></a></li>')
     for i, (t, d, y) in enumerate(MORE, len(WORKS) + 1):
         rows.append(f'<li><div class="x"><div class="n"><span class="mono">{i:02d}</span><div><h3>{E(t)}</h3><p>{E(d)}</p></div></div><div class="m"><span class="tag">{E(y) if y else "Catalogue"}</span></div></div></li>')
     body = f'''<main id="music">
@@ -405,11 +409,11 @@ def build_music():
  <div class="l"><div class="row1"><span class="mono">Archive / compositions</span><span class="plus" aria-hidden="true">+</span></div>
   <h1>Music</h1>
   <p>Concert works for chamber ensemble, wind ensemble, voice and spatial electronics, and more than a decade of music for film, documentary, advertising and games.</p></div>
- <div class="r"><div><span class="mono">Catalogue index</span><b>Scores &amp; screen</b></div>
+ <div class="r"><div><span class="mono">On this page</span><nav class="jmp" aria-label="On this page"><a href="#music-works">Compositions &amp; scores <span class="mono">{len(WORKS) + len(MORE)}</span></a><a href="#media">Film, advertising &amp; games</a><a href="media.html">All videos <span class="mono">{len(VIDEOS)}</span></a></nav></div>
   <div class="stats"><div><span class="mono">Concert</span><span>Scores &amp; recordings</span></div><div><span class="mono">Screen</span><span>Film, spots, games</span></div></div></div>
 </div></div></section>
-<section class="rep"><div class="c"><div class="cell g">
- <div class="l"><div><span class="idx">.01</span><span class="mono">Selected repertoire</span><h2 class="h2">Compositions &amp; scores</h2><p>From orchestra to two bowed guitars: works on space, interference and beating, sustained clusters, extended techniques and the instrument itself as material. The first six open their own page, with score excerpts and a performance video; the rest of the catalogue follows.</p></div>
+<section class="rep" id="music-works"><div class="c"><div class="cell g">
+ <div class="l"><div><span class="idx">.01</span><span class="mono">Selected repertoire</span><h2 class="h2">Compositions &amp; scores</h2><p>From orchestra to two bowed guitars: works on space, interference and beating, sustained clusters, extended techniques and the instrument itself as material. Works with an arrow open their own page, with score excerpts and a performance video; the rest of the catalogue follows.</p></div>
   <div class="frame"><img src="img/int-hero.jpg" alt="Detail of the score of Interference" loading="lazy"></div></div>
  <div class="r"><ul class="wl">{"".join(rows[:3])}</ul>
   <div class="wlx" id="more-works"><div><ul class="wl">{"".join(rows[3:])}</ul></div></div>
@@ -1029,9 +1033,18 @@ RESEARCH_CSS = MUSIC_CSS + """
 """
 
 
+PUB_LINKS = {
+    "Where is the melody? Spontaneous attention orchestrates melody formation during polyphonic music listening": "https://doi.org/10.7554/eLife.108767",
+    "3D Orchestration in Virtual Space: An Open-Source VR Environment for Spatial Music and Immersive Audio": "https://lac2026.sciencesconf.org/program/details",
+}
+
+
 def _rows(items, tag=True):
     out = []
     for y, t, m, k in items:
+        if t in PUB_LINKS:
+            out.append(f'<div class="rw"><span class="mono">{E(y)}</span><div><h3><a href="{PUB_LINKS[t]}" target="_blank" rel="noopener">{E(t)} {AR}</a></h3><p>{E(m)}</p></div><span class="tg{" a" if k == "Article" else ""}">{E(k)}</span></div>')
+            continue
         cls = " a" if k == "Article" else ""
         badge = f'<span class="tg{cls}">{E(k)}</span>' if k else "<span></span>"
         out.append(f'<div class="rw"><span class="mono">{E(y)}</span><div><h3>{E(t)}</h3><p>{E(m)}</p></div>{badge}</div>')
@@ -1431,7 +1444,7 @@ def build_research_preview():
  <div class="l"><div class="row1"><span class="mono">Research</span><span class="plus" aria-hidden="true">+</span></div>
   <h1>Research</h1>
   <p>Space as a compositional material. Four lines of practice-based research: composing for space, finding new sounds in familiar instruments, rethinking the score, and letting natural and mathematical systems shape the music.</p></div>
- <div class="r"><div><span class="mono">How to read this page</span><b>Each line lists its studies; each study opens the work it became, with the research behind it.</b></div>
+ <div class="r"><div><span class="mono">On this page</span><nav class="jmp" aria-label="On this page"><a href="#line-spatial">Four research lines</a><a href="#spatial">The 16.1 room &amp; results</a><a href="#notebook">Notebook</a><a href="#thesis">Thesis</a><a href="#publications">Publications</a><a href="#teaching">Teaching</a><a href="#software">Software</a></nav></div>
   <div class="stats"><div><span class="mono">Doctorate</span><span>PhD, TU Dublin</span></div><div><span class="mono">Since</span><span>2021</span></div></div></div>
 </div></div></div></section>
 <section class="rs"><div class="c"><div class="cell"><div class="lines">{"".join(cards)}</div></div></div></section>
