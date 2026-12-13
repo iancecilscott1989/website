@@ -59,6 +59,9 @@
   table.matrix td .cell-num{display:block;font-size:9px;opacity:.85}
   table.matrix .row-label{font-size:10px;font-weight:700;letter-spacing:1px;padding:0 2px;text-align:left;border:none;border-bottom:1px solid #ccc;white-space:nowrap;background:#F5F0E8;text-transform:uppercase}
   table.matrix .row-label.row-highlight{background:#1a1a1a;color:#F5F0E8}
+  table.matrix tr.inv-first td{border-top:3px solid #1a1a1a}
+  table.matrix .eq{font-size:8px;opacity:.6;margin-left:3px;letter-spacing:0}
+  .sym-tag{display:inline-block;padding:1px 8px;border:2px solid #1a1a1a;font-size:10px;font-weight:700;letter-spacing:1px;margin-top:4px}
   .play-btn{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border:2px solid #1a1a1a;background:#F5F0E8;cursor:pointer;font-size:9px;margin-right:3px;flex-shrink:0;color:#1a1a1a;font-weight:700}
   .play-btn:hover{background:#1a1a1a;color:#F5F0E8}
   .play-btn.playing{background:#D62B2B;border-color:#D62B2B;color:#F5F0E8}
@@ -133,6 +136,14 @@
       <button class="toggle-btn" onclick="setOctave(5)" id="obtn-5">5</button>
     </div>
   </div>
+  <div class="play-mode-row">
+    <span class="play-label">Rows:</span>
+    <div class="play-toggle toggle-group" role="group" aria-label="Rows of the matrix">
+      <button class="toggle-btn active" onclick="setRowMode('T')" id="rbtn-T" title="T0 to T11">Transpositions (Tn)</button>
+      <button class="toggle-btn" onclick="setRowMode('I')" id="rbtn-I" title="T0I to T11I">Inversions (TnI)</button>
+      <button class="toggle-btn" onclick="setRowMode('both')" id="rbtn-both">Both</button>
+    </div>
+  </div>
   <div class="matrix-outer"><table class="matrix" id="matrixTable"></table></div>
   <div class="info-panel" id="infoPanel">Click any coloured cell to explore common-tone connections.</div>
   <div class="legend" id="legend"></div>
@@ -205,7 +216,7 @@ const FORTE_BY_NAME={};const FORTE_BY_PF={};
 FORTE_DATA.forEach(([n,pf,iv])=>{FORTE_BY_NAME[n]={pf,iv};FORTE_BY_PF[pf.join(',')]={name:n,iv};});
 
 let selectedNotes=new Set(),displayMode='notes',playMode='chord',baseOctave=4;
-let selectedCells=[],transpositions=[],audioCtx=null,playingRow=-1,stopFn=null;
+let selectedCells=[],transpositions=[],rowLabels=[],rowMode='T',audioCtx=null,playingRow=-1,stopFn=null;
 
 function getCtx(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();return audioCtx;}
 function freq(pc,o){return 440*Math.pow(2,((o+1)*12+pc-69)/12);}
@@ -223,6 +234,7 @@ function playTransposition(t){
   const to=setTimeout(()=>{mg.gain.linearRampToValueAtTime(0,ctx.currentTime+0.05);const b=document.getElementById('pbtn-row-'+t);if(b){b.classList.remove('playing');b.textContent='▶';}if(playingRow===t)playingRow=-1;},td*1000);
   stopFn=()=>{clearTimeout(to);oscs.forEach(o=>{try{o.stop();}catch(e){}});mg.gain.linearRampToValueAtTime(0,ctx.currentTime+0.05);};
 }
+function setRowMode(m){rowMode=m;['T','I','both'].forEach(x=>document.getElementById('rbtn-'+x).classList.toggle('active',x===m));stopCurrent();selectedCells=[];renderMatrix();}
 function setPlayMode(m){playMode=m;['chord','arpup','arpdown'].forEach(x=>document.getElementById('pbtn-'+x).classList.toggle('active',x===m));}
 function setOctave(o){baseOctave=o;[3,4,5].forEach(n=>document.getElementById('obtn-'+n).classList.toggle('active',n===o));}
 
@@ -262,13 +274,16 @@ function updateFortePanel(){
   let html='';
   if(entry)html+='<span class="forte-tag">'+entry.name+'</span> &nbsp;';
   html+='Prime: <strong>'+pfStr+'</strong> &nbsp; Normal: <strong>'+nfStr+'</strong><br>Interval vector: <span class="iv-tag">'+ivD+'</span>';
+  const sa=Array.from(selectedNotes).sort((a,b)=>a-b),k=x=>x.slice().sort((a,b)=>a-b).join(','),tk=new Set();for(let t=0;t<12;t++)tk.add(k(sa.map(n=>(n+t)%12)));
+  let sym=false;for(let t=0;t<12;t++)if(tk.has(k(sa.map(n=>((t-n)%12+12)%12)))){sym=true;break;}
+  html+='<br><span class="sym-tag">'+(sym?'Inversionally symmetric: the inversions are the same sets as the transpositions':'Not inversionally symmetric: the inversions are '+tk.size+' new sets')+'</span>';
   panel.innerHTML=html;
 }
 
 function handleCellClick(t,c){const idx=selectedCells.findIndex(s=>s.row===t&&s.col===c);if(idx!==-1)selectedCells.splice(idx,1);else selectedCells.push({row:t,col:c});applyHighlight();updateInfoPanel();}
-function getTargetRows(){if(!selectedCells.length)return null;const rPCs=new Set(selectedCells.map(s=>s.col)),sRows=new Set(selectedCells.map(s=>s.row)),targets=[];for(let t=0;t<12;t++){if(sRows.has(t))continue;let ok=true;rPCs.forEach(pc=>{if(!transpositions[t].has(pc))ok=false;});if(ok)targets.push(t);}return{rPCs,sRows,targets};}
+function getTargetRows(){if(!selectedCells.length)return null;const rPCs=new Set(selectedCells.map(s=>s.col)),sRows=new Set(selectedCells.map(s=>s.row)),targets=[];for(let t=0;t<transpositions.length;t++){if(sRows.has(t))continue;let ok=true;rPCs.forEach(pc=>{if(!transpositions[t].has(pc))ok=false;});if(ok)targets.push(t);}return{rPCs,sRows,targets};}
 function applyHighlight(){const rows=document.querySelectorAll('table.matrix tbody tr');if(!selectedCells.length){rows.forEach(tr=>{tr.querySelectorAll('td').forEach(td=>td.classList.remove('dimmed','selected-cell'));const rl=tr.querySelector('.row-label');if(rl)rl.classList.remove('row-highlight');});return;}const{rPCs,sRows,targets}=getTargetRows();const ts=new Set(targets);rows.forEach((tr,t)=>{const cells=tr.querySelectorAll('td');const rl=cells[0];if(rl)rl.classList.toggle('row-highlight',sRows.has(t)||ts.has(t));for(let ci=0;ci<12;ci++){const td=cells[ci+1];if(!td)continue;const isSel=selectedCells.some(s=>s.row===t&&s.col===ci),isAct=transpositions[t]&&transpositions[t].has(ci);if(isSel){td.classList.add('selected-cell');td.classList.remove('dimmed');}else if((ts.has(t)&&rPCs.has(ci))||(sRows.has(t)&&isAct)||(ts.has(t)&&isAct))td.classList.remove('dimmed','selected-cell');else{td.classList.add('dimmed');td.classList.remove('selected-cell');}}});}
-function updateInfoPanel(){const panel=document.getElementById('infoPanel');if(!selectedCells.length){panel.innerHTML='Click any coloured cell to explore common-tone connections.';return;}const{rPCs,sRows,targets}=getTargetRows();const pcList=Array.from(rPCs).sort((a,b)=>a-b).map(c=>'<span class="sel-pill" style="background:'+COL_COLORS[c]+'">'+nLabel(c)+'</span>').join(' ');const srcList=Array.from(sRows).sort((a,b)=>a-b).map(t=>'T'+t).join(', ');let html='Selected: '+pcList+' from <strong>'+srcList+'</strong> <button class="btn-clear-sel" onclick="clearSelection()">Clear</button><br>';if(!targets.length)html+='No other transposition contains all these pitch classes.';else{html+='Move to: ';targets.forEach(t=>{html+='<span class="move-tag" onclick="jumpToRow('+t+')">T'+t+'</span>';});}panel.innerHTML=html;}
+function updateInfoPanel(){const panel=document.getElementById('infoPanel');if(!selectedCells.length){panel.innerHTML='Click any coloured cell to explore common-tone connections.';return;}const{rPCs,sRows,targets}=getTargetRows();const pcList=Array.from(rPCs).sort((a,b)=>a-b).map(c=>'<span class="sel-pill" style="background:'+COL_COLORS[c]+'">'+nLabel(c)+'</span>').join(' ');const srcList=Array.from(sRows).sort((a,b)=>a-b).map(t=>rowLabels[t]).join(', ');let html='Selected: '+pcList+' from <strong>'+srcList+'</strong> <button class="btn-clear-sel" onclick="clearSelection()">Clear</button><br>';if(!targets.length)html+='No other row contains all these pitch classes.';else{html+='Move to: ';targets.forEach(t=>{html+='<span class="move-tag" onclick="jumpToRow('+t+')">'+rowLabels[t]+'</span>';});}panel.innerHTML=html;}
 function clearSelection(){selectedCells=[];applyHighlight();updateInfoPanel();}
 function jumpToRow(t){const rows=document.querySelectorAll('table.matrix tbody tr');if(rows[t])rows[t].scrollIntoView({behavior:'smooth',block:'center'});}
 
@@ -277,22 +292,28 @@ function renderMatrix(){
   table.innerHTML='';legend.innerHTML='';transpositions=[];updateSelected();updateFortePanel();
   if(!selectedNotes.size){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=14;td.style.cssText='padding:2rem;text-align:center;font-size:11px;letter-spacing:1px;text-transform:uppercase;border:none;color:#888';td.textContent='Select at least one pitch class above.';tr.appendChild(td);table.appendChild(tr);document.getElementById('infoPanel').innerHTML='Click any coloured cell to explore common-tone connections.';return;}
   const setArr=Array.from(selectedNotes).sort((a,b)=>a-b);
-  for(let t=0;t<12;t++) transpositions[t]=new Set(setArr.map(n=>(n+t)%12));
+  rowLabels=[];
+  if(rowMode!=='I')for(let t=0;t<12;t++){transpositions.push(new Set(setArr.map(n=>(n+t)%12)));rowLabels.push('T'+t);}
+  const firstInv=transpositions.length;
+  if(rowMode!=='T')for(let t=0;t<12;t++){transpositions.push(new Set(setArr.map(n=>((t-n)%12+12)%12)));rowLabels.push('T'+t+'I');}
+  const key=x=>Array.from(x).sort((a,b)=>a-b).join(',');
+  const tKeys={};for(let t=0;t<12;t++){const k=key(setArr.map(n=>(n+t)%12));if(!(k in tKeys))tKeys[k]=t;}
   const thead=document.createElement('thead'),hrow=document.createElement('tr');
   const th0=document.createElement('th');th0.style.cssText='width:52px;border:none;background:#F5F0E8';hrow.appendChild(th0);
   NOTE_NAMES.forEach((n,ci)=>{const th=document.createElement('th');th.innerHTML=headerLabel(ci);hrow.appendChild(th);});
   thead.appendChild(hrow);table.appendChild(thead);
   const tbody=document.createElement('tbody');
-  for(let t=0;t<12;t++){
-    const tr=document.createElement('tr');
+  for(let t=0;t<transpositions.length;t++){
+    const tr=document.createElement('tr');if(rowMode==='both'&&t===firstInv)tr.className='inv-first';
+    const isInv=t>=firstInv&&rowMode!=='T',same=isInv&&rowMode==='both'?tKeys[key(transpositions[t])]:undefined;
     const rl=document.createElement('td');rl.className='row-label';
-    rl.innerHTML='<div class="row-label-inner"><button class="play-btn" id="pbtn-row-'+t+'" onclick="playTransposition('+t+')" title="Play T'+t+'">▶</button><span>T'+t+'</span></div>';
+    rl.innerHTML='<div class="row-label-inner"><button class="play-btn" id="pbtn-row-'+t+'" onclick="playTransposition('+t+')" title="Play '+rowLabels[t]+'">▶</button><span>'+rowLabels[t]+(same!==undefined?'<span class="eq" title="Same pitch classes as T'+same+'">=T'+same+'</span>':'')+'</span></div>';
     tr.appendChild(rl);
     for(let c=0;c<12;c++){const td=document.createElement('td');if(transpositions[t].has(c)){td.style.background=COL_COLORS[c];td.style.color='#F5F0E8';td.innerHTML=cellLabel(c);td.classList.add('clickable');td.onclick=()=>handleCellClick(t,c);}tr.appendChild(td);}
     tbody.appendChild(tr);
   }
   table.appendChild(tbody);
-  const used=new Set();for(let t=0;t<12;t++) setArr.forEach(n=>used.add((n+t)%12));
+  const used=new Set();transpositions.forEach(x=>x.forEach(c=>used.add(c)));
   Array.from(used).sort((a,b)=>a-b).forEach(c=>{const item=document.createElement('div');item.className='legend-item';const dot=document.createElement('div');dot.className='legend-dot';dot.style.background=COL_COLORS[c];const lbl=document.createElement('span');lbl.textContent=NOTE_NAMES[c]+' = '+PC_NAMES[c];item.appendChild(dot);item.appendChild(lbl);legend.appendChild(item);});
   applyHighlight();updateInfoPanel();
 }
