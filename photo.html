@@ -180,7 +180,16 @@
 .bkn .ar{transition:transform .24s cubic-bezier(.2,0,0,1)}
 a.bkn:hover .ar:not(.bkar){transform:translateY(3px)}
 .pm .r{grid-column:span 4;padding:32px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.pm .r{justify-content:flex-end}
+.toc summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border:1px solid var(--line);background:var(--lowest)}
+.toc summary::-webkit-details-marker{display:none}
+.toc summary:hover{border-color:var(--prim)}
+.toc summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.toc summary .mono+.mono{margin-left:auto;color:var(--ink2)}
+.toc summary .ar{transition:transform .24s cubic-bezier(.2,0,0,1)}
+.toc[open] summary .ar{transform:rotate(180deg)}
 .pm .r ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.pm .r .toc ol{padding:4px 16px 8px;border:1px solid var(--line);border-top:0}
 .pm .r li a{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
 /* the sequence: a big plate number stays put while its photograph passes; the next number pushes it away */
 .seq{background:var(--bg)}
@@ -287,7 +296,8 @@ a.bkn:hover .ar:not(.bkar){transform:translateY(3px)}
 .lb .pv{left:16px}.lb .nx{right:16px}
 .lb .cp{padding:14px 20px;font:500 15px/20px var(--body)}
 .lb svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.5}
-@media(max-width:1000px){.pm .l,.pm .r,.zine .l,.zine .r{grid-column:span 12;border-right:0}.pm .r{border-top:1px solid var(--line)}.zine .r{border-top:1px solid rgba(127,127,127,.35)}
+@media(max-width:1000px){.zine .g{display:flex;flex-direction:column}.zine .r{display:contents}.zine .r>div:first-child{order:-1;padding:40px 32px 0}.zine .l{padding:48px 32px}.zine dl{margin:0 32px}.zine .acts{margin:24px 32px 48px}
+ .pm .l,.pm .r,.zine .l,.zine .r{grid-column:span 12;border-right:0}.pm .r{border-top:1px solid var(--line)}.zine .r{border-top:1px solid rgba(127,127,127,.35)}
  .pl{padding:64px 24px;row-gap:24px}.pl .num,.pl .fig,.pl.tall .fig{grid-column:1 / -1}.pl .num{position:static;flex-direction:row;align-items:end;gap:20px;padding:0}.pl .num b{font-size:96px}.pl .num .t{border:0;padding:0}.pl .num .mono{display:none}
  .ix{position:static}.ixg{grid-template-columns:repeat(4,minmax(0,1fr))}.zine{min-height:0}}
 @media(max-width:760px){.pm .l,.pm .r,.zine .r{padding:24px 20px}.pm h1{font-size:36px;line-height:40px}.pl{padding:48px 20px}.pl .num b{font-size:72px}.pl .num .t{font-size:20px;line-height:26px}.zine h2{font-size:36px;line-height:40px}.ixg{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:20px}.ixn{padding:0 20px 24px}.lb .st2{padding:0 8px}.lb .nv{top:auto;bottom:-56px;transform:none}.lb .pv{left:auto;right:72px}.lb .nx{right:20px}}
@@ -309,7 +319,7 @@ a.bkn:hover .ar:not(.bkar){transform:translateY(3px)}
   <h1>Photo</h1>
   <p>Landscapes, structures and framed details. A short sequence, to be read in order, like the pages of a book.</p>
   <a class="bkn" href="#zine"><span class="bi"><img data-fb src="https://cdnm.heyzine.com/files/uploaded/95f0a922d6bf1911d6c6c431524e007f61d9fb74.pdf-thumb.jpg" alt=""></span><span class="bt"><span class="mono">Latest book</span><b>Structured structures</b></span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></div>
- <div class="r"><span class="mono">Contents</span><ol><li><a href="#reel" data-go="0"><span>Hum</span><span class="mono">01</span></a></li><li><a href="#reel" data-go="1"><span>Between the Lines</span><span class="mono">02</span></a></li><li><a href="#reel" data-go="2"><span>Granada, evening</span><span class="mono">03</span></a></li><li><a href="#reel" data-go="3"><span>Moonrise</span><span class="mono">04</span></a></li><li><a href="#reel" data-go="4"><span>Larches</span><span class="mono">05</span></a></li><li><a href="#reel" data-go="5"><span>Riverbed</span><span class="mono">06</span></a></li><li><a href="#reel" data-go="6"><span>Alpine hut</span><span class="mono">07</span></a></li></ol></div>
+ <div class="r"><details class="toc"><summary><span class="mono">Contents</span><span class="mono">07 photographs</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ol><li><a href="#reel" data-go="0"><span>Hum</span><span class="mono">01</span></a></li><li><a href="#reel" data-go="1"><span>Between the Lines</span><span class="mono">02</span></a></li><li><a href="#reel" data-go="2"><span>Granada, evening</span><span class="mono">03</span></a></li><li><a href="#reel" data-go="3"><span>Moonrise</span><span class="mono">04</span></a></li><li><a href="#reel" data-go="4"><span>Larches</span><span class="mono">05</span></a></li><li><a href="#reel" data-go="5"><span>Riverbed</span><span class="mono">06</span></a></li><li><a href="#reel" data-go="6"><span>Alpine hut</span><span class="mono">07</span></a></li></ol></details></div>
 </div></div></section>
 <section class="reel" id="reel" aria-roledescription="carousel" aria-label="Photographs"><div class="c"><div class="cell">
  <h2 class="sr-only">Photographs</h2>
@@ -363,7 +373,7 @@ function restart(){clearTimeout(tm);reel.classList.remove('run');reel.classList.
  if(paused)return;void reel.offsetWidth;reel.classList.add('run');if(running())tm=setTimeout(function(){go(cur+1)},DUR)}
 function hold(){clearTimeout(tm);reel.classList.toggle('hold',!running());if(running())restart()}
 th.forEach(function(b,k){b.addEventListener('click',function(){go(k,true)})});
-document.querySelectorAll('[data-go]').forEach(function(a){if(a.classList.contains('th'))return;a.addEventListener('click',function(){go(+a.dataset.go,true)})});
+document.querySelectorAll('[data-go]').forEach(function(a){if(a.classList.contains('th'))return;a.addEventListener('click',function(){go(+a.dataset.go,true);var d=a.closest('details');if(d)d.open=false})});
 pz.addEventListener('click',function(){paused=!paused;pz.textContent=paused?'Play':'Pause';pz.setAttribute('aria-pressed',String(paused));restart()});
 if(RM){pz.textContent='Play';pz.setAttribute('aria-pressed','true')}
 stg.addEventListener('mouseenter',function(){hover=true;hold()});stg.addEventListener('mouseleave',function(){hover=false;restart()});

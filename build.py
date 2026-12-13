@@ -1319,7 +1319,8 @@ LAB = [
          steps=["Press Play: the plant starts to “sing”.", "Choose another plant with the arrows, or water it and dry it: the music changes.", "Pick the instruments, the scale and the tempo."],
          who="Ian Cecil Scott for Scientificast, episode 645 · the interface is in Italian", links=[("Open full screen", "lab/fotosintetizzatore.html"), ("Scientificast", "https://www.scientificast.it")],
          src="foto", note="",
-         download=("lab/fotosintetizzatore.html", "One HTML file, runs offline in any browser"), code="https://github.com/iancecilscott1989/website/blob/main/lab/fotosintetizzatore.html"),
+         download=("lab/fotosintetizzatore.html", "One HTML file, runs offline in any browser"), code="https://github.com/iancecilscott1989/website/blob/main/lab/fotosintetizzatore.html",
+         extra=[("Python synth (.py)", "lab/PhotoSynth.py", "The original synthesiser is also here in Python: two generative handpans, a drunken walk over the minor pentatonic, delay and reverb. It plays in a loop, or saves a WAV file")]),
 ]
 
 LAB_CSS = RESEARCH_CSS + """
@@ -1391,8 +1392,10 @@ def build_lab():
             ext = dl and dl.startswith("http")
             b1 = (f'<a class="btn p" href="{dl}"{" target=_blank rel=noopener" if ext else " download"}>Download {DL}</a>' if dl else "")
             b2 = (f'<a class="btn" href="{t["code"]}" target="_blank" rel="noopener">Code on GitHub {AR}</a>' if t.get("code") else "")
-            screen += (f'<div class="oss"><div><span class="mono">Open source · free</span><p>{E(dln)}. The code is public: read it, change it, use it.</p></div>'
-                       f'<div class="ob">{b1}{b2}</div></div>')
+            b3 = "".join(f'<a class="btn" href="{h}" download>{E(l)} {DL}</a>' for l, h, _ in t.get("extra", []))
+            xt = "".join(f" {E(d)}." for _, _, d in t.get("extra", []))
+            screen += (f'<div class="oss"><div><span class="mono">Open source · free</span><p>{E(dln)}. The code is public: read it, change it, use it.{xt}</p></div>'
+                       f'<div class="ob">{b1}{b3}{b2}</div></div>')
         if t.get("widget"):
             screen += (f'<div class="itchw"><span class="mono">On itch.io, by Jamie Clarke</span><iframe src="{t["widget"]}" width="552" height="167" '
                        f'title="3D Sound Environment on itch.io" loading="lazy"></iframe></div>')
@@ -1433,7 +1436,7 @@ LAB_STK_CSS = """
 .lbn .screen.vid16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .lbn .vtag{position:absolute;left:12px;top:12px;background:var(--bg);color:var(--ink);padding:4px 8px;border:1px solid var(--line);pointer-events:none}
 .lbn .oss{display:flex;justify-content:space-between;align-items:center;gap:20px 32px;flex-wrap:wrap;padding:20px 24px;border-bottom:1px solid var(--line);background:var(--low)}
-.lbn .oss p{margin:4px 0 0;font-size:14px;line-height:20px;color:var(--ink2);max-width:46ch}
+.lbn .oss p{margin:4px 0 0;font-size:14px;line-height:20px;color:var(--ink2);max-width:52ch}
 .lbn .oss .ob{display:flex;gap:12px;flex-wrap:wrap}
 .lbn .itchw{display:flex;flex-direction:column;gap:10px;align-items:flex-start;padding:20px 24px;border-bottom:1px solid var(--line);background:var(--low)}
 .lbn .itchw iframe{border:0;max-width:100%;display:block}
@@ -1599,7 +1602,16 @@ PHOTO_CSS = RESEARCH_CSS + """
 .bkn .ar{transition:transform .24s cubic-bezier(.2,0,0,1)}
 a.bkn:hover .ar:not(.bkar){transform:translateY(3px)}
 .pm .r{grid-column:span 4;padding:32px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.pm .r{justify-content:flex-end}
+.toc summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border:1px solid var(--line);background:var(--lowest)}
+.toc summary::-webkit-details-marker{display:none}
+.toc summary:hover{border-color:var(--prim)}
+.toc summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.toc summary .mono+.mono{margin-left:auto;color:var(--ink2)}
+.toc summary .ar{transition:transform .24s cubic-bezier(.2,0,0,1)}
+.toc[open] summary .ar{transform:rotate(180deg)}
 .pm .r ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.pm .r .toc ol{padding:4px 16px 8px;border:1px solid var(--line);border-top:0}
 .pm .r li a{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
 /* the sequence: a big plate number stays put while its photograph passes; the next number pushes it away */
 .seq{background:var(--bg)}
@@ -1706,7 +1718,8 @@ a.bkn:hover .ar:not(.bkar){transform:translateY(3px)}
 .lb .pv{left:16px}.lb .nx{right:16px}
 .lb .cp{padding:14px 20px;font:500 15px/20px var(--body)}
 .lb svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.5}
-@media(max-width:1000px){.pm .l,.pm .r,.zine .l,.zine .r{grid-column:span 12;border-right:0}.pm .r{border-top:1px solid var(--line)}.zine .r{border-top:1px solid rgba(127,127,127,.35)}
+@media(max-width:1000px){.zine .g{display:flex;flex-direction:column}.zine .r{display:contents}.zine .r>div:first-child{order:-1;padding:40px 32px 0}.zine .l{padding:48px 32px}.zine dl{margin:0 32px}.zine .acts{margin:24px 32px 48px}
+ .pm .l,.pm .r,.zine .l,.zine .r{grid-column:span 12;border-right:0}.pm .r{border-top:1px solid var(--line)}.zine .r{border-top:1px solid rgba(127,127,127,.35)}
  .pl{padding:64px 24px;row-gap:24px}.pl .num,.pl .fig,.pl.tall .fig{grid-column:1 / -1}.pl .num{position:static;flex-direction:row;align-items:end;gap:20px;padding:0}.pl .num b{font-size:96px}.pl .num .t{border:0;padding:0}.pl .num .mono{display:none}
  .ix{position:static}.ixg{grid-template-columns:repeat(4,minmax(0,1fr))}.zine{min-height:0}}
 @media(max-width:760px){.pm .l,.pm .r,.zine .r{padding:24px 20px}.pm h1{font-size:36px;line-height:40px}.pl{padding:48px 20px}.pl .num b{font-size:72px}.pl .num .t{font-size:20px;line-height:26px}.zine h2{font-size:36px;line-height:40px}.ixg{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:20px}.ixn{padding:0 20px 24px}.lb .st2{padding:0 8px}.lb .nv{top:auto;bottom:-56px;transform:none}.lb .pv{left:auto;right:72px}.lb .nx{right:20px}}
@@ -1731,7 +1744,7 @@ function restart(){clearTimeout(tm);reel.classList.remove('run');reel.classList.
  if(paused)return;void reel.offsetWidth;reel.classList.add('run');if(running())tm=setTimeout(function(){go(cur+1)},DUR)}
 function hold(){clearTimeout(tm);reel.classList.toggle('hold',!running());if(running())restart()}
 th.forEach(function(b,k){b.addEventListener('click',function(){go(k,true)})});
-document.querySelectorAll('[data-go]').forEach(function(a){if(a.classList.contains('th'))return;a.addEventListener('click',function(){go(+a.dataset.go,true)})});
+document.querySelectorAll('[data-go]').forEach(function(a){if(a.classList.contains('th'))return;a.addEventListener('click',function(){go(+a.dataset.go,true);var d=a.closest('details');if(d)d.open=false})});
 pz.addEventListener('click',function(){paused=!paused;pz.textContent=paused?'Play':'Pause';pz.setAttribute('aria-pressed',String(paused));restart()});
 if(RM){pz.textContent='Play';pz.setAttribute('aria-pressed','true')}
 stg.addEventListener('mouseenter',function(){hover=true;hold()});stg.addEventListener('mouseleave',function(){hover=false;restart()});
@@ -1778,7 +1791,7 @@ def build_photo():
   <h1>Photo</h1>
   <p>Landscapes, structures and framed details. A short sequence, to be read in order, like the pages of a book.</p>
   <a class="bkn" href="#zine"><span class="bi"><img data-fb src="{ZINE_COVER}" alt=""></span><span class="bt"><span class="mono">Latest book</span><b>Structured structures</b></span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></div>
- <div class="r"><span class="mono">Contents</span><ol>{toc}</ol></div>
+ <div class="r"><details class="toc"><summary><span class="mono">Contents</span><span class="mono">{len(ORDER):02d} photographs</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ol>{toc}</ol></details></div>
 </div></div></section>
 <section class="reel" id="reel" aria-roledescription="carousel" aria-label="Photographs"><div class="c"><div class="cell">
  <h2 class="sr-only">Photographs</h2>
