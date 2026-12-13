@@ -95,6 +95,10 @@
 @media(max-width:900px){.sp .l,.sp .r,.media .l,.media .r{grid-column:span 12}.sp .l{padding-top:0}.sp .r{border-left:0;padding:32px 0 24px}.media .r{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:32px}.media .l{padding-right:0}}
 @media(max-width:760px){.bk{padding:16px 20px 0}.sheet{padding:32px 20px 0}.mh{padding-bottom:24px}.hero{height:280px}.hero .gl{font-size:140px}.sp h1{font-size:32px;line-height:36px;letter-spacing:-1px}.media .g{padding:48px 20px}}
 
+.aud{display:flex;flex-direction:column;gap:8px}
+.aud iframe{width:100%;border:1px solid var(--line);background:var(--lowest);display:block}
+.media .l .aud+.aud,.media .r .aud+.aud{margin-top:8px}
+
 </style>
 </head>
 <body>
@@ -135,9 +139,7 @@
   <div class="foot2"><a class="btn p" href="https://docs.google.com/forms/d/e/1FAIpQLSdXKj0rUi1263i6_4mICHJiOPkB_OI9S_hbMTtZL4k-lpKZRg/viewform" target="_blank" rel="noopener">Request the full score</a><span class="mono">Perusal copy</span></div>
  </div>
  <div class="r" id="video"><div>
-   <div class="mh2"><span class="mono">02 / Video performance</span><span class="mono" style="color:var(--red)">Live</span></div>
-   <h2>Concert recording</h2>
-   <div class="vid" data-title="Millennium Sunset Concert" data-video="https://drive.google.com/file/d/1_MCIEJ0Rk8kF5l_ygZHIizpBEhA_qxS_/preview">
+   <div class="mh2"><span class="mono">02 / Video performance</span><span class="mono" style="color:var(--red)">Live</span></div><h2>Concert recording</h2><div class="vid" data-title="Millennium Sunset Concert" data-video="https://drive.google.com/file/d/1_MCIEJ0Rk8kF5l_ygZHIizpBEhA_qxS_/preview">
       <span class="vt">Millennium Sunset Concert</span>
       <button class="pl" type="button" aria-label="Play the performance video of Millennium Sunset Concert"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>
       <div class="bar"><span class="mono">Ready</span><a class="mono" href="https://drive.google.com/file/d/1_MCIEJ0Rk8kF5l_ygZHIizpBEhA_qxS_/view" target="_blank" rel="noopener">Open in Google Drive ↗</a></div>
@@ -147,7 +149,7 @@
  </div>
 </div></section>
 <section style="border-top:1px solid var(--line)"><div class="c" style="display:flex;justify-content:space-between;gap:16px;padding-top:24px;padding-bottom:24px;flex-wrap:wrap">
- <a class="more" href="studio-n1.html"><svg class="ar bkar" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Studio N.1</a><a class="more" href="grey-light.html">Grey Light<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+ <a class="more" href="a-portrait-of-the-artist-as-a-young-man.html"><svg class="ar bkar" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>A Portrait of the Artist as a Young Man</a><a class="more" href="grey-light.html">Grey Light<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
 </div></section>
 <div class="zoom" id="zoom" role="dialog" aria-modal="true" aria-label="Score page"><div class="zb"><span class="mono zl"></span><div><button type="button" data-z="prev">Prev</button><button type="button" data-z="next">Next</button><button type="button" data-z="size">Actual size</button><button type="button" data-z="close">Close</button></div></div><div class="zs"><img alt=""></div></div>
 </main>
