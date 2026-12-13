@@ -595,6 +595,106 @@ WORK_RESEARCH.update({
 })
 
 
+
+# ---------------------------------------------------------------- research without a score (shown on research.html, same format)
+RESEARCH_STUDIES = [
+    dict(id="study-room", line="Spatial & immersive composition", title="The room as an instrument", section="2.4.2–2.4.3", pages="65–96",
+         intro="The 16.1 system in the Black Box Theatre of TU Dublin began as the sound of a play and became an instrument: a room where a whole orchestra can be rearranged around the audience, and where orchestration can be tested in space.",
+         blocks=[
+            ("An orchestra without an orchestra",
+             '<p>With no full orchestra available, the tests used anechoic recordings made by Aalto University and the University of Bologna, where every player was recorded separately in a silent room. Each instrument could then be placed anywhere in the room, in three seating scenarios, for Mozart (Don Giovanni), Beethoven (Seventh Symphony), Puccini (“O mio babbino caro”), Verdi (Il Trovatore) and Mahler (First Symphony).</p>'
+             '<p>The result: traditional orchestration already contains layers of fullness and emptiness, as if it had been written for this situation. Moving the players does not weaken the texture; it brings out spatial relationships that were already in the score.</p>'
+             '<p><a class="more" href="#spatial">Explore the room and the seating in 3D ↑</a></p>'),
+            ("Placing by register",
+             '<p>Some principles emerged. High registers work best in front and low ones behind, because low frequencies, below about 80 Hz, carry little directional information. Double basses go at the back, cellos on the rear sides, violas on the sides as the glue of the strings, violins in front, divided or interlaced. Woodwinds move from piccolo and flutes in front to bassoons behind; horns sit on the rear sides, trombones in the middle-rear, the tuba at the back; percussion follows its pitch.</p>'),
+            ("Where the conductor stands",
+             '<div class="rbg"><div><p>A conductor in the middle of a circle cannot keep every player in sight, and several conductors struggle to stay together in complex music. The workable answer is to stand on the edge of a semicircle, leaving the centre to the audience, to spatialised sound or to a soloist.</p></div>'
+             + _fig("room-layout.jpg", "Four seating diagrams with the conductor in different positions around the ensemble", "Conductor positions tested", "wht") + '</div>'),
+            ("Two more uses",
+             '<p>Live diffusion from the DAW, in the spirit of the acousmonium of the GRM, and scoring a film scene directly in the room: see <a href="#study-legend">I Am Legend</a>, below.</p>'),
+         ]),
+    dict(id="study-surround", line="Spatial & immersive composition", title="Recording for surround", section="2.3.2", pages="52–63",
+         intro="Concert halls leave little time and space for a full surround array: microphone stands, cables and a laptop are too invasive while a concert is going on. The answer was a hybrid rig, small enough to take the place of a single seat.",
+         blocks=[
+            ("Hybrid stereo",
+             '<p>Recording concerts at TU Dublin, the ORTF pair stood out for warmth and clarity. A fixed ORTF pair was then combined with a variable A–B pair using the same cardioid microphones: the first gives a stable, mono-compatible image, the second a wider field to blend in. From then on, “hybrid” became the key word of the research.</p>'),
+            ("A surround rig the size of a seat",
+             '<div class="rbg"><div><p>Two ORTF pairs of small-diaphragm cardioids on one stand, a large-diaphragm microphone in the centre, as in a Decca tree, and a portable recorder that also captures its own XY pair, with no laptop or interface. The recordings are surround, stereo and mono compatible, and can be mixed in Ambisonics, for binaural listening with head tracking, or for Dolby systems.</p></div>'
+             + _fig("sur-rig.jpg", "The microphone array on a stand, the harp ensemble rehearsing, and a diagram of the rig", "The rig, and the harps rehearsing") + '</div>'),
+            ("Tested with the harps",
+             '<p>The rig was tested in rehearsal with the eight harpists of the TU Dublin Harp Ensemble, in May 2024, changing distance and spacing between takes. In the best take the pairs were 17 cm apart; a door slamming at the back of the hall comes out so real that listeners turn round.</p>'),
+            ("Why not Ambisonics",
+             '<p>In classical and acoustic music the recording is expected to stay faithful to the performance, the players and the hall. The aim is to capture the space, not to build it afterwards; object-based tools arrived in mainstream software during the research, and remain the way to mix the result.</p>'),
+         ]),
+    dict(id="study-legend", line="Spatial & immersive composition", title="Scoring in 3D: I Am Legend", section="3.2.3", pages="150–162",
+         intro="The 16.1 room used as an orchestration studio: a scene from I Am Legend (2007), from 2:09 to 5:00, rescored for orchestra and mapped across the sixteen loudspeakers, to show that 3D orchestration works for a mainstream film, not only for experimental work.",
+         blocks=[
+            ("Four sections",
+             '<p>Empty city, at 63 bpm, an adagio for the overgrown streets; the car, at 95 bpm; the chase after a group of deer; the last chance. The score was written in Sibelius and played from Cubase with orchestral samples, routed over Dante to the room.</p>'),
+            ("The Dies Irae",
+             '<p>The theme grows from the opening cell of the Dies Irae, long part of the vocabulary of film music, which climbs by one step at each repetition as the tension rises.</p>'
+             + _fig("leg-diesirae.png", "The Dies Irae chant and the thematic cell derived from it", "The Dies Irae and the main cell", "wht")),
+            ("Space as part of the harmony",
+             '<div class="rbg"><div><p>A clarinet adds the missing E♭ to a chord: on a flat stage it would be buried, but placed apart in the room it keeps its presence. A line passed between instruments on opposite sides moves across the theatre without a break. Basses and cellos behind, violins in front, give a full-and-empty sound that travels from low to high and from back to front. Space is not only expressive here: it does part of the work of orchestration.</p>'
+             '<p>' + _drive("1oS2Gi8NCV_slgVpkomMGzMTrbwGqlB_N", "Open the immersive score (PDF)") + '</p></div>'
+             + _fig("leg-seating.jpg", "The orchestra placed around the sixteen loudspeakers of the Black Box Theatre", "The seating around the speakers", "wht") + '</div>'),
+         ]),
+    dict(id="study-portrait", line="Spatial & immersive composition", title="Theatre in 3D: A Portrait of the Artist as a Young Man", section="3.2.1 and 2.4.2", pages="65–70, 114–118",
+         intro="In 2023 TU Dublin Drama staged Joyce’s novel, adapted by Arthur Riordan and directed by Prof. Peter McDermott: two and a half hours of theatre, with all the music and the complete sound of the show.",
+         blocks=[
+            ("Sound mapping",
+             '<div class="rbg"><div><p>Six loudspeakers and two subwoofers under the seats, placed around the Black Box Theatre with the head technician, Eamon Fox, put the audience inside the scene rather than in front of it: on the beach beside the actors. The cues went from rain, bells, wind and crowds to the universe, or waves that turn from sea into fire.</p></div>'
+             + _fig("port-speakers.jpg", "Plan of the theatre with the loudspeakers around the audience and the stage", "The speakers for the play", "wht") + '</div>'),
+            ("Modular cues",
+             '<div class="rbg"><div><p>Technical rehearsals in theatre are short, so every cue was built in stems that could be reorchestrated on the spot: a solo piano could become a string ensemble or a harp, and each layer could be sent to a different part of the room. A cue sheet tracked every version and variation the director asked for.</p></div>'
+             + _fig("port-cues.jpg", "The cue sheet of the production, with stereo and 3D settings for each cue", "The cue sheet") + '</div>'),
+            ("What it led to",
+             '<p>The production convinced the theatre to install the permanent 16.1 system: <a href="#study-room">the room as an instrument</a>, above.</p>'),
+         ]),
+    dict(id="study-zapping", line="The score as interface", title="Zapping and the video score", section="3.2.2", pages="144–150",
+         intro="A playful medley for wind ensemble that flips between television and film idioms, like a remote control, while an original theme tries to assert itself. It is also a test: can the clichés of film music survive being spread through space?",
+         blocks=[
+            ("Flipping channels",
+             '<p>The opening of a 1990s family film, the fanfare of a studio logo, a 1970s police-show funk in the manner of Lalo Schifrin, a car chase scored hit by hit, a spy-film break, and a finale that ends on a famous studio fanfare: the original theme is pushed from one idiom to the next.</p>'
+             + _fig("zap-theme.png", "The eight-bar main theme of Zapping with its harmonies", "The main theme", "wht")),
+            ("The video score",
+             '<p>A video version of the score moves with the music, so that the jumps between idioms can be followed on screen as they happen.</p>'
+             '<p>' + _drive("1ZzKHmb2ltPmdkbSVQDy6xNdATqX3LpJX", "Watch the video score") + '</p>'),
+            ("A platform for space",
+             '<p>Zapping was written to be quick to rehearse and easy to enjoy, so that it can become a first piece to reimagine in 3D, with the familiar language of film music spread around the audience.</p>'),
+         ]),
+    dict(id="study-crystal", line="The score as interface", title="Crystal Oxidation: the staff as a grid", section="3.3.1.2–3.3.1.3", pages="178–182",
+         intro="Against the “black scores” of the New Complexity, the search for a notation that organises action rather than pitch, without leaving the five-line staff behind.",
+         blocks=[
+            ("Taking pitch away",
+             '<p>Following Salvatore Sciarrino’s idea of the flute as a tube able to make many sounds, pitch was removed altogether. Writing for the violin as if it were a percussion instrument, the staff stopped meaning pitches and became a grid of values, like automation lanes in a DAW.</p>'),
+            ("Crystal Oxidation",
+             '<p>A piece for solo violin on the G string only. The staff shows a continuum of dynamics, bow pressure and bow position, from sul ponticello to sul tasto: crystal-like harmonics slowly dissolve as more pressure grinds the sound into pure noise.</p>'
+             + _fig("cry-score.png", "A staff with two continuous lines, one for bow position and one for dynamics", "Bow position and dynamics as lines on the staff", "wht")),
+            ("Next",
+             '<p>A further layout uses colours within the same grid to combine several techniques at once. It is still at an early stage and will be developed in future work.</p>'),
+         ]),
+]
+
+
+def _rsr(r, sid, label):
+    blocks = "".join(f'<div class="blk"><h3><span class="mono">{k:02d}</span>{E(h)}</h3>{html}</div>' for k, (h, html) in enumerate(r["blocks"], 1))
+    return f'''<section class="rsr" id="{sid}"><div class="g">
+ <div class="l"><div><span class="mono">{label}</span><h2>{E(r["title"])}</h2>
+  <p>A summary from the doctoral thesis <i>Sculpting sound through space and tempo</i>, section {E(r["section"])}.</p>
+  <div><a class="btn p" href="{THESIS}" target="_blank" rel="noopener">Read it in the thesis {AR}</a></div>
+  <p class="mono">Section {E(r["section"])} · pp. {E(r["pages"])}</p></div></div>
+ <div class="r"><p class="lead">{E(r["intro"])}</p>{blocks}</div>
+</div></section>
+'''
+
+
+def studies_html():
+    head = ('<section class="stk" id="studies"><div class="c"><div class="cell sg"><div class="sn"><b>.02</b><span class="mono">Studies</span><h2>Research without a score</h2></div>'
+            '<div class="sc" style="min-height:0"><div class="thx"><p>Some of the research did not become a single composition: the room itself, the recordings, the work for theatre and film, new notations. Each study is summarised here; the others live on the pages of their works.</p></div></div></div></div></section>')
+    return head + "".join(_rsr(s, s["id"], f'Study {n:02d} · {E(s["line"])}') for n, s in enumerate(RESEARCH_STUDIES, 1))
+
+
 RSR_CSS = """
 .rsr{border-top:1px solid var(--line);scroll-margin-top:60px}
 .rsr .g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
@@ -1062,9 +1162,9 @@ def todo(t):
 LINES = [
     dict(id="spatial", name="Spatial & immersive composition",
          q="How can the position and the movement of sound in a room become part of the composition?",
-         studies=[("The 16.1 room in 3D", "research.html#spatial", "2024–26"), ("Recording for surround", "", "2023–24"),
-                  ("3D Orchestration in virtual reality", "lab.html#3d-orchestration", "2023–26"), ("Scoring in 3D: I Am Legend", "", "2023–25"),
-                  ("Theatre in 3D: A Portrait of the Artist as a Young Man", "", "2023")],
+         studies=[("The room as an instrument: the 16.1 system", "research.html#study-room", "2023–26"), ("Recording for surround", "research.html#study-surround", "2023–24"),
+                  ("3D Orchestration in virtual reality", "lab.html#3d-orchestration", "2023–26"), ("Scoring in 3D: I Am Legend", "research.html#study-legend", "2023–25"),
+                  ("Theatre in 3D: A Portrait of the Artist as a Young Man", "research.html#study-portrait", "2023")],
          works=[("Interference", "interference.html"), ("Reverso", "reverso.html")]),
     dict(id="instruments", name="Instruments & extended techniques",
          q="What new sounds can familiar instruments make, and how can a player learn them?",
@@ -1073,7 +1173,7 @@ LINES = [
     dict(id="score", name="The score as interface",
          q="How can a score show where the sound is, teach an unfamiliar sound, or move with the music?",
          studies=[("The interactive score", "interference.html#research", "2023"), ("The immersive score layout", "interference.html#research", "2023–25"),
-                  ("The video score", "", "2022–24"), ("Crystal Oxidation", "", "")],
+                  ("Zapping and the video score", "research.html#study-zapping", "2022–24"), ("Crystal Oxidation: the staff as a grid", "research.html#study-crystal", "")],
          works=[("Interference", "interference.html")]),
     dict(id="systems", name="Systems & stochastic composition",
          q="Can natural processes and mathematical systems generate musical structure?",
@@ -1203,16 +1303,17 @@ def build_research_preview():
 </div></div></div></section>
 <section class="rs"><div class="c"><div class="cell"><div class="lines">{"".join(cards)}</div></div></div></section>
 {_stk(1, "Spatial study", "The 16.1 room", spx_inner, spx_extra, "spatial").replace('class="stk"', 'class="stk spx"', 1)}
-{_stk(2, "Notebook", "Latest in the research", '<div class="nb">' + nb + '</div>', sid="notebook")}
-{_stk(3, "Doctoral thesis", "The thesis", thesis, sid="thesis")}
-{_stk(4, "Publications &amp; conferences", "Papers &amp; dissemination", '<div class="cat">' + _rows(PUBS) + '</div>', sid="publications")}
-{_stk(5, "Teaching &amp; supervision", "Teaching", '<div class="cat">' + _rows([(y, t, m, "") for y, t, m in TEACH]) + '</div>', sid="teaching")}
-{_stk(6, "Tools", "Software", '<div class="thx"><p>The instruments built during the research are open source and run in the browser: the pitch-class set matrix, the beat frequency calculator, 3D Orchestration and more.</p><div class="acts"><a class="btn p" href="lab.html">Go to the Open Lab {AR}</a></div></div>', sid="software")}
+{studies_html()}
+{_stk(3, "Notebook", "Latest in the research", '<div class="nb">' + nb + '</div>', sid="notebook")}
+{_stk(4, "Doctoral thesis", "The thesis", thesis, sid="thesis")}
+{_stk(5, "Publications &amp; conferences", "Papers &amp; dissemination", '<div class="cat">' + _rows(PUBS) + '</div>', sid="publications")}
+{_stk(6, "Teaching &amp; supervision", "Teaching", '<div class="cat">' + _rows([(y, t, m, "") for y, t, m in TEACH]) + '</div>', sid="teaching")}
+{_stk(7, "Tools", "Software", '<div class="thx"><p>The instruments built during the research are open source and run in the browser: the pitch-class set matrix, the beat frequency calculator, 3D Orchestration and more.</p><div class="acts"><a class="btn p" href="lab.html">Go to the Open Lab {AR}</a></div></div>', sid="software")}
 </main>
 """
     page("research.html", "research", "Research — Ian Cecil Scott",
          "Research of composer Ian Cecil Scott, organised by lines: spatial and immersive composition, instruments and extended techniques, the score as interface, systems and stochastic composition. PhD, TU Dublin.",
-         RESEARCH_CSS + SPATIAL_CSS + PREVIEW_CSS, body)
+         RESEARCH_CSS + SPATIAL_CSS + PREVIEW_CSS + RSR_CSS, body)
 
 # ---------------------------------------------------------------- media (videos from the current iancecilscott.com/music page, credits from the CV)
 def _yt(i): return ("yt", i)
