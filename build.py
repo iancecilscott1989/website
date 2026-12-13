@@ -1439,6 +1439,7 @@ def _vm(i): return ("vimeo", i)
 # every unique video on the current music page, in page order; title only where known
 VIDEOS = [
     (("mp4", "https://www.tcd.ie/Neuroscience/assets/images/TCIN-Long-Film.mp4"), "TCIN, Trinity College Institute of Neuroscience"),
+    (("mp4", "https://www.ecoframes.net/wp-content/uploads/EcoFrames-SHOWREEL-1080p-with-25fps.mp4"), "EcoFrames, showreel"),
     (_yt("QfMr5dNZAvA"), "Paolo Rossi: Un campione è un sognatore che non si arrende mai"),
     (_dr("1vMxusXOHNhuE-L7wfJMRwbqq5Ns0O1C2"), ""), (_yt("Po4TaxEnlkg"), "Star Wars Costume Play, Jazwares"),
     (_dr("1_MCIEJ0Rk8kF5l_ygZHIizpBEhA_qxS_"), ""), (_yt("5YpJAzEmdKU"), "Marvel Costume Play, Jazwares"),
@@ -1737,7 +1738,9 @@ MEDIA_CSS = RESEARCH_CSS + """
 .wall a:not(:nth-child(6n)){border-right:1px solid var(--line)}
 .wall .n{position:absolute;left:8px;bottom:6px;font:400 11px/14px var(--mono);color:var(--ink2)}
 .wall a::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 6px,var(--line) 6px 7px);opacity:.5}
-.wall img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:filter .24s,transform .9s cubic-bezier(.2,0,0,1)}
+.wall img,.wall video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:filter .24s,transform .9s cubic-bezier(.2,0,0,1)}
+.wall a:hover video{filter:none;transform:scale(1.045)}
+.wall video{pointer-events:none}
 .wall a{transition:transform .38s cubic-bezier(.2,0,0,1)}
 .wall .pw{position:absolute;left:50%;top:44%;width:26px;height:26px;margin:-13px 0 0 -13px;display:grid;place-items:center;background:var(--accent);color:var(--onaccent);opacity:0;transition:opacity .2s;z-index:2}
 .wall .pw svg{width:10px;height:10px;fill:currentColor}
@@ -1803,6 +1806,8 @@ def build_media():
     for n, (src, t) in enumerate(VIDEOS, 1):
         th = vthumb(src)
         img = f'<img data-fb src="{th}" alt="" loading="lazy">' if th else ""
+        if src[0] == "mp4":  # no thumbnail service for plain video files: show a frame of the video itself
+            img = f'<video src="{src[1]}#t=8" muted playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>'
         label = t or {"yt": "YouTube", "drive": "Google Drive", "vimeo": "Vimeo", "mp4": "Video", "fb": "Facebook"}[src[0]]
         wall.append(f'<a href="{vurl(src)}" target="_blank" rel="noopener" aria-label="Video {n:03d}: {E(label)}">'
                     f'<span class="n">{n:03d}</span>{img}<span class="pw">{PLAY}</span><span class="tt">{E(label)}</span></a>')
