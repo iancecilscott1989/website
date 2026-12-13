@@ -874,6 +874,167 @@ def build_research():
          RESEARCH_CSS + SPATIAL_CSS, body)
 
 
+
+# ---------------------------------------------------------------- research by lines (PREVIEW, not linked in the menu)
+# research-preview.html shows the research organised by lines; each study with enough material gets its own page
+# (STUDY_PAGES, written as study-<slug>.html). Text marked with todo("...") is a placeholder to replace with the thesis.
+PREVIEW = {"research-preview.html"}  # kept out of the sitemap and of search engines while in preview
+
+def todo(t):
+    return f'<p class="todo"><span class="mono">To add from the thesis</span>{E(t)}</p>'
+
+LINES = [
+    dict(id="spatial", name="Spatial & immersive composition",
+         q="How can the position and the movement of sound in a room become part of the composition?",
+         studies=[("The 16.1 room in 3D", "research.html#spatial", "2024–26"), ("Recording for surround", "", "2023–24"),
+                  ("3D Orchestration in virtual reality", "lab.html#3d-orchestration", "2023–26"), ("Scoring in 3D: I Am Legend", "", "2023–25"),
+                  ("Theatre in 3D: A Portrait of the Artist as a Young Man", "", "2023")],
+         works=[("Interference", "interference.html"), ("Reverso", "reverso.html")]),
+    dict(id="instruments", name="Instruments & extended techniques",
+         q="What new sounds can familiar instruments make, and how can a player learn them?",
+         studies=[("The bowed guitar", "", "2022–25"), ("Multiphonics", "", "2024")],
+         works=[("Studio N.1", "studio-n1.html"), ("Interference", "interference.html"), ("Reverso", "reverso.html")]),
+    dict(id="score", name="The score as interface",
+         q="How can a score show where the sound is, teach an unfamiliar sound, or move with the music?",
+         studies=[("The interactive score", "", "2023"), ("The immersive score layout", "", "2023–25"),
+                  ("The video score", "", "2022–24"), ("Crystal Oxidation", "", "")],
+         works=[("Interference", "interference.html")]),
+    dict(id="systems", name="Systems & stochastic composition",
+         q="Can natural processes and mathematical systems generate musical structure?",
+         studies=[("Waves as a stochastic generator", "study-waves.html", "2021–22"),
+                  ("Pitch-class sets: vector integrity and redundancy", "lab.html#pcs-matrix", "2023–26"),
+                  ("Beat frequencies and acoustic interference", "lab.html#beat-frequency", "2025")],
+         works=[("All Day I Hear the Noise of Waters", "all-day-i-hear-the-noise-of-waters.html"), ("Grey Light", "grey-light.html"), ("Interference", "interference.html")]),
+]
+
+STUDY_PAGES = [
+    dict(slug="waves", line="systems", title="Waves as a stochastic generator", years="2021–22", chapter="3.4.3",
+         q="Can the motion of the sea become musical structure?",
+         work=("All Day I Hear the Noise of Waters", "all-day-i-hear-the-noise-of-waters.html", "img/ad-hero.jpg",
+               "Soprano and piano, 2021 · Elizabeth Hilliard, soprano; David Bremner, piano · TU Dublin, April 2021"),
+         secs=[
+            ("The idea", "Sea and score",
+             '<p>A setting of James Joyce’s poem from <i>Chamber Music</i> (1907). In the piano, the sea never stops: endless, random waves, first calm, then ferocious, then calm again.</p>'
+             '<p>Instead of imitating the sea by ear, recordings of real waves were translated into musical structure. Natural motion becomes a stochastic generator: it decides the shape, the density and the return of the patterns.</p>'
+             + todo("Why the sea, and why a stochastic process rather than a fixed pattern: the research question in the thesis words.")),
+            ("From the sea to the score", "The recordings",
+             '<div class="sv">' + '<div class="vid" data-title="Waves as a stochastic generator" data-video="https://drive.google.com/file/d/1JclSZgE9WTm0IxyvlFecKO2OlWfoFgZV/preview"><img src="img/ad-p04.jpg" alt="" loading="lazy">'
+             '<button class="pl" type="button" aria-label="Play the study video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>'
+             '<div class="bar"><span class="mono">Video · the study</span><a class="mono" href="https://drive.google.com/file/d/1JclSZgE9WTm0IxyvlFecKO2OlWfoFgZV/view" target="_blank" rel="noopener">Open in Google Drive ↗</a></div></div></div>'
+             + todo("How the wave recordings were made and read: what was measured (timing, height, direction) and how each value became pitch, rhythm or register.")),
+            ("Writing a wave", "On the page",
+             '<p>The piano patterns spread from a centre like a drop falling in a pond, and come back as a wave. Part of the writing is graphic: the shape of the notes on the page follows the shape of the water.</p>'
+             '<div class="figs">'
+             '<figure><a href="img/ad-p03.jpg" target="_blank"><img src="img/ad-p03.jpg" alt="Score page: the pattern cells of the piano and the voice" loading="lazy"></a><figcaption class="mono">Pattern cells</figcaption></figure>'
+             '<figure><a href="img/ad-p04.jpg" target="_blank"><img src="img/ad-p04.jpg" alt="Score page: how the waves are written" loading="lazy"></a><figcaption class="mono">How a wave is written</figcaption></figure>'
+             '<figure><a href="img/ad-p09.jpg" target="_blank"><img src="img/ad-p09.jpg" alt="Score page: arpeggio waves in the piano" loading="lazy"></a><figcaption class="mono">Waves in the piano</figcaption></figure></div>'),
+            ("The eye and the hand", "References",
+             '<p>The shape of music on the page is not only a way of writing it down: it can carry the movement itself.</p>'
+             + todo("The reference to Yo Tomita’s research on the movement of Bach’s handwritten scores, with the exact citation and the quotation used in the thesis.")
+             + '<ul class="refs"><li>Joyce, J. (1907). <i>Chamber Music</i>. London: Elkin Mathews.</li><li>Scott, I. C. (2026). <i>Sculpting sound through space and tempo</i>. PhD thesis, Technological University Dublin, section 3.4.3.</li></ul>'),
+         ]),
+]
+
+PREVIEW_CSS = """
+.todo{margin:0;padding:14px 16px;border:1px dashed var(--accent);background:color-mix(in srgb,var(--accent) 6%,transparent);font-size:14px;line-height:21px;color:var(--ink2);display:flex;flex-direction:column;gap:4px;max-width:62ch}
+.todo .mono{color:var(--red)}
+#study .sc,#research .nb{min-height:0}
+#study .sc{min-height:0}
+.pvn{padding:12px 32px;border-bottom:1px solid var(--line);background:var(--prim);color:var(--onprim);font:500 12px/16px var(--mono);letter-spacing:.6px;text-transform:uppercase}
+.lines{display:grid;grid-template-columns:1fr 1fr}
+.ln{padding:28px 32px 32px;display:flex;flex-direction:column;gap:14px;border-bottom:1px solid var(--line);scroll-margin-top:64px}
+.ln:nth-child(odd){border-right:1px solid var(--line)}
+.ln h3{font:700 30px/34px var(--disp);letter-spacing:-.7px;margin:0;text-wrap:balance}
+.ln>p{margin:0;font-size:16px;line-height:24px;color:var(--ink2);max-width:52ch}
+.ln ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--prim)}
+.ln li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:21px}
+.ln li a{font-weight:600;text-decoration:underline;text-underline-offset:3px}.ln li a:hover{color:var(--red)}
+.ln li .soon{color:var(--ink2)}
+.ln .wk{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px}
+.ln .wk a{text-decoration:underline;text-underline-offset:3px}
+.nb .rw{display:grid;grid-template-columns:7em minmax(0,1fr) 10em;gap:24px;align-items:baseline;padding:16px 32px;border-bottom:1px solid var(--line)}
+.nb h3{font:600 18px/24px var(--disp);margin:0}.nb a h3{text-decoration:underline;text-underline-offset:3px}
+.nb .mono+.mono{justify-self:end;color:var(--ink2)}
+.sp{padding:32px;display:flex;flex-direction:column;gap:20px}
+.sp p{margin:0;font-size:17px;line-height:27px;max-width:62ch}
+.sv .vid{aspect-ratio:16/9;border:1px solid var(--line)}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.figs figure{margin:0;display:flex;flex-direction:column;gap:8px}
+.figs img{width:100%;aspect-ratio:3/4;object-fit:contain;background:#fff;border:1px solid var(--line);filter:grayscale(1);transition:filter .24s}
+.figs a:hover img{filter:none}
+.refs{margin:0;padding:0 0 0 1.2em;font-size:14px;line-height:22px;color:var(--ink2);display:flex;flex-direction:column;gap:6px;max-width:66ch}
+.wcard{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border-top:1px solid var(--line)}
+.wcard .im{min-height:260px;background:var(--low);overflow:hidden}.wcard .im img{width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
+.wcard .tx{padding:28px 32px;display:flex;flex-direction:column;gap:12px;justify-content:center}
+.wcard h3{font:700 30px/34px var(--disp);letter-spacing:-.6px;margin:0}
+.spn{display:flex;justify-content:space-between;gap:16px;padding:24px 32px;border-top:1px solid var(--line)}
+@media(max-width:1000px){.lines{grid-template-columns:1fr}.ln:nth-child(odd){border-right:0}}
+@media(max-width:760px){.ln,.sp,.wcard .tx,.spn{padding:24px 20px}.pvn{padding:12px 20px}.figs{grid-template-columns:1fr 1fr}.nb .rw{grid-template-columns:1fr;gap:4px;padding:14px 20px}.nb .mono+.mono{justify-self:start}.wcard{grid-template-columns:1fr}.wcard .im{min-height:200px}}
+"""
+
+PV_NOTE = '<div class="pvn">Preview — a proposal for the new Research section, not yet in the menu</div>'
+ROBOTS = '<meta name="robots" content="noindex">\n'
+
+
+def build_study_pages():
+    for s in STUDY_PAGES:
+        L = next(l for l in LINES if l["id"] == s["line"])
+        secs = "".join(_stk(k, E(lab), E(t), f'<div class="sp">{html}</div>') for k, (lab, t, html) in enumerate(s["secs"], 1))
+        wt, wh, wimg, wmeta = s["work"]
+        body = f"""<main id="study">
+<section><div class="c"><div class="cell">{PV_NOTE}<div class="mast">
+ <div class="l"><div class="row1"><span class="mono"><a href="research-preview.html">Research</a> / <a href="research-preview.html#{L['id']}">{E(L['name'])}</a></span><span class="plus" aria-hidden="true">+</span></div>
+  <h1>{E(s['title'])}</h1>
+  <p>{E(s['q'])}</p></div>
+ <div class="r"><div><span class="mono">Heard in</span><b><a href="{wh}">{E(wt)}</a></b></div>
+  <div class="stats"><div><span class="mono">Years</span><span>{E(s['years'])}</span></div><div><span class="mono">Thesis</span><span>Section {E(s['chapter'])}</span></div></div></div>
+</div></div></div></section>
+{secs}
+<section><div class="c"><div class="cell"><div class="wcard"><div class="im"><img src="{wimg}" alt="" loading="lazy"></div>
+ <div class="tx"><span class="mono">Where it went</span><h3>{E(wt)}</h3><p style="margin:0;color:var(--ink2)">{E(wmeta)}</p>
+ <div><a class="btn p" href="{wh}">Score and performance {AR}</a></div></div></div>
+ <div class="spn"><a class="more" href="research-preview.html#{L['id']}">← {E(L['name'])}</a><a class="more" href="research-preview.html">All research {AR}</a></div></div></div></section>
+</main>
+"""
+        fname = f"study-{s['slug']}.html"
+        PREVIEW.add(fname)
+        page(fname, "research", f"{s['title']} — Research — Ian Cecil Scott", s["q"], RESEARCH_CSS + PREVIEW_CSS, body, ROBOTS)
+
+
+def build_research_preview():
+    cards = []
+    for n, L in enumerate(LINES, 1):
+        lis = "".join(f'<li>{f"<a href={chr(34)}{h}{chr(34)}>{E(t)}</a>" if h else f"<span class={chr(34)}soon{chr(34)}>{E(t)}</span>"}<span class="mono">{E(y) if y else ("page" if h else "")}</span></li>' for t, h, y in L["studies"])
+        wk = " ".join(f'<a href="{h}">{E(t)}</a>' for t, h in L["works"])
+        cards.append(f'<article class="ln" id="{L["id"]}"><span class="mono">Line {n:02d}</span><h3>{E(L["name"])}</h3><p>{E(L["q"])}</p>'
+                     f'<ul aria-label="Studies">{lis}</ul><div class="wk"><span class="mono">Works</span>{wk}</div></article>')
+    log = [(y, t, h, L["name"]) for L in LINES for t, h, y in L["studies"] if y]
+    log.sort(key=lambda r: r[0][-4:] if r[0][-4:].isdigit() else r[0][:4], reverse=True)
+    nb = "".join(f'<div class="rw"><span class="mono">{E(y)}</span>{f"<a href={chr(34)}{h}{chr(34)}><h3>{E(t)}</h3></a>" if h else f"<h3>{E(t)}</h3>"}<span class="mono">{E(ln)}</span></div>' for y, t, h, ln in log)
+    thesis = f"""<div class="thx"><h3>Sculpting sound through space and tempo</h3>
+  <p>This practice-based PhD explores immersive spatial audio as a compositional strategy. Through original compositions, technical experimentation and applied studies in theatre and film, the thesis proposes a hybrid model that links traditional orchestration with contemporary spatial-audio practice.</p>
+  <div class="acts"><a class="btn p" href="{THESIS}" target="_blank" rel="noopener">Read the thesis {AR}</a><a class="btn" href="{EPORT}" target="_blank" rel="noopener">Doctoral e-portfolio</a></div>
+  <dl class="facts"><dt class="mono">Institution</dt><dd>Technological University Dublin</dd><dt class="mono">Funding</dt><dd>Irish Research Council, 2021–2025</dd><dt class="mono">Conferred</dt><dd>30 October 2026</dd></dl></div>"""
+    body = f"""<main id="research">
+<section><div class="c"><div class="cell">{PV_NOTE}<div class="mast">
+ <div class="l"><div class="row1"><span class="mono">Research</span><span class="plus" aria-hidden="true">+</span></div>
+  <h1>Research</h1>
+  <p>Space as a compositional material. Four lines of practice-based research: composing for space, finding new sounds in familiar instruments, rethinking the score, and letting natural and mathematical systems shape the music.</p></div>
+ <div class="r"><div><span class="mono">How to read this page</span><b>Each line opens its studies; each study shows the question, the method and the work it became.</b></div>
+  <div class="stats"><div><span class="mono">Doctorate</span><span>PhD, TU Dublin</span></div><div><span class="mono">Since</span><span>2021</span></div></div></div>
+</div></div></div></section>
+<section class="rs"><div class="c"><div class="cell"><div class="lines">{"".join(cards)}</div></div></div></section>
+{_stk(1, "Notebook", "Latest in the research", '<div class="nb">' + nb + '</div>', sid="notebook")}
+{_stk(2, "Doctoral thesis", "The thesis", thesis, sid="thesis")}
+{_stk(3, "Publications &amp; conferences", "Papers &amp; dissemination", '<div class="cat">' + _rows(PUBS) + '</div>', sid="publications")}
+{_stk(4, "Tools", "Software", '<div class="thx"><p>The instruments built during the research are open source and run in the browser: the pitch-class set matrix, the beat frequency calculator, 3D Orchestration and more.</p><div class="acts"><a class="btn p" href="lab.html">Go to the Open Lab {AR}</a></div></div>', sid="software")}
+{_stk(5, "Teaching &amp; supervision", "Teaching", '<div class="cat">' + _rows([(y, t, m, "") for y, t, m in TEACH]) + '</div>', sid="teaching")}
+</main>
+"""
+    page("research-preview.html", "research", "Research (preview) — Ian Cecil Scott",
+         "Research of Ian Cecil Scott, organised by lines: spatial composition, instruments and extended techniques, the score as interface, systems and stochastic composition.",
+         RESEARCH_CSS + PREVIEW_CSS, body, ROBOTS)
+
 # ---------------------------------------------------------------- media (videos from the current iancecilscott.com/music page, credits from the CV)
 def _yt(i): return ("yt", i)
 def _dr(i): return ("drive", i)
@@ -2172,6 +2333,8 @@ def build_404():
 '''
     page("404.html", "", "Page not found — Ian Cecil Scott", "This page of Ian Cecil Scott’s website does not exist.", NOTFOUND_CSS, body)
     PAGES.remove("404.html")
+    for f in PREVIEW:
+        if f in PAGES: PAGES.remove(f)
     f = ROOT / "404.html"
     # GitHub Pages serves this page at any wrong address, so its links must start from the site root
     f.write_text(f.read_text().replace("<head>\n", f'<head>\n<base href="{BASE}">\n<meta name="robots" content="noindex">\n', 1))
@@ -2185,7 +2348,7 @@ def build_sitemap():
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n")
 
 if __name__ == "__main__":
-    build_home(); build_music(); build_research(); build_media(); build_lab(); build_about(); build_photo(); build_podcast()
+    build_home(); build_music(); build_research(); build_research_preview(); build_study_pages(); build_media(); build_lab(); build_about(); build_photo(); build_podcast()
     for i, w in enumerate(WORKS): build_work(i, w)
     build_404(); build_sitemap()
     print("built:", sorted(p.name for p in ROOT.glob("*.html")))
