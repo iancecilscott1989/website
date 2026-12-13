@@ -44,5 +44,6 @@ jobs:
             git config user.email "podcast-bot@users.noreply.github.com"
             git add tools/segment_log.txt tools/segment_diag.txt podcast.json 2>/dev/null || git add -A tools podcast.json
             git commit -m "Podcast: segment start search"
+            git pull --rebase origin main
             git push
           fi

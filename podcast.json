@@ -19,7 +19,7 @@
       "with": "",
       "link": "https://www.spreaker.com/episode/pesci-matematici-con-scarpe-da-basket--71829296",
       "mp3": "https://api.spreaker.com/download/episode/71829296/613_completa.mp3",
-      "dur": 2845, "start": null,
+      "dur": 2845, "start": 944,
       "refs": [
         ["Audification article, Nature Nanotechnology", "https://www.nature.com/articles/s41565-022-01111-6"]
       ]
@@ -32,7 +32,7 @@
       "with": "Leonardo",
       "link": "https://www.spreaker.com/episode/crash-di-mesoni--72403685",
       "mp3": "https://api.spreaker.com/download/episode/72403685/618_montata.mp3",
-      "dur": 2431, "start": null,
+      "dur": 2431, "start": 747,
       "refs": [
         ["NIST, CVE-2022-38392", "https://nvd.nist.gov/vuln/detail/CVE-2022-38392"],
         ["Janet Jackson, Rhythm Nation (video)", "https://www.youtube.com/watch?v=OAwaNWGLM0c"],
@@ -48,7 +48,7 @@
       "with": "Andrea",
       "link": "https://www.spreaker.com/episode/traffico-di-radiografie-sinciziali--73175757",
       "mp3": "https://api.spreaker.com/download/episode/73175757/puntata_625.mp3",
-      "dur": 3284, "start": null,
+      "dur": 3284, "start": 1061,
       "refs": [
         ["Stephen Coates, X-Ray Audio: The Strange Story of Soviet Music on the Bone (Strange Attractor Press, 2015)", "https://mitpress.mit.edu/9781913689476/bone-music/"],
         ["X-Ray Audio project", "https://www.x-rayaudio.com/"],
@@ -65,7 +65,7 @@
       "with": "",
       "link": "https://www.spreaker.com/episode/il-suono-degli-hippie-nei-cavalli-di-troia--74753078",
       "mp3": "https://api.spreaker.com/download/episode/74753078/montata.mp3",
-      "dur": 3384, "start": null,
+      "dur": 3384, "start": 1209,
       "refs": []
     },
     {
@@ -76,7 +76,7 @@
       "with": "Ilaria",
       "link": "https://www.spreaker.com/episode/pozioni-superbiased--75548355",
       "mp3": "https://api.spreaker.com/download/episode/75548355/sci_346_5_ottobre_vers_3.mp3",
-      "dur": 3018, "start": null,
+      "dur": 3018, "start": 974,
       "refs": []
     },
     {
@@ -87,7 +87,7 @@
       "with": "Francesca Lauta",
       "link": "https://www.spreaker.com/episode/zeptoverso-superfreddo--76529094",
       "mp3": "https://api.spreaker.com/download/episode/76529094/scientificast641.mp3",
-      "dur": 2839, "start": null,
+      "dur": 2839, "start": 971,
       "refs": [
         ["Tom Standage, The Victorian Internet (Walker & Company, 1998)", "https://www.publishersweekly.com/9780802713421"],
         ["Kenneth Silverman, Lightning Man: The Accursed Life of Samuel F. B. Morse (Knopf, 2003)", "https://www.publishersweekly.com/978-0-375-40128-2"],
