@@ -393,8 +393,8 @@ def build_music():
    <div><span class="mono">Games &amp; TV formats</span><h3>Music for games and television</h3><p>Feathered Homes, Ziggy; theme music for the TV formats RIT – Rock in Tuscany and WTR – What the Rap.</p></div>
   </div></div>
   <div><a class="btn p" href="media.html">See all screen work {AR}</a></div></div>
- <div class="r"><div class="row1" style="border:0;padding:0"><span class="mono">Plate — hum</span><span class="plus" aria-hidden="true">+</span></div>
-  <div class="plate"><img src="img/3.jpg" alt="Power pylon against an evening sky" loading="lazy"></div>
+ <div class="r"><div class="row1" style="border:0;padding:0"><span class="mono">Plate — the mix</span><span class="plus" aria-hidden="true">+</span></div>
+  <div class="plate"><img src="img/studio-mix.jpg" alt="Ian Cecil Scott at the mixing console in the studio, wearing headphones, with the title of an Ecoframes production on the screen" loading="lazy" style="object-position:25% 50%"></div>
   <span class="mono">Screen work, 2012–2023</span></div>
 </div></div></section>
 </main>
