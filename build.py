@@ -1027,8 +1027,8 @@ def build_research_preview():
 {_stk(1, "Notebook", "Latest in the research", '<div class="nb">' + nb + '</div>', sid="notebook")}
 {_stk(2, "Doctoral thesis", "The thesis", thesis, sid="thesis")}
 {_stk(3, "Publications &amp; conferences", "Papers &amp; dissemination", '<div class="cat">' + _rows(PUBS) + '</div>', sid="publications")}
-{_stk(4, "Tools", "Software", '<div class="thx"><p>The instruments built during the research are open source and run in the browser: the pitch-class set matrix, the beat frequency calculator, 3D Orchestration and more.</p><div class="acts"><a class="btn p" href="lab.html">Go to the Open Lab {AR}</a></div></div>', sid="software")}
-{_stk(5, "Teaching &amp; supervision", "Teaching", '<div class="cat">' + _rows([(y, t, m, "") for y, t, m in TEACH]) + '</div>', sid="teaching")}
+{_stk(4, "Teaching &amp; supervision", "Teaching", '<div class="cat">' + _rows([(y, t, m, "") for y, t, m in TEACH]) + '</div>', sid="teaching")}
+{_stk(5, "Tools", "Software", '<div class="thx"><p>The instruments built during the research are open source and run in the browser: the pitch-class set matrix, the beat frequency calculator, 3D Orchestration and more.</p><div class="acts"><a class="btn p" href="lab.html">Go to the Open Lab {AR}</a></div></div>', sid="software")}
 </main>
 """
     page("research-preview.html", "research", "Research (preview) — Ian Cecil Scott",
