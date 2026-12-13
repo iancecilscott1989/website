@@ -1137,7 +1137,7 @@ CATS = [("film", "Film & documentary", FILMS), ("campaign", "Campaigns", CAMPAIG
         ("podcast", "Podcast & audiobooks", PODCAST)]
 
 MEDIA_CSS = RESEARCH_CSS + """
-.reel{border-top:1px solid var(--line)}
+.reel{border-top:1px solid var(--line);scroll-margin-top:72px}
 .reelv{aspect-ratio:16/9;border:0;cursor:pointer}
 .reelv .rt{position:absolute;left:32px;top:28px;display:flex;flex-direction:column;gap:10px;color:#fff;pointer-events:none}
 .reelv .rt .mono{color:#ddd}
@@ -1427,7 +1427,7 @@ LAB_STK_CSS = """
 .lbn .screen canvas{position:absolute;inset:0;width:100%;height:100%}
 .lbn .screen.app{display:block;min-height:0;height:860px;background:#F5F0E8}
 .lbn .screen.app iframe{display:block;width:100%;height:100%;border:0}
-.lbn .screen.app.tall{height:1180px;background:#fff}
+.lbn .screen.app.tall{height:1060px;background:#fff}
 .lbn .screen.app.mid{height:760px;background:var(--bg)}
 .lbn .screen.vid16{display:block;min-height:0;aspect-ratio:16/9;background:#000}
 .lbn .screen.vid16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -1445,6 +1445,7 @@ LAB_STK_CSS = """
 .lbn .who{margin:0;font-size:13px;line-height:19px;color:var(--ink2)}
 .lbn .lk{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
 @media(max-width:1000px){.lbn .sn .what{width:100%}.lbn .sn .st{display:none}}
+@media(max-width:860px){.lbn .screen.app.tall{height:1560px}}
 @media(max-width:760px){.lbn .screen{min-height:280px}.lbn .screen.app{height:720px}.lbn .screen.app.tall{height:1560px}.lbn .screen.app.mid{height:1060px}.lbn .bx{grid-template-columns:1fr;padding:20px}.lbn .bar{padding:12px 20px}}
 """
 
@@ -1613,6 +1614,37 @@ a.bkn:hover .ar:not(.bkar){transform:translateY(3px)}
 .fig button{all:unset;display:block;cursor:zoom-in;width:100%}
 .fig button:focus-visible{outline:2px solid var(--accent);outline-offset:6px}
 .fig img{display:block;width:100%;height:auto}
+/* the reel: one large photograph at a time, cross-fading through haze; thumbnails above */
+.reel{border-top:1px solid var(--line);scroll-margin-top:72px}
+.ths{display:flex;gap:12px;padding:18px 24px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);background:var(--bg)}
+.ths::-webkit-scrollbar{display:none}
+.th{all:unset;box-sizing:border-box;position:relative;flex:none;width:92px;height:62px;cursor:pointer;opacity:.45;filter:grayscale(1);transform:scale(.94);transition:opacity .5s,filter .5s,transform .5s cubic-bezier(.2,0,0,1)}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+.th:hover{opacity:.8;filter:none}
+.th.on{opacity:1;filter:none;transform:scale(1.1);z-index:1}
+.th:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.th i{position:absolute;left:0;right:0;bottom:-7px;height:2px;background:var(--accent);transform-origin:0 50%;transform:scaleX(0)}
+.th.on i{transform:scaleX(1)}
+.reel.run .th.on i{transform:scaleX(0);animation:prog var(--dur,7s) linear forwards}
+.reel.hold .th.on i{animation-play-state:paused}
+@keyframes prog{to{transform:scaleX(1)}}
+.stg{position:relative;height:clamp(360px,calc(100vh - 190px),940px);background:#0b0b0b;overflow:hidden;touch-action:pan-y}
+.sl{position:absolute;inset:0;margin:0;opacity:0;filter:blur(18px) brightness(.55);transform:scale(1.06);transition:opacity 1.9s cubic-bezier(.4,0,.2,1),filter 2.4s cubic-bezier(.4,0,.2,1),transform 9s cubic-bezier(.2,0,.2,1);pointer-events:none}
+.sl.on{opacity:1;filter:none;transform:scale(1);pointer-events:auto}
+.sl button{all:unset;display:block;width:100%;height:100%;cursor:zoom-in}
+.sl button:focus-visible{outline:2px solid var(--accent);outline-offset:-6px}
+.sl img{width:100%;height:100%;object-fit:contain;display:block}
+.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(11,11,11,.55) 100%)}
+.cap{position:absolute;left:24px;bottom:20px;display:flex;flex-direction:column;gap:4px;color:#fff;pointer-events:none;text-shadow:0 1px 12px rgba(0,0,0,.6);transition:opacity .8s}
+.cap b{font:600 22px/26px var(--disp);letter-spacing:-.3px}
+.cap .mono{color:rgba(255,255,255,.75)}
+.cap.out{opacity:0}
+.pz{all:unset;position:absolute;right:20px;bottom:20px;cursor:pointer;color:#fff;padding:8px 12px;border:1px solid rgba(255,255,255,.35);background:rgba(11,11,11,.35)}
+.pz:hover{border-color:#fff}
+.pz:focus-visible{outline:2px solid var(--accent)}
+.reel .ixn{padding:16px 24px 24px;margin:0}
+@media(prefers-reduced-motion:reduce){.sl{transition:opacity .6s;filter:none;transform:none}}
+@media(max-width:760px){.ths{gap:10px;padding:14px 20px}.th{width:66px;height:46px}.stg{height:clamp(280px,92vw,620px)}.cap{left:16px;bottom:14px}.cap b{font-size:18px;line-height:22px}.pz{right:12px;bottom:12px}.reel .ixn{padding:14px 20px 20px}}
 /* index, held in place while the zine slides over it */
 .ix{position:sticky;top:60px;z-index:0;border-top:1px solid var(--line);background:var(--bg)}
 .ix .shd{border-bottom:1px solid var(--line)}
@@ -1682,36 +1714,63 @@ a.bkn:hover .ar:not(.bkar){transform:translateY(3px)}
 
 PHOTO_JS = """<script>
 (function(){
-var its=[].slice.call(document.querySelectorAll('.fig button'));
-var lb=document.getElementById('lb'),im=lb.querySelector('img'),cp=lb.querySelector('.cp'),no=lb.querySelector('.no'),cur=0,last=null;
-function show(i){cur=(i+its.length)%its.length;var b=its[cur];im.src=b.dataset.full;im.alt=b.querySelector('img').alt;
-cp.textContent=b.dataset.title;no.textContent='Plate '+b.dataset.n+' / '+String(its.length).padStart(2,'0')}
-function open(i){last=document.activeElement;lb.classList.add('on');document.body.style.overflow='hidden';show(i);lb.querySelector('.x').focus()}
-function close(){lb.classList.remove('on');document.body.style.overflow='';im.removeAttribute('src');if(last)last.focus()}
+var reel=document.getElementById('reel'),sl=[].slice.call(reel.querySelectorAll('.sl')),th=[].slice.call(reel.querySelectorAll('.th')),
+ cap=reel.querySelector('.cap'),pz=reel.querySelector('.pz'),stg=reel.querySelector('.stg'),
+ RM=matchMedia('(prefers-reduced-motion:reduce)').matches,DUR=7000,cur=0,tm=null,paused=RM,hover=false,vis=true,lbOpen=false;
+reel.style.setProperty('--dur',DUR+'ms');
+function go(i,user){i=(i+sl.length)%sl.length;if(i===cur&&!user)return;
+ sl.forEach(function(f,k){var on=k===i;f.classList.toggle('on',on);if(on)f.removeAttribute('aria-hidden');else f.setAttribute('aria-hidden','true');
+  var b=f.querySelector('button');if(on)b.removeAttribute('tabindex');else b.setAttribute('tabindex','-1');
+  var im=f.querySelector('img');if(k===(i+1)%sl.length)im.loading='eager'});
+ th.forEach(function(b,k){b.classList.toggle('on',k===i);b.setAttribute('aria-current',String(k===i))});
+ cap.classList.add('out');setTimeout(function(){cap.querySelector('b').textContent=sl[i].dataset.t;cap.querySelector('.mono').textContent=sl[i].dataset.s;cap.classList.remove('out')},700);
+ var t=th[i];t.parentNode.scrollTo({left:t.offsetLeft-t.parentNode.clientWidth/2+t.offsetWidth/2,behavior:RM?'auto':'smooth'});
+ cur=i;restart()}
+function running(){return !paused&&!hover&&vis&&!lbOpen&&!document.hidden}
+function restart(){clearTimeout(tm);reel.classList.remove('run');reel.classList.toggle('hold',!running());
+ if(paused)return;void reel.offsetWidth;reel.classList.add('run');if(running())tm=setTimeout(function(){go(cur+1)},DUR)}
+function hold(){clearTimeout(tm);reel.classList.toggle('hold',!running());if(running())restart()}
+th.forEach(function(b,k){b.addEventListener('click',function(){go(k,true)})});
+document.querySelectorAll('[data-go]').forEach(function(a){if(a.classList.contains('th'))return;a.addEventListener('click',function(){go(+a.dataset.go,true)})});
+pz.addEventListener('click',function(){paused=!paused;pz.textContent=paused?'Play':'Pause';pz.setAttribute('aria-pressed',String(paused));restart()});
+if(RM){pz.textContent='Play';pz.setAttribute('aria-pressed','true')}
+stg.addEventListener('mouseenter',function(){hover=true;hold()});stg.addEventListener('mouseleave',function(){hover=false;restart()});
+document.addEventListener('visibilitychange',restart);
+new IntersectionObserver(function(e){vis=e[0].isIntersecting;restart()},{threshold:.25}).observe(stg);
+stg.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){go(cur-1,true);sl[cur].querySelector('button').focus()}if(e.key==='ArrowRight'){go(cur+1,true);sl[cur].querySelector('button').focus()}});
+var sx=null;stg.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+stg.addEventListener('touchend',function(e){if(sx===null)return;var d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)go(cur+(d<0?1:-1),true);sx=null});
+/* full-screen viewer */
+var its=sl.map(function(f){return f.querySelector('button')});
+var lb=document.getElementById('lb'),im=lb.querySelector('img'),cp=lb.querySelector('.cp'),no=lb.querySelector('.no'),lc=0,last=null;
+function show(i){lc=(i+its.length)%its.length;var b=its[lc];im.src=b.dataset.full;im.alt=b.querySelector('img').alt;
+cp.textContent=b.dataset.title;no.textContent=sl[lc].dataset.s}
+function open(i){last=document.activeElement;lbOpen=true;hold();lb.classList.add('on');document.body.style.overflow='hidden';show(i);lb.querySelector('.x').focus()}
+function close(){lb.classList.remove('on');document.body.style.overflow='';im.removeAttribute('src');lbOpen=false;go(lc,true);if(last)its[lc].focus()}
 its.forEach(function(b,i){b.addEventListener('click',function(){open(i)})});
 lb.querySelector('.x').addEventListener('click',close);
-lb.querySelector('.pv').addEventListener('click',function(){show(cur-1)});
-lb.querySelector('.nx').addEventListener('click',function(){show(cur+1)});
+lb.querySelector('.pv').addEventListener('click',function(){show(lc-1)});
+lb.querySelector('.nx').addEventListener('click',function(){show(lc+1)});
 lb.querySelector('.st2').addEventListener('click',function(e){if(e.target===this)close()});
-document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(lc-1);if(e.key==='ArrowRight')show(lc+1)});
 var x0=null;lb.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
-lb.addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)show(cur+(d<0?1:-1));x0=null});
+lb.addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)show(lc+(d<0?1:-1));x0=null});
+restart();
 })();
 </script>"""
 
 
 def build_photo():
     num = {f: i for i, f in enumerate(ORDER, 1)}
-    plates = []
-    for f in ORDER:
-        t, s, alt, w, h = PH[f]
-        n = num[f]
-        plates.append(f'''<article class="pl{" tall" if h > w else ""}" id="plate-{n:02d}">
- <div class="num"><b>{n:02d}</b><span class="t">{E(t)}</span><span class="mono"><span>{E(s)}</span><span>Plate {n:02d} / {len(ORDER):02d}</span></span></div>
- <figure class="fig"><button type="button" data-full="img/photo/{f}.jpg" data-title="{E(t)}" data-n="{n:02d}" aria-label="Enlarge {E(t)}"><img src="img/photo/{f}.jpg" width="{w}" height="{h}" alt="{E(alt)}" loading="{"eager" if n == 1 else "lazy"}"></button></figure>
-</article>''')
-    toc = "".join(f'<li><a href="#plate-{num[f]:02d}"><span>{E(PH[f][0])}</span><span class="mono">{num[f]:02d}</span></a></li>' for f in ORDER)
-    ix = "".join(f'<a href="#plate-{num[f]:02d}"><span class="im"><img src="img/photo/{f}-s.jpg" alt="" loading="lazy"></span><span class="mono">{num[f]:02d}</span><b>{E(PH[f][0])}</b></a>' for f in ORDER)
+    thumbs, slides = [], []
+    for k, f in enumerate(ORDER):
+        t, ser, alt, w, h = PH[f]
+        thumbs.append(f'<button type="button" class="th{" on" if k == 0 else ""}" data-go="{k}" aria-label="Show {E(t)}" aria-current="{"true" if k == 0 else "false"}">'
+                      f'<img src="img/photo/{f}-s.jpg" alt="" loading="lazy"><i aria-hidden="true"></i></button>')
+        slides.append(f'<figure class="sl{" on" if k == 0 else ""}" data-t="{E(t)}" data-s="{E(ser)}"{"" if k == 0 else " aria-hidden=\"true\""}>'
+                      f'<button type="button" data-full="img/photo/{f}.jpg" data-title="{E(t)}" data-n="{k + 1:02d}" aria-label="Enlarge {E(t)}"{"" if k == 0 else " tabindex=\"-1\""}>'
+                      f'<img src="img/photo/{f}.jpg" width="{w}" height="{h}" alt="{E(alt)}" loading="{"eager" if k == 0 else "lazy"}"></button></figure>')
+    toc = "".join(f'<li><a href="#reel" data-go="{num[f] - 1}"><span>{E(PH[f][0])}</span><span class="mono">{num[f]:02d}</span></a></li>' for f in ORDER)
     buy = ZINE_BUY or "#zine"
     body = f"""<main id="photo">
 <section class="pm"><div class="c"><div class="cell g">
@@ -1721,12 +1780,17 @@ def build_photo():
   <a class="bkn" href="#zine"><span class="bi"><img data-fb src="{ZINE_COVER}" alt=""></span><span class="bt"><span class="mono">Latest book</span><b>Structured structures</b></span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></div>
  <div class="r"><span class="mono">Contents</span><ol>{toc}</ol></div>
 </div></div></section>
-<section style="border-top:1px solid var(--line)"><div class="c"><div class="cell seq">{"".join(plates)}</div></div></section>
-<section class="ix"><div class="c"><div class="cell"><div class="shd"><div class="t"><span class="idx">.02</span><div><span class="mono">Index</span><h2 class="h2">All plates</h2></div></div></div>
- <div class="ixg">{ix}</div><p class="ixn">Fine-art prints of these photographs are available. <a href="about.html#contact-form">Ask for sizes and prices</a>.</p></div></div></section>
+<section class="reel" id="reel" aria-roledescription="carousel" aria-label="Photographs"><div class="c"><div class="cell">
+ <h2 class="sr-only">Photographs</h2>
+ <div class="ths" role="group" aria-label="Choose a photograph">{"".join(thumbs)}</div>
+ <div class="stg">{"".join(slides)}<div class="vig" aria-hidden="true"></div>
+  <div class="cap" aria-live="polite"><b>{E(PH[ORDER[0]][0])}</b><span class="mono">{E(PH[ORDER[0]][1])}</span></div>
+  <button class="pz mono" type="button" aria-pressed="false">Pause</button></div>
+ <p class="ixn">Click a photograph to see it full screen. Fine-art prints are available: <a href="about.html#contact-form">ask for sizes and prices</a>.</p>
+</div></div></section>
 <section class="zine" id="zine"><div class="c"><div class="cell g">
  <div class="l"><button class="zcov" type="button" data-book aria-haspopup="dialog" aria-label="Read the book Structured structures"><span>Ian Cecil Scott</span><b>Structured structures</b><span>Book</span><img data-fb src="{ZINE_COVER}" alt=""></button></div>
- <div class="r"><div><span class="idx">.03</span><span class="mono">Latest book · self-published</span><h2>Structured structures</h2>
+ <div class="r"><div><span class="idx">.02</span><span class="mono">Latest book · self-published</span><h2>Structured structures</h2>
   <p>A self-published photobook. Leaf through it here, then order your printed copy.</p></div>
   <dl><div><dt class="mono">Edition</dt><dd>Self-published</dd></div><div><dt class="mono">Format</dt><dd>Square photobook</dd></div><div><dt class="mono">Read</dt><dd>Online flipbook</dd></div></dl>
   <div class="acts"><a class="btn p" href="{buy}"{' target="_blank" rel="noopener"' if ZINE_BUY else ''}>Buy the book {AR}</a><button class="btn" type="button" data-book aria-haspopup="dialog">Read online</button></div></div>

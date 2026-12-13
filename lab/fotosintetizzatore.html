@@ -180,6 +180,17 @@
   .fine::before { content: "# "; }
   canvas#meadow { width: 100%; height: 100px; display: block; margin-top: 4px; }
   @media (max-width: 480px) { .field { grid-template-columns: 1fr; } .insts { grid-template-columns: repeat(2, 1fr); } }
+
+  /* Wide screens (e.g. inside the Theory Lab page): two columns, the plant on the left and the controls on the right, so the page is half as long. */
+  @media (min-width: 760px) {
+    main { max-width: 1040px; }
+    .body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 32px; row-gap: 14px; align-items: start; }
+    .body > header, .body > .main { grid-column: 1 / -1; }
+    .body > .stage { grid-column: 1; grid-row: 3 / span 6; }
+    .body > #scope, .body > .summary, .body > .rule, .body > section, .body > .settings, .body > .fine { grid-column: 2; }
+    .body > .stage { grid-column: 1; }
+    .body > .rule { margin: 0; }
+  }
   @media (prefers-reduced-motion: reduce) {
     .cursor, .status[data-state="busy"]::after { animation: none; }
     .plantbox.watering .drops i, .plantbox.watering .can, .plantbox.watering .bigplant,

@@ -195,6 +195,37 @@ a.bkn:hover .ar:not(.bkar){transform:translateY(3px)}
 .fig button{all:unset;display:block;cursor:zoom-in;width:100%}
 .fig button:focus-visible{outline:2px solid var(--accent);outline-offset:6px}
 .fig img{display:block;width:100%;height:auto}
+/* the reel: one large photograph at a time, cross-fading through haze; thumbnails above */
+.reel{border-top:1px solid var(--line);scroll-margin-top:72px}
+.ths{display:flex;gap:12px;padding:18px 24px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);background:var(--bg)}
+.ths::-webkit-scrollbar{display:none}
+.th{all:unset;box-sizing:border-box;position:relative;flex:none;width:92px;height:62px;cursor:pointer;opacity:.45;filter:grayscale(1);transform:scale(.94);transition:opacity .5s,filter .5s,transform .5s cubic-bezier(.2,0,0,1)}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+.th:hover{opacity:.8;filter:none}
+.th.on{opacity:1;filter:none;transform:scale(1.1);z-index:1}
+.th:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.th i{position:absolute;left:0;right:0;bottom:-7px;height:2px;background:var(--accent);transform-origin:0 50%;transform:scaleX(0)}
+.th.on i{transform:scaleX(1)}
+.reel.run .th.on i{transform:scaleX(0);animation:prog var(--dur,7s) linear forwards}
+.reel.hold .th.on i{animation-play-state:paused}
+@keyframes prog{to{transform:scaleX(1)}}
+.stg{position:relative;height:clamp(360px,calc(100vh - 190px),940px);background:#0b0b0b;overflow:hidden;touch-action:pan-y}
+.sl{position:absolute;inset:0;margin:0;opacity:0;filter:blur(18px) brightness(.55);transform:scale(1.06);transition:opacity 1.9s cubic-bezier(.4,0,.2,1),filter 2.4s cubic-bezier(.4,0,.2,1),transform 9s cubic-bezier(.2,0,.2,1);pointer-events:none}
+.sl.on{opacity:1;filter:none;transform:scale(1);pointer-events:auto}
+.sl button{all:unset;display:block;width:100%;height:100%;cursor:zoom-in}
+.sl button:focus-visible{outline:2px solid var(--accent);outline-offset:-6px}
+.sl img{width:100%;height:100%;object-fit:contain;display:block}
+.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(11,11,11,.55) 100%)}
+.cap{position:absolute;left:24px;bottom:20px;display:flex;flex-direction:column;gap:4px;color:#fff;pointer-events:none;text-shadow:0 1px 12px rgba(0,0,0,.6);transition:opacity .8s}
+.cap b{font:600 22px/26px var(--disp);letter-spacing:-.3px}
+.cap .mono{color:rgba(255,255,255,.75)}
+.cap.out{opacity:0}
+.pz{all:unset;position:absolute;right:20px;bottom:20px;cursor:pointer;color:#fff;padding:8px 12px;border:1px solid rgba(255,255,255,.35);background:rgba(11,11,11,.35)}
+.pz:hover{border-color:#fff}
+.pz:focus-visible{outline:2px solid var(--accent)}
+.reel .ixn{padding:16px 24px 24px;margin:0}
+@media(prefers-reduced-motion:reduce){.sl{transition:opacity .6s;filter:none;transform:none}}
+@media(max-width:760px){.ths{gap:10px;padding:14px 20px}.th{width:66px;height:46px}.stg{height:clamp(280px,92vw,620px)}.cap{left:16px;bottom:14px}.cap b{font-size:18px;line-height:22px}.pz{right:12px;bottom:12px}.reel .ixn{padding:14px 20px 20px}}
 /* index, held in place while the zine slides over it */
 .ix{position:sticky;top:60px;z-index:0;border-top:1px solid var(--line);background:var(--bg)}
 .ix .shd{border-bottom:1px solid var(--line)}
@@ -278,35 +309,19 @@ a.bkn:hover .ar:not(.bkar){transform:translateY(3px)}
   <h1>Photo</h1>
   <p>Landscapes, structures and framed details. A short sequence, to be read in order, like the pages of a book.</p>
   <a class="bkn" href="#zine"><span class="bi"><img data-fb src="https://cdnm.heyzine.com/files/uploaded/95f0a922d6bf1911d6c6c431524e007f61d9fb74.pdf-thumb.jpg" alt=""></span><span class="bt"><span class="mono">Latest book</span><b>Structured structures</b></span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></div>
- <div class="r"><span class="mono">Contents</span><ol><li><a href="#plate-01"><span>Hum</span><span class="mono">01</span></a></li><li><a href="#plate-02"><span>Between the Lines</span><span class="mono">02</span></a></li><li><a href="#plate-03"><span>Granada, evening</span><span class="mono">03</span></a></li><li><a href="#plate-04"><span>Moonrise</span><span class="mono">04</span></a></li><li><a href="#plate-05"><span>Larches</span><span class="mono">05</span></a></li><li><a href="#plate-06"><span>Riverbed</span><span class="mono">06</span></a></li><li><a href="#plate-07"><span>Alpine hut</span><span class="mono">07</span></a></li></ol></div>
+ <div class="r"><span class="mono">Contents</span><ol><li><a href="#reel" data-go="0"><span>Hum</span><span class="mono">01</span></a></li><li><a href="#reel" data-go="1"><span>Between the Lines</span><span class="mono">02</span></a></li><li><a href="#reel" data-go="2"><span>Granada, evening</span><span class="mono">03</span></a></li><li><a href="#reel" data-go="3"><span>Moonrise</span><span class="mono">04</span></a></li><li><a href="#reel" data-go="4"><span>Larches</span><span class="mono">05</span></a></li><li><a href="#reel" data-go="5"><span>Riverbed</span><span class="mono">06</span></a></li><li><a href="#reel" data-go="6"><span>Alpine hut</span><span class="mono">07</span></a></li></ol></div>
 </div></div></section>
-<section style="border-top:1px solid var(--line)"><div class="c"><div class="cell seq"><article class="pl" id="plate-01">
- <div class="num"><b>01</b><span class="t">Hum</span><span class="mono"><span>Structures</span><span>Plate 01 / 07</span></span></div>
- <figure class="fig"><button type="button" data-full="img/photo/3.jpg" data-title="Hum" data-n="01" aria-label="Enlarge Hum"><img src="img/photo/3.jpg" width="2000" height="1125" alt="A power pylon against a violet and orange evening sky" loading="eager"></button></figure>
-</article><article class="pl" id="plate-02">
- <div class="num"><b>02</b><span class="t">Between the Lines</span><span class="mono"><span>Frames</span><span>Plate 02 / 07</span></span></div>
- <figure class="fig"><button type="button" data-full="img/photo/2.jpg" data-title="Between the Lines" data-n="02" aria-label="Enlarge Between the Lines"><img src="img/photo/2.jpg" width="2000" height="1333" alt="An open book held up to the sky, the sea and clouds framed between its pages" loading="lazy"></button></figure>
-</article><article class="pl" id="plate-03">
- <div class="num"><b>03</b><span class="t">Granada, evening</span><span class="mono"><span>Landscape</span><span>Plate 03 / 07</span></span></div>
- <figure class="fig"><button type="button" data-full="img/photo/1.jpg" data-title="Granada, evening" data-n="03" aria-label="Enlarge Granada, evening"><img src="img/photo/1.jpg" width="2000" height="641" alt="Panorama of the Alhambra at dusk, with snowy mountains behind" loading="lazy"></button></figure>
-</article><article class="pl" id="plate-04">
- <div class="num"><b>04</b><span class="t">Moonrise</span><span class="mono"><span>Landscape</span><span>Plate 04 / 07</span></span></div>
- <figure class="fig"><button type="button" data-full="img/photo/4.jpg" data-title="Moonrise" data-n="04" aria-label="Enlarge Moonrise"><img src="img/photo/4.jpg" width="2000" height="1333" alt="A half moon above a dark line of fir trees" loading="lazy"></button></figure>
-</article><article class="pl" id="plate-05">
- <div class="num"><b>05</b><span class="t">Larches</span><span class="mono"><span>Landscape</span><span>Plate 05 / 07</span></span></div>
- <figure class="fig"><button type="button" data-full="img/photo/5.jpg" data-title="Larches" data-n="05" aria-label="Enlarge Larches"><img src="img/photo/5.jpg" width="2000" height="1333" alt="A mountain face seen through tall larch trunks" loading="lazy"></button></figure>
-</article><article class="pl tall" id="plate-06">
- <div class="num"><b>06</b><span class="t">Riverbed</span><span class="mono"><span>Landscape</span><span>Plate 06 / 07</span></span></div>
- <figure class="fig"><button type="button" data-full="img/photo/6.jpg" data-title="Riverbed" data-n="06" aria-label="Enlarge Riverbed"><img src="img/photo/6.jpg" width="1333" height="2000" alt="A stony mountain stream running down a wooded valley" loading="lazy"></button></figure>
-</article><article class="pl tall" id="plate-07">
- <div class="num"><b>07</b><span class="t">Alpine hut</span><span class="mono"><span>Landscape</span><span>Plate 07 / 07</span></span></div>
- <figure class="fig"><button type="button" data-full="img/photo/7.jpg" data-title="Alpine hut" data-n="07" aria-label="Enlarge Alpine hut"><img src="img/photo/7.jpg" width="1579" height="2000" alt="A stone hut in a green alpine meadow under steep slopes" loading="lazy"></button></figure>
-</article></div></div></section>
-<section class="ix"><div class="c"><div class="cell"><div class="shd"><div class="t"><span class="idx">.02</span><div><span class="mono">Index</span><h2 class="h2">All plates</h2></div></div></div>
- <div class="ixg"><a href="#plate-01"><span class="im"><img src="img/photo/3-s.jpg" alt="" loading="lazy"></span><span class="mono">01</span><b>Hum</b></a><a href="#plate-02"><span class="im"><img src="img/photo/2-s.jpg" alt="" loading="lazy"></span><span class="mono">02</span><b>Between the Lines</b></a><a href="#plate-03"><span class="im"><img src="img/photo/1-s.jpg" alt="" loading="lazy"></span><span class="mono">03</span><b>Granada, evening</b></a><a href="#plate-04"><span class="im"><img src="img/photo/4-s.jpg" alt="" loading="lazy"></span><span class="mono">04</span><b>Moonrise</b></a><a href="#plate-05"><span class="im"><img src="img/photo/5-s.jpg" alt="" loading="lazy"></span><span class="mono">05</span><b>Larches</b></a><a href="#plate-06"><span class="im"><img src="img/photo/6-s.jpg" alt="" loading="lazy"></span><span class="mono">06</span><b>Riverbed</b></a><a href="#plate-07"><span class="im"><img src="img/photo/7-s.jpg" alt="" loading="lazy"></span><span class="mono">07</span><b>Alpine hut</b></a></div><p class="ixn">Fine-art prints of these photographs are available. <a href="about.html#contact-form">Ask for sizes and prices</a>.</p></div></div></section>
+<section class="reel" id="reel" aria-roledescription="carousel" aria-label="Photographs"><div class="c"><div class="cell">
+ <h2 class="sr-only">Photographs</h2>
+ <div class="ths" role="group" aria-label="Choose a photograph"><button type="button" class="th on" data-go="0" aria-label="Show Hum" aria-current="true"><img src="img/photo/3-s.jpg" alt="" loading="lazy"><i aria-hidden="true"></i></button><button type="button" class="th" data-go="1" aria-label="Show Between the Lines" aria-current="false"><img src="img/photo/2-s.jpg" alt="" loading="lazy"><i aria-hidden="true"></i></button><button type="button" class="th" data-go="2" aria-label="Show Granada, evening" aria-current="false"><img src="img/photo/1-s.jpg" alt="" loading="lazy"><i aria-hidden="true"></i></button><button type="button" class="th" data-go="3" aria-label="Show Moonrise" aria-current="false"><img src="img/photo/4-s.jpg" alt="" loading="lazy"><i aria-hidden="true"></i></button><button type="button" class="th" data-go="4" aria-label="Show Larches" aria-current="false"><img src="img/photo/5-s.jpg" alt="" loading="lazy"><i aria-hidden="true"></i></button><button type="button" class="th" data-go="5" aria-label="Show Riverbed" aria-current="false"><img src="img/photo/6-s.jpg" alt="" loading="lazy"><i aria-hidden="true"></i></button><button type="button" class="th" data-go="6" aria-label="Show Alpine hut" aria-current="false"><img src="img/photo/7-s.jpg" alt="" loading="lazy"><i aria-hidden="true"></i></button></div>
+ <div class="stg"><figure class="sl on" data-t="Hum" data-s="Structures"><button type="button" data-full="img/photo/3.jpg" data-title="Hum" data-n="01" aria-label="Enlarge Hum"><img src="img/photo/3.jpg" width="2000" height="1125" alt="A power pylon against a violet and orange evening sky" loading="eager"></button></figure><figure class="sl" data-t="Between the Lines" data-s="Frames" aria-hidden="true"><button type="button" data-full="img/photo/2.jpg" data-title="Between the Lines" data-n="02" aria-label="Enlarge Between the Lines" tabindex="-1"><img src="img/photo/2.jpg" width="2000" height="1333" alt="An open book held up to the sky, the sea and clouds framed between its pages" loading="lazy"></button></figure><figure class="sl" data-t="Granada, evening" data-s="Landscape" aria-hidden="true"><button type="button" data-full="img/photo/1.jpg" data-title="Granada, evening" data-n="03" aria-label="Enlarge Granada, evening" tabindex="-1"><img src="img/photo/1.jpg" width="2000" height="641" alt="Panorama of the Alhambra at dusk, with snowy mountains behind" loading="lazy"></button></figure><figure class="sl" data-t="Moonrise" data-s="Landscape" aria-hidden="true"><button type="button" data-full="img/photo/4.jpg" data-title="Moonrise" data-n="04" aria-label="Enlarge Moonrise" tabindex="-1"><img src="img/photo/4.jpg" width="2000" height="1333" alt="A half moon above a dark line of fir trees" loading="lazy"></button></figure><figure class="sl" data-t="Larches" data-s="Landscape" aria-hidden="true"><button type="button" data-full="img/photo/5.jpg" data-title="Larches" data-n="05" aria-label="Enlarge Larches" tabindex="-1"><img src="img/photo/5.jpg" width="2000" height="1333" alt="A mountain face seen through tall larch trunks" loading="lazy"></button></figure><figure class="sl" data-t="Riverbed" data-s="Landscape" aria-hidden="true"><button type="button" data-full="img/photo/6.jpg" data-title="Riverbed" data-n="06" aria-label="Enlarge Riverbed" tabindex="-1"><img src="img/photo/6.jpg" width="1333" height="2000" alt="A stony mountain stream running down a wooded valley" loading="lazy"></button></figure><figure class="sl" data-t="Alpine hut" data-s="Landscape" aria-hidden="true"><button type="button" data-full="img/photo/7.jpg" data-title="Alpine hut" data-n="07" aria-label="Enlarge Alpine hut" tabindex="-1"><img src="img/photo/7.jpg" width="1579" height="2000" alt="A stone hut in a green alpine meadow under steep slopes" loading="lazy"></button></figure><div class="vig" aria-hidden="true"></div>
+  <div class="cap" aria-live="polite"><b>Hum</b><span class="mono">Structures</span></div>
+  <button class="pz mono" type="button" aria-pressed="false">Pause</button></div>
+ <p class="ixn">Click a photograph to see it full screen. Fine-art prints are available: <a href="about.html#contact-form">ask for sizes and prices</a>.</p>
+</div></div></section>
 <section class="zine" id="zine"><div class="c"><div class="cell g">
  <div class="l"><button class="zcov" type="button" data-book aria-haspopup="dialog" aria-label="Read the book Structured structures"><span>Ian Cecil Scott</span><b>Structured structures</b><span>Book</span><img data-fb src="https://cdnm.heyzine.com/files/uploaded/95f0a922d6bf1911d6c6c431524e007f61d9fb74.pdf-thumb.jpg" alt=""></button></div>
- <div class="r"><div><span class="idx">.03</span><span class="mono">Latest book · self-published</span><h2>Structured structures</h2>
+ <div class="r"><div><span class="idx">.02</span><span class="mono">Latest book · self-published</span><h2>Structured structures</h2>
   <p>A self-published photobook. Leaf through it here, then order your printed copy.</p></div>
   <dl><div><dt class="mono">Edition</dt><dd>Self-published</dd></div><div><dt class="mono">Format</dt><dd>Square photobook</dd></div><div><dt class="mono">Read</dt><dd>Online flipbook</dd></div></dl>
   <div class="acts"><a class="btn p" href="#zine">Buy the book <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><button class="btn" type="button" data-book aria-haspopup="dialog">Read online</button></div></div>
@@ -331,20 +346,48 @@ a.bkn:hover .ar:not(.bkar){transform:translateY(3px)}
 </div>
 <script>
 (function(){
-var its=[].slice.call(document.querySelectorAll('.fig button'));
-var lb=document.getElementById('lb'),im=lb.querySelector('img'),cp=lb.querySelector('.cp'),no=lb.querySelector('.no'),cur=0,last=null;
-function show(i){cur=(i+its.length)%its.length;var b=its[cur];im.src=b.dataset.full;im.alt=b.querySelector('img').alt;
-cp.textContent=b.dataset.title;no.textContent='Plate '+b.dataset.n+' / '+String(its.length).padStart(2,'0')}
-function open(i){last=document.activeElement;lb.classList.add('on');document.body.style.overflow='hidden';show(i);lb.querySelector('.x').focus()}
-function close(){lb.classList.remove('on');document.body.style.overflow='';im.removeAttribute('src');if(last)last.focus()}
+var reel=document.getElementById('reel'),sl=[].slice.call(reel.querySelectorAll('.sl')),th=[].slice.call(reel.querySelectorAll('.th')),
+ cap=reel.querySelector('.cap'),pz=reel.querySelector('.pz'),stg=reel.querySelector('.stg'),
+ RM=matchMedia('(prefers-reduced-motion:reduce)').matches,DUR=7000,cur=0,tm=null,paused=RM,hover=false,vis=true,lbOpen=false;
+reel.style.setProperty('--dur',DUR+'ms');
+function go(i,user){i=(i+sl.length)%sl.length;if(i===cur&&!user)return;
+ sl.forEach(function(f,k){var on=k===i;f.classList.toggle('on',on);if(on)f.removeAttribute('aria-hidden');else f.setAttribute('aria-hidden','true');
+  var b=f.querySelector('button');if(on)b.removeAttribute('tabindex');else b.setAttribute('tabindex','-1');
+  var im=f.querySelector('img');if(k===(i+1)%sl.length)im.loading='eager'});
+ th.forEach(function(b,k){b.classList.toggle('on',k===i);b.setAttribute('aria-current',String(k===i))});
+ cap.classList.add('out');setTimeout(function(){cap.querySelector('b').textContent=sl[i].dataset.t;cap.querySelector('.mono').textContent=sl[i].dataset.s;cap.classList.remove('out')},700);
+ var t=th[i];t.parentNode.scrollTo({left:t.offsetLeft-t.parentNode.clientWidth/2+t.offsetWidth/2,behavior:RM?'auto':'smooth'});
+ cur=i;restart()}
+function running(){return !paused&&!hover&&vis&&!lbOpen&&!document.hidden}
+function restart(){clearTimeout(tm);reel.classList.remove('run');reel.classList.toggle('hold',!running());
+ if(paused)return;void reel.offsetWidth;reel.classList.add('run');if(running())tm=setTimeout(function(){go(cur+1)},DUR)}
+function hold(){clearTimeout(tm);reel.classList.toggle('hold',!running());if(running())restart()}
+th.forEach(function(b,k){b.addEventListener('click',function(){go(k,true)})});
+document.querySelectorAll('[data-go]').forEach(function(a){if(a.classList.contains('th'))return;a.addEventListener('click',function(){go(+a.dataset.go,true)})});
+pz.addEventListener('click',function(){paused=!paused;pz.textContent=paused?'Play':'Pause';pz.setAttribute('aria-pressed',String(paused));restart()});
+if(RM){pz.textContent='Play';pz.setAttribute('aria-pressed','true')}
+stg.addEventListener('mouseenter',function(){hover=true;hold()});stg.addEventListener('mouseleave',function(){hover=false;restart()});
+document.addEventListener('visibilitychange',restart);
+new IntersectionObserver(function(e){vis=e[0].isIntersecting;restart()},{threshold:.25}).observe(stg);
+stg.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){go(cur-1,true);sl[cur].querySelector('button').focus()}if(e.key==='ArrowRight'){go(cur+1,true);sl[cur].querySelector('button').focus()}});
+var sx=null;stg.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+stg.addEventListener('touchend',function(e){if(sx===null)return;var d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)go(cur+(d<0?1:-1),true);sx=null});
+/* full-screen viewer */
+var its=sl.map(function(f){return f.querySelector('button')});
+var lb=document.getElementById('lb'),im=lb.querySelector('img'),cp=lb.querySelector('.cp'),no=lb.querySelector('.no'),lc=0,last=null;
+function show(i){lc=(i+its.length)%its.length;var b=its[lc];im.src=b.dataset.full;im.alt=b.querySelector('img').alt;
+cp.textContent=b.dataset.title;no.textContent=sl[lc].dataset.s}
+function open(i){last=document.activeElement;lbOpen=true;hold();lb.classList.add('on');document.body.style.overflow='hidden';show(i);lb.querySelector('.x').focus()}
+function close(){lb.classList.remove('on');document.body.style.overflow='';im.removeAttribute('src');lbOpen=false;go(lc,true);if(last)its[lc].focus()}
 its.forEach(function(b,i){b.addEventListener('click',function(){open(i)})});
 lb.querySelector('.x').addEventListener('click',close);
-lb.querySelector('.pv').addEventListener('click',function(){show(cur-1)});
-lb.querySelector('.nx').addEventListener('click',function(){show(cur+1)});
+lb.querySelector('.pv').addEventListener('click',function(){show(lc-1)});
+lb.querySelector('.nx').addEventListener('click',function(){show(lc+1)});
 lb.querySelector('.st2').addEventListener('click',function(e){if(e.target===this)close()});
-document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(lc-1);if(e.key==='ArrowRight')show(lc+1)});
 var x0=null;lb.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
-lb.addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)show(cur+(d<0?1:-1));x0=null});
+lb.addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)show(lc+(d<0?1:-1));x0=null});
+restart();
 })();
 </script>
 <footer class="sf" id="contact">
