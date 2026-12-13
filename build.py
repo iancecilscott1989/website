@@ -1183,7 +1183,7 @@ def build_research_preview():
     for n, L in enumerate(LINES, 1):
         lis = "".join(f'<li>{f"<a href={chr(34)}{h}{chr(34)}>{E(t)}</a>" if h else f"<span class={chr(34)}soon{chr(34)}>{E(t)}</span>"}<span class="mono">{E(y) if y else ("page" if h else "")}</span></li>' for t, h, y in L["studies"])
         wk = " ".join(f'<a href="{h}">{E(t)}</a>' for t, h in L["works"])
-        cards.append(f'<article class="ln" id="{L["id"]}"><span class="mono">Line {n:02d}</span><h3>{E(L["name"])}</h3><p>{E(L["q"])}</p>'
+        cards.append(f'<article class="ln" id="line-{L["id"]}"><span class="mono">Line {n:02d}</span><h3>{E(L["name"])}</h3><p>{E(L["q"])}</p>'
                      f'<ul aria-label="Studies">{lis}</ul><div class="wk"><span class="mono">Works</span>{wk}</div></article>')
     log = [(y, t, h, L["name"]) for L in LINES for t, h, y in L["studies"] if y]
     log.sort(key=lambda r: r[0][-4:] if r[0][-4:].isdigit() else r[0][:4], reverse=True)
@@ -1192,25 +1192,27 @@ def build_research_preview():
   <p>This practice-based PhD explores immersive spatial audio as a compositional strategy. Through original compositions, technical experimentation and applied studies in theatre and film, the thesis proposes a hybrid model that links traditional orchestration with contemporary spatial-audio practice.</p>
   <div class="acts"><a class="btn p" href="{THESIS}" target="_blank" rel="noopener">Read the thesis {AR}</a><a class="btn" href="{EPORT}" target="_blank" rel="noopener">Doctoral e-portfolio</a></div>
   <dl class="facts"><dt class="mono">Institution</dt><dd>Technological University Dublin</dd><dt class="mono">Funding</dt><dd>Irish Research Council, 2021–2025</dd><dt class="mono">Conferred</dt><dd>30 October 2026</dd></dl></div>"""
+    spx_extra, spx_inner = spatial_html()
     body = f"""<main id="research">
-<section><div class="c"><div class="cell">{PV_NOTE}<div class="mast">
+<section><div class="c"><div class="cell"><div class="mast">
  <div class="l"><div class="row1"><span class="mono">Research</span><span class="plus" aria-hidden="true">+</span></div>
   <h1>Research</h1>
   <p>Space as a compositional material. Four lines of practice-based research: composing for space, finding new sounds in familiar instruments, rethinking the score, and letting natural and mathematical systems shape the music.</p></div>
- <div class="r"><div><span class="mono">How to read this page</span><b>Each line opens its studies; each study shows the question, the method and the work it became.</b></div>
+ <div class="r"><div><span class="mono">How to read this page</span><b>Each line lists its studies; each study opens the work it became, with the research behind it.</b></div>
   <div class="stats"><div><span class="mono">Doctorate</span><span>PhD, TU Dublin</span></div><div><span class="mono">Since</span><span>2021</span></div></div></div>
 </div></div></div></section>
 <section class="rs"><div class="c"><div class="cell"><div class="lines">{"".join(cards)}</div></div></div></section>
-{_stk(1, "Notebook", "Latest in the research", '<div class="nb">' + nb + '</div>', sid="notebook")}
-{_stk(2, "Doctoral thesis", "The thesis", thesis, sid="thesis")}
-{_stk(3, "Publications &amp; conferences", "Papers &amp; dissemination", '<div class="cat">' + _rows(PUBS) + '</div>', sid="publications")}
-{_stk(4, "Teaching &amp; supervision", "Teaching", '<div class="cat">' + _rows([(y, t, m, "") for y, t, m in TEACH]) + '</div>', sid="teaching")}
-{_stk(5, "Tools", "Software", '<div class="thx"><p>The instruments built during the research are open source and run in the browser: the pitch-class set matrix, the beat frequency calculator, 3D Orchestration and more.</p><div class="acts"><a class="btn p" href="lab.html">Go to the Open Lab {AR}</a></div></div>', sid="software")}
+{_stk(1, "Spatial study", "The 16.1 room", spx_inner, spx_extra, "spatial").replace('class="stk"', 'class="stk spx"', 1)}
+{_stk(2, "Notebook", "Latest in the research", '<div class="nb">' + nb + '</div>', sid="notebook")}
+{_stk(3, "Doctoral thesis", "The thesis", thesis, sid="thesis")}
+{_stk(4, "Publications &amp; conferences", "Papers &amp; dissemination", '<div class="cat">' + _rows(PUBS) + '</div>', sid="publications")}
+{_stk(5, "Teaching &amp; supervision", "Teaching", '<div class="cat">' + _rows([(y, t, m, "") for y, t, m in TEACH]) + '</div>', sid="teaching")}
+{_stk(6, "Tools", "Software", '<div class="thx"><p>The instruments built during the research are open source and run in the browser: the pitch-class set matrix, the beat frequency calculator, 3D Orchestration and more.</p><div class="acts"><a class="btn p" href="lab.html">Go to the Open Lab {AR}</a></div></div>', sid="software")}
 </main>
 """
-    page("research-preview.html", "research", "Research (preview) — Ian Cecil Scott",
-         "Research of Ian Cecil Scott, organised by lines: spatial composition, instruments and extended techniques, the score as interface, systems and stochastic composition.",
-         RESEARCH_CSS + PREVIEW_CSS, body, ROBOTS)
+    page("research.html", "research", "Research — Ian Cecil Scott",
+         "Research of composer Ian Cecil Scott, organised by lines: spatial and immersive composition, instruments and extended techniques, the score as interface, systems and stochastic composition. PhD, TU Dublin.",
+         RESEARCH_CSS + SPATIAL_CSS + PREVIEW_CSS, body)
 
 # ---------------------------------------------------------------- media (videos from the current iancecilscott.com/music page, credits from the CV)
 def _yt(i): return ("yt", i)
@@ -2525,7 +2527,7 @@ def build_sitemap():
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n")
 
 if __name__ == "__main__":
-    build_home(); build_music(); build_research(); build_research_preview(); build_media(); build_lab(); build_about(); build_photo(); build_podcast()
+    build_home(); build_music(); build_research_preview(); build_media(); build_lab(); build_about(); build_photo(); build_podcast()
     for i, w in enumerate(WORKS): build_work(i, w)
     build_404(); build_sitemap()
     print("built:", sorted(p.name for p in ROOT.glob("*.html")))
