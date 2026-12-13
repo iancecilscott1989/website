@@ -382,7 +382,7 @@ def build_music():
   <div class="frame"><img src="img/int-hero.jpg" alt="Detail of the score of Interference" loading="lazy"></div></div>
  <div class="r"><ul class="wl">{"".join(rows[:3])}</ul>
   <div class="wlx" id="more-works"><div><ul class="wl">{"".join(rows[3:])}</ul></div></div>
-  <button class="wlbtn" type="button" aria-expanded="false" aria-controls="more-works"><span class="t">Show all works</span><span class="mono"></span><span class="ic" aria-hidden="true"></span></button></div>
+  <button class="wlbtn" type="button" aria-expanded="false" aria-controls="more-works"><span class="t">More works</span><span class="mono"></span><span class="ic" aria-hidden="true"></span></button></div>
 </div></div></section>
 <section class="res" id="media"><div class="c"><div class="cell g">
  <div class="l"><div><div class="t"><span class="idx">.02</span><div><span class="mono">Screen &amp; media</span><h2 class="h2">Film, advertising &amp; games</h2></div></div>
