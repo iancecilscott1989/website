@@ -505,6 +505,96 @@ WORK_RESEARCH = {
         ]),
 }
 
+def _fig(src, alt, cap, cls=""):
+    return f'<figure class="{cls}"><img src="img/research/{src}" alt="{E(alt)}" loading="lazy"><figcaption class="mono">{E(cap)}</figcaption></figure>'
+
+def _drive(fid, label):
+    return f'<a class="more" href="https://drive.google.com/file/d/{fid}/view" target="_blank" rel="noopener">{E(label)} ↗</a>'
+
+REVERSO_SVG = '''<figure class="rsvg"><svg viewBox="0 0 640 170" role="img" aria-label="Two sound envelopes: a normal note starts with a sharp attack and decays slowly; the Reverso gesture starts from silence, grows, rises steeply and ends on an accent">
+<g fill="none" stroke-width="2.5"><path d="M20 140 L34 30 C80 70 160 118 280 138" stroke="currentColor"/><path d="M360 138 C470 128 540 100 580 62 L600 30 L604 140" stroke="var(--accent)"/></g>
+<g font-family="var(--mono)" font-size="12" fill="currentColor" letter-spacing=".6"><text x="20" y="162">NORMAL NOTE: ATTACK, THEN DECAY</text><text x="360" y="162">REVERSO: FROM NOTHING TO THE ACCENT</text>
+<text x="40" y="26">attack</text><text x="150" y="96">decay</text><text x="372" y="122">crescendo from nothing</text><text x="500" y="56">steep</text><text x="590" y="22">&gt;</text></g>
+<line x1="20" y1="140" x2="290" y2="140" stroke="var(--line)"/><line x1="360" y1="140" x2="620" y2="140" stroke="var(--line)"/></svg><figcaption class="mono">The envelope, turned round</figcaption></figure>'''
+
+WORK_RESEARCH.update({
+    "interference": dict(
+        title="Noise from acoustic instruments", section="3.3.1.4–3.3.1.5 and 3.3.4", pages="182–188, 204–212",
+        intro="Interference recreates the distortions of radio waves and electrical devices with four acoustic instruments only. The research behind it has three strands: a palette of multiphonics that can be combined, a score that teaches its own sounds, and a page laid out like the room.",
+        blocks=[
+            ("A palette of multiphonics",
+             '<p>More than 138 samples were gathered: flute multiphonics from Wil Offermans, bass clarinet multiphonics catalogued by Heather Roche, the cello multiphonic technique codified by Ellen Fallowfield, and the composer’s own research on violin and cello. Layered and tested in the DAW, seven bass clarinet and five flute multiphonics proved compatible with the four open-string cello multiphonics: a palette of ninety-five combinations.</p>'
+             '<p>Multiphonics change with every instrument and every player, so the score also gives alternative flute fingerings, ready to swap in if one does not speak.</p>'
+             '<p>' + _drive("1wf4bOPgyzxJYFcoQjKSdS1Ymho-HcIky", "Listen to the multiphonic combinations") + '</p>'),
+            ("The interactive score",
+             '<div class="rbg"><div><p>The score is a clickable PDF. A bar, a note or a symbol opens a folder with a recording of the sound, a video tutorial and, where it exists, the paper that explains the technique: for example Fallowfield’s cello multiphonics, produced by lightly touching the string between two natural harmonics.</p>'
+             '<p>It follows the logic of the online tutorials musicians already use, and makes a demanding score readable without a teacher at hand. Any PDF editor that creates links will do; the material can sit in a cloud folder or on a private, non-indexed web page.</p>'
+             '<p>' + _drive("1eJrJuZtlZd80AVLmcDhITLSNTQ_nF2vF", "Open the interactive score (PDF)") + '</p></div>'
+             '<figure><img src="img/int-p02.jpg" alt="The notes page of the score of Interference" loading="lazy"><figcaption class="mono">The notes page</figcaption></figure></div>'),
+            ("The page as a map of the room",
+             '<p>The score exists in two layouts: the traditional order, from the highest woodwind to the lowest string, and an order by where the players sit. In immersive orchestration the staves can follow the direction of the sound, from south-west to west, north, east and south-east, so the score becomes a map of the sound field. A conductor in the middle of a circle cannot see everyone: the workable position proved to be on the edge of a semicircle.</p>'
+             '<div class="rf2">' + _fig("int-layout-ab.jpg", "A string score reordered by direction, and the same score drawn around the stage from south-west to south-east", "a · b  The score reordered by direction") + _fig("int-layout-c.jpg", "The reordered score placed in the plan of the Black Box Theatre, with loudspeakers and the cardinal points", "c  The score in the room") + '</div>'
+             '<p>The performance was recorded with a portable second-order surround microphone array, built for the 3D projects, to keep the spatial image of the piece.</p>'),
+            ("Singing into the flute",
+             '<p>In section B the flautist sings a note while playing the same note, then bends the voice by a semitone: the beating between the two pitches sounds like an AM radio drifting between stations. In rehearsal the flautist sang an octave lower and the effect still worked, which opened a new question for the research on beat frequencies: how they behave at other intervals and with other instruments.</p>'
+             '<p><a class="more" href="lab.html#beat-frequency">Beat Frequency Calculator, in the Open Lab {AR}</a></p>'.replace("{AR}", AR)),
+            ("The metallic violin",
+             '<p>At the close, the violin bows over the bridge with overpressure, the hair divided on both sides of it, for an electrical noise that stands for the charge and discharge of energy. The technique comes from the bowing experiments described on the page of <a href="studio-n1.html#research">Studio N.1</a>.</p>'),
+        ]),
+    "reverso": dict(
+        title="Playing a sound backwards", section="3.3.5", pages="213–222",
+        intro="Can music be played backwards, live, and still be music? Reverso turns the sound of a tape being rewound, familiar to anyone who grew up with cassettes and VHS, into a technique for violin, cello, flute and bass clarinet.",
+        blocks=[
+            ("Beyond the retrograde",
+             '<p>Counterpoint already knows inversion, retrograde and retrograde inversion. The Reverso technique goes further: it reverses the order of the notes, inverts their dynamics and doubles the note values, so a passage sounds rewound rather than simply mirrored.</p>'),
+            ("From the audio to the score",
+             '<p>Chord patterns were rendered, reversed in Cubase and transcribed into Sibelius, then reversed again to compare. The first transcription sounded like an ordinary retrograde. Two things were missing: a reversed decrescendo is far steeper than a written crescendo, and a reversed sound has no release, because before an attack there is only silence.</p>'
+             '<p>Mapping the whole envelope solved it. A long crescendo from nothing mirrors the decay, a steep crescendo on a dotted note pulls the sound back, and the attack arrives last, on an accented semiquaver.</p>' + REVERSO_SVG),
+            ("Writing it down",
+             '<div class="rbg"><div><p>Mirrored beams were tried first and dropped: they looked awkward and got in the way of sight-reading. The final notation is conventional except for one gesture: the steep crescendo on the dotted note is slurred to an accented final semiquaver. Accents rarely end a slur, and that is the point: the player makes one continuous swipe that lands on the accent.</p></div>'
+             + _fig("rev-notation.png", "Notation of the Reverso technique: a crescendo from nothing slurred to an accented semiquaver", "The Reverso gesture", "wht") + '</div>'),
+            ("With the players",
+             '<p>Tested with the Concorde Ensemble in the annual workshop at TU Dublin. In the studio, swapping the original and the rewound version made it genuinely hard to tell which was which.</p>'),
+        ]),
+    "all-day-i-hear-the-noise-of-waters": dict(
+        title="The sea as a stochastic generator", section="3.4.3", pages="234–241",
+        intro="Iannis Xenakis used probability, from Poisson and Gaussian distributions to Markov chains and Brownian motion, to recreate natural processes in sound. This song looks at nature directly: real waves, filmed and recorded at Killiney Beach in Co. Dublin, become the writing of the piano.",
+        blocks=[
+            ("Four phases of a wave",
+             '<p>The arpeggios follow the life of a wave, read as energy: the swell gathers it, the break releases it, the foam spreading on the sand dissipates it, and the withdrawing water takes it back. In the piano a cluster builds up, disperses from low to high like foam, holds, and is drawn back into the sea.</p>'
+             '<div class="rf2">' + _fig("ad-phases.jpg", "Score excerpts marked wave swell, breaking wave, foam on the sand and withdrawing wave", "Swell, break, foam, withdrawal", "wht") + _fig("ad-sea.jpg", "A wave breaking on the shore above the piano arpeggio that represents it", "From the footage to the arpeggio") + '</div>'
+             '<p>' + _drive("1JclSZgE9WTm0IxyvlFecKO2OlWfoFgZV", "Watch the study video") + '</p>'),
+            ("Notes shaped like water",
+             '<p>Yo Tomita’s research on Bach’s manuscripts shows that the shape and the beaming of the notes can guide interpretation. Here the phrasing slurs are drawn as waves over feathered beams, showing where each wave starts, ends, overlaps and clashes. With an isorhythmic pattern, the result is precisely notated and still sounds suspended in time: clear for the performers, fluid for the listener.</p>'
+             + _fig("ad-talea.png", "The rhythmic cell of the song", "The talea, the rhythmic cell", "wht")),
+            ("A drop in the water",
+             '<p>The voice uses the same rhythmic cell. Its pitches come from a twelve-tone series that ripples outward in semitones from a central C, like a drop falling into water. As the storm in the poem grows, the series breaks into sections, and “to and fro” becomes a heavy breath.</p>'
+             + _fig("ad-ripple.png", "The pitches of the vocal line drawn as circles spreading from a central C", "The vocal line as a ripple", "wht")),
+            ("Letting the noise build",
+             '<p>The pedal was the one thing worked out in rehearsal: it is held so the “noise” builds through the whole song, a veil of sound under the clashing waves, until the coda releases all the accumulated energy. Nothing is created and nothing is destroyed: everything is transformed.</p>'
+             '<ul class="refs"><li>Tomita, Y. (2016). Deciphering the performance hints hidden in J. S. Bach’s quaver beams. <i>Early Music</i> 44(1), 89–104.</li><li>Joyce, J. (1907). <i>Chamber Music</i>. London: Elkin Mathews.</li></ul>'),
+        ]),
+    "grey-light": dict(
+        title="Masses of sound from a storm", section="3.4.4", pages="242–258",
+        intro="Grey Light began with a storm approaching Maynooth, Co. Kildare, filmed as a time-lapse. The alternation of light and dark in the moving clouds became masses of sound for a large wind ensemble, with composition and orchestration written together rather than one after the other.",
+        blocks=[
+            ("The storm as a generator",
+             '<div class="rbg"><div><p>Like the waves of <a href="all-day-i-hear-the-noise-of-waters.html#research">All Day I Hear the Noise of Waters</a>, the storm works as a stochastic generator: its returning weather patterns shape the form, and certain chords come back as the clouds do.</p>'
+             '<p>Research on perception adds a second image: hearing and sight begin before birth, with responses to tones from 100 to 3000 Hz and, later, to light. Emergence is imagined here not as a calm process but as a storm of shifting grey light.</p></div>'
+             + _fig("gl-storm.jpg", "Dark storm clouds over trees, from the time-lapse footage", "The storm footage") + '</div>'),
+            ("Why fourths",
+             '<p>A fifth (3:2) is stable: the third partial of the lower note meets the second partial of the upper one. Turn it into a fourth (4:3) and the meeting point moves up a partial, from the fourth of the lower note to the third of the upper. One partial of difference makes the fourth more fragile, at once consonant and dissonant, and that ambiguity is what Grey Light builds on: stacks of fourths, from the parallel fourths of medieval organum to modern quartal harmony.</p>'),
+            ("The cycle of fourths",
+             '<p>The timpani open with a stack of fourths, F–B♭–E♭, before a glissando to their lowest note. The ensemble then divides into two quartal stacks, G♯–C♯–F♯ below and D–G–C–F above, which grow until they join. The only note missing from the full cycle of fourths is E♭, and it was already there, at the top of the opening arpeggio.</p>'
+             + _fig("gl-theme.png", "The main theme in the timpani part", "The main theme, timpani", "wht")),
+            ("Six states of the storm",
+             '<p>Explosive and blinding; softly fragile; mysteriously dangerous; suspended; furiously; exhausted. Along the way the fourths are fragmented across the ensemble like strands of light, weighed down by low clusters, enriched with seconds, and held in free tremolos whose small mismatches add an irregular shimmer, until a last cluster fades on a repeated D in the timpani.</p>'),
+            ("The choir",
+             '<p>For a second performance a choir was added. It reinforces the existing lines rather than adding new ones, mostly in fourths, and sings a verse of Psalm 42 in the Vulgate, “Júdica me, Deus”: the psalm that Buck Mulligan intones at the opening of Joyce’s <i>Ulysses</i>. The arrangement may become part of the opening of a long-term opera on <i>Ulysses</i>.</p>'),
+        ]),
+})
+
+
 RSR_CSS = """
 .rsr{border-top:1px solid var(--line);scroll-margin-top:60px}
 .rsr .g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
@@ -532,10 +622,15 @@ RSR_CSS = """
 .rz .sg{width:44px;height:36px;background:#fff;border:1px solid var(--line);display:grid;place-items:center}
 .rz .sg img{max-width:34px;max-height:28px}
 .rz .sg.tx{font:italic 12px/1 Georgia,serif;color:#111}
-.rbg{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:24px;align-items:start}
+.rbg{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:24px;align-items:start}
 .rbg>div{display:flex;flex-direction:column;gap:12px}
+.rf2{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.rsr figure.wht>img{background:#fff;padding:10px;border:1px solid var(--line);box-sizing:border-box}
+.rsr .refs{margin:4px 0 0;padding:0 0 0 1.2em;font-size:14px;line-height:22px;color:var(--ink2);display:flex;flex-direction:column;gap:6px}
+.rsr .blk>figure.wht{max-width:680px}
+.rsvg{color:var(--ink)}.rsvg svg{width:100%;max-width:640px;height:auto;display:block}
 @media(max-width:1000px){.rsr .l,.rsr .r{grid-column:span 12;border-right:0}.rsr .l>div{position:static}.rsr .r{border-top:1px solid var(--line)}}
-@media(max-width:760px){.rsr .l,.rsr .lead,.rsr .blk{padding:24px 20px}.rsr .l h2{font-size:30px;line-height:34px}.rsr .lead{font-size:17px;line-height:26px}.rf3{grid-template-columns:1fr 1fr}.rf3 figure:first-child{grid-column:1 / -1}.rf3 figure>img{height:auto;aspect-ratio:4/3}.rf3 figure:first-child>img{aspect-ratio:auto}.rz{grid-template-columns:1fr}.rbg{grid-template-columns:1fr}.rbg figure{max-width:220px}}
+@media(max-width:760px){.rsr .l,.rsr .lead,.rsr .blk{padding:24px 20px}.rsr .l h2{font-size:30px;line-height:34px}.rsr .lead{font-size:17px;line-height:26px}.rf3{grid-template-columns:1fr 1fr}.rf3 figure:first-child{grid-column:1 / -1}.rf3 figure>img{height:auto;aspect-ratio:4/3}.rf3 figure:first-child>img{aspect-ratio:auto}.rz{grid-template-columns:1fr}.rbg{grid-template-columns:1fr}.rbg figure{max-width:260px}.rf2{grid-template-columns:1fr}}
 """
 
 
@@ -973,16 +1068,17 @@ LINES = [
          works=[("Interference", "interference.html"), ("Reverso", "reverso.html")]),
     dict(id="instruments", name="Instruments & extended techniques",
          q="What new sounds can familiar instruments make, and how can a player learn them?",
-         studies=[("The bowed guitar", "studio-n1.html#research", "2022–25"), ("Multiphonics", "", "2024")],
+         studies=[("The bowed guitar", "studio-n1.html#research", "2022–25"), ("Multiphonics", "interference.html#research", "2023"), ("Playing a sound backwards", "reverso.html#research", "2024")],
          works=[("Studio N.1", "studio-n1.html"), ("Interference", "interference.html"), ("Reverso", "reverso.html")]),
     dict(id="score", name="The score as interface",
          q="How can a score show where the sound is, teach an unfamiliar sound, or move with the music?",
-         studies=[("The interactive score", "", "2023"), ("The immersive score layout", "", "2023–25"),
+         studies=[("The interactive score", "interference.html#research", "2023"), ("The immersive score layout", "interference.html#research", "2023–25"),
                   ("The video score", "", "2022–24"), ("Crystal Oxidation", "", "")],
          works=[("Interference", "interference.html")]),
     dict(id="systems", name="Systems & stochastic composition",
          q="Can natural processes and mathematical systems generate musical structure?",
-         studies=[("Waves as a stochastic generator", "all-day-i-hear-the-noise-of-waters.html", "2021–22"),
+         studies=[("Waves as a stochastic generator", "all-day-i-hear-the-noise-of-waters.html#research", "2021"),
+                  ("A storm as a generator: masses of sound in fourths", "grey-light.html#research", "2022–23"),
                   ("Pitch-class sets: vector integrity and redundancy", "lab.html#pcs-matrix", "2023–26"),
                   ("Beat frequencies and acoustic interference", "lab.html#beat-frequency", "2025")],
          works=[("All Day I Hear the Noise of Waters", "all-day-i-hear-the-noise-of-waters.html"), ("Grey Light", "grey-light.html"), ("Interference", "interference.html")]),

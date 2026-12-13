@@ -95,6 +95,42 @@
 @media(max-width:900px){.sp .l,.sp .r,.media .l,.media .r{grid-column:span 12}.sp .l{padding-top:0}.sp .r{border-left:0;padding:32px 0 24px}.media .r{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:32px}.media .l{padding-right:0}}
 @media(max-width:760px){.bk{padding:16px 20px 0}.sheet{padding:32px 20px 0}.mh{padding-bottom:24px}.hero{height:280px}.hero .gl{font-size:140px}.sp h1{font-size:32px;line-height:36px;letter-spacing:-1px}.media .g{padding:48px 20px}}
 
+.rsr{border-top:1px solid var(--line);scroll-margin-top:60px}
+.rsr .g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+.rsr .l{grid-column:span 4;padding:32px;border-right:1px solid var(--line)}
+.rsr .l>div{position:sticky;top:92px;display:flex;flex-direction:column;gap:14px}
+.rsr .l h2{font:700 40px/44px var(--disp);letter-spacing:-1.2px;margin:0;text-wrap:balance}
+.rsr .l p{margin:0;font-size:14px;line-height:21px;color:var(--ink2)}
+.rsr .r{grid-column:span 8;background:var(--lowest)}
+.rsr .lead{padding:32px;margin:0;font-size:19px;line-height:29px;max-width:62ch;border-bottom:1px solid var(--line)}
+.rsr .blk{padding:28px 32px 32px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:16px}
+.rsr .blk:last-child{border-bottom:0}
+.rsr .blk h3{font:600 24px/30px var(--disp);letter-spacing:-.4px;margin:0;display:flex;gap:14px;align-items:baseline}
+.rsr .blk h3 .mono{color:var(--red)}
+.rsr .blk p{margin:0;font-size:16px;line-height:25px;max-width:64ch}
+.rsr .blk p a{text-decoration:underline;text-underline-offset:3px}
+.rsr figure{margin:0;display:flex;flex-direction:column;gap:8px}
+.rsr figure>img{width:100%;display:block;filter:grayscale(1);transition:filter .24s}
+.rsr figure:hover>img{filter:none}
+.rf3{display:grid;grid-template-columns:1.4fr 1.5fr 1.05fr;gap:12px;align-items:start}
+.rf3 figure>img{aspect-ratio:auto;height:220px;object-fit:cover}
+.rz{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.rz figure>img{aspect-ratio:16/10;object-fit:cover}
+.rz figcaption{display:grid;grid-template-columns:44px 1.4em minmax(0,1fr);gap:10px;align-items:center;font-size:14px;line-height:20px}
+.rz figcaption b{font:700 18px/1 var(--disp);color:var(--red)}
+.rz .sg{width:44px;height:36px;background:#fff;border:1px solid var(--line);display:grid;place-items:center}
+.rz .sg img{max-width:34px;max-height:28px}
+.rz .sg.tx{font:italic 12px/1 Georgia,serif;color:#111}
+.rbg{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:24px;align-items:start}
+.rbg>div{display:flex;flex-direction:column;gap:12px}
+.rf2{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.rsr figure.wht>img{background:#fff;padding:10px;border:1px solid var(--line);box-sizing:border-box}
+.rsr .refs{margin:4px 0 0;padding:0 0 0 1.2em;font-size:14px;line-height:22px;color:var(--ink2);display:flex;flex-direction:column;gap:6px}
+.rsr .blk>figure.wht{max-width:680px}
+.rsvg{color:var(--ink)}.rsvg svg{width:100%;max-width:640px;height:auto;display:block}
+@media(max-width:1000px){.rsr .l,.rsr .r{grid-column:span 12;border-right:0}.rsr .l>div{position:static}.rsr .r{border-top:1px solid var(--line)}}
+@media(max-width:760px){.rsr .l,.rsr .lead,.rsr .blk{padding:24px 20px}.rsr .l h2{font-size:30px;line-height:34px}.rsr .lead{font-size:17px;line-height:26px}.rf3{grid-template-columns:1fr 1fr}.rf3 figure:first-child{grid-column:1 / -1}.rf3 figure>img{height:auto;aspect-ratio:4/3}.rf3 figure:first-child>img{aspect-ratio:auto}.rz{grid-template-columns:1fr}.rbg{grid-template-columns:1fr}.rbg figure{max-width:260px}.rf2{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -149,6 +185,17 @@
   </div>
   <div class="foot2"><span>Concorde Ensemble</span><span class="mono">Video</span></div>
  </div>
+</div></section>
+<section class="rsr" id="research"><div class="g">
+ <div class="l"><div><span class="mono">03 / Research</span><h2>Playing a sound backwards</h2>
+  <p>A summary from the doctoral thesis <i>Sculpting sound through space and tempo</i>, section 3.3.5.</p>
+  <div><a class="btn p" href="https://drive.google.com/file/d/1zZsfM925kwlZkIVnPPQTlP3uV80_JIax/view?usp=sharing" target="_blank" rel="noopener">Read it in the thesis <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
+  <p class="mono">Section 3.3.5 · pp. 213–222</p></div></div>
+ <div class="r"><p class="lead">Can music be played backwards, live, and still be music? Reverso turns the sound of a tape being rewound, familiar to anyone who grew up with cassettes and VHS, into a technique for violin, cello, flute and bass clarinet.</p><div class="blk"><h3><span class="mono">01</span>Beyond the retrograde</h3><p>Counterpoint already knows inversion, retrograde and retrograde inversion. The Reverso technique goes further: it reverses the order of the notes, inverts their dynamics and doubles the note values, so a passage sounds rewound rather than simply mirrored.</p></div><div class="blk"><h3><span class="mono">02</span>From the audio to the score</h3><p>Chord patterns were rendered, reversed in Cubase and transcribed into Sibelius, then reversed again to compare. The first transcription sounded like an ordinary retrograde. Two things were missing: a reversed decrescendo is far steeper than a written crescendo, and a reversed sound has no release, because before an attack there is only silence.</p><p>Mapping the whole envelope solved it. A long crescendo from nothing mirrors the decay, a steep crescendo on a dotted note pulls the sound back, and the attack arrives last, on an accented semiquaver.</p><figure class="rsvg"><svg viewBox="0 0 640 170" role="img" aria-label="Two sound envelopes: a normal note starts with a sharp attack and decays slowly; the Reverso gesture starts from silence, grows, rises steeply and ends on an accent">
+<g fill="none" stroke-width="2.5"><path d="M20 140 L34 30 C80 70 160 118 280 138" stroke="currentColor"/><path d="M360 138 C470 128 540 100 580 62 L600 30 L604 140" stroke="var(--accent)"/></g>
+<g font-family="var(--mono)" font-size="12" fill="currentColor" letter-spacing=".6"><text x="20" y="162">NORMAL NOTE: ATTACK, THEN DECAY</text><text x="360" y="162">REVERSO: FROM NOTHING TO THE ACCENT</text>
+<text x="40" y="26">attack</text><text x="150" y="96">decay</text><text x="372" y="122">crescendo from nothing</text><text x="500" y="56">steep</text><text x="590" y="22">&gt;</text></g>
+<line x1="20" y1="140" x2="290" y2="140" stroke="var(--line)"/><line x1="360" y1="140" x2="620" y2="140" stroke="var(--line)"/></svg><figcaption class="mono">The envelope, turned round</figcaption></figure></div><div class="blk"><h3><span class="mono">03</span>Writing it down</h3><div class="rbg"><div><p>Mirrored beams were tried first and dropped: they looked awkward and got in the way of sight-reading. The final notation is conventional except for one gesture: the steep crescendo on the dotted note is slurred to an accented final semiquaver. Accents rarely end a slur, and that is the point: the player makes one continuous swipe that lands on the accent.</p></div><figure class="wht"><img src="img/research/rev-notation.png" alt="Notation of the Reverso technique: a crescendo from nothing slurred to an accented semiquaver" loading="lazy"><figcaption class="mono">The Reverso gesture</figcaption></figure></div></div><div class="blk"><h3><span class="mono">04</span>With the players</h3><p>Tested with the Concorde Ensemble in the annual workshop at TU Dublin. In the studio, swapping the original and the rewound version made it genuinely hard to tell which was which.</p></div></div>
 </div></section>
 <section style="border-top:1px solid var(--line)"><div class="c" style="display:flex;justify-content:space-between;gap:16px;padding-top:24px;padding-bottom:24px;flex-wrap:wrap">
  <a class="more" href="interference.html"><svg class="ar bkar" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Interference</a><a class="more" href="all-day-i-hear-the-noise-of-waters.html">All Day I Hear the Noise of Waters<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
