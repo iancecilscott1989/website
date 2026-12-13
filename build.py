@@ -414,6 +414,9 @@ WORK_CSS = """
 .sp .l{grid-column:span 6;padding-top:80px}
 .hero{position:relative;overflow:hidden;background:#000;height:460px}
 .hero img{width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
+/* the score image dissolves diagonally from the bottom-left corner into the page */
+.hero:has(img){background:transparent}
+.hero img{-webkit-mask-image:linear-gradient(to top right,transparent 0%,rgba(0,0,0,.15) 22%,rgba(0,0,0,.6) 45%,#000 72%);mask-image:linear-gradient(to top right,transparent 0%,rgba(0,0,0,.15) 22%,rgba(0,0,0,.6) 45%,#000 72%)}
 .hero.hx{display:flex;flex-direction:column;justify-content:flex-start;gap:16px;padding:28px;color:#fff}
 .hero.hx .mono{color:#bbb}
 .hero.hx b{font:700 52px/54px var(--disp);letter-spacing:-1.8px;max-width:9ch;position:relative;z-index:1}
