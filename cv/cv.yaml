@@ -120,7 +120,7 @@ sections:
         systems in the Republic of Ireland for composition and performance research,
         in collaboration with Prof. Gráinne Mulvey and Eamon Fox. The system supports
         experimental spatial orchestration and theatre applications.
-    - date: "2023"
+    - date: 2023 – 2024
       title: "**3D Orchestration (VR Environment) — Open Source Immersive Audio Software**"
       link: "https://jamie-clarke.itch.io/3d-sound-environment"
       where: Ireland
@@ -274,8 +274,8 @@ sections:
       title: "**TV Series production – RIT (Rock in Tuscany) – Author**"
       where: Italy
       text: >-
-        Music TV format broadcast on RTV38, showcasing the best emerging bands from
-        the Tuscan scene. Each episode takes place in a rehearsal-room setting,
+        Music TV format broadcast on TeleRegione Toscana, showcasing the best
+        emerging bands from the Tuscan scene. Each episode takes place in a rehearsal-room setting,
         combining interviews, audience interaction, a live performance and music videos.
     - date: 2011 – 2012
       title: "**Conservatorio Rinaldo Franci, Siena (BA studies) – Student Representative (Student Council)**"
@@ -602,7 +602,7 @@ sections:
         - [Glowies, Eolo Toys, ITA - ENG]
         - [Zzzopa, PMI, ENG - ITA - ESP]
         - [My Princess, Diramix, ENG - ITA]
-        - [Night and Day, Sbabam, ENG]
+        - [Night and Day, Panini, ENG]
         - [Pony Vesticuccioli 2, Diramix, ITA]
         - [Fido Pupù, Goliath, ITA - ENG]
         - [Bon Bons Doll, Cicaboom, ENG]
@@ -700,7 +700,7 @@ sections:
           TV format (the title is a wordplay on “mixology”), produced by *Bomba
           Production & Helios Film*. Composed the official theme and original music for
           the mixology-based TV format.
-        place: Rome, Italy
+        place: Rome, Italy, 2019
       - title: WTR (What the Rap)
         text: >-
           Rap-battle TV format for the RTV 38 channel, produced by *Casalpiano
@@ -751,7 +751,7 @@ sections:
         text: >-
           Produced by *Scientificast*. Episode moderated by Dr Ilaria Zanardi and Dr
           Giuliano Greco. Mix and post-production.
-        place: May 11, 2026
+        place: Jun 3, 2026
       - title: Libri primordiali di buchi neri quantistici
         text: >-
           Produced by *Scientificast*. Scientifibook segment moderated by Andrea Vico
@@ -807,8 +807,8 @@ sections:
         text: >-
           Produced by *Scientificast*. Episode moderated by Dr Valeria Cagno and Dr
           Marco Casolino. Editing, sound design, and post-production.
-        place: Oct 8, 2024
-      - title: Dateci un secondo bambini
+        place: Oct 7, 2024
+      - title: Dateci un secondo, bambini
         text: >-
           Produced by *Scientificast*. Episode moderated by Dr Anna Truzzi and Dr Silvia
           Kuna. Editing, sound design, and post-production.
@@ -817,18 +817,18 @@ sections:
         text: >-
           Produced by *Scientificast*. Episode moderated by Dr Anna Truzzi and Dr
           Giuliana Galati. Editing, sound design, and post-production.
-        place: Mar 6, 2024
+        place: Mar 6, 2023
       - title: Depressione spaziale e canzoni scientifiche
         text: >-
           Produced by *Scientificast*. Episode moderated by Dr Anna Truzzi and Dr Marco
           Casolino, special guest Lorenzo Baglioni interviewed by Dr Giuliana Galati.
           Editing, sound design, and post-production.
-        place: Feb 6, 2024
+        place: Feb 6, 2023
       - title: Il fantascientifico oroscopo 2023 di Scientificast
         text: >-
           Produced by *Scientificast*. Special episode moderated by all the Scientificast
           speakers. Editing, original music, sound design, and post-production.
-        place: Jan 23, 2023
+        place: Jan 22, 2023
       - title: I Segreti delle Colonne Sonore!
         text: >-
           Produced by *FantascientifiCast*. Guest of a live episode hosted by Dr Marco
@@ -837,57 +837,58 @@ sections:
 
   - heading: Audiobook & Narrative Productions
     items:
-      - title: Andrea Bersani novels
+      - title: "Il lato nascosto delle sostanze psicoattive: Un ritmo innato di circa un giorno"
         text: >-
-          Produced by *Scientificast*. **Audiobook series** based on the novels of Andrea
-          Bersani. Editing, original music, sound design, and post-production.
-        place: Apr 18, 2025
+          Produced by *Scientificast*. Special episode moderated by Dr Luca Pellegrino
+          and Francesca Cecilia Lauta. Editing, original music, sound design, and
+          post-production.
+        place: Aug 17, 2026
       - title: Guida Galattica alle RFC del Primo di Aprile
         text: >-
           Produced by *Scientificast*. Special episode moderated by Dr Leonardo Maccari
           and Dr Andrea Bersani. Editing, original music, sound design, and
           post-production.
-        place: Apr 1, 2025
-      - title: "Il lato nascosto delle sostanze psicoattive: I sentieri visionari di peyote e ayahuasca"
-        text: >-
-          Produced by *Scientificast*. Special episode moderated by Dr Luca Pellegrino
-          and Francesca Cecilia Lauta. Editing, original music, sound design, and
-          post-production.
-        place: Mar 21, 2025
+        place: Apr 1, 2026
       - title: "Il lato nascosto delle sostanze psicoattive: Una minuscola fonte di schiavitù globale"
         text: >-
           Produced by *Scientificast*. Special episode moderated by Dr Luca Pellegrino
           and Francesca Cecilia Lauta. Editing, original music, sound design, and
           post-production.
         place: Dec 22, 2025
-      - title: Un ritmo innato di circa un giorno
-        text: >-
-          Produced by *Scientificast*. Special episode moderated by Dr Luca Pellegrino
-          and Francesca Cecilia Lauta. Editing, original music, sound design, and
-          post-production.
-        place: Dec 8, 2025
       - title: Puntata speciale su Bitcoin e Cryptovalute
         text: >-
           Produced by *Scientificast*. Special episode moderated by Dr Luca Pellegrino.
           Editing, original music, sound design, and post-production.
+        place: Aug 18, 2025
       - title: La crittografia, le number stations, le spie
         text: >-
           Produced by *Scientificast*. Special episode moderated by Dr Leonardo Maccari
           and Dr Andrea Bersani. Editing, original music, sound design, and
           post-production.
-        place: Sept 16, 2024
+        place: Aug 18, 2025
       - title: Lamentarsi scientificamente di caldo e freddo
         text: >-
           Produced by *Scientificast*. Special episode moderated by Dr Luca Pellegrino
           and Dr Francesca Cecilia Lauta. Editing, original music, sound design, and
           post-production.
-        place: Jun 11, 2024
+        place: Apr 25, 2025
+      - title: Andrea Bersani novels
+        text: >-
+          Produced by *Scientificast*. **Audiobook series** based on the novels of Andrea
+          Bersani. Editing, original music, sound design, and post-production.
+        place: Apr 18, 2025
+      - title: "Il lato nascosto delle sostanze psicoattive: I sentieri visionari di peyote e ayahuasca"
+        text: >-
+          Produced by *Scientificast*. Special episode moderated by Dr Luca Pellegrino
+          and Francesca Cecilia Lauta. Editing, original music, sound design, and
+          post-production.
+        place: Mar 21, 2025
       - title: Superare le capacità umane
         text: >-
           Produced by *Scientificast*. Special episode moderated by Dr Luca Pellegrino
           and Dr Valeria Cagno. Original music, editing, sound design, and
           post-production.
-        place: Feb 28, 2024
+        place: Jan 8, 2025
 
 # ---------------------------------------------------------------------
 - title: Selection of Record Production
@@ -912,7 +913,7 @@ sections:
     - text: >-
         Composer and Producer, Artist: **Ian Cecil Scott**, ***“Steampunk”*** Fantasy
         Rock, Label: *Flipper Music International*
-      place: Rome, Italy, 2015
+      place: Rome, Italy, 2014
     - text: >-
         Production Assistant and Arranger, Artist: **Francesca Orlando**, single:
         ***“Il mio passo”***, Label: *Top Records*.
@@ -929,6 +930,7 @@ sections:
 # ---------------------------------------------------------------------
 - title: Extracurricular Activities
   size: small
+  keep_together: true
   entries:
     - title: "**Woodworking and Furniture Design**"
       where: Craftsmanship

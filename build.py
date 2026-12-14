@@ -1674,7 +1674,7 @@ You Rock|Boti|ENG
 Glowies|Eolo Toys|ITA ENG
 Zzzopa|PMI|ENG ITA ESP
 My Princess|Diramix|ENG ITA
-Night and Day|Sbabam|ENG
+Night and Day|Panini|ENG
 Pony Vesticuccioli 2|Diramix|ITA
 Fido Pupù|Goliath|ITA ENG
 Bon Bons Doll|Cicaboom|ENG
@@ -1757,18 +1757,18 @@ Leddy|Leddy|ITA ENG
 Silky Pop|Sbabam|ITA
 Softy Friends|Sbabam|ITA
 Bat Pat|Sbabam|ITA ENG
-Trap Tartin|Asmodee|FR
-Chop’ Lapin|Asmodee|FR
-Suricat Cache|Asmodee|FR
+Trap Tartin|Asmodée|FR
+Chop’ Lapin|Asmodée|FR
+Suricat Cache|Asmodée|FR
 Heart2Heart|Hauck|ENG"""
 SPOTS = [tuple(l.split("|")) for l in SPOTS_RAW.splitlines()]
 FORMATS = [
     ("RIT – Rock in Tuscany", "Theme and sound design · TeleRegione Toscana · Ecoframes Film & TV", "2015"),
     ("WTR – What the Rap", "Theme and original music · RTV38 · Casalpiano Studios", "2016"),
-    ("Mamma Micsology", "Theme and original music · Bomba Production & Helios Film", ""),
+    ("Mamma Micsology", "Theme and original music · Bomba Production & Helios Film", "2019"),
 ]
 GAMES = [
-    ("3D Environment", "VR orchestration environment · with Jamie Clarke, Seán Dunne, Brian Duggan", "2024"),
+    ("3D Environment", "VR orchestration environment · with Jamie Clarke, Seán Dunne, Bryan Duggan", "2024"),
     ("Feathered Homes", "Music and sound design for an AI-based videogame · prod. Daniel Kondabarov", "2024"),
     ("Ziggy", "Music and sound design for a browser game", "2021"),
 ]
@@ -1791,18 +1791,19 @@ PODCAST = [
     ("La costante dei batteri resistenti", "Editing, sound design", "2025"),
     ("Memorie asimmetriche di bambini stressati", "Editing, sound design", "2025"),
     ("Pedoni legalmente in orario", "Editing, sound design", "2025"),
+    ("Il lato nascosto delle sostanze psicoattive: Un ritmo innato di circa un giorno", "Special · music, sound design", "2026"),
+    ("Guida Galattica alle RFC del Primo di Aprile", "Special · music, sound design", "2026"),
+    ("Il lato nascosto delle sostanze psicoattive: Una minuscola fonte di schiavitù globale", "Special · music, sound design", "2025"),
+    ("Puntata speciale su Bitcoin e Cryptovalute", "Special · music, sound design", "2025"),
+    ("La crittografia, le number stations, le spie", "Special · music, sound design", "2025"),
+    ("Lamentarsi scientificamente di caldo e freddo", "Special · music, sound design", "2025"),
     ("Andrea Bersani novels", "Audiobook series · music, sound design", "2025"),
-    ("Guida Galattica alle RFC del Primo di Aprile", "Special · music, sound design", "2025"),
-    ("Il lato nascosto delle sostanze psicoattive", "Two specials · music, sound design", "2025"),
-    ("Un ritmo innato di circa un giorno", "Special · music, sound design", "2025"),
-    ("Puntata speciale su Bitcoin e Cryptovalute", "Special · music, sound design", ""),
-    ("Linsostenibile depressione dell’antimateria", "Editing, sound design", "2024"),
-    ("La crittografia, le number stations, le spie", "Special · music, sound design", "2024"),
-    ("Lamentarsi scientificamente di caldo e freddo", "Special · music, sound design", "2024"),
-    ("Dateci un secondo bambini", "Editing, sound design", "2024"),
-    ("Dosare le risate", "Editing, sound design", "2024"),
-    ("Superare le capacità umane", "Special · music, sound design", "2024"),
-    ("Depressione spaziale e canzoni scientifiche", "Editing, sound design", "2024"),
+    ("Il lato nascosto delle sostanze psicoattive: I sentieri visionari di peyote e ayahuasca", "Special · music, sound design", "2025"),
+    ("Superare le capacità umane", "Special · music, sound design", "2025"),
+    ("L’insostenibile depressione dell’antimateria", "Editing, sound design", "2024"),
+    ("Dateci un secondo, bambini", "Editing, sound design", "2024"),
+    ("Dosare le risate", "Editing, sound design", "2023"),
+    ("Depressione spaziale e canzoni scientifiche", "Editing, sound design", "2023"),
     ("Il fantascientifico oroscopo 2023", "Special · music, sound design", "2023"),
     ("I Segreti delle Colonne Sonore!", "FantaScientifiCast · guest", "2021"),
 ]

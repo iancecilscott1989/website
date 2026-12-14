@@ -197,7 +197,9 @@ PREAMBLE = r"""
 \newcommand{\namesize}{\fontsize{14.4}{17}\selectfont}
 \newcommand{\cvsection}[1]{\par\needspace{6\baselineskip}\vspace{13.2pt}{\large\scshape #1\par}\vspace{1.3pt}\hrule height 0.4pt\vspace{13.8pt}\nopagebreak}
 \newcommand{\cvgroup}[2][12pt]{\par\needspace{5\baselineskip}\vspace{#1}{\bfseries\scshape #2\par}\vspace{8pt}\nopagebreak}
-\newcommand{\cventry}[3]{\par\needspace{4\baselineskip}\interlinepenalty=10000\leavevmode\llap{\makebox[85bp][l]{\footnotesize #1}}#2{\unskip\nobreak\hfil\penalty50\hskip2em\hbox{}\nobreak\hfill{\small\lightsc #3}\parfillskip=0pt\finalhyphendemerits=0\par}\nopagebreak\vspace{2.4pt}}
+\newcommand{\cventrykeep}[3]{\cventryi{#1}{#2}{#3}}
+\newcommand{\cventry}[3]{\par\needspace{4\baselineskip}\cventryi{#1}{#2}{#3}}
+\newcommand{\cventryi}[3]{\interlinepenalty=10000\leavevmode\llap{\makebox[85bp][l]{\footnotesize #1}}#2{\unskip\nobreak\hfil\penalty50\hskip2em\hbox{}\nobreak\hfill{\small\lightsc #3}\parfillskip=0pt\finalhyphendemerits=0\par}\nopagebreak\vspace{2.4pt}}
 \newcommand{\cvsmalllines}{\small\fontsize{9}{10.95}\selectfont\nopagebreak}
 \newcommand{\cvsmall}{\small\fontsize{9}{12}\selectfont\nopagebreak}
 \newcommand{\cvnormal}{\normalsize\nopagebreak}
@@ -217,7 +219,12 @@ def build():
     for i, sec in enumerate(data["sections"]):
         body.append(section(sec["title"]))
         if "entries" in sec:
-            body.append("\n".join(entry(e, sec.get("size") == "small") for e in sec["entries"]))
+            es = [entry(e, sec.get("size") == "small") for e in sec["entries"]]
+            if sec.get("keep_together"):  # short sections: never leave one entry alone on a page
+                es = [x.replace(r"\cvendentry", r"\par\nopagebreak\vspace{13.2pt}\nopagebreak") for x in es[:-1]] + es[-1:]
+                es = es[:1] + [x.replace(r"\cventry{", r"\cventrykeep{", 1) for x in es[1:]]
+                body[-1] = r"\needspace{%dpt}" % (60 + 45 * len(es)) + "\n" + body[-1]
+            body.append("\n".join(es))
         elif "list" in sec:
             body.append(numbered(sec["list"])[0])
         elif "groups" in sec:
