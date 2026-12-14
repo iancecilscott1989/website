@@ -187,13 +187,13 @@ sections:
     dur: c. 2′40″
     detail: >-
       Lied for soprano and piano, East Quad Concert Hall, Technological University Dublin, performed
-      by *Elizabeth Hiliard* (soprano) and *David Bremner* (piano). A setting of James Joyce’s
+      by *Elizabeth Hilliard* (soprano) and *David Bremner* (piano). A setting of James Joyce’s
       poem. The work translates the mechanics of recorded sea waves into musical structure, treating
       natural motion as a stochastic generator for arpeggiated piano textures, graphical notation,
       and dynamic energy, musically merging poetry and sonic environment. (Dublin, Ireland, Apr.
       2021)
     short: >-
-      Elizabeth Hiliard, David Bremner; East Quad, TU Dublin. Joyce setting; recorded sea waves
+      Elizabeth Hilliard, David Bremner; East Quad, TU Dublin. Joyce setting; recorded sea waves
       as a stochastic generator.
     in:
     - full
@@ -432,8 +432,8 @@ sections:
   - full
   - academic
   lead:
-    date: 2010 – present
-    title: Freelance composer, sound designer and producer
+    date: 2010 – 2024
+    title: Composer, sound designer and producer for media
     where: Italy and Ireland
     detail: >-
       Over 200 works for film, documentary, television, advertising, games, podcasts and records.
@@ -1227,7 +1227,8 @@ sections:
   - academic
   items:
   - date: 2024 –
-    text: Scientificast, Italian science-communication association — member and producer
+    text: >-
+      Scientificast, Italian science-communication association — member, producer and sound engineer
     detail: >-
       Science-communication platform making scientific knowledge accessible through podcasts,
       live events and outreach for students, educators and the public.
@@ -1323,8 +1324,8 @@ media:
     *Steampunk* (Flipper Music, 2014): album, composer and producer. Productions for Casalpiano
     Studios and Black Widow Records, 2010–2017.
   podcast: >-
-    *Scientificast*, 2021–present: editing, sound design and music for over 25 episodes, specials
-    and audiobooks; host of the segment ScientificHi-Fi.
+    *Scientificast*, 2021–present: producer and sound engineer, with editing, sound design and
+    music for over 25 episodes, specials and audiobooks; host of the segment ScientificHi-Fi.
   tools:
   - - Audio
     - Nuendo, Cubase, Pro Tools, Logic Pro, Reaper, Ableton Live, Max for Live, Sibelius, Finale
