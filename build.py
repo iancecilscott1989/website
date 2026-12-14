@@ -150,14 +150,15 @@ WORKS = [
       video_label="Recording", video_title="Pre-show soundtrack, extract", video_kind="Audio",
       extra_links=[("Cue list (PDF)", "https://drive.google.com/file/d/1vPr2zct9U308DhNzdUdldUfNLV6vx6EJ/view")]),
 ]
-# Further works in the catalogue (from the CV), without their own page yet
-MORE = [("Crystal Oxidation", "Compositional study", ""),
-        ("Shell Shock", "Percussion ensemble and magnetic tape, for the centenary of the First World War, City of Florence", "2018"),
+# Earlier works (from the CV): listed on the Music page without scores
+MORE = [("Shell Shock", "Percussion ensemble and magnetic tape, for the centenary of the First World War, City of Florence", "2018"),
+        ("Sebastiano all’Opera", "Orchestration, commissioned by Teatro dell’Opera di Firenze", "2016"),
         ("Chains", "Ensemble, in memory of Claudio José Boncompagni", "2016"),
         ("Io ve ne priego", "Soprano and ensemble, on the Seikilos Epitaph and Poliziano", "2015"),
         ("Tomorrow, and Tomorrow, and Tomorrow", "Baritone and ensemble, after Macbeth", "2015"),
         ("Polifoneco", "Spatial chamber work for two trumpets, trombone and organ", "2014"),
-        ("Après Avant", "Tenor, alto and ensemble", "2013")]
+        ("Après Avant", "Tenor, alto and ensemble", "2013"),
+        ("Crystal Oxidation", "Compositional study", "")]
 
 # ---------------------------------------------------------------- shell
 def head(title, desc, fname="index.html", extra=""):
@@ -361,6 +362,9 @@ MUSIC_CSS = """
 .wl a:hover .ib{border-color:var(--prim);color:var(--red)}
 .wl a:hover h3{color:var(--red)}
 .wl .x{opacity:.72}
+.ehd{margin:0;padding:14px 32px;border-top:1px solid var(--line);color:var(--ink2)}
+.wl.early .x{padding:16px 32px}.wl.early h3{font-size:17px;line-height:22px}
+@media(max-width:760px){.ehd{padding:12px 20px}.wl.early .x{padding:14px 20px}}
 .wlx{display:grid;grid-template-rows:1fr;transition:grid-template-rows .6s cubic-bezier(.2,0,0,1)}
 .wlx>div{overflow:hidden;min-height:0}
 .wlx>div>.wl{border-top:1px solid var(--line)}
@@ -450,8 +454,8 @@ def build_music():
         btn = (f'<button class="pp" type="button" data-src="{E(pv)}" data-t="{w.get("preview_start", 0)}" aria-pressed="false" aria-label="Listen to an excerpt of {E(w["title"])}">'
                f'<svg class="i1" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5l7.5 4.5L3 10.5z"/></svg><svg class="i2" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.5h2.5v9H2.5zM7 1.5h2.5v9H7z"/></svg></button>') if pv else ""
         rows.append(f'<li{" class=\"pv\"" if pv else ""}>{btn}<a href="{w["slug"]}.html"><div class="n"><span class="mono">{w["no"]}</span><div><h3>{E(w["title"])}</h3><p>{E(w["instr"])}. {E(w["list_line"])}</p></div></div><div class="m"><span class="mono">{E(w["year"])}</span><span class="ib">{AR}</span></div></a></li>')
-    for i, (t, d, y) in enumerate(MORE, len(WORKS) + 1):
-        rows.append(f'<li><div class="x"><div class="n"><span class="mono">{i:02d}</span><div><h3>{E(t)}</h3><p>{E(d)}</p></div></div><div class="m"><span class="tag">{E(y) if y else "Catalogue"}</span></div></div></li>')
+    early = [f'<li><div class="x"><div class="n"><div><h3>{E(t)}</h3><p>{E(d)}</p></div></div><div class="m"><span class="mono">{E(y) if y else "—"}</span></div></div></li>'
+             for t, d, y in MORE]
     body = f'''<main id="music">
 <section><div class="c"><div class="cell mast">
  <div class="l"><div class="row1"><span class="mono">Archive / scores</span><span class="plus" aria-hidden="true">+</span></div>
@@ -461,11 +465,11 @@ def build_music():
   <div class="stats"><div><span class="mono">Concert</span><span>Scores &amp; recordings</span></div><div><span class="mono">Stage</span><span>Theatre &amp; 3D sound</span></div></div></div>
 </div></div></section>
 <section class="rep" id="music-works"><div class="c"><div class="cell g">
- <div class="l"><div><span class="idx">.01</span><span class="mono">Selected repertoire</span><h2 class="h2">Compositions &amp; scores</h2><p>From orchestra to two bowed guitars: works on space, interference and beating, sustained clusters, extended techniques and the instrument itself as material. Works with an arrow open their own page, with score excerpts and a performance video; the rest of the catalogue follows.</p></div>
+ <div class="l"><div><span class="idx">.01</span><span class="mono">Selected repertoire</span><h2 class="h2">Compositions &amp; scores</h2><p>From orchestra to two bowed guitars: works on space, interference and beating, sustained clusters, extended techniques and the instrument itself as material. Each work opens its own page, with score excerpts, a recording and the research behind it. Earlier works, 2013–2018, are listed below without scores.</p></div>
   <div class="frame"><img src="img/int-hero.jpg" alt="Detail of the score of Interference" loading="lazy"></div></div>
- <div class="r"><ul class="wl">{"".join(rows[:3])}</ul>
-  <div class="wlx" id="more-works"><div><ul class="wl">{"".join(rows[3:])}</ul></div></div>
-  <button class="wlbtn" type="button" aria-expanded="false" aria-controls="more-works"><span class="t">More works</span><span class="mono"></span><span class="ic" aria-hidden="true"></span></button></div>
+ <div class="r"><ul class="wl">{"".join(rows)}</ul>
+  <div class="wlx" id="more-works"><div><p class="ehd mono">Earlier works, 2013–2018 · without scores</p><ul class="wl early">{"".join(early)}</ul></div></div>
+  <button class="wlbtn" type="button" aria-expanded="false" aria-controls="more-works" data-open="Hide earlier works"><span class="t">Earlier works</span><span class="mono">{len(MORE)} works, 2013–2018</span><span class="ic" aria-hidden="true"></span></button></div>
 </div></div></section>
 </main>
 ''' + MUSIC_JS
@@ -2182,7 +2186,7 @@ RECORD = [
     ("Education", "Bachelor’s degree in composition", "Conservatorio Luigi Cherubini, Florence. Classical composition.", "2015"),
     ("Teaching", "Teaching assistant", "Queen’s University Belfast, Experimental Popular Musics. Earlier: co-supervision at Trinity College Dublin and TU Dublin.", "2025–26"),
     ("Membership", "Irish Composers’ Collective", "Member.", "2022–"),
-    ("Science communication", "Scientificast", "Member, host of the ScientificHi-Fi segment, sound designer and editor.", "2024–"),
+    ("Science communication", "Scientificast", "Member, producer and sound engineer; host of the ScientificHi-Fi segment.", "2024–"),
     ("Leadership", "Associazione Passignano", "Executive director of a non-profit arts organisation in Italy.", "2019–20"),
     ("Leadership", "Casalpiano Studios Association", "Founder and treasurer: production, events and mentoring for emerging artists.", "2016–20"),
 ]
@@ -2261,7 +2265,7 @@ def build_about():
 <section class="rec"><div class="c"><div class="cell g">
  <div class="l"><div><span class="idx">.02</span><span class="mono">Academic record</span><h2>Education &amp; appointments</h2></div>
   <div class="lang"><span class="mono">Languages</span><span>Italian, native</span><span>English, C1</span><span>French, basic</span></div>
-  <a class="btn" href="files/Ian-Cecil-Scott-CV-short.pdf" target="_blank" rel="noopener">Short CV, 4 pages (PDF)</a><a class="btn" href="files/Ian-Cecil-Scott-CV.pdf" target="_blank" rel="noopener">Full CV (PDF)</a></div>
+  <div style="display:flex;flex-direction:column;gap:12px"><span class="mono">Curriculum vitae</span><a class="btn" href="files/Ian-Cecil-Scott-CV-academic.pdf" target="_blank" rel="noopener">Academic CV (PDF)</a><a class="btn" href="files/Ian-Cecil-Scott-CV-media.pdf" target="_blank" rel="noopener">Film &amp; media CV (PDF)</a><a class="btn" href="files/Ian-Cecil-Scott-CV.pdf" target="_blank" rel="noopener">Complete CV, all works (PDF)</a></div></div>
  <div class="r">{rows}</div>
 </div></div></section>
 <section class="con" id="contact-form"><div class="c"><div class="cell g">
@@ -2707,7 +2711,41 @@ def build_podcast():
          "ScientificHi-Fi, Ian Cecil Scott's monthly segment on sound in the Italian science podcast Scientificast: every episode with its references.",
          POD_CSS, body)
 
+# Recent, on Home: the two latest podcast episodes (automatic) plus these milestones, newest first.
+# Add a line here for news (date as YYYY-MM or YYYY): e.g. the RTÉ Brainstorm article when it is out.
+NEWS = [
+    ("2026-10", "PhD in Music Composition conferred, TU Dublin: <i>Sculpting sound through space and tempo</i>", "research.html#thesis"),
+    ("2026-06", "Paper at the Linux Audio Conference 2026, Maynooth: an open-source VR environment for spatial music", "research.html#publications"),
+    ("2025-12", "Teaching assistant at Queen’s University Belfast, Experimental Popular Musics", "research.html#teaching"),
+    ("2025", "Article in <i>eLife</i>: how spontaneous attention shapes melody in polyphonic listening", "research.html#publications"),
+]
+_MON = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+
+def _when(d):
+    return f"{_MON[int(d[5:7]) - 1]} {d[:4]}" if len(d) >= 7 else d[:4]
+
+def recent_html():
+    items = [(e["date"][:7], f"ScientificHi-Fi {e['n']:02d}: {E(e['topic'])}", f"podcast.html#ep-{e['n']:02d}") for e in EPS[:2]]
+    items += NEWS
+    items = sorted(items, key=lambda x: x[0], reverse=True)[:6]
+    rows = "".join(f'<li><a href="{h}"><span class="mono">{_when(d)}</span><span class="tx">{t}</span><span class="ib">{AR}</span></a></li>' for d, t, h in items)
+    return f"""<section class="recent" aria-labelledby="recent-h"><div class="c"><div class="cell g">
+ <div class="hd"><span class="mono">Activity</span><h2 class="h2" id="recent-h">Recent</h2></div>
+ <ul>{rows}</ul>
+</div></div></section>"""
+
 LATEST_CSS = """
+.recent{border-bottom:1px solid var(--line)}
+.recent .g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+.recent .hd{grid-column:span 3;padding:28px 32px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.recent ul{grid-column:span 9;list-style:none;margin:0;padding:0}
+.recent li+li{border-top:1px solid var(--line)}
+.recent a{display:grid;grid-template-columns:88px minmax(0,1fr) auto;align-items:center;gap:20px;padding:14px 32px;transition:color .12s}
+.recent a:hover{color:var(--red)}
+.recent .tx{font-size:15px;line-height:22px}
+.recent .ib{display:inline-flex;color:var(--ink2)}
+@media(max-width:1000px){.recent .hd,.recent ul{grid-column:span 12;border-right:0}.recent .hd{border-bottom:1px solid var(--line)}}
+@media(max-width:760px){.recent .hd{padding:24px 20px}.recent a{grid-template-columns:72px minmax(0,1fr);gap:12px;padding:12px 20px;align-items:start}.recent .ib{display:none}}
 .latest{border-bottom:1px solid var(--line)}
 .latest .g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
 .latest .p{grid-column:span 8;padding:28px 32px;display:flex;flex-direction:column;gap:14px;border-right:1px solid var(--line)}
@@ -2733,6 +2771,7 @@ def latest_html():
   <h2><a href="podcast.html#ep-{L['n']:02d}">{E(L['topic'])}</a></h2><p class="mt">{_meta(L)}</p>{_player(L)}</div>
  <a class="b" href="photo.html#zine"><span class="bi"><img data-fb src="{ZINE_COVER}" alt=""></span><span><span class="mono">Latest book</span><b>Structured structures</b><span class="more">Read online {AR}</span></span></a>
 </div></div></section>
+{recent_html()}
 <script>document.querySelectorAll('.latest img[data-fb]').forEach(function(i){{function k(){{i.remove()}}if(i.complete&&!i.naturalWidth)k();else i.addEventListener('error',k)}});</script>
 """
 

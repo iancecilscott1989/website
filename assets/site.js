@@ -79,7 +79,7 @@ if(fo){const pages=JSON.parse(fo.dataset.pages),img=$(".fview img",fo),fl=$(".fl
 
 /* Music: the full list of works opens under the first three */
 $$(".wlbtn").forEach(b=>{const x=document.getElementById(b.getAttribute("aria-controls"));if(!x)return;document.documentElement.classList.add("js");const t=$(".t",b),n=$(".mono",b),t0=t.textContent,n0=n.textContent;
- b.addEventListener("click",()=>{const o=b.getAttribute("aria-expanded")!=="true";b.setAttribute("aria-expanded",String(o));x.classList.toggle("open",o);t.textContent=o?"Fewer works":t0;n.textContent=o?"":n0;if(!o)b.closest(".rep").scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})})});
+ b.addEventListener("click",()=>{const o=b.getAttribute("aria-expanded")!=="true";b.setAttribute("aria-expanded",String(o));x.classList.toggle("open",o);t.textContent=o?(b.dataset.open||"Fewer works"):t0;n.textContent=o?"":n0;if(!o)b.closest(".rep").scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})})});
 
 /* one thing plays at a time; when what is playing scrolls out of view it follows you in a small dock.
    Audio (podcast): a dock with play/pause, title, progress and close.

@@ -91,15 +91,17 @@ set `"featured"` to:
 - Instruments that keep the same `id` from one work to the next move across the room; the others appear or fade.
 - Drawing: `assets/spatial.js`, with three.js r128 in `assets/vendor` (MIT licence).
 
-## The CV (PDF)
+## The CVs (PDF)
 
-- `files/Ian-Cecil-Scott-CV.pdf` (linked from About) is generated from `cv/cv.yaml`. Edit the YAML, never the PDF.
-- The same build also writes the 4-page `files/Ian-Cecil-Scott-CV-short.pdf` from the same entries: `short: false` leaves an entry out, `short: true` brings a work or record in, `short_text` / `short_title` / `short_lines` give shorter wording, `short_summary` turns a group of works into one line, `short_order` sets the order of the sections.
-- Build: `python3 cv/build_cv.py` (needs PyYAML and XeLaTeX). The layout reproduces the original LaTeX CV: Cormorant Garamond, dates in the left margin, small-caps section titles with a rule, running head and page numbers.
-- Markup inside the texts: `**bold**`, `*italic*`, `***bold italic***`, `[text](url)`. Numbered lists number themselves.
-- Works (`Professional Compositions`) are written as `title` / `text` / `place`; the build adds "Scott, Ian Cecil." and the quotes. Commercials are one line each: `[title, brand, languages]`.
+- Three PDFs, linked from About, are generated from one file, `cv/data.yaml`, by `python3 cv/make_cv.py` (needs PyYAML and XeLaTeX):
+  - `files/Ian-Cecil-Scott-CV-academic.pdf`: 3 pages, for universities and research funding;
+  - `files/Ian-Cecil-Scott-CV-media.pdf`: 1 page, for producers, agencies and directors;
+  - `files/Ian-Cecil-Scott-CV.pdf`: the complete CV with every work and credit.
+- Edit the YAML, never the PDFs. `in: [full, academic, media]` on a section or item decides where it appears; `short` is the wording of the academic CV, `detail` the full wording; the `media:` block at the end holds the one-page selection.
+- Layout: EB Garamond 11 pt, one column, real text, plain section titles in capitals, so that application portals and AI screeners read it in order.
+- Markup inside texts: `**bold**`, `*italic*`, `***bold italic***`, `[text](url)`.
 - The e-mail is not in the repository: the build reads `CV_EMAIL`, then the git-ignored `cv/.email`, then the previous PDF.
-- Fonts in `cv/fonts`: Cormorant Garamond (SIL OFL) and Font Awesome 5 Free (SIL OFL), with their licences.
+- Fonts in `cv/fonts`: EB Garamond (SIL OFL) with its licence.
 
 ## Licence
 
