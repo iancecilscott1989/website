@@ -91,6 +91,15 @@ set `"featured"` to:
 - Instruments that keep the same `id` from one work to the next move across the room; the others appear or fade.
 - Drawing: `assets/spatial.js`, with three.js r128 in `assets/vendor` (MIT licence).
 
+## The CV (PDF)
+
+- `files/Ian-Cecil-Scott-CV.pdf` (linked from About) is generated from `cv/cv.yaml`. Edit the YAML, never the PDF.
+- Build: `python3 cv/build_cv.py` (needs PyYAML and XeLaTeX). The layout reproduces the original LaTeX CV: Cormorant Garamond, dates in the left margin, small-caps section titles with a rule, running head and page numbers.
+- Markup inside the texts: `**bold**`, `*italic*`, `***bold italic***`, `[text](url)`. Numbered lists number themselves.
+- Works (`Professional Compositions`) are written as `title` / `text` / `place`; the build adds "Scott, Ian Cecil." and the quotes. Commercials are one line each: `[title, brand, languages]`.
+- The e-mail is not in the repository: the build reads `CV_EMAIL`, then the git-ignored `cv/.email`, then the previous PDF.
+- Fonts in `cv/fonts`: Cormorant Garamond (SIL OFL) and Font Awesome 5 Free (SIL OFL), with their licences.
+
 ## Licence
 
 The code (build script, styles, scripts and the instruments in `lab/`) is under the MIT License. Photographs, scores, audio, video, the CV and the texts are (c) Ian Cecil Scott, all rights reserved. See `LICENSE`.

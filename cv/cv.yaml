@@ -1,0 +1,940 @@
+# =====================================================================
+#  Ian Cecil Scott: Curriculum Vitae (the data)
+# =====================================================================
+#  This file holds every entry of the CV. The PDF is made from it by
+#  cv/build_cv.py, which writes files/Ian-Cecil-Scott-CV.pdf.
+#  Nobody needs to touch LaTeX: edit this file, run the build, done.
+#
+#  Inline markup inside any text:
+#    **bold**   *italic*   ***bold italic***   [text](https://link)
+#
+#  Numbered lists number themselves. Dates on the left go in "date".
+#  The contact e-mail is not written here: the build reads it from the
+#  CV_EMAIL variable (or from the previous PDF).
+# =====================================================================
+
+person:
+  name: Ian Cecil Scott, PhD
+  short: Ian Cecil Scott
+  tagline:
+    - [Composition, Music technology, Practice research]
+    - [Interdisciplinary research, Teaching]
+  contacts:
+    - - {icon: home, text: iancecilscott.com, url: "https://www.iancecilscott.com"}
+      - {icon: email}
+    - - {icon: linkedin, text: Ian Cecil Scott, url: "https://www.linkedin.com/in/ian-cecil-scott-2663424b/"}
+      - {icon: scholar, text: Ian Cecil Scott, url: "https://scholar.google.com/citations?user=u5qoY1UAAAAJ"}
+
+sections:
+
+# ---------------------------------------------------------------------
+- title: Education
+  size: small
+  entries:
+    - date: 12/05/2026
+      title: "**PhD** in Music Composition"
+      where: Technological University Dublin
+      lines:
+        - "*[Viva passed November 2025 – Graduated: 30 October 2026]*"
+        - {label: Thesis title, value: Sculpting sound through space and tempo}
+        - {label: Funded by, value: IRC – Irish Research Council 2021 scheme}
+      text: >-
+        This practice-based PhD explores immersive spatial audio as a compositional
+        strategy. Through original compositions, technical experimentation, and applied
+        studies in theatre and film contexts, the thesis proposes a hybrid model linking
+        traditional orchestration with contemporary spatial-audio practice.
+    - date: 24/07/2019
+      title: "**Master’s Degree** in Music Composition"
+      where: Conservatorio Luigi Cherubini, Florence
+      text: Contemporary Classical Composition (10/10)
+    - date: 30/09/2015
+      title: "**Bachelor’s Degree** in Music Composition"
+      where: Conservatorio Luigi Cherubini, Florence
+      text: Classical Composition (9.50/10)
+
+# ---------------------------------------------------------------------
+- title: Research Funding
+  size: small
+  entries:
+    - date: 2021 – 2025
+      title: "**Irish Research Council (IRC) Grant**"
+      where: "€152,000"
+      lines:
+        - {label: Research Project, value: "3D Orchestration: Immersive Analogue Composition Applied to Theatre and Visual Media."}
+      text: >-
+        Funding awarded by the Government of Ireland Postgraduate Scholarship to support
+        the PhD research project *3D Orchestration: Immersive Analogue Composition Applied
+        to Theatre and Visual Media* at Technological University Dublin.
+
+# ---------------------------------------------------------------------
+- title: Peer Reviewed Publications
+  list:
+    - >-
+      *(Under revision to the Journal of Music Theory)* **Ian Cecil Scott**,
+      *“Reassessing Vector Integrity and Redundancy in Pitch-Class Set Theory”*
+    - >-
+      Winchester, Martin M., Kevin Reynolds, Charbel Nebo, **Ian Cecil Scott**, and
+      Giovanni M. Di Liberto. (2025) *“Where is the melody? Spontaneous attention
+      orchestrates melody formation during polyphonic music listening.” eLife* 14.
+      [Q1 Journal]
+
+# ---------------------------------------------------------------------
+- title: Conferences
+  list:
+    - >-
+      **Scott, I.C.**, Clarke, J., Dunne, S., Mulvey, G., Duggan, B. ***“3D Orchestration
+      in Virtual Space: An Open-Source VR Environment for Spatial Music and Immersive
+      Audio”***. Linux Audio Conference 2026 (LAC2026), Maynooth (Ireland), 19 June 2026.
+    - >-
+      **Scott, I.C.** (2023). ***Looking at Nature as a Stochastic Generator***. Research
+      Symposium – Technological University Dublin, 27 April 2023.
+    - >-
+      **Scott, I.C.** (2023). ***Pitch Class Set: Redundancies and Vector Integrity
+      Issues***. Research Seminar – Technological University Dublin, 9 February 2023.
+
+# ---------------------------------------------------------------------
+- title: Digital Tools and Infrastructure
+  entries:
+    - date: "2026"
+      title: "**Pitch Class Set – Matrix**"
+      link: "https://iancecilscott1989.github.io/website/lab.html#pcs-matrix"
+      where: Ireland
+      text: >-
+        Designed and built an open-source, browser-based compositional tool for
+        pitch-class set theory (PCS – Matrix), featuring transposition navigation,
+        interval vector analysis, Forte set identification, and audio playback.
+    - date: "2025"
+      title: "**Beat Frequency Calculator – open source application**"
+      link: "https://iancecilscott1989.github.io/website/lab.html#beat-frequency"
+      where: Ireland
+      text: >-
+        Designed and implemented an open-source HTML-based tool (Beat Frequency
+        Calculator) based on original mathematical modelling of beat frequency
+        generation. It allows composers to compute and audition precise detuned
+        frequencies for rhythm creation through acoustic interference.
+    - date: "2024"
+      title: "**16.1 Loudspeaker System – Black Box Theatre TU Dublin**"
+      where: Ireland
+      text: >-
+        Designed and implemented one of the largest experimental immersive audio
+        systems in the Republic of Ireland for composition and performance research,
+        in collaboration with Prof. Gráinne Mulvey and Eamon Fox. The system supports
+        experimental spatial orchestration and theatre applications.
+    - date: "2023"
+      title: "**3D Orchestration (VR Environment) — Open Source Immersive Audio Software**"
+      link: "https://jamie-clarke.itch.io/3d-sound-environment"
+      where: Ireland
+      text: >-
+        Ian Cecil Scott, Jamie Clarke, Seán Dunne, Bryan Duggan. Developed an
+        open-source virtual reality platform for immersive orchestration research
+        using Unity, enabling real-time spatial manipulation of audio sources and
+        prototyping of alternative orchestral configurations. Developed
+        collaboratively with the Computer Science Department.
+
+# ---------------------------------------------------------------------
+- title: Teaching
+  size: small
+  entries:
+    - date: Dec. 2025 – Jan. 2026
+      title: "**Teaching Assistant** – Marking"
+      where: Queen’s University Belfast
+      lines:
+        - {label: Module, value: MUS 2033 Experimental Popular Musics}
+      text: >-
+        Marked undergraduate coursework for the Level 2 Experimental Popular Musics
+        module (cohort of 61 students), assessing creative diary submissions across
+        practical and written formats.
+    - date: Mar. 2025 – July 2025
+      title: "**Co-Supervisor** Master’s Erasmus+"
+      where: Trinity College Dublin
+      text: >-
+        I co-supervised Master’s student Antonia Schuerg (Erasmus+ placement, Trinity
+        College Dublin – Di Liberto Lab), contributing to the musicological design of
+        the study. My role focused on the selection and structuring of auditory
+        stimuli, a critical factor for the validity and interpretability of the
+        neurophysiological results.
+    - date: Feb. 2024 – May 2024
+      title: "**Co-Supervisor** FYP"
+      where: Technological University Dublin
+      text: >-
+        Co-supervised a final-year undergraduate project developing a digital 3D
+        orchestration environment in virtual reality. Guided students in spatial audio
+        design, compositional workflow, and research development.
+    - date: Oct. 2015 – May 2016
+      title: "**Teaching Assistant**"
+      where: Conservatorio Luigi Cherubini
+      lines:
+        - {label: Module, value: History of Music}
+      text: >-
+        Delivered undergraduate teaching in music history and analysis, including
+        lectures on Mendelssohn, Webern, and the evolution of *The Beggar’s Opera*
+        from John Gay to Britten.
+    - date: Oct. 2014
+      title: "**Instructor** – Workshop"
+      where: PMI Independent Music Project
+      lines:
+        - {label: Organisation, value: Ecoframes Film & TV}
+      text: Workshops on music production and media strategy in Florence and Siena.
+    - date: 2013 – 2017
+      title: "**Music Theory and Instrument Instructor** courses"
+      where: Lizard Academy / Casalpiano Studios
+      lines:
+        - {label: Module, value: Guitar and Piano primary-level students}
+      text: Taught piano, guitar, solfeggio, and music theory to primary-level students.
+    - date: Jan. 2013
+      title: "**Lizard Academy Teaching Certification** Qualification"
+      where: CERDIM
+      lines:
+        - {label: Module, value: Guitar and Piano primary-level students}
+      text: Certified Instructor – Lizard Academy Teaching Certification (CERDIM, 2013)
+
+# ---------------------------------------------------------------------
+- title: Skills
+  skills:
+    - [Languages, "Italian – Native, English – C1 Level (Advanced), French – Basic"]
+    - [Audio and Composition Tools, "Nuendo 14, Cubase Pro 13, Logic Pro, Pro Tools, Sibelius, Finale, Reaper, Ableton, Max for Live, QLab, FMOD (basic knowledge), VCV Rack (basic knowledge), Unity, Dante, Dolby Atmos"]
+    - [Creative Software, "Adobe Suite (Photoshop, Premiere Pro, Lightroom), DaVinci Resolve, Unity (basic knowledge)"]
+    - [Programming, "Python: music21, Mido, Librosa, Neoscore (basic knowledge), C# (basic knowledge), LaTeX."]
+
+# ---------------------------------------------------------------------
+- title: Outreach
+  list:
+    - text: >-
+        Host of the podcast segment ***“ScientificHi-Fi”*** for Scientificast.it,
+        exploring the relationship between music and scientific disciplines. Episodes:
+      lines:
+        - "ep. 6 – “***Alternative Methods of Communication***”, guest Dr Francesca Cecilia Lauta. *Aired on 23 November 2026.*"
+        - "ep. 5 – “***Elephants have a mobile phone?***”, guest Dr Ilaria Zanardi. *Aired on 5 October 2026.*"
+        - "ep. 4 – “***The Irene Project and Édouard-Léon Scott de Martinville***”, guest Dr Andrea Bersani. *Aired on 31 August 2026.*"
+        - "ep. 3 – “***Bone music – USSR bootleg recording pioneers***”, guest journalist Andrea Vico. *Aired on 27 July 2026.*"
+        - "ep. 2 – “***The song that crashed Windows XP laptops in 2005***”, guest Prof. Leonardo Maccari, Ca’ Foscari University of Venice, DAIS Department (Italy). *Aired on 8 June 2026.*"
+        - "ep. 1 – “***How does a bacterium sound?***”, guest Dr Valeria Cagno, Group Leader and Assistant Professor at the Institute of Microbiology of Lausanne (Switzerland). *Aired on 4 May 2026.*"
+    - >-
+      Pint of Science Festival – Newtown Inn and Sports Bar, Dublin, 13 May 2024.
+      ***“Avant-Garde What?”*** An accessible public engagement talk demystifying the
+      world of contemporary and avant-garde music. Discussed the logic, beauty, and
+      cultural significance of “noisy” modern music through selected examples and
+      personal research insights.
+    - >-
+      Workshop – Milan, 20 Oct. 2024. ***“How to take care of your audio engineer”***,
+      a tutorial on how to achieve quality podcast recordings using basic equipment,
+      covering essential recording techniques and practical steps to ensure clear
+      audio for broadcasting, even without professional tools.
+    - >-
+      Guest contributor, ***“FantascientifiCast”*** (Podcast/YouTube). Interviewed by
+      Prof. Marco Casolino, Team Leader of the EUSO Project at RIKEN (Japan), in a
+      programme titled *I Segreti delle Colonne Sonore!*: an exploration of film music
+      history, from the early silent era through the Golden Age of Hollywood, covering
+      the evolution of scoring practices, studio music departments, and iconic composers.
+
+# ---------------------------------------------------------------------
+- title: Professional Experience, Membership and Leadership
+  entries:
+    - date: 2024 – present
+      title: "**Scientificast – Member**"
+      where: Italy
+      text: >-
+        Scientificast.it is an Italian science communication platform dedicated to
+        making scientific knowledge accessible and engaging for wider audiences. The
+        initiative promotes public understanding of science through podcasts, live
+        events, and outreach activities aimed at students, educators, and the general
+        public, fostering curiosity about natural phenomena across scales.
+    - date: 2022 – present
+      title: "**Irish Composers’ Collective (ICC) – Member**"
+      where: Ireland
+      text: >-
+        The Irish Composers’ Collective (formerly the Young Composers’ Collective) was
+        founded in 2003 and is a non-profit organisation dedicated to providing Irish
+        composers with a community for information, education, and the pooling of
+        resources in order to create concerts of their music with professional musicians.
+    - date: 2019 – 2020
+      title: "**Associazione Passignano – Executive Director**"
+      where: Italy
+      text: >-
+        Led programme development, partnerships, and cultural initiatives for a
+        non-profit arts organisation in Italy. Oversaw interdisciplinary events and
+        collaborative projects across music, media, and performance, and supported
+        cultural heritage initiatives focused on Italian architecture, gastronomy, and
+        artisanal craftsmanship.
+    - date: 2016 – 2020
+      title: "**Casalpiano Studios Association – Founder / Treasurer**"
+      where: Italy
+      text: >-
+        Non-profit organisation originating from A.G. System Studio Recording and
+        Mastering (Sinalunga, Italy), supporting emerging artists through music
+        production, events, and mentorship.
+    - date: "2016"
+      title: "**TV Series production – WTR (What the Rap) – Author**"
+      where: Italy
+      text: >-
+        Music TV format broadcast on RTV38: a rap-battle format promoting emerging
+        rappers through live performance and competition, in collaboration with Hard
+        Rock Cafe. Produced by Casalpiano Studios, directed by Matteo Giulio Pagliai.
+    - date: "2015"
+      title: "**TV Series production – RIT (Rock in Tuscany) – Author**"
+      where: Italy
+      text: >-
+        Music TV format broadcast on RTV38, showcasing the best emerging bands from
+        the Tuscan scene. Each episode takes place in a rehearsal-room setting,
+        combining interviews, audience interaction, a live performance and music videos.
+    - date: 2011 – 2012
+      title: "**Conservatorio Rinaldo Franci, Siena (BA studies) – Student Representative (Student Council)**"
+      where: Italy
+      text: >-
+        Represented student interests in institutional discussions, participating in
+        faculty meetings on academic programmes and governance.
+
+# ---------------------------------------------------------------------
+#  Works. Every item is printed as
+#     Scott, Ian Cecil. “Title”. text
+#     (place)
+#  and the numbering runs on through all the groups of this section.
+# ---------------------------------------------------------------------
+- title: Professional Compositions
+  author: Scott, Ian Cecil.
+  groups:
+
+  - heading: Theatre and Concert Works
+    items:
+      - title: Reverso
+        text: >-
+          Recital Hall, Technological University Dublin. Chamber music performed by
+          the *Concorde Ensemble*: Meadhbh O’Rourke (flute), Patrick Burke (bass
+          clarinet), Larissa O’Grady (violin), Martin Johnson (cello). The score
+          explores musical reversal through retrograde structures, ADSR-informed
+          dynamic shaping, and performable transcriptions of reversed audio processes
+          into acoustic notation.
+        place: Dublin, Ireland, May 2024
+      - title: Grey Light
+        text: >-
+          Concert Hall, Technological University Dublin. Wind Ensemble conducted by
+          Prof. Connor O’Riordan, with the Choir Society prepared by Simon Harden. The
+          score explores the translation of natural phenomena and visual atmosphere
+          into musical structure through stochastic processes, timbral shading, and
+          gradual textural transformation, treating nature as a generative source for
+          composition.
+        place: Dublin, Ireland, May 2024
+      - title: Interference
+        text: >-
+          Recital Hall, Technological University Dublin, performed by the *Concorde
+          Ensemble*. The work explores extended instrumental techniques as a means of
+          recreating the distortions and interference effects associated with radio
+          waves and electrical signals, translating electroacoustic phenomena into
+          acoustic chamber writing.
+        place: Dublin, Ireland, May 2023
+      - title: A Portrait of the Artist as a Young Man
+        text: >-
+          Drama production, Black Box Theatre, Technological University Dublin.
+          Original music composition and immersive sound design for a stage adaptation
+          of James Joyce’s work, directed by Prof. Peter McDermott (adaptation by
+          Arthur Riordan).
+        place: Dublin, Ireland, Dec. 2023
+      - title: All Day I Hear the Noise of Waters
+        text: >-
+          Lied for soprano and piano, East Quad Concert Hall, Technological University
+          Dublin, performed by *Elizabeth Hiliard* (soprano) and *David Bremner* (piano). A
+          setting of James Joyce’s poem. The work translates the mechanics of recorded
+          sea waves into musical structure, treating natural motion as a stochastic
+          generator for arpeggiated piano textures, graphical notation, and dynamic
+          energy, musically merging poetry and sonic environment.
+        place: Dublin, Ireland, Apr. 2021
+      - title: Zapping
+        text: >-
+          East Quad Concert Hall, Technological University Dublin, performed by the *TUD
+          Wind Ensemble* conducted by *David Brophy*. The score is a playful wind ensemble
+          work that reimagines the experience of “zapping” through television channels,
+          transforming an original theme across cinematic and television idioms. It
+          combines stylistic collage, quotation, and orchestral craft to move between
+          film logos, 1970s funk, spy/crime scoring, Hollywood adventure, Western, and
+          blockbuster finale gestures.
+        place: Dublin, Ireland, May 2022
+      - title: Millennium Sunset Concert
+        text: >-
+          For orchestra. Abbey of San Miniato al Monte (Florence), performed by the
+          Orchestra *La Filharmonie* conducted by *Nima Keshavarzi*. Commissioned by
+          Associazione Passignano for the millenary celebration of the Abbey’s founding
+          (1018–2018). A four-movement orchestral work inspired by the four elements and
+          the Benedictine tradition of San Miniato al Monte, conceived following
+          discussions with Abbot Bernardo on the Abbey’s millenary. Each movement maps
+          global sound cultures (East Asian, Yiddish, Middle Eastern/North African, and
+          Western traditions), framing music as a shared language for intercultural
+          dialogue and unity.
+        place: Florence, Italy, June 2018
+      - title: Shell Shock
+        text: >-
+          For percussion ensemble and magnetic tape. Commissioned by the City of
+          Florence for the Centenary Memorial of World War I. The work reflects on shell
+          shock and the psychological aftermath of war, using the historical recording
+          of General Diaz’s *“Bollettino della Vittoria”* as heard through the fractured
+          perception of a traumatised soldier reliving episodes of wartime psychosis.
+        place: Florence, Italy, May 2018
+      - title: ’O sole mio
+        text: >-
+          Arrangement and orchestral adaptation of the classic Neapolitan song,
+          composed by Alfredo Mazzucchi and Eduardo Di Capua, for tenor and orchestra.
+          Commissioned by *Teatro Comunale Maccolini*.
+        place: San Casciano Val di Pesa, Italy, Dec. 2017
+      - title: The Importance of Being Earnest
+        text: >-
+          Editorial transcription from the original manuscript by Mario
+          Castelnuovo-Tedesco, commissioned by *Prof. Giovanni Del Vecchio*.
+        place: Florence – Lucca, Italy, Nov. 2017
+      - title: Sebastiano all’Opera
+        text: >-
+          Orchestration for orchestra, commissioned by *Teatro dell’Opera di Firenze* in
+          collaboration with the *Venerabile Arciconfraternita della Misericordia di
+          Firenze*, the University of Florence – Department of Earth Sciences, the
+          Department of Civil Protection, and the Presidency of the Council of Ministers.
+        place: Florence, Italy, Dec. 2016
+      - title: Chains
+        text: >-
+          Ensemble work commissioned by *Conservatorio Luigi Cherubini* in memory of
+          composer and teacher Claudio José Boncompagni. The score reworks fragments,
+          sketches, and compositional ideas developed during his final period of
+          teaching, shaping them into a personal musical tribute.
+        place: Villa Favard di Rovezzano, Florence, Italy, June 2016
+      - title: Io ve ne priego
+        text: >-
+          Short lied for soprano and ensemble, performed at *Teatro di Montepulciano*.
+          The work overlays the melody of the Seikilos Epitaph in canon with a text by
+          Angelo Poliziano, drawn from *La favola di Orfeo*, vv. 249–288.
+        place: Montepulciano, Siena, Italy, Oct. 2015
+      - title: Tomorrow, and Tomorrow, and Tomorrow
+        text: >-
+          Lied for baritone and ensemble, based on Macbeth’s monologue from William
+          Shakespeare’s *Macbeth*. The melodic material is derived from the vocal
+          inflections, rhythm, and expressive contour of Ian McKellen’s spoken
+          interpretation of the monologue (1976). Commissioned by *Play It! Festival*.
+        place: Teatro Verdi, Florence, Italy, Sept. 2015
+      - title: White Christmas – Holy Night
+        text: Arrangements for choir and orchestra, commissioned by *SS. Annunziata Church*.
+        place: Florence, Italy, Dec. 2014
+      - title: Polifoneco
+        text: >-
+          Spatial chamber work for two trumpets in C, trombone, and organ, commissioned
+          by *Firenze Suona Contemporanea Festival*. The work uses echo-based spatial
+          writing, with separated instruments reproducing a central melodic line at
+          delayed temporal and dynamic levels to create natural reverberation, layered
+          polyphony, and shifting acoustic depth.
+        place: Sala del Buonumore, Florence, Italy, July 2014
+      - title: Après Avant
+        text: >-
+          Work for tenor, alto, and ensemble, commissioned by *Conservatorio Luigi
+          Cherubini*. The piece represents an early exploration of balance and
+          counterbalance between vocal and instrumental materials, using concise poetic
+          structures and reflective imagery around transience and death.
+        place: Sala del Buonumore, Florence, Italy, June 2013
+
+  - heading: Screen and Media
+    items:
+      - title: Spring
+        text: >-
+          Original re-score of the animated short film *Spring*, created as part of
+          *Score Relief 2021*, a fundraising initiative supporting the *Backup Hardship
+          Fund* for professionals in the live events and entertainment sector. Original
+          music composition and orchestration.
+        place: Dublin, Ireland, 2021
+      - title: "Paolo Rossi: A Champion Is a Dreamer Who Never Gives Up"
+        text: >-
+          Feature documentary (2020), produced by *Film in Tuscany*. Original music
+          composition for the documentary directed by Gianluca Fellini and Michela
+          Scolari.
+        place: Florence, Italy, 2019
+      - title: Mare di Grano
+        text: >-
+          Feature film produced by *Fair Play Productions*, directed by Fabrizio
+          Guarducci. The film’s theme song *Fantasia* is featured in the soundtrack.
+        place: Florence, Italy, 2017
+      - title: One Less Breath
+        text: >-
+          Original music composition for the short film *One Less Breath*, directed by
+          Andrea Poli and produced by *Ecoframes Film & TV*. The film addresses
+          reforestation and environmental awareness through the relationship between
+          human development and nature.
+        place: Florence, Italy, 2016
+      - title: Nascita di un Museo
+        text: >-
+          Documentary film commissioned by *Sky Arte*, produced by *Ecoframes Film & TV*.
+          Original music composition for the feature documentary directed by Andrea Poli.
+        place: Florence, Italy, 2016
+      - title: Il Riflesso dell’Abisso
+        text: >-
+          Original music composition for the short film *Il Riflesso dell’Abisso*,
+          directed by Matteo Giulio Pagliai and produced by *Ecoframes Film & TV*.
+        place: Florence, Italy, 2015
+      - title: Dr. Filippini
+        text: >-
+          Docufilm produced by *Ecoframes Film & TV*, directed by Matteo Giulio Pagliai.
+          Original music and sound post-production.
+        place: Florence, Italy, 2015
+      - title: The Lovers
+        text: >-
+          Original music composition for the short film *The Lovers*, directed by
+          Matteo Giulio Pagliai and produced by *Ecoframes Film & TV*.
+        place: Florence, Italy, 2015
+      - title: I Boschi del Calcione
+        text: >-
+          Original music composition for the short documentary/tribute film *I Boschi
+          del Calcione*, directed by Mirco Sassoli and produced by *Centro Il Garage*.
+          Commissioned by the *Provincia di Arezzo* and realised with the institutional
+          patronage of the *Comune di Lucignano*.
+        place: Lucignano (AR), Italy, 2015
+      - title: The Yard
+        text: >-
+          Original music composition for the animated short film *The Yard*, directed
+          by Domenico Migliorisi and produced by *Scuola Internazionale Comics*.
+        place: Florence, Italy, 2014
+      - title: Perché non ridi
+        text: >-
+          Original music composition for the animated short film *Perché non ridi*,
+          directed by Giacomo Esposito Vivino and produced by *Scuola Internazionale
+          Comics*.
+        place: Florence, Italy, 2012
+
+  - heading: Corporate and Institutional Media
+    items:
+      - title: Neuroscience Ireland
+        text: >-
+          Campaign work, Neuroscience Ireland, produced by *Ian Cecil Scott*. Author,
+          composer, and director of the official campaign video.
+        place: Dublin, Ireland, 2021
+      - title: TCIN – Trinity College Dublin
+        text: >-
+          Campaign work, Neuroscience Ireland, produced by *TCD*. Author, composer, and
+          director of the official campaign video.
+        place: Dublin, Ireland, 2021
+      - title: FoundCog
+        text: >-
+          Institutional research media project for *Trinity College Dublin*, produced for
+          *Cusack Lab*. Author, composer, and director of a media presentation
+          introducing the ERC-funded FoundCog project, which investigates infant
+          cognitive development through neuroimaging, computational modelling, and deep
+          learning.
+        place: Dublin, Ireland, 2021
+      - title: Ferretti Singapore
+        text: >-
+          Campaign work, brand **Ferretti Group**, produced by *Pagliai Film Group*.
+          Original music composition for the advertising campaign, directed by Matteo
+          Giulio Pagliai.
+        place: Florence, Italy, 2019
+      - title: Ferretti Yachts
+        text: >-
+          Campaign work, brand **Ferretti Group**, produced by *Pagliai Film Group*.
+          Original music composition for the advertising campaign, directed by Matteo
+          Giulio Pagliai.
+        place: Florence, Italy, 2019
+      - title: RIVA Yachts
+        text: >-
+          Campaign work, brand **Riva**, produced by *Pagliai Film Group*. Original
+          music composition for the advertising campaign, directed by Matteo Giulio
+          Pagliai.
+        place: Florence, Italy, 2018
+      - title: Riva
+        text: >-
+          Official brand campaign for *Riva*, produced by *Pagliai Film Group*.
+          Original music for the advertising campaign, directed by Matteo Giulio Pagliai.
+        place: Florence, Italy, 2018
+      - title: Vetreria Etrusca
+        text: >-
+          Corporate media project for *Vetreria Etrusca*, produced by *The Branding
+          Crew*. Original music composition.
+        place: Milan, Italy, 2017
+      - title: La nostra vacanza
+        text: >-
+          Commercial video for *Solo Affitti Vacanze*, produced by *Ecoframes Film & TV*.
+          Original music composition.
+        place: Italy, 2017
+      - title: Villa Monsoglio
+        text: >-
+          Brand advertising project for *Villa Monsoglio*, produced by *Ecoframes Film &
+          TV*. Original music composition.
+        place: Italy, 2016
+      - title: Veneto Banca
+        text: >-
+          Brand advertising project for *Veneto Banca*, produced by *Ecoframes Film &
+          TV*. Original music composition.
+        place: Venice, Italy, 2015
+      - title: SENZATOMICA
+        text: >-
+          Original music composition for the campaign video of *Senzatomica*, an Italian
+          peace and nuclear-disarmament awareness campaign, official partner of ICAN –
+          International Campaign to Abolish Nuclear Weapons, awarded the Nobel Peace
+          Prize in 2017.
+        place: Florence, Italy, 2015
+
+  # Commercials: [title, brand, languages]. Producer: Diaframma ADV.
+  # The build writes the rest of the sentence.
+  - heading: TV Spots & Advertising Media 2013/2015 – 2017/2023
+    ads:
+      producer: Diaframma ADV
+      role: Original music composition for the advertising campaign.
+      items:
+        - [Monsterball, Diramix, ITA - ENG]
+        - [Influencer, Nice, ITA - ENG]
+        - [Frizzy, Panini, ITA]
+        - [STAR WARS costume play, Jazwares, ENG]
+        - [MARVEL costume play, Jazwares, USA]
+        - [My pal, V-TECH, ENG]
+        - [Kidywatch, V-TECH, ENG]
+        - [Ciccio pasticcio, Goliath, ITA]
+        - [Ninco logo jingle, Ninco, ESP]
+        - [Educa logo jingle, Educa, ESP]
+        - [Borras, Borras, ESP]
+        - [Dumpster Diver, Goliath, ENG]
+        - [One trick pony, Goliath, ENG]
+        - [Sequence, Goliath, ENG - ITA]
+        - [Crystal Jam (History series), Panini, ENG - ITA]
+        - [Dominator Savana, Panini, ITA]
+        - [Bolidi Ruggenti, Panini, ITA]
+        - [Borras logo jingle, Borras, ESP]
+        - [Dogs, Panini, ITA]
+        - [Crystal Jam (Pre-history series), Panini, ENG - ITA]
+        - [Crystal Jam (Unicorn series), Panini, ENG - ITA]
+        - [Whoopee Duck, Fuel for fun, ENG]
+        - [Johnny Oops, Bizak, ENG]
+        - [Fashion Hair, Panini, ITA]
+        - [Clip Phone, Idea Lab, ITA]
+        - [Funky Snails, Joker, ENG]
+        - [Puffy Slime, Idea Lab, ENG]
+        - [I-Lulu’s, All in fun, ENG]
+        - [Dominator, Sbabam, ENG]
+        - [You Rock, Boti, ENG]
+        - [Glowies, Eolo Toys, ITA - ENG]
+        - [Zzzopa, PMI, ENG - ITA - ESP]
+        - [My Princess, Diramix, ENG - ITA]
+        - [Night and Day, Sbabam, ENG]
+        - [Pony Vesticuccioli 2, Diramix, ITA]
+        - [Fido Pupù, Goliath, ITA - ENG]
+        - [Bon Bons Doll, Cicaboom, ENG]
+        - [My passport friends, Rainbow, ENG]
+        - [YouYou Little Dolphin, Sbabam, ENG]
+        - [Dress your puppy 2, Diramix, ENG - ITA]
+        - [Flash Spinner, Panini, ITA]
+        - [Cucciolosi, Idea Lab, ITA]
+        - [Pushy Pushy, Cicaboom, ENG - ITA - ESP]
+        - [Vesticuccioli 2, Diramix, ITA]
+        - [Ferox, Panini, ITA]
+        - [My Shushu, Panini, ITA]
+        - [Youyou Sirenettas, Sbabam, ESP]
+        - [Magic Friends Fairies, Sbabam, ITA]
+        - [Doggie Doo, Goliath, ITA - ENG]
+        - [Supermarket Slime, Cicaboom, ITA]
+        - [Chomping Charlie, Goliath, ENG]
+        - [Gobble Monster, Goliath, ENG]
+        - [Youyou Unicorn, Diramix, ITA - ENG]
+        - [Woopy, Panini, ITA]
+        - [L’Isolastore, IsolaStore, ITA]
+        - [Extreme Treasure 2, Sbabam, ITA - ENG]
+        - [Youyou Sirenette, Diramix, ITA - ESP]
+        - [Happy Puppies, Diramix, ENG]
+        - [You Little Kitties, Sbabam, ENG - ITA]
+        - [Tropical Squeezy, Sbabam, ITA]
+        - [Pazzocchi, Diramix, ITA]
+        - [Happy Puppies, Diramix, ITA]
+        - [Youyou Magic Friends, Sbabam, ITA - ENG]
+        - [Slime Sandy, Sbabam, ITA - ENG - ESP]
+        - [Letrazoo, Cicaboom, FR]
+        - [Squishy Super Fluffy rebranding, Diramix, ITA - ENG - ESP]
+        - [Squishy Universe, Diramix, ITA - ENG - ESP]
+        - [Freezy Snow, Cicaboom, ITA - ENG]
+        - [Woobies, Cicaboom, ITA]
+        - [Squishy Super Fluffy, Diramix, ITA - ENG - ESP]
+        - [Cush Cush Cushions, Dimian, ENG]
+        - [Elastic Color, Nice, ITA - ENG]
+        - [Youyou Little Birds, Sbabam, ITA - ENG]
+        - [Youyou Fairy, Sbabam, ITA - ENG]
+        - [Letrabots, Cicaboom, FR, Voice dubbing for the advertising campaign.]
+        - [Pasta, Cicaboom, FR]
+        - [Mad Dog, Goliath, ENG]
+        - [Dragon Snaks, Goliath, ENG]
+        - [Mondo Cameretta, Mondo Cameretta, ITA]
+        - [Best Furry Friends, HeadStart, ENG]
+        - [Sweeties, Splash, ENG]
+        - [Lil’ Cutesies Petites – Lil’ Cutesies Nesting Dolls, JC Toys, ENG - FR]
+        - [Freezy, Sbabam, ENG - ITA]
+        - [Santhè Sant’Anna, Santhè Sant’Anna, ITA]
+        - [Bon Bons, Cicaboom, ITA]
+        - [Pasta Furba Cambia color, Sbabam, ITA - ESP]
+        - [Slimy Crunchy, Joker, ENG]
+        - [Yo pop, Goliath, ENG]
+        - [Kokoro, Sbabam, ITA - ENG - ESP]
+        - [Hairdooz, HeadStart, ENG]
+        - [Popstar Portachiavi, Cicaboom, ITA - ENG]
+        - [Pasta Furba Kamaleon, Cicaboom, ITA - ENG - ESP]
+        - [Fabollosi, Sbabam, ITA - ENG]
+        - [Pasta Furba Kamaleon Fluo e Metal, Sbabam, ITA - ENG - ESP]
+        - [Bubble ball, Cicaboom, ITA - ENG - ESP]
+        - [Squishy Fluffy Slime, Diramix, ITA]
+        - [Squishy Glitter Bomb, Diramix, ITA - ENG - ESP]
+        - [Minimon, Sbabam, ITA - ESP]
+        - [Pasta Furba Superstar, Sbabam, ITA - ENG - ESP]
+        - [Pasta Furba, Sbabam, ITA - ENG - ESP]
+        - [Spinny, Cicaboom, ITA]
+        - [Slime Sandy, Sbabam, ITA - ENG]
+        - [Pasta Magica Superstar, Diramix, ITA - ENG - ESP]
+        - [Brutti, Sbabam, ITA]
+        - [Puffy Balls, Sbabam, ITA - ENG]
+        - [Flying Pizza, Intex, ENG]
+        - [Mini Bolle, Giav Toys, ITA]
+        - [Spray Art, Goliath, ENG]
+        - [Kelly Tintarella, Giav Toys, ITA]
+        - [Pasta Magica, Diramix, ITA - ESP]
+        - [Studio Pets, Sbabam, ITA]
+        - [Squishy Colorbomb, Sbabam, ITA]
+        - [Pasta Furba Crunchy, Sbabam, ITA - ENG]
+        - [Puppy Docky, Cicaboom, ITA]
+        - [Leddy, Leddy, ITA - ENG]
+        - [Fabollosi, Sbabam, ITA - ESP]
+        - [Silky Pop, Sbabam, ITA]
+        - [Softy Friends, Sbabam, ITA]
+        - [Bat Pat, Sbabam, ITA - ENG]
+        - [Trap Tartin, Asmodée, FR]
+        - [Chop’ Lapin, Asmodée, FR]
+        - [Suricat Cache, Asmodée, FR]
+        - [Heart2Heart, Hauck, ENG]
+
+  - heading: TV and Broadcast Formats
+    items:
+      - title: Mamma Micsology
+        text: >-
+          TV format (the title is a wordplay on “mixology”), produced by *Bomba
+          Production & Helios Film*. Composed the official theme and original music for
+          the mixology-based TV format.
+        place: Rome, Italy
+      - title: WTR (What the Rap)
+        text: >-
+          Rap-battle TV format for the RTV 38 channel, produced by *Casalpiano
+          Studios*. Composed the official theme and original music for the format.
+        place: Sinalunga, Italy, 2016
+      - title: RIT – Rock in Tuscany
+        text: >-
+          Emerging-band TV format for the TeleRegione Toscana channel, produced by
+          *Ecoframes Film & TV*. Composed the official theme and sound design for the
+          format.
+        place: Florence, Italy, 2015
+
+  - heading: Videogames & Software
+    items:
+      - title: 3D Environment
+        text: >-
+          Produced by *Ian Cecil Scott, Jamie Clarke, Seán Dunne, Bryan Duggan*. A 3D
+          orchestration tool in virtual space: an open-source VR environment for
+          spatial music and immersive audio.
+        place: Dublin, Ireland, 2024
+      - title: Feathered Homes
+        text: >-
+          Produced by *Daniel Kondabarov*. Composed the music and sound design for an
+          AI-based videogame.
+        place: Dublin, Ireland, 2024
+      - title: Beat Frequency Calculator
+        text: >-
+          Developed by *Ian Cecil Scott*. A compositional software tool that measures
+          the interference produced by closely related pitches and translates these
+          relationships into tempo, pulse, rhythmic speed, and proportional structures
+          for use in score-based composition.
+        place: Dublin, Ireland, 2025
+      - title: Ziggy
+        text: >-
+          Produced by *Ian Cecil Scott*. Original music and sound design for a
+          browser-based video game.
+        place: Dublin, Ireland, 2021
+
+  - heading: Podcast
+    items:
+      - title: Crash di mesoni
+        text: >-
+          Produced by *Scientificast*. ScientificHi-Fi segment **“La canzone che
+          crashava i computer?”**, moderated by Dr Ian Cecil Scott and Dr Leonardo
+          Maccari. Author, mix, and post-production.
+        place: Jun 8, 2026
+      - title: "Speciale viaggio in EFSA: larve fritte, CBD e altre prelibatezze"
+        text: >-
+          Produced by *Scientificast*. Episode moderated by Dr Ilaria Zanardi and Dr
+          Giuliano Greco. Mix and post-production.
+        place: May 11, 2026
+      - title: Libri primordiali di buchi neri quantistici
+        text: >-
+          Produced by *Scientificast*. Scientifibook segment moderated by Andrea Vico
+          and Dr Ian Cecil Scott. Mix and post-production.
+        place: May 11, 2026
+      - title: Pesci matematici con scarpe da basket
+        text: >-
+          Produced by *Scientificast*. ScientificHi-Fi segment **“Che suono fanno i
+          batteri?”**, moderated by Dr Ian Cecil Scott and Dr Valeria Cagno. Author, mix,
+          and post-production.
+        place: May 4, 2026
+      - title: Batteri antichi e scoiattoli infetti
+        text: >-
+          Produced by *Scientificast*. Episode moderated by Dr Valeria Cagno and
+          Francesca Cecilia Lauta. Editing, sound design, and post-production.
+        place: May 26, 2025
+      - title: Estorcere cateteri quantistici
+        text: >-
+          Produced by *Scientificast*. Episode moderated by Dr Luca Pellegrino and Dr
+          Leonardo Maccari. Editing, sound design, and post-production.
+        place: May 19, 2025
+      - title: Numeri e braccia rubati all’agricoltura
+        text: >-
+          Produced by *Scientificast*. Episode moderated by Dr Giuliana Galati and Dr
+          Ilaria Zanardi. Editing, sound design, and post-production.
+        place: May 12, 2025
+      - title: Buchi neri di pacchetti di dati
+        text: >-
+          Produced by *Scientificast*. Episode moderated by Dr Marco Casolino and Dr
+          Leonardo Maccari. Editing, sound design, and post-production.
+        place: May 5, 2025
+      - title: Il turismo spaziale delle nanoplastiche
+        text: >-
+          Produced by *Scientificast*. Episode moderated by Dr Ilaria Zanardi and
+          Giuliana Galati. Editing, sound design, and post-production.
+        place: Apr 21, 2025
+      - title: La costante dei batteri resistenti
+        text: >-
+          Produced by *Scientificast*. Episode moderated by Dr Valeria Cagno and Dr
+          Marco Casolino. Editing, sound design, and post-production.
+        place: Apr 14, 2025
+      - title: Memorie asimmetriche di bambini stressati
+        text: >-
+          Produced by *Scientificast*. Episode moderated by Dr Anna Truzzi and
+          Francesca Cecilia Lauta. Editing, sound design, and post-production.
+        place: Apr 7, 2025
+      - title: Pedoni legalmente in orario
+        text: >-
+          Produced by *Scientificast*. Episode moderated by Dr Ilaria Zanardi and
+          Giorgio Garlaschelli. Editing, sound design, and post-production.
+        place: Mar 31, 2025
+      - title: L’insostenibile depressione dell’antimateria
+        text: >-
+          Produced by *Scientificast*. Episode moderated by Dr Valeria Cagno and Dr
+          Marco Casolino. Editing, sound design, and post-production.
+        place: Oct 8, 2024
+      - title: Dateci un secondo bambini
+        text: >-
+          Produced by *Scientificast*. Episode moderated by Dr Anna Truzzi and Dr Silvia
+          Kuna. Editing, sound design, and post-production.
+        place: Apr 29, 2024
+      - title: Dosare le risate
+        text: >-
+          Produced by *Scientificast*. Episode moderated by Dr Anna Truzzi and Dr
+          Giuliana Galati. Editing, sound design, and post-production.
+        place: Mar 6, 2024
+      - title: Depressione spaziale e canzoni scientifiche
+        text: >-
+          Produced by *Scientificast*. Episode moderated by Dr Anna Truzzi and Dr Marco
+          Casolino, special guest Lorenzo Baglioni interviewed by Dr Giuliana Galati.
+          Editing, sound design, and post-production.
+        place: Feb 6, 2024
+      - title: Il fantascientifico oroscopo 2023 di Scientificast
+        text: >-
+          Produced by *Scientificast*. Special episode moderated by all the Scientificast
+          speakers. Editing, original music, sound design, and post-production.
+        place: Jan 23, 2023
+      - title: I Segreti delle Colonne Sonore!
+        text: >-
+          Produced by *FantascientifiCast*. Guest of a live episode hosted by Dr Marco
+          Casolino.
+        place: Aug 27, 2021
+
+  - heading: Audiobook & Narrative Productions
+    items:
+      - title: Andrea Bersani novels
+        text: >-
+          Produced by *Scientificast*. **Audiobook series** based on the novels of Andrea
+          Bersani. Editing, original music, sound design, and post-production.
+        place: Apr 18, 2025
+      - title: Guida Galattica alle RFC del Primo di Aprile
+        text: >-
+          Produced by *Scientificast*. Special episode moderated by Dr Leonardo Maccari
+          and Dr Andrea Bersani. Editing, original music, sound design, and
+          post-production.
+        place: Apr 1, 2025
+      - title: "Il lato nascosto delle sostanze psicoattive: I sentieri visionari di peyote e ayahuasca"
+        text: >-
+          Produced by *Scientificast*. Special episode moderated by Dr Luca Pellegrino
+          and Francesca Cecilia Lauta. Editing, original music, sound design, and
+          post-production.
+        place: Mar 21, 2025
+      - title: "Il lato nascosto delle sostanze psicoattive: Una minuscola fonte di schiavitù globale"
+        text: >-
+          Produced by *Scientificast*. Special episode moderated by Dr Luca Pellegrino
+          and Francesca Cecilia Lauta. Editing, original music, sound design, and
+          post-production.
+        place: Dec 22, 2025
+      - title: Un ritmo innato di circa un giorno
+        text: >-
+          Produced by *Scientificast*. Special episode moderated by Dr Luca Pellegrino
+          and Francesca Cecilia Lauta. Editing, original music, sound design, and
+          post-production.
+        place: Dec 8, 2025
+      - title: Puntata speciale su Bitcoin e Cryptovalute
+        text: >-
+          Produced by *Scientificast*. Special episode moderated by Dr Luca Pellegrino.
+          Editing, original music, sound design, and post-production.
+      - title: La crittografia, le number stations, le spie
+        text: >-
+          Produced by *Scientificast*. Special episode moderated by Dr Leonardo Maccari
+          and Dr Andrea Bersani. Editing, original music, sound design, and
+          post-production.
+        place: Sept 16, 2024
+      - title: Lamentarsi scientificamente di caldo e freddo
+        text: >-
+          Produced by *Scientificast*. Special episode moderated by Dr Luca Pellegrino
+          and Dr Francesca Cecilia Lauta. Editing, original music, sound design, and
+          post-production.
+        place: Jun 11, 2024
+      - title: Superare le capacità umane
+        text: >-
+          Produced by *Scientificast*. Special episode moderated by Dr Luca Pellegrino
+          and Dr Valeria Cagno. Original music, editing, sound design, and
+          post-production.
+        place: Feb 28, 2024
+
+# ---------------------------------------------------------------------
+- title: Selection of Record Production
+  list:
+    - text: >-
+        Producer, Artist: **Drega**, EP: ***“Da Perfetto Nessuno”*** Hip hop, Label:
+        *Casalpiano Studios*
+      place: Sinalunga, Italy, 2017
+    - text: >-
+        Assistant Producer, Artist: **L’Albero del Veleno**, album: ***“Tale of a Dark
+        Fate”*** Progressive Rock, Produced by *Casalpiano Studios*, Label: *Black Widow
+        Records*
+      place: Sinalunga (SI), Italy, 2017
+    - text: >-
+        Assistant Producer, Artist: **Strawberry Overdrive**, album: ***“Strawberry
+        Overdrive”*** Progressive Rock, Label: *Casalpiano Studios*
+      place: Sinalunga (SI), Italy, 2017
+    - text: >-
+        Assistant Producer, Artist: **Storyboard**, ***“Non Imparo Mai”*** Pop Rock,
+        Label: *Casalpiano Studios*
+      place: Sinalunga (SI), Italy, 2015
+    - text: >-
+        Composer and Producer, Artist: **Ian Cecil Scott**, ***“Steampunk”*** Fantasy
+        Rock, Label: *Flipper Music International*
+      place: Rome, Italy, 2015
+    - text: >-
+        Production Assistant and Arranger, Artist: **Francesca Orlando**, single:
+        ***“Il mio passo”***, Label: *Top Records*.
+      place: Sinalunga (SI), Italy, 2012
+    - text: >-
+        Producer, Project: ***Karaoke Elite, Vol. 2***, Label/Distributor: *Pirames
+        International*. Produced by Riccardo Cherubini and Ian Cecil Scott.
+      place: Sinalunga (SI), Italy, 2011
+    - text: >-
+        Producer, Project: ***Karaoke Elite, Vol. 1***, Label/Distributor: *Pirames
+        International*. Produced by Riccardo Cherubini and Ian Cecil Scott.
+      place: Sinalunga (SI), Italy, 2010
+
+# ---------------------------------------------------------------------
+- title: Extracurricular Activities
+  size: small
+  entries:
+    - title: "**Woodworking and Furniture Design**"
+      where: Craftsmanship
+      text: Independent practice designing and building custom furniture pieces.
+    - title: "**Photography and Visual Publishing**"
+      where: Photography
+      text: >-
+        Self-published photographic zines; contributor to Shutterstock, with
+        experience in editorial composition and visual storytelling.
