@@ -152,6 +152,13 @@ WORKS = [
       video_label="Recording", video_title="Pre-show soundtrack, extract", video_kind="Audio",
       extra_links=[("Cue list (PDF)", "https://drive.google.com/file/d/1vPr2zct9U308DhNzdUdldUfNLV6vx6EJ/view")]),
 ]
+
+# Newest first, by the last year in the range (2022–23 counts as 2023); numbers follow the order.
+def _yr(w):
+    ys = [int(x) for x in __import__("re").findall(r"\d{4}", w["year"])] or [0]
+    return (max(ys), min(ys))
+WORKS.sort(key=_yr, reverse=True)
+for _i, _w in enumerate(WORKS, 1): _w["no"] = f"{_i:02d}"
 # Earlier works (from the CV): listed on the Music page without scores
 MORE = [("Shell Shock", "Percussion ensemble and magnetic tape, for the centenary of the First World War, City of Florence", "2018"),
         ("Sebastiano all’Opera", "Orchestration, commissioned by Teatro dell’Opera di Firenze", "2016"),
