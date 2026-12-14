@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Build Ian Cecil Scott's CV as a PDF from cv/cv.yaml.
 
-    python3 cv/build_cv.py            -> files/Ian-Cecil-Scott-CV.pdf
+    python3 cv/build_cv.py   -> files/Ian-Cecil-Scott-CV.pdf        (complete)
+                             -> files/Ian-Cecil-Scott-CV-short.pdf  (short, same data)
 
 The layout reproduces the original LaTeX CV (Cormorant Garamond, dates in the
 left margin, small-caps section titles with a rule, running head and page
@@ -22,6 +23,22 @@ import yaml
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 OUT = os.path.join(ROOT, "files", "Ian-Cecil-Scott-CV.pdf")
+OUT_SHORT = os.path.join(ROOT, "files", "Ian-Cecil-Scott-CV-short.pdf")
+
+SHORT = False   # True while building the short CV
+SITE = ""       # person.site in cv.yaml, replaces {site}
+
+def pick(d, key, default=None):
+    """The short_<key> value in the short CV when there is one, else <key>."""
+    if SHORT and isinstance(d, dict) and "short_" + key in d:
+        return d["short_" + key]
+    return d.get(key, default) if isinstance(d, dict) else default
+
+def wanted(d, default=True):
+    """In the short CV: short: false drops an item, short: true keeps it."""
+    if not SHORT:
+        return True
+    return d.get("short", default) if isinstance(d, dict) else default
 
 # ------------------------------------------------------------------ e-mail
 def find_email():
@@ -59,7 +76,7 @@ def link(u, text):
 
 def md(s):
     """Inline markup: ***bold italic***, **bold**, *italic*, [text](url)."""
-    s = " ".join(str(s).split())
+    s = " ".join(str(s).replace("{site}", SITE).split())
     links = []
     def keep(m):
         links.append((m.group(1), m.group(2)))
@@ -105,13 +122,13 @@ def section(title):
 
 def entry(e, small):
     date = esc(e.get("date", ""))
-    title = md(e["title"])
+    title = md(pick(e, "title"))
     if e.get("link"):
         title += r" \hspace{2pt}" + link(e["link"], "(link)")
     where = esc(e.get("where", ""))
     out = [r"\cventry{%s}{%s}{%s}" % (date, title, where)]
     lines = []
-    for l in e.get("lines", []):
+    for l in pick(e, "lines", []) or []:
         if isinstance(l, dict):
             lines.append(r"%s: \textcolor{cvblue}{\textbf{\textit{%s}}}" % (esc(l["label"]), esc(l["value"])))
         else:
@@ -119,12 +136,14 @@ def entry(e, small):
     body = r"\cvsmall" if small else r"\cvnormal"
     if lines:
         out.append(r"{\cvsmalllines %s\par}" % r"\\".join(lines))
-    if e.get("text"):
-        out.append(r"{%s %s\par}" % (body, md(e["text"])))
+    if pick(e, "text"):
+        out.append(r"{%s %s\par}" % (body, md(pick(e, "text"))))
     out.append(r"\cvendentry")
     return "\n".join(out)
 
-def item(n, text, place=None, lines=()):
+def item(n, text, place=None, lines=(), inline=False):
+    if place and inline:
+        text, place = text + r" (%s)" % esc(place), None
     out = [r"\item[%s.] %s\par" % (n, text)]
     for l in lines:
         out.append(r"\cvsubline %s\par" % md(l))
@@ -135,11 +154,14 @@ def item(n, text, place=None, lines=()):
 def numbered(items, start=1):
     out = [r"\begin{cvlist}"]
     n = start
+    opt_in = any(isinstance(i, dict) and i.get("short") is True for i in items)
     for it in items:
+        if not wanted(it, not opt_in):
+            continue
         if isinstance(it, str):
             out.append(item(n, md(it)))
         else:
-            out.append(item(n, md(it["text"]), it.get("place"), it.get("lines", ())))
+            out.append(item(n, md(pick(it, "text")), it.get("place"), pick(it, "lines", ()) or (), inline=SHORT))
         n += 1
     out.append(r"\end{cvlist}")
     return "\n".join(out), n
@@ -149,8 +171,24 @@ def works(sec):
     out, n = [], 1
     def work(t, text):
         return r"%s \textbf{\textit{“%s”}}. %s" % (author, esc(t), text)
-    for gi, g in enumerate(sec["groups"]):
-        out.append(r"\cvgroup%s{%s}" % ("[0.8pt]" if gi == 0 else "", esc(g["heading"])))
+    first = True
+    for g in sec["groups"]:
+        if SHORT:
+            chosen = [it for it in g.get("items", []) if it.get("short") is True]
+            if not chosen and not g.get("short_summary"):
+                continue
+        out.append(r"\cvgroup%s{%s}" % ("[0.8pt]" if first else "", esc(g["heading"])))
+        first = False
+        if SHORT:
+            if chosen:
+                out.append(r"\begin{cvlist}")
+                for it in chosen:
+                    out.append(item(n, work(it["title"], md(pick(it, "text", ""))), it.get("place"), inline=True))
+                    n += 1
+                out.append(r"\end{cvlist}")
+            if g.get("short_summary"):
+                out.append(r"\cvsummary{%s}" % md(g["short_summary"]))
+            continue
         out.append(r"\begin{cvlist}")
         if "items" in g:
             for it in g["items"]:
@@ -206,20 +244,36 @@ PREAMBLE = r"""
 \newcommand{\cvendentry}{\par\vspace{13.2pt}}
 \newcommand{\cvplace}[1]{\nopagebreak\vspace{3.9pt}#1\par}
 \newcommand{\cvsubline}{\vspace{3.9pt}}
+\newcommand{\cvsummary}[1]{\par{\leftskip=24.9bp #1\par}\vspace{3pt}}
+\newcommand{\cvnote}[1]{{\small\itshape #1\par}\nopagebreak\vspace{9pt}\nopagebreak}
 \newcommand{\cvskill}[2]{\par\textbf{#1} -- #2\par\vspace{10pt}}
 \newenvironment{cvlist}{\begin{list}{}{\setlength{\leftmargin}{24.9bp}\setlength{\labelsep}{4.9bp}\setlength{\labelwidth}{20pt}\setlength{\itemsep}{7.6pt}\setlength{\parsep}{0pt}\setlength{\topsep}{0pt}\setlength{\partopsep}{0pt}}\vspace{-1.2pt}\raggedright\interlinepenalty=10000}{\end{list}\vspace{1.8pt}}
 """
 
-def build():
+def build(short=False):
+    global SHORT, SITE
+    SHORT = short
     data = yaml.safe_load(open(os.path.join(HERE, "cv.yaml"), encoding="utf-8"))
+    SITE = data["person"].get("site", "")
+    out_pdf = OUT_SHORT if short else OUT
     email = find_email()
     if not email:
         print("warning: no e-mail found (set CV_EMAIL); the header will not show it", file=sys.stderr)
     body = [header(data["person"], email)]
-    for i, sec in enumerate(data["sections"]):
-        body.append(section(sec["title"]))
+    sections = data["sections"]
+    if short and data.get("short_order"):
+        order = data["short_order"]
+        sections = sorted(sections, key=lambda x: order.index(x["title"]) if x["title"] in order else len(order))
+    for i, sec in enumerate(sections):
+        if not wanted(sec):
+            continue
+        if "groups" in sec:  # never strand a list title at the foot of a page
+            body.append(r"\needspace{150pt}")
+        body.append(section(pick(sec, "title")))
+        if SHORT and sec.get("short_note"):
+            body.append(r"\cvnote{%s}" % md(sec["short_note"]))
         if "entries" in sec:
-            es = [entry(e, sec.get("size") == "small") for e in sec["entries"]]
+            es = [entry(e, sec.get("size") == "small") for e in sec["entries"] if wanted(e)]
             if sec.get("keep_together"):  # short sections: never leave one entry alone on a page
                 es = [x.replace(r"\cvendentry", r"\par\nopagebreak\vspace{13.2pt}\nopagebreak") for x in es[:-1]] + es[-1:]
                 es = es[:1] + [x.replace(r"\cventry{", r"\cventrykeep{", 1) for x in es[1:]]
@@ -231,7 +285,8 @@ def build():
             body.append(works(sec))
         elif "skills" in sec:
             body.append(skills(sec["skills"]))
-    tex = PREAMBLE + "\\begin{document}\n\\thispagestyle{empty}\n\\raggedright\n\\vspace*{-39.4pt}\n" + "\n\n".join(body) + "\n\\end{document}\n"
+    pre = PREAMBLE.replace("Curriculum Vitae}", "Curriculum Vitae (short)}") if short else PREAMBLE
+    tex = pre + "\\begin{document}\n\\thispagestyle{empty}\n\\raggedright\n\\vspace*{-39.4pt}\n" + "\n\n".join(body) + "\n\\end{document}\n"
 
     with tempfile.TemporaryDirectory() as tmp:
         shutil.copytree(os.path.join(HERE, "fonts"), os.path.join(tmp, "fonts"))
@@ -249,9 +304,10 @@ def build():
         warn = [l for l in log.splitlines() if "Missing character" in l or "Overfull" in l]
         for w in warn[:20]:
             print("note:", w)
-        os.makedirs(os.path.dirname(OUT), exist_ok=True)
-        shutil.copy(os.path.join(tmp, "cv.pdf"), OUT)
-    print("wrote", os.path.relpath(OUT, ROOT))
+        os.makedirs(os.path.dirname(out_pdf), exist_ok=True)
+        shutil.copy(os.path.join(tmp, "cv.pdf"), out_pdf)
+    print("wrote", os.path.relpath(out_pdf, ROOT))
 
 if __name__ == "__main__":
-    build()
+    build(short=False)   # the complete CV first: the short one reads the e-mail from it if needed
+    build(short=True)

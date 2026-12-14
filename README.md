@@ -94,6 +94,7 @@ set `"featured"` to:
 ## The CV (PDF)
 
 - `files/Ian-Cecil-Scott-CV.pdf` (linked from About) is generated from `cv/cv.yaml`. Edit the YAML, never the PDF.
+- The same build also writes the 4-page `files/Ian-Cecil-Scott-CV-short.pdf` from the same entries: `short: false` leaves an entry out, `short: true` brings a work or record in, `short_text` / `short_title` / `short_lines` give shorter wording, `short_summary` turns a group of works into one line, `short_order` sets the order of the sections.
 - Build: `python3 cv/build_cv.py` (needs PyYAML and XeLaTeX). The layout reproduces the original LaTeX CV: Cormorant Garamond, dates in the left margin, small-caps section titles with a rule, running head and page numbers.
 - Markup inside the texts: `**bold**`, `*italic*`, `***bold italic***`, `[text](url)`. Numbered lists number themselves.
 - Works (`Professional Compositions`) are written as `title` / `text` / `place`; the build adds "Scott, Ian Cecil." and the quotes. Commercials are one line each: `[title, brand, languages]`.
