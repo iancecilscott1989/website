@@ -13,8 +13,10 @@ FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="p
 DL = '<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>'
 AR = '<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>'
 BACK = '<svg class="ar bkar" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>'
-# Public address of the site. When iancecilscott.com points to GitHub Pages, change this line to "https://iancecilscott.com/"
-SITE = "https://iancecilscott1989.github.io/website/"
+# Public address of the site. When a custom domain is set in Settings → Pages, GitHub adds a CNAME file
+# to the repository and every following build switches canonical links, sitemap, robots and the 404 page to it.
+_CNAME = _p.Path(__file__).with_name("CNAME")
+SITE = f"https://{_CNAME.read_text().strip()}/" if _CNAME.exists() and _CNAME.read_text().strip() else "https://iancecilscott1989.github.io/website/"
 BASE = "/" + SITE.split("/", 3)[3]  # path of the site on its host, for the 404 page
 SHARE = "img/og.jpg"  # image shown when a page is shared (1200 x 630)
 FORM = "https://docs.google.com/forms/d/e/1FAIpQLSdXKj0rUi1263i6_4mICHJiOPkB_OI9S_hbMTtZL4k-lpKZRg/viewform"
@@ -309,7 +311,7 @@ def build_home():
     style += LATEST_CSS
     body = body.replace("<!--LATEST-->", re.sub(r"<style>.*?</style>", "", latest_html(), flags=re.S))
     page("index.html", "home", "Ian Cecil Scott, composer and researcher",
-         "Ian Cecil Scott, composer, orchestrator and researcher in spatial and immersive audio, based in Belfast. PhD in composition, TU Dublin: concert works, music for film and advertising, research, a podcast on sound and photography.",
+         "Ian Cecil Scott, composer and researcher in spatial and immersive audio, Belfast. PhD, TU Dublin: concert works, music for film and advertising, research, podcast.",
          style, body, PERSON_LD)
 
 # ---------------------------------------------------------------- music & research (from the Stitch "Music & Research" screen)
@@ -474,7 +476,7 @@ def build_music():
 </main>
 ''' + MUSIC_JS
     page("music.html", "music", "Scores — Ian Cecil Scott",
-         "Catalogue of compositions and research by a composer in spatial audio: a numbered list of works with durations, each opening its own page, and research projects in VR spatialisation, pitch-class tools and sound separation.",
+         "Selected concert and stage works by Ian Cecil Scott, with score excerpts, recordings and the research behind each piece, plus a list of earlier works.",
          MUSIC_CSS, body)
 
 # ---------------------------------------------------------------- work page (from the Stitch "Composition detail" screen)
@@ -1054,7 +1056,7 @@ TOOLS = [
     ("2026", "Pitch Class Set Matrix", "Browser tool for pitch-class set theory: transposition navigation, interval-vector analysis, Forte set identification and audio playback.", "Open source"),
     ("2025", "Beat Frequency Calculator", "Based on an original model of beat-frequency generation: compute and audition detuned frequencies to build rhythm from acoustic interference.", "Open source"),
     ("2024", "16.1 loudspeaker system, Black Box Theatre, TU Dublin", "One of the largest experimental immersive audio systems in the Republic of Ireland, for composition and performance research. With Prof. Gráinne Mulvey and Eamon Fox.", "Infrastructure"),
-    ("2023", "3D Orchestration, VR environment", "Virtual-reality platform in Unity for placing audio sources in space in real time and trying alternative orchestral layouts. With Jamie Clarke, Seán Dunne and Brian Duggan, Computer Science, TU Dublin.", "Open source"),
+    ("2023", "3D Orchestration, VR environment", "Virtual-reality platform in Unity for placing audio sources in space in real time and trying alternative orchestral layouts. With Jamie Clarke, Seán Dunne and Bryan Duggan, Computer Science, TU Dublin.", "Open source"),
 ]
 TEACH = [
     ("2025–26", "Teaching assistant, marking", "Queen’s University Belfast. MUS 2033 Experimental Popular Musics."),
@@ -2020,7 +2022,7 @@ LAB = [
     dict(id="3d-orchestration", name="3D Orchestration", year="2023", status="Download",
          what="Virtual-reality software for placing the instruments of an orchestra in space and moving them in real time, to try layouts that a concert hall cannot offer. Sources react to nearby surfaces and to the audience.",
          steps=["Open it on itch.io and press “Run tool” to try it in the browser, or download it for Windows or Mac.", "Place instruments as sound sources in the room, around the listener.", "Move them, change the room, and listen to how the sound responds."],
-         who="Ian Cecil Scott, Jamie Clarke, Seán Dunne, Brian Duggan · TU Dublin · made with Unity",
+         who="Ian Cecil Scott, Jamie Clarke, Seán Dunne, Bryan Duggan · TU Dublin · made with Unity",
          links=[("Try it in your browser", "https://jamie-clarke.itch.io/3d-sound-environment"), ("Paper, Linux Audio Conference 2026", "research.html#publications")],
          src="video", video="EF6ugf2otz8", note="", widget="https://itch.io/embed/2709720",
          download=("https://jamie-clarke.itch.io/3d-sound-environment", "Windows and Mac, free on itch.io"), code="https://github.com/genericvillager/3D-Orchestration-Project"),
