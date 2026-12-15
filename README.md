@@ -65,7 +65,7 @@ set `"featured"` to:
 - **Address of the site:** `SITE` at the top of `build.py`. When iancecilscott.com points to GitHub Pages, change it there: canonical links, share previews, sitemap and the 404 page follow.
 - **Share image:** `img/og.jpg` (1200 × 630), shown when a page is shared on LinkedIn, WhatsApp and similar. Icons: `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`.
 - **Search engines:** `sitemap.xml` and `robots.txt` are written by `build.py`; Home and About carry structured data (Person, location Belfast only).
-- **Contact address:** not written in the code. It comes from the repository variable `SITE_EMAIL` (Settings → Secrets and variables → Actions → Variables), which the daily build reads. Without it, About shows the contact form only.
+- **Contact address:** `info@iancecilscott.com`, set as `EMAIL` near the top of `build.py` (a public address on the domain, forwarded by LetsHost to Ian's inbox). It appears on About, in every footer and in the Person structured data. The repository variable `SITE_EMAIL`, if set, overrides it. Never put a private address on the site.
 
 ## Accessibility and structured data
 

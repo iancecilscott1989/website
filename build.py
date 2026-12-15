@@ -21,6 +21,10 @@ SITE = f"https://{_CNAME.read_text().strip()}/" if _CNAME.exists() and _CNAME.re
 BASE = "/" + SITE.split("/", 3)[3]  # path of the site on its host, for the 404 page
 SHARE = "img/og.jpg"  # image shown when a page is shared (1200 x 630)
 FORM = "https://docs.google.com/forms/d/e/1FAIpQLSdXKj0rUi1263i6_4mICHJiOPkB_OI9S_hbMTtZL4k-lpKZRg/viewform"
+# Public contact address: info@ on the domain, forwarded to Ian's inbox (set up at LetsHost, Dec 2026).
+# The repository variable SITE_EMAIL, if set, takes its place. Never put a private address here.
+import os
+EMAIL = os.environ.get("SITE_EMAIL", "").strip() or "info@iancecilscott.com"
 
 NAV = [("home", "Home", "index.html"), ("about", "About", "about.html"), ("music", "Scores", "music.html"), ("media", "Media", "media.html"),
        ("research", "Research", "research.html"), ("podcast", "Podcast", "podcast.html"),
@@ -247,6 +251,7 @@ PERSON = {
                    "Electroacoustic music", "Film music", "Sound design", "Science communication"],
     "knowsLanguage": ["en", "it"],
     "identifier": {"@type": "PropertyValue", "propertyID": "ORCID", "value": "0000-0003-2292-9382"},
+    "email": EMAIL,
     "sameAs": ["https://orcid.org/0000-0003-2292-9382", "https://www.linkedin.com/in/ian-cecil-scott-2663424b", "https://www.instagram.com/ianc.scott"],
 }
 ME_REF = {"@type": "Person", "@id": ME, "name": "Ian Cecil Scott", "url": SITE}
@@ -283,7 +288,7 @@ FOOTER = f'''<footer class="sf" id="contact">
  <div class="c"><div class="cell fg">
   <div><b>Ian Cecil Scott</b><p>PhD, composer and researcher in spatial and immersive audio, and photographer. Archive of scores, lab instruments and photographs.</p></div>
   <nav aria-label="Directory"><span class="mono">Directory</span><ul class="two"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="music.html">Scores</a></li><li><a href="media.html">Media</a></li><li><a href="research.html">Research</a></li><li><a href="podcast.html">Podcast</a></li><li><a href="lab.html">Open Lab</a></li><li><a href="photo.html">Photo</a></li></ul></nav>
-  <div><span class="mono">Connect</span><ul><li><a href="{FORM}" target="_blank" rel="noopener">Contact form</a></li><li><a href="https://orcid.org/0000-0003-2292-9382" target="_blank" rel="noopener me">ORCID</a></li><li><a href="https://www.linkedin.com/in/ian-cecil-scott-2663424b" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.instagram.com/ianc.scott" target="_blank" rel="noopener">Instagram @ianc.scott</a></li></ul></div>
+  <div><span class="mono">Connect</span><ul><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="{FORM}" target="_blank" rel="noopener">Contact form</a></li><li><a href="https://orcid.org/0000-0003-2292-9382" target="_blank" rel="noopener me">ORCID</a></li><li><a href="https://www.linkedin.com/in/ian-cecil-scott-2663424b" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.instagram.com/ianc.scott" target="_blank" rel="noopener">Instagram @ianc.scott</a></li></ul></div>
  </div></div>
  <div class="fb"><div class="c"><span class="mono">© Ian Cecil Scott 2026</span><span class="mono">Swiss Galleria</span></div></div>
 </footer>
@@ -2194,10 +2199,7 @@ LAB_STK_CSS = """
 
 
 # ---------------------------------------------------------------- about & contact
-# The contact address is not written in this file: it comes from the SITE_EMAIL variable
-# (on GitHub: Settings → Secrets and variables → Actions → Variables). Without it the page uses the contact form.
-import os
-EMAIL = os.environ.get("SITE_EMAIL", "").strip()
+# The contact address (EMAIL) is set near the top of this file.
 RECORD = [
     ("Education", "PhD in music composition", "Technological University Dublin. Thesis: Sculpting sound through space and tempo. Irish Research Council scholarship, 2021–2025. Conferred October 2026.", "2026"),
     ("Education", "Master’s degree in composition", "Conservatorio Luigi Cherubini, Florence. Contemporary classical composition, 10/10.", "2019"),
