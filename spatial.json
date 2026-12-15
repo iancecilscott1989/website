@@ -626,6 +626,104 @@
    ]
   },
   {
+   "id": "lady-keiths-lament",
+   "title": "Lady Keith's Lament",
+   "sub": "Lament for eight harps, spatial recording",
+   "year": "",
+   "room": "eq-concert-hall",
+   "ready": true,
+   "text": "The same eight harpists and the same microphones as Elizabeth Kelly's Delight: a double ORTF pair (front and rear) and a large-diaphragm cardioid at the centre of the arc, placed in third-order Ambisonics in the direction each capsule faced. In a slow piece the hall itself becomes audible: listen to the reverberation arriving from the seating behind.",
+   "source": "Positions from a photograph of the session (Ian C. Scott Photography); hall measurements estimated.",
+   "audio": "audio/lady-keiths-lament-binaural.mp3",
+   "photo": {
+    "src": "img/research/harps-session.jpg",
+    "alt": "Eight harpists seated in an arc around a microphone stand on the stage of the Concert Hall, East Quad, TU Dublin",
+    "credit": "The recording session · photo Ian C. Scott"
+   },
+   "instruments": [
+    {
+     "id": "harp1",
+     "name": "Harp 1",
+     "family": "harp",
+     "xz": [
+      -2.95,
+      0.52
+     ],
+     "az": 100
+    },
+    {
+     "id": "harp2",
+     "name": "Harp 2",
+     "family": "harp",
+     "xz": [
+      -2.74,
+      -0.58
+     ],
+     "az": 78
+    },
+    {
+     "id": "harp3",
+     "name": "Harp 3",
+     "family": "harp",
+     "xz": [
+      -1.84,
+      -1.84
+     ],
+     "az": 45
+    },
+    {
+     "id": "harp4",
+     "name": "Harp 4",
+     "family": "harp",
+     "xz": [
+      -0.52,
+      -2.45
+     ],
+     "az": 12
+    },
+    {
+     "id": "harp5",
+     "name": "Harp 5",
+     "family": "harp",
+     "xz": [
+      0.52,
+      -2.45
+     ],
+     "az": -12
+    },
+    {
+     "id": "harp6",
+     "name": "Harp 6",
+     "family": "harp",
+     "xz": [
+      1.84,
+      -1.84
+     ],
+     "az": -45
+    },
+    {
+     "id": "harp7",
+     "name": "Harp 7",
+     "family": "harp",
+     "xz": [
+      2.7,
+      -0.72
+     ],
+     "az": -75
+    },
+    {
+     "id": "harp8",
+     "name": "Harp 8",
+     "family": "harp",
+     "xz": [
+      2.95,
+      0.52
+     ],
+     "az": -100
+    }
+   ]
+  },
+  {
    "id": "mozart-don-giovanni",
    "title": "W. A. Mozart, Don Giovanni",
    "sub": "Donna Elvira’s aria",
