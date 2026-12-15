@@ -319,7 +319,9 @@
     $(".spx-text").textContent = p.text || "";
     $(".spx-src").textContent = p.source || "";
     const au = $(".spx-audio");
-    if (p.audio) {
+    engines.forEach(e => e.pause());
+    if (turning(p)) turnPlayer(p, au);
+    else if (p.audio) {
       au.hidden = false; au.innerHTML = `<span class="mono">Listen with headphones · binaural</span><audio controls preload="none" src="${esc(p.audio)}"></audio>`;
       const el = au.querySelector("audio");
       ["play", "pause", "ended"].forEach(ev => el.addEventListener(ev, () => syncPlaying(p.id, !el.paused)));
@@ -338,6 +340,51 @@
     } else if (ph) { ph.hidden = true; ph.innerHTML = ""; }
     root.querySelectorAll(".spx-list button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.id === p.id)));
   }
+  /* sound that turns with the room: works with a "rotate" file get their own player (assets/spatial-rotate.js);
+     dragging the room turns the listener, so what is in front on screen is in front in the headphones */
+  const engines = new Map(), broken = new Set();
+  const turning = p => !!(p.rotate && window.SpxRotate && SpxRotate.supported() && !broken.has(p.id));
+  const yaw = () => controls.getAzimuthalAngle();
+  const mmss = t => { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); };
+  function engineFor(p) {
+    let e = engines.get(p.id);
+    if (!e) {
+      e = SpxRotate.create(p.rotate, st => {
+        if (st.error && !broken.has(p.id)) {   /* this browser could not do it: back to the plain binaural file */
+          broken.add(p.id); e.destroy(); engines.delete(p.id);
+          if (current === p) describe(p);
+          return;
+        }
+        if (current === p) { syncPlaying(p.id, st.playing); paintTurn(p); }
+      });
+      e.setYaw(yaw()); engines.set(p.id, e);
+    }
+    return e;
+  }
+  function turnPlayer(p, au) {
+    au.hidden = false;
+    au.innerHTML = `<span class="mono">Listen with headphones · drag the room and the sound turns with it</span>
+      <div class="spx-turn"><button type="button" class="spx-turn-play" aria-label="Play">▶</button>
+      <input type="range" class="spx-turn-bar" min="0" max="1000" value="0" aria-label="Position in the recording">
+      <span class="spx-turn-time mono">0:00</span></div><span class="spx-turn-state mono" aria-live="polite"></span>`;
+    au.querySelector(".spx-turn-play").addEventListener("click", () => engineFor(p).toggle());
+    const bar = au.querySelector(".spx-turn-bar");
+    bar.addEventListener("input", () => { bar.dataset.drag = ""; });
+    bar.addEventListener("change", () => { delete bar.dataset.drag; const e = engineFor(p); e.seek(bar.value / 1000 * (e.state.duration || 0)); });
+    paintTurn(p);
+  }
+  function paintTurn(p) {
+    const au = $(".spx-audio"), e = engines.get(p.id), st = e ? e.state : { playing: false, duration: 0 };
+    const b = au.querySelector(".spx-turn-play"); if (!b) return;
+    b.textContent = st.playing ? "❚❚" : "▶"; b.setAttribute("aria-label", st.playing ? "Pause" : "Play");
+    const bar = au.querySelector(".spx-turn-bar"), t = e ? e.time() : 0;
+    if (!("drag" in bar.dataset)) bar.value = st.duration ? Math.round(t / st.duration * 1000) : 0;
+    au.querySelector(".spx-turn-time").textContent = mmss(t) + (st.duration ? " / " + mmss(st.duration) : "");
+    au.querySelector(".spx-turn-state").textContent = e && e.buffering() ? "Loading the 3D sound…" : "";
+  }
+  setInterval(() => { const e = current && engines.get(current.id); if (e && (e.state.playing || e.buffering())) paintTurn(current); }, 250);
+  controls.addEventListener("change", () => { const a = yaw(); engines.forEach(e => e.setYaw(a)); });
+
   /* the triangle beside a work with a recording becomes a pause sign while it plays */
   function syncPlaying(id, on) {
     root.querySelectorAll(".spx-list button").forEach(b => { if (on && b.dataset.id === id) b.dataset.playing = ""; else delete b.dataset.playing; });
@@ -346,6 +393,7 @@
   root.querySelectorAll(".spx-list button").forEach(b => b.addEventListener("click", () => {
     const p = PRESETS.find(q => q.id === b.dataset.id); if (!p) return;
     if (p !== current) show(p);
+    if (turning(p)) { engineFor(p).toggle(); return; }
     const el = p.audio && root.querySelector(".spx-audio audio");
     if (el) { if (el.paused) el.play().catch(() => {}); else el.pause(); }
   }));

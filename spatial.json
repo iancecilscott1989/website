@@ -537,6 +537,7 @@
    "text": "Eight harpists in an arc around the microphones, recorded in the Concert Hall of the East Quad with a double ORTF pair (front and rear) and a large-diaphragm cardioid. Each capsule is placed in third-order Ambisonics in the direction it faced, so the hall's reverberation, the seating and the doors arrive from behind the listener. Recorded at a rehearsal for the harpists' concert, which they kindly allowed me to record for these tests.",
    "source": "Positions from a photograph of the session (Ian C. Scott Photography); hall measurements estimated.",
    "audio": "audio/elizabeth-kellys-delight-binaural.mp3",
+   "rotate": "audio/elizabeth-kellys-delight-rotate.opus",
    "photo": {
     "src": "img/research/harps-session.jpg",
     "alt": "Eight harpists seated in an arc around a microphone stand on the stage of the Concert Hall, East Quad, TU Dublin",
@@ -635,6 +636,7 @@
    "text": "The same eight harpists and the same microphones as Elizabeth Kelly's Delight: a double ORTF pair (front and rear) and a large-diaphragm cardioid at the centre of the arc, placed in third-order Ambisonics in the direction each capsule faced. In a slow piece the hall itself becomes audible: listen to the reverberation arriving from the seating behind. Recorded at a rehearsal for the harpists' concert, which they kindly allowed me to record for these tests.",
    "source": "Positions from a photograph of the session (Ian C. Scott Photography); hall measurements estimated.",
    "audio": "audio/lady-keiths-lament-binaural.mp3",
+   "rotate": "audio/lady-keiths-lament-rotate.opus",
    "photo": {
     "src": "img/research/harps-session.jpg",
     "alt": "Eight harpists seated in an arc around a microphone stand on the stage of the Concert Hall, East Quad, TU Dublin",

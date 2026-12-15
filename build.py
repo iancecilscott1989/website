@@ -9,7 +9,7 @@ E = html.escape
 import hashlib as _h, pathlib as _p
 # version stamp from the shared files' contents, so browsers fetch them again whenever they change
 VER = _h.sha1(b"".join(_p.Path(__file__).with_name("assets").joinpath(f).read_bytes() for f in ("base.css", "site.js"))).hexdigest()[:8]
-SPX_VER = _h.sha1(_p.Path(__file__).with_name("assets").joinpath("spatial.js").read_bytes()).hexdigest()[:8]  # the 3D room script has its own stamp, so a change to it reaches returning visitors
+SPX_VER = _h.sha1(b"".join(_p.Path(__file__).with_name("assets").joinpath(f).read_bytes() for f in ("spatial.js", "spatial-rotate.js"))).hexdigest()[:8]  # the 3D room script has its own stamp, so a change to it reaches returning visitors
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Red+Hat+Display:wght@500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">'
 DL = '<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>'
 AR = '<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>'
@@ -1267,7 +1267,8 @@ def _studies_html():
 
 # ---------------------------------------------------------------- the 16.1 room in 3D (Research, section "spatial")
 # Room and works live in spatial.json: add a work there (instruments with id, name, family, position in metres,
-# optional "audio" = binaural mp3) and set "ready": true to show it. The drawing is done by assets/spatial.js.
+# optional "audio" = binaural mp3, optional "rotate" = 13-channel Opus from which the sound turns with the room,
+# made by the rotation-basis script described in claude/studio-3d-repertorio-piano.md) and set "ready": true to show it. The drawing is done by assets/spatial.js.
 SPATIAL = json.loads((ROOT / "spatial.json").read_text())
 SPATIAL_CSS = """
 .spx .sc{background:var(--lowest)}
@@ -1287,6 +1288,8 @@ SPATIAL_CSS = """
 .spx-info h3{font:600 26px/30px var(--disp);letter-spacing:-.4px;margin:0;text-wrap:balance}
 .spx-text{margin:0;max-width:62ch;color:var(--ink2)}
 .spx-audio{display:flex;flex-direction:column;gap:8px}.spx-audio[hidden]{display:none}.spx-audio audio{width:100%;max-width:560px}
+.spx-turn{display:flex;align-items:center;gap:12px;max-width:560px}.spx-turn-play{flex:none;width:40px;height:40px;border:1px solid var(--accent);border-radius:50%;background:none;color:var(--accent);font-size:14px;cursor:pointer}.spx-turn-play:hover{background:var(--accent);color:var(--bg,#fff)}
+.spx-turn-bar{flex:1;accent-color:var(--accent);min-width:0}.spx-turn-time{flex:none;font-size:12px;color:var(--ink2)}.spx-turn-state{font-size:11px;color:var(--ink2);min-height:1em}
 .spx-legend{display:flex;flex-wrap:wrap;gap:8px 18px;list-style:none;padding:0;margin:4px 0 0;font:400 12px/16px var(--mono);letter-spacing:.6px;text-transform:uppercase;color:var(--ink2)}
 .gl{display:inline-block;width:10px;height:10px;margin-right:7px;vertical-align:-1px;box-sizing:border-box}
 .gl{border-radius:50%}.gl.strings{background:#D85A30}.gl.woodwinds{background:#1D9E75}.gl.brass{background:#BA7517}.gl.percussion{background:#7F77DD}.gl.voice{background:#D4537E}.gl.harp{background:#A8652E}.gl.speaker{background:#5E5E5E;border-radius:0}.gl.seat{background:#8C857B;border-radius:0}
@@ -1345,6 +1348,7 @@ def spatial_html():
  <script type="application/json" id="spx-data">{data}</script>
  <script src="assets/vendor/three.r128.min.js" defer></script>
  <script src="assets/vendor/OrbitControls.r128.js" defer></script>
+ <script src="assets/spatial-rotate.js?v={SPX_VER}" defer></script>
  <script src="assets/spatial.js?v={SPX_VER}" defer></script>'''
     return sn_extra, inner
 
