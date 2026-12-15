@@ -1288,8 +1288,9 @@ SPATIAL_CSS = """
 .spx-audio{display:flex;flex-direction:column;gap:8px}.spx-audio[hidden]{display:none}.spx-audio audio{width:100%;max-width:560px}
 .spx-legend{display:flex;flex-wrap:wrap;gap:8px 18px;list-style:none;padding:0;margin:4px 0 0;font:400 12px/16px var(--mono);letter-spacing:.6px;text-transform:uppercase;color:var(--ink2)}
 .gl{display:inline-block;width:10px;height:10px;margin-right:7px;vertical-align:-1px;box-sizing:border-box}
-.gl{border-radius:50%}.gl.strings{background:#D85A30}.gl.woodwinds{background:#1D9E75}.gl.brass{background:#BA7517}.gl.percussion{background:#7F77DD}.gl.voice{background:#D4537E}.gl.speaker{background:#5E5E5E;border-radius:0}.gl.seat{background:#8C857B;border-radius:0}
+.gl{border-radius:50%}.gl.strings{background:#D85A30}.gl.woodwinds{background:#1D9E75}.gl.brass{background:#BA7517}.gl.percussion{background:#7F77DD}.gl.voice{background:#D4537E}.gl.harp{background:#A8652E}.gl.speaker{background:#5E5E5E;border-radius:0}.gl.seat{background:#8C857B;border-radius:0}
 .spx-note,.spx-src{margin:0;font-size:13px;line-height:20px;color:var(--ink2)}
+.spx-photo{margin:4px 0 0;max-width:560px}.spx-photo[hidden]{display:none}.spx-photo img{display:block;width:100%;height:auto;filter:grayscale(1);transition:filter .3s}.spx-photo:hover img{filter:none}.spx-photo figcaption{margin-top:6px;font-size:11px;color:var(--ink2)}
 .spx-tbl summary{cursor:pointer;font:600 13px/18px var(--body);letter-spacing:1.6px;text-transform:uppercase;padding:6px 0}
 .spx-tbl table{width:100%;max-width:560px;border-collapse:collapse;font-size:14px;line-height:20px;margin-top:8px}
 .spx-tbl th,.spx-tbl td{text-align:left;padding:6px 12px 6px 0;border-bottom:1px solid var(--line)}
@@ -1313,7 +1314,7 @@ def spatial_html():
     first = ready[0]
     buttons = "".join(f'<button type="button" data-id="{E(p["id"])}" aria-pressed="{"true" if p is first else "false"}">'
                       f'<b>{E(p["title"])}</b><span class="k">{E(p.get("sub", ""))}</span></button>' for p in ready)
-    sn_extra = f'''<p class="what">The Black Box Theatre at TU Dublin with the sixteen-loudspeaker system installed for this research. Choose a work to see where each player sits around the audience.</p>
+    sn_extra = f'''<p class="what">The Black Box Theatre at TU Dublin with the sixteen-loudspeaker system installed for this research, and the Concert Hall of the same building for the spatial recordings. Choose a work to see the room and where each player sits.</p>
  <div class="spx-list" role="group" aria-label="Works">{buttons}</div>
  <dl class="facts2"><dt class="k">System</dt><dd>16.1: sixteen Genelec 8020D and a 7040A subwoofer</dd>
  <dt class="k">Layout</dt><dd>Speaker 1 front centre, odd numbers on the left, even on the right, 16 at the rear</dd>
@@ -1321,7 +1322,7 @@ def spatial_html():
     rows = "".join(f'<tr><td>{E(i["name"])}</td><td>{E(i["family"])}</td><td></td></tr>' for i in first["instruments"])
     data = json.dumps(SPATIAL, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     inner = f'''<div class="spx-stage">
-  <canvas class="spx-canvas" tabindex="0" role="img" aria-label="Interactive 3D model of the Black Box Theatre: sixteen loudspeakers around the audience and the players of the selected work. Arrow keys turn the room, plus and minus zoom."></canvas>
+  <canvas class="spx-canvas" tabindex="0" role="img" aria-label="Interactive 3D model of the room used by the selected work: the Black Box Theatre with sixteen loudspeakers around the audience, or the Concert Hall with the players around the microphones. Arrow keys turn the room, plus and minus zoom."></canvas>
   <img class="spx-fb" src="img/legend-plan.jpg" alt="Stage plan of I Am Legend: orchestra and sixteen loudspeakers around the audience" loading="lazy">
   <span class="mono spx-hint">Drag to turn</span>
   <div class="spx-tools"><button type="button" data-view="3d">3D</button><button type="button" data-view="top">Top</button><button type="button" data-view="side">Side</button><button type="button" data-seating aria-pressed="false">Seating</button><button type="button" data-names aria-pressed="false">Names</button><button type="button" data-zoom="in" aria-label="Zoom in">+</button><button type="button" data-zoom="out" aria-label="Zoom out">−</button></div>
@@ -1332,7 +1333,7 @@ def spatial_html():
   <p class="mono spx-sub">{E(first.get("sub", ""))} · {E(first.get("year", ""))}</p>
   <p class="spx-text">{E(first.get("text", ""))}</p>
   <div class="spx-audio" hidden></div>
-  <ul class="spx-legend" aria-label="Legend"><li><span class="gl speaker" aria-hidden="true"></span>Loudspeakers</li><li><span class="gl strings" aria-hidden="true"></span>Strings</li><li><span class="gl woodwinds" aria-hidden="true"></span>Woodwinds</li><li><span class="gl brass" aria-hidden="true"></span>Brass</li><li><span class="gl percussion" aria-hidden="true"></span>Percussion</li><li><span class="gl voice" aria-hidden="true"></span>Voice</li><li><span class="gl seat" aria-hidden="true"></span>Seating</li></ul>
+  <ul class="spx-legend" aria-label="Legend"><li><span class="gl speaker" aria-hidden="true"></span>Loudspeakers</li><li><span class="gl strings" aria-hidden="true"></span>Strings</li><li><span class="gl woodwinds" aria-hidden="true"></span>Woodwinds</li><li><span class="gl brass" aria-hidden="true"></span>Brass</li><li><span class="gl percussion" aria-hidden="true"></span>Percussion</li><li><span class="gl voice" aria-hidden="true"></span>Voice</li><li><span class="gl harp" aria-hidden="true"></span>Harp</li><li><span class="gl seat" aria-hidden="true"></span>Seating</li></ul>
   <details class="spx-tbl"><summary>Players and loudspeakers</summary><table><thead><tr><th scope="col">Instrument</th><th scope="col">Family</th><th scope="col">Nearest speaker</th></tr></thead><tbody class="spx-rows">{rows}</tbody></table></details>
   <p class="spx-note">{E(room.get("note", ""))}</p>
   <p class="mono spx-src">{E(first.get("source", ""))}</p>

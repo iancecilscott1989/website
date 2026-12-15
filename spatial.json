@@ -528,6 +528,104 @@
    ]
   },
   {
+   "id": "elizabeth-kellys-delight",
+   "title": "Elizabeth Kelly's Delight",
+   "sub": "Jig for eight harps, spatial recording",
+   "year": "",
+   "room": "eq-concert-hall",
+   "ready": true,
+   "text": "Eight harpists in an arc around the microphones, recorded in the Concert Hall of the East Quad with a double ORTF pair (front and rear) and a large-diaphragm cardioid. Each capsule is placed in third-order Ambisonics in the direction it faced, so the hall's reverberation, the seating and the doors arrive from behind the listener.",
+   "source": "Positions from a photograph of the session (Ian C. Scott Photography); hall measurements estimated.",
+   "audio": "audio/elizabeth-kellys-delight-binaural.mp3",
+   "photo": {
+    "src": "img/research/harps-session.jpg",
+    "alt": "Eight harpists seated in an arc around a microphone stand on the stage of the Concert Hall, East Quad, TU Dublin",
+    "credit": "The recording session · photo Ian C. Scott"
+   },
+   "instruments": [
+    {
+     "id": "harp1",
+     "name": "Harp 1",
+     "family": "harp",
+     "xz": [
+      -2.95,
+      0.52
+     ],
+     "az": 100
+    },
+    {
+     "id": "harp2",
+     "name": "Harp 2",
+     "family": "harp",
+     "xz": [
+      -2.74,
+      -0.58
+     ],
+     "az": 78
+    },
+    {
+     "id": "harp3",
+     "name": "Harp 3",
+     "family": "harp",
+     "xz": [
+      -1.84,
+      -1.84
+     ],
+     "az": 45
+    },
+    {
+     "id": "harp4",
+     "name": "Harp 4",
+     "family": "harp",
+     "xz": [
+      -0.52,
+      -2.45
+     ],
+     "az": 12
+    },
+    {
+     "id": "harp5",
+     "name": "Harp 5",
+     "family": "harp",
+     "xz": [
+      0.52,
+      -2.45
+     ],
+     "az": -12
+    },
+    {
+     "id": "harp6",
+     "name": "Harp 6",
+     "family": "harp",
+     "xz": [
+      1.84,
+      -1.84
+     ],
+     "az": -45
+    },
+    {
+     "id": "harp7",
+     "name": "Harp 7",
+     "family": "harp",
+     "xz": [
+      2.7,
+      -0.72
+     ],
+     "az": -75
+    },
+    {
+     "id": "harp8",
+     "name": "Harp 8",
+     "family": "harp",
+     "xz": [
+      2.95,
+      0.52
+     ],
+     "az": -100
+    }
+   ]
+  },
+  {
    "id": "mozart-don-giovanni",
    "title": "W. A. Mozart, Don Giovanni",
    "sub": "Donna Elvira’s aria",
@@ -592,5 +690,57 @@
    "ready": false,
    "seating": "open"
   }
- ]
+ ],
+ "halls": {
+  "eq-concert-hall": {
+   "name": "Concert Hall, East Quad, TU Dublin",
+   "note": "Concert Hall, East Quad, TU Dublin. Measurements estimated from photographs; the listening point is the microphone stand.",
+   "x": [
+    -10,
+    10
+   ],
+   "back": -8.5,
+   "stage_front": 3.5,
+   "tiers_end": 17,
+   "tiers_rise": 7,
+   "rows": 15,
+   "ceiling": 12,
+   "wood": 5.2,
+   "panels": [
+    -5.6,
+    5.6
+   ],
+   "doors": [
+    -9.2,
+    9.2
+   ],
+   "piano": [
+    7.2,
+    -6.4,
+    -0.5
+   ],
+   "capsules": [
+    [
+     55,
+     "front"
+    ],
+    [
+     -55,
+     "front"
+    ],
+    [
+     125,
+     "rear"
+    ],
+    [
+     -125,
+     "rear"
+    ],
+    [
+     0,
+     "nt1"
+    ]
+   ]
+  }
+ }
 }

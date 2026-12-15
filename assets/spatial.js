@@ -9,7 +9,7 @@
   if (!root || !dataEl || !canvas || !window.THREE || !THREE.OrbitControls) return;
   root.classList.add("spx-on"); /* hides the still plan used when scripts are off */
   const DATA = JSON.parse(dataEl.textContent);
-  const ROOM = DATA.room, PRESETS = DATA.presets.filter(p => p.ready);
+  const ROOM = DATA.room, HALLS = DATA.halls || {}, PRESETS = DATA.presets.filter(p => p.ready);
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const H = ROOM.speaker_height || 2.5;
 
@@ -20,7 +20,7 @@
   let C = {};
   function readColors() { C = { ink: cssColor("--ink"), ink2: cssColor("--ink2"), line: cssColor("--line"), accent: cssColor("--accent"), red: cssColor("--red"), bg: cssColor("--lowest"), low: cssColor("--low"), outline: cssColor("--outline") }; }
   /* instrument families: one colour each, the same as the legend under the room */
-  const FAM = { strings: 0xD85A30, woodwinds: 0x1D9E75, brass: 0xBA7517, percussion: 0x7F77DD, voice: 0xD4537E };
+  const FAM = { strings: 0xD85A30, woodwinds: 0x1D9E75, brass: 0xBA7517, percussion: 0x7F77DD, voice: 0xD4537E, harp: 0xA8652E };
 
   /* renderer, camera, controls */
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
@@ -34,8 +34,11 @@
   controls.target.set(0, 1.2, 0.6);
   controls.maxPolarAngle = Math.PI / 2 - 0.02;
   canvas.style.touchAction = "pan-y"; /* vertical swipes scroll the page, horizontal drags turn the room */
-  const VIEWS = { "3d": [10, 9.5, 16], top: [0, 27, 1.001], side: [22, 3, 1] };
-  function setView(v) { const p = VIEWS[v]; camera.position.set(p[0], p[1], p[2]); controls.target.set(0, 1.2, 0.6); controls.update(); render(); }
+  /* camera positions for each room: the Black Box (default) and the halls of other works */
+  const VIEWSETS = { box: { t: [0, 1.2, 0.6], "3d": [10, 9.5, 16], top: [0, 27, 1.001], side: [22, 3, 1] },
+    hall: { t: [0, 1.0, -1.2], "3d": [9, 7.5, 11], top: [0, 24, -1.199], side: [16, 3, -1.2] } };
+  let VIEWS = VIEWSETS.box;
+  function setView(v) { const p = VIEWS[v]; camera.position.set(p[0], p[1], p[2]); controls.target.set(VIEWS.t[0], VIEWS.t[1], VIEWS.t[2]); controls.update(); render(); }
 
   let pending = false;
   function render() { if (pending) return; pending = true; requestAnimationFrame(() => { pending = false; renderer.render(scene, camera); }); }
@@ -109,6 +112,66 @@
     const nose = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.25, 16), solid(C.accent)); nose.rotation.x = -Math.PI / 2; nose.position.set(0, 1.2, 0.6); roomGroup.add(nose);
   }
 
+  /* other halls (a work can name one in "room"): stage, slatted back wall, raked seating, piano, microphone stand.
+     Origin = the listening point (the microphone stand); front = negative z. */
+  const hallGroup = new THREE.Group(); hallGroup.visible = false; scene.add(hallGroup);
+  let hallId = null;
+  const tube = (pts, r, m) => new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 24, r, 8, false), m);
+  const cyl = (r, h, m) => new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 16), m);
+  function segs(points, color, opacity) {
+    return new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(points), new THREE.LineBasicMaterial({ color, transparent: opacity < 1, opacity }));
+  }
+  function buildHall(id) {
+    hallGroup.clear(); const Hh = HALLS[id]; if (!Hh) return;
+    const dark = document.documentElement.dataset.scheme === "dark";
+    const floorM = solid(dark ? 0x5A4630 : 0xD6B48A), woodM = solid(dark ? 0x6B5136 : 0xE3C49B, 0.92), darkM = solid(dark ? 0x1E1B19 : 0x3A3632);
+    const tierM = solid(dark ? 0x3E3630 : 0xCDBDA6), seatM = solid(dark ? 0x5C5650 : 0x6E6862);
+    const [x0, x1] = Hh.x, W = x1 - x0, cx = (x0 + x1) / 2, back = Hh.back, front = Hh.stage_front;
+    hallGroup.add(box(W, 0.06, front - back, floorM, cx, -0.03, (back + front) / 2));
+    hallGroup.add(box(W, Hh.wood, 0.12, woodM, cx, Hh.wood / 2, back - 0.06));
+    hallGroup.add(box(W, Hh.ceiling - Hh.wood, 0.12, darkM, cx, (Hh.ceiling + Hh.wood) / 2, back - 0.06));
+    const sl = []; for (let x = x0 + 0.25; x < x1; x += 0.25) sl.push(V(x, 0, back + 0.01), V(x, Hh.wood, back + 0.01));
+    hallGroup.add(segs(sl, dark ? 0x4A3826 : 0xB58F62, 0.7));
+    (Hh.panels || []).forEach(x => hallGroup.add(box(2.2, 2.9, 0.05, darkM, x, 2.35, back + 0.04)));
+    (Hh.doors || []).forEach(x => hallGroup.add(box(1.4, 2.4, 0.05, darkM, x, 1.2, back + 0.04)));
+    const len = Hh.tiers_end - back, mid = (Hh.tiers_end + back) / 2;
+    [x0, x1].forEach(x => hallGroup.add(box(0.12, Hh.wood, len, solid(dark ? 0x6B5136 : 0xE3C49B, 0.35), x, Hh.wood / 2, mid)));
+    const rd = (Hh.tiers_end - front) / Hh.rows, rise = Hh.tiers_rise / Hh.rows;
+    for (let i = 0; i < Hh.rows; i++) {
+      const h = (i + 1) * rise, z = front + rd * (i + 0.5);
+      hallGroup.add(box(W - 2.4, h, rd, tierM, cx, h / 2, z)); hallGroup.add(box(W - 4, 0.42, 0.5, seatM, cx, h + 0.21, z + rd * 0.15));
+    }
+    const e = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(W, Hh.ceiling, len)), new THREE.LineBasicMaterial({ color: C.ink2, transparent: true, opacity: 0.4 }));
+    e.position.set(cx, Hh.ceiling / 2, mid); hallGroup.add(e);
+    if (Hh.piano) {
+      const pg = new THREE.Group(), pm = solid(0x1E1C1B); pg.add(box(1.5, 0.3, 2.0, pm, 0, 0.85, 0));
+      [[-0.6, -0.8], [0.6, -0.8], [0, 0.8]].forEach(([x, z]) => { const l = cyl(0.05, 0.7, pm); l.position.set(x, 0.35, z); pg.add(l); });
+      pg.position.set(Hh.piano[0], 0, Hh.piano[1]); pg.rotation.y = Hh.piano[2]; hallGroup.add(pg);
+    }
+    /* microphone stand: double ORTF (front pair in accent, rear pair dark) and the large-diaphragm cardioid */
+    const standM = solid(dark ? 0xBDB6AA : 0x2C2C2C), capM = solid(C.accent);
+    const pole = cyl(0.015, 1.55, standM); pole.position.set(0, 0.78, 0); hallGroup.add(pole);
+    (Hh.capsules || []).forEach(([az, kind]) => {
+      const a = THREE.MathUtils.degToRad(az), dir = V(-Math.sin(a), 0, -Math.cos(a)), nt = kind === "nt1";
+      const c = cyl(nt ? 0.03 : 0.012, nt ? 0.18 : 0.12, kind === "rear" ? standM : capM);
+      c.position.copy(nt ? V(0, 1.42, 0.14) : dir.clone().multiplyScalar(0.09).add(V(0, 1.6, 0)));
+      c.quaternion.setFromUnitVectors(V(0, 1, 0), nt ? V(0, 1, 0) : dir); hallGroup.add(c);
+    });
+    const ring = new THREE.Mesh(new THREE.RingGeometry(0.45, 0.5, 48), new THREE.MeshBasicMaterial({ color: C.accent, side: THREE.DoubleSide }));
+    ring.rotation.x = -Math.PI / 2; ring.position.y = 0.01; hallGroup.add(ring);
+  }
+  /* which room a work uses: the Black Box (with its loudspeakers and seating) or one of the halls */
+  function useRoom(id) {
+    const hall = !!(id && HALLS[id]);
+    if ((hall ? id : null) === hallId) return false;
+    hallId = hall ? id : null;
+    if (hall) buildHall(id);
+    hallGroup.visible = hall; roomGroup.visible = !hall; seatGroup.visible = !hall; audGroup.visible = !hall;
+    VIEWS = hall ? VIEWSETS.hall : VIEWSETS.box;
+    const sb = root.querySelector("[data-seating]"); if (sb) sb.hidden = hall;
+    return true;
+  }
+
   const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   /* retractable seating at the rear (from the section drawing): open = six rising rows with chairs,
      closed = folded into a low block against the rear wall. Each work says which state it uses. */
@@ -173,7 +236,34 @@
   const band = new THREE.Group(); scene.add(band);
   const players = new Map();
   let labels = false, current = null, anim = null;
+  /* a seated harpist with a lever harp; local +z points to the listening point */
+  function harpist(ins) {
+    const dark = document.documentElement.dataset.scheme === "dark";
+    const g = new THREE.Group(), bodyM = solid(dark ? 0xA39B8E : 0x8C857C), harpM = solid(FAM.harp), stoolM = solid(dark ? 0x77706A : 0x6E6862);
+    g.add(box(0.42, 0.46, 0.36, stoolM, 0, 0.23, -0.15));
+    g.add(box(0.36, 0.16, 0.3, bodyM, 0, 0.54, -0.12));
+    const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.17, 0.58, 16), bodyM); torso.position.set(0, 0.88, -0.14); torso.rotation.x = 0.12; g.add(torso);
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.11, 20, 14), bodyM); head.position.set(0, 1.3, -0.08); g.add(head);
+    [-1, 1].forEach(sd => {
+      g.add(tube([V(0.13 * sd, 0.52, 0), V(0.13 * sd, 0.5, 0.32)], 0.065, bodyM));
+      g.add(tube([V(0.13 * sd, 0.5, 0.32), V(0.13 * sd, 0.03, 0.4)], 0.05, bodyM));
+      g.add(tube([V(0.17 * sd, 1.08, -0.1), V(0.22 * sd, 0.9, 0.12), V(0.12 * sd, 1.0, 0.4)], 0.04, bodyM));
+    });
+    const base = V(0.02, 0.05, 0.42), shoulder = V(0.12, 1.15, -0.02), top = V(0.02, 1.62, 0.95);
+    g.add(tube([base, V(0.06, 0.6, 0.2), shoulder], 0.06, harpM));
+    g.add(tube([V(0.02, 0.05, 0.95), V(0.02, 0.85, 0.98), top], 0.035, harpM));
+    g.add(tube([shoulder, V(0.08, 1.38, 0.2), V(0.05, 1.42, 0.55), V(0.03, 1.62, 0.8), top], 0.035, harpM));
+    g.add(box(0.2, 0.06, 0.62, harpM, 0.02, 0.03, 0.68));
+    const st = [];
+    for (let i = 1; i <= 10; i++) { const t = i / 11, a = base.clone().lerp(shoulder, t); st.push(a, V(a.x, Math.min(1.2 + 0.42 * t, 1.6), Math.max(0.12 + 0.75 * t, a.z + 0.15))); }
+    g.add(segs(st, dark ? 0xE8E3DA : 0x5A4630, 0.6));
+    const [x, z] = ins.xz; g.rotation.y = Math.atan2(-x, -z);
+    const lab = textSprite(ins.name.toUpperCase(), C.ink, 0.3); lab.position.set(0, 1.95, 0); lab.visible = labels; g.add(lab);
+    g.userData = { lab, stem: null, figure: true };
+    return g;
+  }
   function makePlayer(ins) {
+    if (ins.family === "harp") return harpist(ins);
     const g = new THREE.Group();
     const ball = new THREE.Mesh(new THREE.SphereGeometry(0.22, 24, 16), solid(FAM[ins.family] || FAM.voice)); g.add(ball);
     const stem = line([V(0, -1, 0), V(0, 0, 0)], C.line, 0.9); g.add(stem);
@@ -183,20 +273,22 @@
   }
   function place(g, p, k) {
     g.position.set(p.x, p.y, p.z); g.scale.setScalar(k);
-    g.userData.stem.geometry.setFromPoints([V(0, -p.y, 0), V(0, 0, 0)]);
+    if (g.userData.stem) g.userData.stem.geometry.setFromPoints([V(0, -p.y, 0), V(0, 0, 0)]);
   }
-  const target = ins => ({ x: ins.xz[0], y: 1.0 + (ins.y || 0), z: ins.xz[1] });
+  const target = ins => ({ x: ins.xz[0], y: ins.family === "harp" ? 0 : 1.0 + (ins.y || 0), z: ins.xz[1] });
 
   function show(preset, instant) {
+    const switched = useRoom(preset.room);
+    if (switched) { players.forEach(g => band.remove(g)); players.clear(); instant = true; setView("3d"); }
     current = preset;
     buildAudience(preset);
-    setSeating(preset.seating !== "closed", instant);
+    if (!hallId) setSeating(preset.seating !== "closed", instant);
     const next = new Map(preset.instruments.map(i => [i.id, i]));
     const moves = [];
     players.forEach((g, id) => { if (!next.has(id)) moves.push({ g, from: g.position.clone(), to: g.position.clone(), k0: g.scale.x, k1: 0, drop: id }); });
     next.forEach((ins, id) => {
       let g = players.get(id), fresh = false;
-      if (!g) { g = makePlayer(ins); players.set(id, g); band.add(g); fresh = true; place(g, { x: 0, y: 1.0, z: 1 }, 0); }
+      if (!g) { g = makePlayer(ins); players.set(id, g); band.add(g); fresh = true; const t0p = target(ins); place(g, switched ? t0p : { x: 0, y: 1.0, z: 1 }, 0); }
       const t = target(ins);
       moves.push({ g, from: g.position.clone(), to: V(t.x, t.y, t.z), k0: fresh ? 0 : g.scale.x, k1: 1 });
     });
@@ -229,7 +321,17 @@
     const au = $(".spx-audio");
     if (p.audio) { au.hidden = false; au.innerHTML = `<span class="mono">Listen with headphones · binaural</span><audio controls preload="none" src="${esc(p.audio)}"></audio>`; }
     else { au.hidden = true; au.innerHTML = ""; }
-    $(".spx-rows").innerHTML = p.instruments.map(i => `<tr><td>${esc(i.name)}</td><td>${esc(i.family)}</td><td>${nearest(i.xz)}</td></tr>`).join("");
+    const hall = !!(p.room && HALLS[p.room]);
+    const th = root.querySelector(".spx-tbl th:nth-child(3)"); if (th) th.textContent = hall ? "Direction" : "Nearest speaker";
+    const sm = root.querySelector(".spx-tbl summary"); if (sm) sm.textContent = hall ? "Players and microphones" : "Players and loudspeakers";
+    const nt = $(".spx-note"); if (nt) nt.textContent = hall ? (HALLS[p.room].note || "") : (ROOM.note || "");
+    const deg = a => a === 0 ? "front" : `${Math.abs(a)}° ${a > 0 ? "left" : "right"}`;
+    $(".spx-rows").innerHTML = p.instruments.map(i => `<tr><td>${esc(i.name)}</td><td>${esc(i.family)}</td><td>${hall ? deg(i.az || 0) : nearest(i.xz)}</td></tr>`).join("");
+    let ph = $(".spx-photo");
+    if (p.photo) {
+      if (!ph) { ph = document.createElement("figure"); ph.className = "spx-photo"; $(".spx-audio").after(ph); }
+      ph.hidden = false; ph.innerHTML = `<img src="${esc(p.photo.src)}" alt="${esc(p.photo.alt || "")}" loading="lazy"><figcaption class="mono">${esc(p.photo.credit || "")}</figcaption>`;
+    } else if (ph) { ph.hidden = true; ph.innerHTML = ""; }
     root.querySelectorAll(".spx-list button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.id === p.id)));
   }
   root.querySelectorAll(".spx-list button").forEach(b => b.addEventListener("click", () => {
@@ -261,7 +363,7 @@
 
   /* light and dark: redraw everything in the new colours, keeping the current work and view */
   function repaint() {
-    readColors(); buildRoom(); buildSeating(); buildAudience(current);
+    readColors(); buildRoom(); buildSeating(); buildAudience(current); if (hallId) buildHall(hallId);
     const keep = current; players.forEach(g => band.remove(g)); players.clear();
     if (keep) show(keep, true); else render();
   }
