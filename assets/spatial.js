@@ -319,8 +319,12 @@
     $(".spx-text").textContent = p.text || "";
     $(".spx-src").textContent = p.source || "";
     const au = $(".spx-audio");
-    if (p.audio) { au.hidden = false; au.innerHTML = `<span class="mono">Listen with headphones · binaural</span><audio controls preload="none" src="${esc(p.audio)}"></audio>`; }
-    else { au.hidden = true; au.innerHTML = ""; }
+    if (p.audio) {
+      au.hidden = false; au.innerHTML = `<span class="mono">Listen with headphones · binaural</span><audio controls preload="none" src="${esc(p.audio)}"></audio>`;
+      const el = au.querySelector("audio");
+      ["play", "pause", "ended"].forEach(ev => el.addEventListener(ev, () => syncPlaying(p.id, !el.paused)));
+    } else { au.hidden = true; au.innerHTML = ""; }
+    syncPlaying(p.id, false);
     const hall = !!(p.room && HALLS[p.room]);
     const th = root.querySelector(".spx-tbl th:nth-child(3)"); if (th) th.textContent = hall ? "Direction" : "Nearest speaker";
     const sm = root.querySelector(".spx-tbl summary"); if (sm) sm.textContent = hall ? "Players and microphones" : "Players and loudspeakers";
@@ -334,8 +338,16 @@
     } else if (ph) { ph.hidden = true; ph.innerHTML = ""; }
     root.querySelectorAll(".spx-list button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.id === p.id)));
   }
+  /* the triangle beside a work with a recording becomes a pause sign while it plays */
+  function syncPlaying(id, on) {
+    root.querySelectorAll(".spx-list button").forEach(b => { if (on && b.dataset.id === id) b.dataset.playing = ""; else delete b.dataset.playing; });
+  }
+  /* choosing a work shows its room; if it has a recording, the same click plays it (a second click pauses) */
   root.querySelectorAll(".spx-list button").forEach(b => b.addEventListener("click", () => {
-    const p = PRESETS.find(q => q.id === b.dataset.id); if (p && p !== current) show(p);
+    const p = PRESETS.find(q => q.id === b.dataset.id); if (!p) return;
+    if (p !== current) show(p);
+    const el = p.audio && root.querySelector(".spx-audio audio");
+    if (el) { if (el.paused) el.play().catch(() => {}); else el.pause(); }
   }));
   root.querySelectorAll("[data-view]").forEach(b => b.addEventListener("click", () => setView(b.dataset.view)));
   const sbtn = $("[data-seating]");

@@ -9,6 +9,7 @@ E = html.escape
 import hashlib as _h, pathlib as _p
 # version stamp from the shared files' contents, so browsers fetch them again whenever they change
 VER = _h.sha1(b"".join(_p.Path(__file__).with_name("assets").joinpath(f).read_bytes() for f in ("base.css", "site.js"))).hexdigest()[:8]
+SPX_VER = _h.sha1(_p.Path(__file__).with_name("assets").joinpath("spatial.js").read_bytes()).hexdigest()[:8]  # the 3D room script has its own stamp, so a change to it reaches returning visitors
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Red+Hat+Display:wght@500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">'
 DL = '<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>'
 AR = '<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>'
@@ -1300,6 +1301,9 @@ SPATIAL_CSS = """
 .spx-list button b{font:600 16px/21px var(--disp)}
 .spx-list button::before{content:"";position:absolute;left:0;top:18px;width:9px;height:9px;border:1px solid var(--outline)}
 .spx-list button[aria-pressed=true]::before{background:var(--accent);border-color:var(--accent)}
+.spx-list button[data-audio]::before{top:17px;width:0;height:0;border:none;border-left:11px solid var(--outline);border-top:7px solid transparent;border-bottom:7px solid transparent;background:none}
+.spx-list button[data-audio][aria-pressed=true]::before,.spx-list button[data-audio]:hover::before{border-left-color:var(--accent);background:none}
+.spx-list button[data-audio][data-playing]::before{top:18px;width:4px;height:13px;border:none;border-left:4px solid var(--accent);border-right:4px solid var(--accent);background:none}
 .spx-list button[aria-pressed=true] b,.spx-list button:hover b{color:var(--red)}
 .spx-list button:focus-visible{outline:2px solid var(--prim);outline-offset:2px}
 .spx .facts2{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:14px 0 0;font-size:14px;line-height:20px;width:100%}
@@ -1312,7 +1316,7 @@ def spatial_html():
     room = SPATIAL["room"]
     ready = [p for p in SPATIAL["presets"] if p.get("ready")]
     first = ready[0]
-    buttons = "".join(f'<button type="button" data-id="{E(p["id"])}" aria-pressed="{"true" if p is first else "false"}">'
+    buttons = "".join(f'<button type="button" data-id="{E(p["id"])}"{' data-audio' if p.get("audio") else ''} aria-pressed="{"true" if p is first else "false"}">'
                       f'<b>{E(p["title"])}</b><span class="k">{E(p.get("sub", ""))}</span></button>' for p in ready)
     sn_extra = f'''<p class="what">The Black Box Theatre at TU Dublin with the sixteen-loudspeaker system installed for this research, and the Concert Hall of the same building for the spatial recordings. Choose a work to see the room and where each player sits.</p>
  <div class="spx-list" role="group" aria-label="Works">{buttons}</div>
@@ -1341,7 +1345,7 @@ def spatial_html():
  <script type="application/json" id="spx-data">{data}</script>
  <script src="assets/vendor/three.r128.min.js" defer></script>
  <script src="assets/vendor/OrbitControls.r128.js" defer></script>
- <script src="assets/spatial.js?v={VER}" defer></script>'''
+ <script src="assets/spatial.js?v={SPX_VER}" defer></script>'''
     return sn_extra, inner
 
 def build_research():
