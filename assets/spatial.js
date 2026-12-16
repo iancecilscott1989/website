@@ -81,11 +81,35 @@
     const [x0, z0, x1, z1] = ROOM.outline, W = x1 - x0, D = z1 - z0, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
     const CEIL = ROOM.ceiling || 7;
     const dark = document.documentElement.dataset.scheme === "dark";
-    /* warm greys so floor, stage, stairs and seats read as solid blocks in both themes */
-    const floorMat = solid(dark ? 0x2B2724 : 0xBDB5A8), blockMat = solid(dark ? 0x57514A : 0xF8F5EF), seatMat = solid(dark ? 0x77706A : 0x9A938A, 0.55);
+    /* neutral greys taken from a photograph of the theatre: grey stage floor, black walls, pale metal gantry */
+    const floorMat = solid(dark ? 0x2E2E2E : 0xC4C4C0), blockMat = solid(dark ? 0x4A4A4A : 0xE2E2DE);
     roomGroup.add(box(W, 0.06, D, floorMat, cx, -0.03, cz));
-    for (let x = Math.ceil(x0); x <= x1; x++) roomGroup.add(line([V(x, 0.005, z0), V(x, 0.005, z1)], dark ? 0x3D3833 : 0xA39B8E, 0.9));
-    for (let z = Math.ceil(z0); z <= z1; z++) roomGroup.add(line([V(x0, 0.005, z), V(x1, 0.005, z)], dark ? 0x3D3833 : 0xA39B8E, 0.9));
+    for (let x = Math.ceil(x0); x <= x1; x++) roomGroup.add(line([V(x, 0.005, z0), V(x, 0.005, z1)], dark ? 0x3C3C3C : 0xAEAEAA, 0.9));
+    for (let z = Math.ceil(z0); z <= z1; z++) roomGroup.add(line([V(x0, 0.005, z), V(x1, 0.005, z)], dark ? 0x3C3C3C : 0xAEAEAA, 0.9));
+    /* the walls: drawn from the inside only, so the near walls disappear and the far ones stay behind the room */
+    const walls = new THREE.Mesh(new THREE.BoxGeometry(W, CEIL, D), new THREE.MeshLambertMaterial({ color: dark ? 0x161616 : 0xB4B4B0, side: THREE.BackSide }));
+    walls.position.set(cx, CEIL / 2 - 0.07, cz); walls.scale.y = (CEIL + 0.07) / CEIL; roomGroup.add(walls);
+    /* the mid gantry (about 2.3 m) along the front and the sides, with its railing on the inner edge */
+    const GY = 2.29, metal = solid(dark ? 0x8C8C88 : 0x6E6E6A, 0.5), railC = dark ? 0xB8B8B2 : 0x55554F;
+    const zEnd = (ROOM.stairs && ROOM.stairs[0]) ? ROOM.stairs[0].rect[1] : 2.8, xin = 4.95, zin = -6.0;
+    [-1, 1].forEach(s => {
+      const xa = s * xin, xb = s * (W / 2 - 0.02), w = Math.abs(xb - xa);
+      roomGroup.add(box(w, 0.06, zEnd - z0, metal, (xa + xb) / 2, GY, (z0 + zEnd) / 2));
+      [0.5, 1.0].forEach(h => roomGroup.add(line([V(xa, GY + h, zin), V(xa, GY + h, zEnd)], railC, 0.85)));
+      for (let z = zin; z <= zEnd + 0.01; z += 1.2) roomGroup.add(line([V(xa, GY, z), V(xa, GY + 1.0, z)], railC, 0.85));
+    });
+    roomGroup.add(box(2 * xin, 0.06, zin - z0, metal, 0, GY, (z0 + zin) / 2));
+    [0.5, 1.0].forEach(h => roomGroup.add(line([V(-xin, GY + h, zin), V(xin, GY + h, zin)], railC, 0.85)));
+    for (let x = -xin; x <= xin + 0.01; x += 1.24) roomGroup.add(line([V(x, GY, zin), V(x, GY + 1.0, zin)], railC, 0.85));
+    /* the control room above the seating, with its lit windows */
+    const crZ0 = 6.45, crD = z1 - crZ0, crY0 = 3.0, crH = Math.min(2.3, CEIL - crY0 - 0.6);
+    /* see-through, so it never hides the players when the room is seen from the back */
+    const cr = box(9.0, crH, crD, new THREE.MeshLambertMaterial({ color: dark ? 0x3A3A3A : 0x7A7A76, transparent: true, opacity: 0.16, depthWrite: false }), 0, crY0 + crH / 2, crZ0 + crD / 2);
+    roomGroup.add(cr);
+    const cre = new THREE.LineSegments(new THREE.EdgesGeometry(cr.geometry), new THREE.LineBasicMaterial({ color: C.ink2, transparent: true, opacity: 0.5 }));
+    cre.position.copy(cr.position); roomGroup.add(cre);
+    const glass = new THREE.MeshBasicMaterial({ color: dark ? 0xCFE3EA : 0xE6F1F4 });
+    [-2.6, 0, 2.6].forEach(x => { const g = new THREE.Mesh(new THREE.PlaneGeometry(2.1, 0.95), glass); g.position.set(x, crY0 + crH * 0.58, crZ0 - 0.01); g.rotation.y = Math.PI; roomGroup.add(g); });
     /* the room as a wire box up to the ceiling */
     const e = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(W, CEIL, D)), new THREE.LineBasicMaterial({ color: C.ink2, transparent: true, opacity: 0.45 }));
     e.position.set(cx, CEIL / 2, cz); roomGroup.add(e);
@@ -187,7 +211,7 @@
     seatGroup.clear(); rows.length = 0;
     if (!SEAT) return;
     const dark = document.documentElement.dataset.scheme === "dark";
-    const tierMat = solid(dark ? 0x4A4540 : 0xE4DED4), chairMat = solid(dark ? 0x8A837B : 0x8C857B);
+    const tierMat = solid(dark ? 0x3A3A3A : 0xD6D6D2), chairMat = solid(dark ? 0x8E8E8A : 0x9A9A96); /* grey chairs, as in the theatre */
     SEAT.heights.forEach((h, i) => {
       const tier = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), tierMat); seatGroup.add(tier);
       const chairs = new THREE.Group(); seatGroup.add(chairs);
@@ -327,12 +351,12 @@
       ["play", "pause", "ended"].forEach(ev => el.addEventListener(ev, () => syncPlaying(p.id, !el.paused)));
     } else { au.hidden = true; au.innerHTML = ""; }
     syncPlaying(p.id, false);
-    const hall = !!(p.room && HALLS[p.room]);
-    const th = root.querySelector(".spx-tbl th:nth-child(3)"); if (th) th.textContent = hall ? "Direction" : "Nearest speaker";
-    const sm = root.querySelector(".spx-tbl summary"); if (sm) sm.textContent = hall ? "Players and microphones" : "Players and loudspeakers";
+    const hall = !!(p.room && HALLS[p.room]), dirs = hall || !!p.directions; /* Ambisonics works list a direction, not a loudspeaker */
+    const th = root.querySelector(".spx-tbl th:nth-child(3)"); if (th) th.textContent = dirs ? "Direction" : "Nearest speaker";
+    const sm = root.querySelector(".spx-tbl summary"); if (sm) sm.textContent = hall ? "Players and microphones" : dirs ? "Players and directions" : "Players and loudspeakers";
     const nt = $(".spx-note"); if (nt) nt.textContent = hall ? (HALLS[p.room].note || "") : (ROOM.note || "");
     const deg = a => a === 0 ? "front" : `${Math.abs(a)}° ${a > 0 ? "left" : "right"}`;
-    $(".spx-rows").innerHTML = p.instruments.map(i => `<tr><td>${esc(i.name)}</td><td>${esc(i.family)}</td><td>${hall ? deg(i.az || 0) : nearest(i.xz)}</td></tr>`).join("");
+    $(".spx-rows").innerHTML = p.instruments.map(i => `<tr><td>${esc(i.name)}</td><td>${esc(i.family)}</td><td>${dirs ? deg(i.az || 0) : nearest(i.xz)}</td></tr>`).join("");
     let ph = $(".spx-photo");
     if (p.photo) {
       if (!ph) { ph = document.createElement("figure"); ph.className = "spx-photo"; $(".spx-audio").after(ph); }
