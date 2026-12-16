@@ -537,7 +537,7 @@
    "audio": "audio/mahler-symphony-1-around-binaural.mp3",
    "ready": true,
    "seating": "closed",
-   "rotate": "audio/mahler-symphony-1-around-rotate.opus",
+   "rotate": "audio/mahler-symphony-1-around-rotate-v2.opus",
    "directions": true,
    "instruments": [
     {
@@ -1213,7 +1213,7 @@
    "audio": "audio/mozart-don-giovanni-binaural.mp3",
    "ready": true,
    "seating": "closed",
-   "rotate": "audio/mozart-don-giovanni-rotate.opus",
+   "rotate": "audio/mozart-don-giovanni-rotate-v2.opus",
    "audience": [
     [
      -2.08,
