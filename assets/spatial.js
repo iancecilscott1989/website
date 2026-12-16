@@ -369,6 +369,13 @@
       const el = au.querySelector("audio");
       ["play", "pause", "ended"].forEach(ev => el.addEventListener(ev, () => syncPlaying(p.id, !el.paused)));
     } else { au.hidden = true; au.innerHTML = ""; }
+    /* the AmbiX master for your own decoder or loudspeakers (kept on Drive: too large for the site) */
+    let amb = $(".spx-ambix");
+    if (p.ambix) {
+      if (!amb) { amb = document.createElement("p"); amb.className = "spx-ambix mono"; au.after(amb); }
+      amb.hidden = false;
+      amb.innerHTML = `<a href="${esc(p.ambix.url)}" target="_blank" rel="noopener">Download the AmbiX master ↗</a> · third-order Ambisonics, 16 channels (ACN/SN3D), 48 kHz / 24 bit${p.ambix.size ? " · " + esc(p.ambix.size) : ""}. For your own decoder, Ambisonics plug-ins or loudspeaker array.`;
+    } else if (amb) { amb.hidden = true; amb.innerHTML = ""; }
     syncPlaying(p.id, false);
     const hall = !!(p.room && HALLS[p.room]), dirs = hall || !!p.directions; /* Ambisonics works list a direction, not a loudspeaker */
     const th = root.querySelector(".spx-tbl th:nth-child(3)"); if (th) th.textContent = dirs ? "Direction" : "Nearest speaker";
@@ -378,7 +385,7 @@
     $(".spx-rows").innerHTML = p.instruments.map(i => `<tr><td>${esc(i.name)}</td><td>${esc(i.family)}</td><td>${dirs ? deg(i.az || 0) : nearest(i.xz)}</td></tr>`).join("");
     let ph = $(".spx-photo");
     if (p.photo) {
-      if (!ph) { ph = document.createElement("figure"); ph.className = "spx-photo"; $(".spx-audio").after(ph); }
+      if (!ph) { ph = document.createElement("figure"); ph.className = "spx-photo"; ($(".spx-ambix") || $(".spx-audio")).after(ph); }
       ph.hidden = false; ph.innerHTML = `<img src="${esc(p.photo.src)}" alt="${esc(p.photo.alt || "")}" loading="lazy"><figcaption class="mono">${esc(p.photo.credit || "")}</figcaption>`;
     } else if (ph) { ph.hidden = true; ph.innerHTML = ""; }
     root.querySelectorAll(".spx-list button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.id === p.id)));
