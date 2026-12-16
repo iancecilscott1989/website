@@ -530,14 +530,14 @@
   {
    "id": "mahler-1",
    "title": "G. Mahler, Symphony no. 1",
-   "sub": "Fourth movement, opening (third-order Ambisonics)",
+   "sub": "Fourth movement, opening · orchestra around the audience, third-order Ambisonics",
    "year": "2024–26",
-   "text": "Anechoic recordings of each instrument, placed around the listener in the seating I first mixed in 5.1 and have now rebuilt in third-order Ambisonics: woodwinds close in front, strings in a wide arc, horns and brass on the sides and behind, percussion furthest away on a higher riser. A hall reverberation is added in Ambisonics, so it surrounds the listener too. Some instruments appear twice: two microphones of the same player, placed apart to widen the section.",
+   "text": "Anechoic recordings of each instrument, placed all around the audience in third-order Ambisonics: woodwinds and violins in front, violas, cellos and horns on the sides, heavy brass, timpani and double basses behind. The seating I first mixed in 5.1 has been opened out to surround the listener, as in I Am Legend. A hall reverberation is added in Ambisonics, so it surrounds the listener too. Some instruments appear twice: two microphones of the same player, placed apart to widen the section.",
    "source": "Anechoic orchestra recordings: Aalto University (Pätynen, Pulkki, Lokki 2008). Positions from the Nuendo mix.",
-   "audio": "audio/mahler-symphony-1-binaural.mp3",
+   "audio": "audio/mahler-symphony-1-around-binaural.mp3",
    "ready": true,
    "seating": "closed",
-   "rotate": "audio/mahler-symphony-1-rotate.opus",
+   "rotate": "audio/mahler-symphony-1-around-rotate.opus",
    "directions": true,
    "instruments": [
     {
@@ -545,385 +545,385 @@
      "name": "Flute 1",
      "family": "woodwinds",
      "xz": [
-      -0.54,
-      -1.13
+      -2.16,
+      -4.45
      ],
      "y": 0.15,
-     "az": 15
+     "az": 22
     },
     {
      "id": "m-fl3",
      "name": "Flute 3",
      "family": "woodwinds",
      "xz": [
-      0.44,
-      -1.15
+      1.74,
+      -4.45
      ],
      "y": 0.15,
-     "az": -12
+     "az": -18
     },
     {
      "id": "m-ob1",
      "name": "Oboe 1",
      "family": "woodwinds",
      "xz": [
-      -1.63,
-      -0.42
+      -3.59,
+      0.0
      ],
      "y": 0.15,
-     "az": 51
+     "az": 76
     },
     {
      "id": "m-ob2",
      "name": "Oboe 2",
      "family": "woodwinds",
      "xz": [
-      -1.26,
-      -0.78
+      -3.74,
+      -1.62
      ],
      "y": 0.15,
-     "az": 37
+     "az": 56
     },
     {
      "id": "m-ob3",
      "name": "Oboe 3",
      "family": "woodwinds",
      "xz": [
-      1.26,
-      -0.78
+      3.78,
+      -1.65
      ],
      "y": 0.15,
-     "az": -37
+     "az": -56
     },
     {
      "id": "m-ob4",
      "name": "Oboe 4",
      "family": "woodwinds",
      "xz": [
-      2.04,
-      0.39
+      3.69,
+      2.54
      ],
      "y": 0.15,
-     "az": -76
+     "az": -114
     },
     {
      "id": "m-cl1",
      "name": "Clarinet 1",
      "family": "woodwinds",
      "xz": [
-      -2.0,
-      0.25
+      -3.61,
+      2.07
      ],
      "y": 0.15,
-     "az": 72
+     "az": 108
     },
     {
      "id": "m-cl2",
      "name": "Clarinet 2",
      "family": "woodwinds",
      "xz": [
-      -1.63,
-      -0.42
+      -3.15,
+      0.11
      ],
      "y": 0.15,
-     "az": 51
+     "az": 76
     },
     {
      "id": "m-cl3",
      "name": "Clarinet 3",
      "family": "woodwinds",
      "xz": [
-      1.7,
-      -0.33
+      3.61,
+      0.33
      ],
      "y": 0.15,
-     "az": -54
+     "az": -81
     },
     {
      "id": "m-cl4",
      "name": "Clarinet 4",
      "family": "woodwinds",
      "xz": [
-      2.05,
-      0.43
+      3.71,
+      2.71
      ],
      "y": 0.15,
-     "az": -77
+     "az": -116
     },
     {
      "id": "m-bsn1a",
      "name": "Bassoon 1 · a",
      "family": "woodwinds",
      "xz": [
-      -1.89,
-      1.82
+      -0.61,
+      4.39
      ],
      "y": 0.15,
-     "az": 116
+     "az": 170
     },
     {
      "id": "m-bsn1b",
      "name": "Bassoon 1 · b",
      "family": "woodwinds",
      "xz": [
-      1.87,
-      1.85
+      0.61,
+      4.39
      ],
      "y": 0.15,
-     "az": -117
+     "az": -170
     },
     {
      "id": "m-bsn2a",
      "name": "Bassoon 2 · a",
      "family": "woodwinds",
      "xz": [
-      -1.48,
-      2.38
+      -3.75,
+      3.53
      ],
      "y": 0.15,
-     "az": 135
+     "az": 125
     },
     {
      "id": "m-bsn2b",
      "name": "Bassoon 2 · b",
      "family": "woodwinds",
      "xz": [
-      1.48,
-      2.38
+      0.54,
+      3.94
      ],
      "y": 0.15,
-     "az": -135
+     "az": -170
     },
     {
      "id": "m-bsn3a",
      "name": "Bassoon 3 · a",
      "family": "woodwinds",
      "xz": [
-      -2.1,
-      0.9
+      -3.78,
+      4.68
      ],
      "y": 0.15,
-     "az": 90
+     "az": 135
     },
     {
      "id": "m-bsn3b",
      "name": "Bassoon 3 · b",
      "family": "woodwinds",
      "xz": [
-      2.1,
-      0.9
+      3.78,
+      4.68
      ],
      "y": 0.15,
-     "az": -90
+     "az": -135
     },
     {
      "id": "m-hn1a",
      "name": "Horn 1 · a",
      "family": "brass",
      "xz": [
-      3.31,
-      2.66
+      0.53,
+      3.89
      ],
      "y": 0.45,
-     "az": -118
+     "az": -170
     },
     {
      "id": "m-hn1b",
      "name": "Horn 1 · b",
      "family": "brass",
      "xz": [
-      0.84,
-      -2.75
+      2.08,
+      -4.81
      ],
      "y": 0.45,
-     "az": -13
+     "az": -20
     },
     {
      "id": "m-hn2a",
      "name": "Horn 2 · a",
      "family": "brass",
      "xz": [
-      -2.26,
-      -2.09
+      -3.7,
+      -1.59
      ],
      "y": 0.45,
-     "az": 37
+     "az": 56
     },
     {
      "id": "m-hn2b",
      "name": "Horn 2 · b",
      "family": "brass",
      "xz": [
-      2.26,
-      -2.09
+      3.74,
+      -1.62
      ],
      "y": 0.45,
-     "az": -37
+     "az": -56
     },
     {
      "id": "m-hn3a",
      "name": "Horn 3 · a",
      "family": "brass",
      "xz": [
-      -2.65,
-      -1.75
+      -4.01,
+      -0.72
      ],
      "y": 0.45,
-     "az": 45
+     "az": 68
     },
     {
      "id": "m-hn3b",
      "name": "Horn 3 · b",
      "family": "brass",
      "xz": [
-      2.65,
-      -1.75
+      4.05,
+      -0.74
      ],
      "y": 0.45,
-     "az": -45
+     "az": -68
     },
     {
      "id": "m-hn4a",
      "name": "Horn 4 · a",
      "family": "brass",
      "xz": [
-      -2.91,
-      -1.46
+      -4.03,
+      2.86
      ],
      "y": 0.45,
-     "az": 51
+     "az": 116
     },
     {
      "id": "m-hn4b",
      "name": "Horn 4 · b",
      "family": "brass",
      "xz": [
-      3.65,
-      0.06
+      3.66,
+      2.69
      ],
      "y": 0.45,
-     "az": -77
+     "az": -116
     },
     {
      "id": "m-hn5a",
      "name": "Horn 5 · a",
      "family": "brass",
      "xz": [
-      -3.75,
-      0.9
+      -3.74,
+      4.64
      ],
      "y": 0.45,
-     "az": 90
+     "az": 135
     },
     {
      "id": "m-hn5b",
      "name": "Horn 5 · b",
      "family": "brass",
      "xz": [
-      3.75,
-      0.9
+      3.74,
+      4.64
      ],
      "y": 0.45,
-     "az": -90
+     "az": -135
     },
     {
      "id": "m-hn6a",
      "name": "Horn 6 · a",
      "family": "brass",
      "xz": [
-      -3.6,
-      1.93
+      -1.5,
+      4.81
      ],
      "y": 0.45,
-     "az": 106
+     "az": 159
     },
     {
      "id": "m-hn6b",
      "name": "Horn 6 · b",
      "family": "brass",
      "xz": [
-      3.6,
-      1.93
+      1.5,
+      4.81
      ],
      "y": 0.45,
-     "az": -106
+     "az": -159
     },
     {
      "id": "m-hn7a",
      "name": "Horn 7 · a",
      "family": "brass",
      "xz": [
-      -3.37,
-      2.54
+      -0.61,
+      4.34
      ],
      "y": 0.45,
-     "az": 116
+     "az": 170
     },
     {
      "id": "m-hn7b",
      "name": "Horn 7 · b",
      "family": "brass",
      "xz": [
-      3.37,
-      2.54
+      0.45,
+      3.45
      ],
      "y": 0.45,
-     "az": -116
+     "az": -170
     },
     {
      "id": "m-tpt1",
      "name": "Trumpet 1",
      "family": "brass",
      "xz": [
-      -3.73,
-      2.72
+      -1.33,
+      4.99
      ],
      "y": 0.7,
-     "az": 116
+     "az": 162
     },
     {
      "id": "m-tpt2",
      "name": "Trumpet 2",
      "family": "brass",
      "xz": [
-      -3.66,
-      -1.05
+      -4.16,
+      1.12
      ],
      "y": 0.7,
-     "az": 62
+     "az": 93
     },
     {
      "id": "m-tpt3",
      "name": "Trumpet 3",
      "family": "brass",
      "xz": [
-      3.7,
-      -0.98
+      4.2,
+      1.19
      ],
      "y": 0.7,
-     "az": -63
+     "az": -94
     },
     {
      "id": "m-tpt4",
      "name": "Trumpet 4",
      "family": "brass",
      "xz": [
-      3.95,
-      2.18
+      1.33,
+      4.99
      ],
      "y": 0.7,
-     "az": -108
+     "az": -162
     },
     {
      "id": "m-tbn1",
      "name": "Trombone 1",
      "family": "brass",
      "xz": [
-      -2.93,
-      -2.03
+      -3.78,
+      -0.63
      ],
      "y": 0.7,
-     "az": 45
+     "az": 68
     },
     {
      "id": "m-tbn2",
@@ -931,165 +931,275 @@
      "family": "brass",
      "xz": [
       0.0,
-      -3.25
+      4.97
      ],
      "y": 0.7,
-     "az": 0
+     "az": -180
     },
     {
      "id": "m-tbn3",
      "name": "Trombone 3",
      "family": "brass",
      "xz": [
-      2.93,
-      -2.03
+      3.82,
+      -0.64
      ],
      "y": 0.7,
-     "az": -45
+     "az": -68
     },
     {
      "id": "m-tuba-a",
      "name": "Tuba · a",
      "family": "brass",
      "xz": [
-      -2.93,
-      3.83
+      -2.38,
+      5.03
      ],
      "y": 0.7,
-     "az": 135
+     "az": 150
     },
     {
      "id": "m-tuba-b",
      "name": "Tuba · b",
      "family": "brass",
      "xz": [
-      2.93,
-      3.83
+      0.41,
+      3.2
      ],
      "y": 0.7,
-     "az": -135
+     "az": -170
     },
     {
      "id": "m-perc1",
      "name": "Cymbals",
      "family": "percussion",
      "xz": [
-      -2.07,
-      -2.98
+      -4.4,
+      -3.98
      ],
      "y": 0.9,
-     "az": 28
+     "az": 42
     },
     {
      "id": "m-perc2",
      "name": "Bass drum",
      "family": "percussion",
      "xz": [
-      2.07,
-      -2.98
+      4.41,
+      -4.0
      ],
      "y": 0.9,
-     "az": -28
+     "az": -42
     },
     {
      "id": "m-timp1",
      "name": "Timpani 1",
      "family": "percussion",
      "xz": [
-      -3.88,
-      2.97
+      -3.71,
+      4.61
      ],
      "y": 0.9,
-     "az": 118
+     "az": 135
     },
     {
      "id": "m-timp2",
      "name": "Timpani 2",
      "family": "percussion",
      "xz": [
-      4.4,
-      0.9
+      3.71,
+      4.61
      ],
      "y": 0.9,
-     "az": -90
+     "az": -135
     },
     {
      "id": "m-vn1a",
      "name": "Violins 1 · a",
      "family": "strings",
      "xz": [
-      -2.33,
-      -1.43
+      -2.99,
+      -0.31
      ],
      "y": 0.0,
-     "az": 45
+     "az": 68
     },
     {
      "id": "m-vn1b",
      "name": "Violins 1 · b",
      "family": "strings",
      "xz": [
-      -1.45,
-      -2.07
+      -4.01,
+      -4.05
      ],
      "y": 0.0,
-     "az": 26
+     "az": 39
     },
     {
      "id": "m-vn2a",
      "name": "Violins 2 · a",
      "family": "strings",
      "xz": [
-      1.45,
-      -2.07
+      4.0,
+      -4.04
      ],
      "y": 0.0,
-     "az": -26
+     "az": -39
     },
     {
      "id": "m-vn2b",
      "name": "Violins 2 · b",
      "family": "strings",
      "xz": [
-      2.33,
-      -1.43
+      3.03,
+      -0.32
      ],
      "y": 0.0,
-     "az": -45
+     "az": -68
     },
     {
      "id": "m-va",
      "name": "Violas",
      "family": "strings",
      "xz": [
-      -3.3,
-      0.9
+      2.96,
+      3.86
      ],
      "y": 0.0,
-     "az": 90
+     "az": -135
     },
     {
      "id": "m-vc",
      "name": "Cellos",
      "family": "strings",
      "xz": [
-      3.3,
-      0.9
+      -2.96,
+      3.86
      ],
      "y": 0.0,
-     "az": -90
+     "az": 135
     },
     {
      "id": "m-cb",
      "name": "Double basses",
      "family": "strings",
      "xz": [
-      2.91,
-      2.45
+      0.0,
+      4.12
      ],
      "y": 0.0,
-     "az": -118
+     "az": -180
     }
+   ],
+   "audience": [
+    [
+     -2.08,
+     -1.02
+    ],
+    [
+     -2.08,
+     -0.09
+    ],
+    [
+     -2.08,
+     0.84
+    ],
+    [
+     -2.08,
+     1.75
+    ],
+    [
+     -1.39,
+     -1.02
+    ],
+    [
+     -1.39,
+     -0.09
+    ],
+    [
+     -1.39,
+     0.84
+    ],
+    [
+     -1.39,
+     1.75
+    ],
+    [
+     -0.69,
+     -1.02
+    ],
+    [
+     -0.69,
+     -0.09
+    ],
+    [
+     -0.69,
+     0.84
+    ],
+    [
+     -0.69,
+     1.75
+    ],
+    [
+     0.0,
+     -1.02
+    ],
+    [
+     0.0,
+     0.84
+    ],
+    [
+     0.0,
+     1.75
+    ],
+    [
+     0.69,
+     -1.02
+    ],
+    [
+     0.69,
+     -0.09
+    ],
+    [
+     0.69,
+     0.84
+    ],
+    [
+     0.69,
+     1.75
+    ],
+    [
+     1.39,
+     -1.02
+    ],
+    [
+     1.39,
+     -0.09
+    ],
+    [
+     1.39,
+     0.84
+    ],
+    [
+     1.39,
+     1.75
+    ],
+    [
+     2.08,
+     -1.02
+    ],
+    [
+     2.08,
+     -0.09
+    ],
+    [
+     2.08,
+     0.84
+    ],
+    [
+     2.08,
+     1.75
+    ]
    ]
   },
   {
