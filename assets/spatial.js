@@ -359,7 +359,8 @@
     $(".spx-title").textContent = p.title;
     $(".spx-sub").textContent = [p.sub, p.year].filter(Boolean).join(" · ");
     $(".spx-text").textContent = p.text || "";
-    $(".spx-src").textContent = p.source || "";
+    /* the source line, with links to the paper and the dataset when the work gives them */
+    $(".spx-src").innerHTML = esc(p.source || "") + ((p.cite || []).length ? " · " + p.cite.map(c => `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.label)}</a>`).join(" · ") : "");
     const au = $(".spx-audio");
     engines.forEach(e => e.pause());
     if (turning(p)) turnPlayer(p, au);

@@ -533,7 +533,7 @@
    "sub": "Fourth movement, opening · orchestra around the audience, third-order Ambisonics",
    "year": "2024–26",
    "text": "Anechoic recordings of each instrument, placed all around the audience in third-order Ambisonics: woodwinds and violins in front, violas, cellos and horns on the sides, heavy brass, timpani and double basses behind. The seating I first mixed in 5.1 has been opened out to surround the listener, as in I Am Legend. A hall reverberation is added in Ambisonics, so it surrounds the listener too. Some instruments appear twice: two microphones of the same player, placed apart to widen the section.",
-   "source": "Anechoic orchestra recordings: Aalto University (Pätynen, Pulkki, Lokki 2008). Positions from the Nuendo mix.",
+   "source": "Recordings: anechoic recordings of symphonic music by Aalto University (then Helsinki University of Technology), each instrument recorded one by one; J. Pätynen, V. Pulkki, T. Lokki, “Anechoic recording system for symphony orchestra”, Acta Acustica united with Acustica 94(6), 856–865 (2008). Used for academic research, as the authors allow. Spatial mix in third-order Ambisonics and positions: Ian Cecil Scott.",
    "audio": "audio/mahler-symphony-1-around-binaural.mp3",
    "ready": true,
    "seating": "closed",
@@ -1200,6 +1200,16 @@
      2.08,
      1.75
     ]
+   ],
+   "cite": [
+    {
+     "label": "Pätynen, Pulkki, Lokki 2008 (doi:10.3813/AAA.918104)",
+     "url": "https://doi.org/10.3813/AAA.918104"
+    },
+    {
+     "label": "Aalto University: anechoic recordings",
+     "url": "https://research.cs.aalto.fi/acoustics/virtual-acoustics/research/acoustic-measurement-and-analysis/85-anechoic-recordings.html"
+    }
    ]
   },
   {
@@ -1209,7 +1219,7 @@
    "parts": "Flute, clarinet, bassoon, horns 1–2, violins I and II, viola, cello, double bass, soprano",
    "year": "2024–26",
    "text": "Anechoic recordings of the soprano and of each instrument, placed around the audience in third-order Ambisonics. Donna Elvira sings from the front, between the first and second violins, with flute and clarinet beside them; horns and violas on the sides; cellos, bassoon and double basses behind. Horns and bassoon appear twice: two microphones of the same player, placed apart to widen the sound. A hall reverberation is added in Ambisonics, so it surrounds the listener too.",
-   "source": "Anechoic orchestra recordings: Aalto University (Pätynen, Pulkki, Lokki 2008). Positions from the Nuendo mix.",
+   "source": "Recordings: anechoic recordings by Aalto University (then Helsinki University of Technology), soprano and each instrument recorded one by one; J. Pätynen, V. Pulkki, T. Lokki, “Anechoic recording system for symphony orchestra”, Acta Acustica united with Acustica 94(6), 856–865 (2008). Used for academic research, as the authors allow. Spatial mix in third-order Ambisonics and positions: Ian Cecil Scott.",
    "audio": "audio/mozart-don-giovanni-binaural.mp3",
    "ready": true,
    "seating": "closed",
@@ -1480,6 +1490,16 @@
      "y": 0.0,
      "az": 179
     }
+   ],
+   "cite": [
+    {
+     "label": "Pätynen, Pulkki, Lokki 2008 (doi:10.3813/AAA.918104)",
+     "url": "https://doi.org/10.3813/AAA.918104"
+    },
+    {
+     "label": "Aalto University: anechoic recordings",
+     "url": "https://research.cs.aalto.fi/acoustics/virtual-acoustics/research/acoustic-measurement-and-analysis/85-anechoic-recordings.html"
+    }
    ]
   },
   {
@@ -1687,11 +1707,21 @@
    "parts": "Flutes, oboes, clarinets, bassoons, horns and trumpets in pairs, timpani, violins I and II, viola, cello, double bass",
    "year": "2024–25",
    "text": "Anechoic recordings of each instrument, placed in the room in three alternative seatings (scenarios A, B and C).",
-   "source": "Anechoic orchestra recordings: Aalto University (Pätynen, Pulkki, Lokki 2008); University of Bologna (D’Orazio 2020)",
+   "source": "Recordings: anechoic recordings by Aalto University; J. Pätynen, V. Pulkki, T. Lokki, “Anechoic recording system for symphony orchestra”, Acta Acustica united with Acustica 94(6), 856–865 (2008).",
    "scenarios": [],
    "audio": null,
    "ready": false,
-   "seating": "open"
+   "seating": "open",
+   "cite": [
+    {
+     "label": "Pätynen, Pulkki, Lokki 2008 (doi:10.3813/AAA.918104)",
+     "url": "https://doi.org/10.3813/AAA.918104"
+    },
+    {
+     "label": "Aalto University: anechoic recordings",
+     "url": "https://research.cs.aalto.fi/acoustics/virtual-acoustics/research/acoustic-measurement-and-analysis/85-anechoic-recordings.html"
+    }
+   ]
   },
   {
    "id": "puccini-gianni-schicchi",
@@ -1700,11 +1730,21 @@
    "parts": "Piccolo, flutes, oboes, clarinets, three bassoons, four horns, three trumpets, strings, soprano",
    "year": "2024–25",
    "text": "Anechoic recordings of each instrument, placed in the room in three alternative seatings (scenarios A, B and C).",
-   "source": "Anechoic orchestra recordings: Aalto University (Pätynen, Pulkki, Lokki 2008); University of Bologna (D’Orazio 2020)",
+   "source": "Recordings: anechoic recordings of Italian opera by the University of Bologna (Department of Industrial Engineering); D. D’Orazio, “Anechoic recordings of Italian opera played by orchestra, choir, and soloists”, J. Acoust. Soc. Am. 147(2), EL157–EL163 (2020).",
    "scenarios": [],
    "audio": null,
    "ready": false,
-   "seating": "open"
+   "seating": "open",
+   "cite": [
+    {
+     "label": "D’Orazio 2020 (doi:10.1121/10.0000739)",
+     "url": "https://doi.org/10.1121/10.0000739"
+    },
+    {
+     "label": "Dataset (Zenodo)",
+     "url": "https://zenodo.org/records/3628247"
+    }
+   ]
   },
   {
    "id": "verdi-il-trovatore",
@@ -1713,11 +1753,21 @@
    "parts": "Piccolo, flute, oboes, clarinets, bassoons, four horns, trumpets, four trombones, percussion, strings, soprano",
    "year": "2024–25",
    "text": "Anechoic recordings of each instrument, placed in the room in three alternative seatings (scenarios A, B and C).",
-   "source": "Anechoic orchestra recordings: Aalto University (Pätynen, Pulkki, Lokki 2008); University of Bologna (D’Orazio 2020)",
+   "source": "Recordings: anechoic recordings of Italian opera by the University of Bologna (Department of Industrial Engineering); D. D’Orazio, “Anechoic recordings of Italian opera played by orchestra, choir, and soloists”, J. Acoust. Soc. Am. 147(2), EL157–EL163 (2020).",
    "scenarios": [],
    "audio": null,
    "ready": false,
-   "seating": "open"
+   "seating": "open",
+   "cite": [
+    {
+     "label": "D’Orazio 2020 (doi:10.1121/10.0000739)",
+     "url": "https://doi.org/10.1121/10.0000739"
+    },
+    {
+     "label": "Dataset (Zenodo)",
+     "url": "https://zenodo.org/records/3628247"
+    }
+   ]
   }
  ],
  "halls": {

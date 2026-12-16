@@ -1299,6 +1299,7 @@ SPATIAL_CSS = """
 .gl{display:inline-block;width:10px;height:10px;margin-right:7px;vertical-align:-1px;box-sizing:border-box}
 .gl{border-radius:50%}.gl.strings{background:#D85A30}.gl.woodwinds{background:#1D9E75}.gl.brass{background:#BA7517}.gl.percussion{background:#7F77DD}.gl.voice{background:#D4537E}.gl.harp{background:#A8652E}.gl.speaker{background:#5E5E5E;border-radius:0}.gl.seat{background:#8C857B;border-radius:0}
 .spx-note,.spx-src{margin:0;font-size:13px;line-height:20px;color:var(--ink2)}
+.spx-src a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .spx-photo{margin:4px 0 0;max-width:560px}.spx-photo[hidden]{display:none}.spx-photo img{display:block;width:100%;height:auto;filter:grayscale(1);transition:filter .3s}.spx-photo:hover img{filter:none}.spx-photo figcaption{margin-top:6px;font-size:11px;color:var(--ink2)}
 .spx-tbl summary{cursor:pointer;font:600 13px/18px var(--body);letter-spacing:1.6px;text-transform:uppercase;padding:6px 0}
 .spx-tbl table{width:100%;max-width:560px;border-collapse:collapse;font-size:14px;line-height:20px;margin-top:8px}
