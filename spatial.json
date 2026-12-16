@@ -182,7 +182,7 @@
    "text": "Each player sits beside a loudspeaker, so the orchestra surrounds the audience. The staves of the score are reordered to follow the players around the room.",
    "source": "Stage plan of the immersive score",
    "audio": null,
-   "ready": true,
+   "ready": false,
    "instruments": [
     {
      "id": "vn1a",
@@ -1203,6 +1203,286 @@
    ]
   },
   {
+   "id": "mozart-don-giovanni",
+   "title": "W. A. Mozart, Don Giovanni",
+   "sub": "Donna Elvira’s aria · orchestra around the audience, third-order Ambisonics",
+   "parts": "Flute, clarinet, bassoon, horns 1–2, violins I and II, viola, cello, double bass, soprano",
+   "year": "2024–26",
+   "text": "Anechoic recordings of the soprano and of each instrument, placed around the audience in third-order Ambisonics. Donna Elvira sings from the front, between the first and second violins, with flute and clarinet beside them; horns and violas on the sides; cellos, bassoon and double basses behind. Horns and bassoon appear twice: two microphones of the same player, placed apart to widen the sound. A hall reverberation is added in Ambisonics, so it surrounds the listener too.",
+   "source": "Anechoic orchestra recordings: Aalto University (Pätynen, Pulkki, Lokki 2008). Positions from the Nuendo mix.",
+   "audio": "audio/mozart-don-giovanni-binaural.mp3",
+   "ready": true,
+   "seating": "closed",
+   "rotate": "audio/mozart-don-giovanni-rotate.opus",
+   "audience": [
+    [
+     -2.08,
+     -1.02
+    ],
+    [
+     -2.08,
+     -0.09
+    ],
+    [
+     -2.08,
+     0.84
+    ],
+    [
+     -2.08,
+     1.75
+    ],
+    [
+     -1.39,
+     -1.02
+    ],
+    [
+     -1.39,
+     -0.09
+    ],
+    [
+     -1.39,
+     0.84
+    ],
+    [
+     -1.39,
+     1.75
+    ],
+    [
+     -0.69,
+     -1.02
+    ],
+    [
+     -0.69,
+     -0.09
+    ],
+    [
+     -0.69,
+     0.84
+    ],
+    [
+     -0.69,
+     1.75
+    ],
+    [
+     0.0,
+     -1.02
+    ],
+    [
+     0.0,
+     0.84
+    ],
+    [
+     0.0,
+     1.75
+    ],
+    [
+     0.69,
+     -1.02
+    ],
+    [
+     0.69,
+     -0.09
+    ],
+    [
+     0.69,
+     0.84
+    ],
+    [
+     0.69,
+     1.75
+    ],
+    [
+     1.39,
+     -1.02
+    ],
+    [
+     1.39,
+     -0.09
+    ],
+    [
+     1.39,
+     0.84
+    ],
+    [
+     1.39,
+     1.75
+    ],
+    [
+     2.08,
+     -1.02
+    ],
+    [
+     2.08,
+     -0.09
+    ],
+    [
+     2.08,
+     0.84
+    ],
+    [
+     2.08,
+     1.75
+    ]
+   ],
+   "directions": true,
+   "instruments": [
+    {
+     "id": "z-sopr",
+     "name": "Soprano (Donna Elvira)",
+     "family": "voice",
+     "xz": [
+      0.0,
+      -4.41
+     ],
+     "y": 0.3,
+     "az": 0
+    },
+    {
+     "id": "z-vn1",
+     "name": "Violins 1",
+     "family": "strings",
+     "xz": [
+      -3.99,
+      -3.09
+     ],
+     "y": 0.0,
+     "az": 45
+    },
+    {
+     "id": "z-vn2",
+     "name": "Violins 2",
+     "family": "strings",
+     "xz": [
+      4.01,
+      -3.11
+     ],
+     "y": 0.0,
+     "az": -45
+    },
+    {
+     "id": "z-fl",
+     "name": "Flute",
+     "family": "woodwinds",
+     "xz": [
+      -3.48,
+      -2.12
+     ],
+     "y": 0.15,
+     "az": 49
+    },
+    {
+     "id": "z-cl",
+     "name": "Clarinet",
+     "family": "woodwinds",
+     "xz": [
+      3.56,
+      -2.92
+     ],
+     "y": 0.15,
+     "az": -43
+    },
+    {
+     "id": "z-hn1a",
+     "name": "Horn 1 · a",
+     "family": "brass",
+     "xz": [
+      -4.18,
+      -0.22
+     ],
+     "y": 0.45,
+     "az": 75
+    },
+    {
+     "id": "z-hn1b",
+     "name": "Horn 1 · b",
+     "family": "brass",
+     "xz": [
+      4.2,
+      0.61
+     ],
+     "y": 0.45,
+     "az": -86
+    },
+    {
+     "id": "z-hn2a",
+     "name": "Horn 2 · a",
+     "family": "brass",
+     "xz": [
+      -3.73,
+      0.11
+     ],
+     "y": 0.45,
+     "az": 78
+    },
+    {
+     "id": "z-hn2b",
+     "name": "Horn 2 · b",
+     "family": "brass",
+     "xz": [
+      3.75,
+      0.7
+     ],
+     "y": 0.45,
+     "az": -87
+    },
+    {
+     "id": "z-va",
+     "name": "Violas",
+     "family": "strings",
+     "xz": [
+      -3.76,
+      1.03
+     ],
+     "y": 0.0,
+     "az": 92
+    },
+    {
+     "id": "z-vc",
+     "name": "Cellos",
+     "family": "strings",
+     "xz": [
+      3.99,
+      3.8
+     ],
+     "y": 0.0,
+     "az": -126
+    },
+    {
+     "id": "z-bsn-a",
+     "name": "Bassoon · a",
+     "family": "woodwinds",
+     "xz": [
+      -3.85,
+      4.62
+     ],
+     "y": 0.15,
+     "az": 134
+    },
+    {
+     "id": "z-bsn-b",
+     "name": "Bassoon · b",
+     "family": "woodwinds",
+     "xz": [
+      3.64,
+      4.66
+     ],
+     "y": 0.15,
+     "az": -136
+    },
+    {
+     "id": "z-cb",
+     "name": "Double basses",
+     "family": "strings",
+     "xz": [
+      -0.06,
+      4.57
+     ],
+     "y": 0.0,
+     "az": 179
+    }
+   ]
+  },
+  {
    "id": "elizabeth-kellys-delight",
    "title": "Elizabeth Kelly's Delight",
    "sub": "Jig for eight harps, rehearsal recording",
@@ -1399,19 +1679,6 @@
      "az": -100
     }
    ]
-  },
-  {
-   "id": "mozart-don-giovanni",
-   "title": "W. A. Mozart, Don Giovanni",
-   "sub": "Donna Elvira’s aria",
-   "parts": "Flute, clarinet, bassoon, horns 1–2, violins I and II, viola, cello, double bass, soprano",
-   "year": "2024–25",
-   "text": "Anechoic recordings of each instrument, placed in the room in three alternative seatings (scenarios A, B and C).",
-   "source": "Anechoic orchestra recordings: Aalto University (Pätynen, Pulkki, Lokki 2008); University of Bologna (D’Orazio 2020)",
-   "scenarios": [],
-   "audio": null,
-   "ready": false,
-   "seating": "open"
   },
   {
    "id": "beethoven-7",
