@@ -1337,7 +1337,7 @@ def spatial_html():
   <canvas class="spx-canvas" tabindex="0" role="img" aria-label="Interactive 3D model of the room used by the selected work: the Black Box Theatre with sixteen loudspeakers around the audience, or the Concert Hall with the players around the microphones. Arrow keys turn the room, plus and minus zoom."></canvas>
   <img class="spx-fb" src="img/legend-plan.jpg" alt="Stage plan of I Am Legend: orchestra and sixteen loudspeakers around the audience" loading="lazy">
   <span class="mono spx-hint">Drag to turn</span>
-  <div class="spx-tools"><button type="button" data-view="3d">3D</button><button type="button" data-view="top">Top</button><button type="button" data-view="side">Side</button><button type="button" data-seating aria-pressed="false">Seating</button><button type="button" data-names aria-pressed="false">Names</button><button type="button" data-zoom="in" aria-label="Zoom in">+</button><button type="button" data-zoom="out" aria-label="Zoom out">−</button></div>
+  <div class="spx-tools"><button type="button" data-view="3d">3D</button><button type="button" data-view="top">Top</button><button type="button" data-view="side">Side</button><button type="button" data-view="inside" aria-label="Inside: look around from the listening point">Inside</button><button type="button" data-seating aria-pressed="false">Seating</button><button type="button" data-names aria-pressed="false">Names</button><button type="button" data-zoom="in" aria-label="Zoom in">+</button><button type="button" data-zoom="out" aria-label="Zoom out">−</button></div>
  </div>
  <div class="spx-info" aria-live="polite">
   <span class="mono">Now in the room</span>

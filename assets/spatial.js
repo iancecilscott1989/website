@@ -35,10 +35,27 @@
   controls.maxPolarAngle = Math.PI / 2 - 0.02;
   canvas.style.touchAction = "pan-y"; /* vertical swipes scroll the page, horizontal drags turn the room */
   /* camera positions for each room: the Black Box (default) and the halls of other works */
-  const VIEWSETS = { box: { t: [0, 1.2, 0.6], "3d": [10, 9.5, 16], top: [0, 27, 1.001], side: [22, 3, 1] },
-    hall: { t: [0, 1.0, -1.2], "3d": [9, 7.5, 11], top: [0, 24, -1.199], side: [16, 3, -1.2] } };
+  const VIEWSETS = { box: { t: [0, 1.2, 0.6], "3d": [10, 9.5, 16], top: [0, 27, 1.001], side: [22, 3, 1], eye: [0, 1.2, 0.9] },
+    hall: { t: [0, 1.0, -1.2], "3d": [9, 7.5, 11], top: [0, 24, -1.199], side: [16, 3, -1.2], eye: [0, 1.35, 0.25] } };
   let VIEWS = VIEWSETS.box;
-  function setView(v) { const p = VIEWS[v]; camera.position.set(p[0], p[1], p[2]); controls.target.set(VIEWS.t[0], VIEWS.t[1], VIEWS.t[2]); controls.update(); render(); }
+  /* "Inside": the camera sits at the listening point and turns on the spot, so you look around as the sound turns around you */
+  let inside = false, insideFov = 75;
+  const listener = [];
+  function setView(v) {
+    const was = inside; inside = v === "inside";
+    if (inside) {
+      const a = controls.getAzimuthalAngle(), e = VIEWS.eye; /* keep the direction you were facing, so the sound does not jump */
+      controls.minPolarAngle = 1.15; controls.maxPolarAngle = 1.95;
+      controls.target.set(e[0], e[1], e[2]);
+      camera.position.set(e[0] + 0.05 * Math.sin(a), e[1], e[2] + 0.05 * Math.cos(a));
+    } else {
+      controls.minPolarAngle = 0; controls.maxPolarAngle = Math.PI / 2 - 0.02;
+      const p = VIEWS[v]; camera.position.set(p[0], p[1], p[2]); controls.target.set(VIEWS.t[0], VIEWS.t[1], VIEWS.t[2]);
+    }
+    listener.forEach(m => m.visible = !inside);
+    root.querySelectorAll("[data-view]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.view === v)));
+    controls.update(); resize(); render();
+  }
 
   let pending = false;
   function render() { if (pending) return; pending = true; requestAnimationFrame(() => { pending = false; renderer.render(scene, camera); }); }
@@ -48,7 +65,7 @@
     const w = canvas.clientWidth, h = canvas.clientHeight;
     if (!w || !h) return;
     renderer.setSize(w, h, false); camera.aspect = w / h;
-    camera.fov = camera.aspect < 1 ? 54 : 40; /* narrow screens: wider lens so the whole room fits */
+    camera.fov = inside ? (camera.aspect < 1 ? Math.min(100, insideFov + 20) : insideFov) : camera.aspect < 1 ? 54 : 40; /* narrow screens: wider lens so the whole room fits */
     camera.updateProjectionMatrix(); render();
   }
   new ResizeObserver(resize).observe(canvas);
@@ -134,6 +151,7 @@
     /* the listener, facing speaker 1 */
     const head = new THREE.Mesh(new THREE.SphereGeometry(0.22, 24, 16), solid(C.accent)); head.position.set(0, 1.2, 0.9); roomGroup.add(head);
     const nose = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.25, 16), solid(C.accent)); nose.rotation.x = -Math.PI / 2; nose.position.set(0, 1.2, 0.6); roomGroup.add(nose);
+    listener.length = 0; listener.push(head, nose); head.visible = nose.visible = !inside;
   }
 
   /* other halls (a work can name one in "room"): stage, slatted back wall, raked seating, piano, microphone stand.
@@ -303,7 +321,7 @@
 
   function show(preset, instant) {
     const switched = useRoom(preset.room);
-    if (switched) { players.forEach(g => band.remove(g)); players.clear(); instant = true; setView("3d"); }
+    if (switched) { players.forEach(g => band.remove(g)); players.clear(); instant = true; setView(inside ? "inside" : "3d"); }
     current = preset;
     buildAudience(preset);
     if (!hallId) setSeating(preset.seating !== "closed", instant);
@@ -430,6 +448,7 @@
     players.forEach(g => g.userData.lab.visible = labels); render();
   });
   function zoom(f) {
+    if (inside) { insideFov = Math.min(100, Math.max(35, insideFov * f)); resize(); return; }
     const off = camera.position.clone().sub(controls.target);
     const len = Math.min(48, Math.max(6, off.length() * f));
     camera.position.copy(controls.target).add(off.setLength(len)); controls.update(); render();
