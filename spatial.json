@@ -1511,6 +1511,367 @@
    }
   },
   {
+   "id": "beethoven-7",
+   "title": "L. van Beethoven, Symphony no. 7",
+   "sub": "First movement, opening (from bars 1–53) · scenario A, orchestra around the audience, third-order Ambisonics",
+   "parts": "Flutes, oboes, clarinets, bassoons, horns and trumpets in pairs, violins I and II, violas, cello, double bass",
+   "year": "2024–26",
+   "text": "Anechoic recordings of each instrument, placed around the audience as in scenario A of the thesis: violins, flutes, oboes and trumpets in front, clarinets and violas on the sides, horns, bassoons, cello and double bass behind. Each player is set at the distance of the nearest loudspeaker of the Black Box: the farther players, in the corners, are softer, with more reverberation and less high end. A hall reverberation and short reflections are added in Ambisonics, so they surround the listener too. The solos of the introduction pass around the room: oboe, clarinets, flutes, horns.",
+   "source": "Recordings: anechoic recordings by Aalto University (then Helsinki University of Technology), each instrument recorded one by one; J. Pätynen, V. Pulkki, T. Lokki, “Anechoic recording system for symphony orchestra”, Acta Acustica united with Acustica 94(6), 856–865 (2008). Used for academic research, as the authors allow. Spatial mix in third-order Ambisonics and positions (scenario A of the thesis): Ian Cecil Scott.",
+   "audio": "audio/beethoven-7-a-binaural.mp3",
+   "ready": true,
+   "seating": "closed",
+   "cite": [
+    {
+     "label": "Pätynen, Pulkki, Lokki 2008 (doi:10.3813/AAA.918104)",
+     "url": "https://doi.org/10.3813/AAA.918104"
+    },
+    {
+     "label": "Aalto University: anechoic recordings",
+     "url": "https://research.cs.aalto.fi/acoustics/virtual-acoustics/research/acoustic-measurement-and-analysis/85-anechoic-recordings.html"
+    }
+   ],
+   "warn": "Very wide dynamics, as in the hall: loud tutti and very soft passages, with no compression. Set the volume on the opening chord.",
+   "rotate": "audio/beethoven-7-a-rotate.opus",
+   "audience": [
+    [
+     -2.08,
+     -1.02
+    ],
+    [
+     -2.08,
+     -0.09
+    ],
+    [
+     -2.08,
+     0.84
+    ],
+    [
+     -2.08,
+     1.75
+    ],
+    [
+     -1.39,
+     -1.02
+    ],
+    [
+     -1.39,
+     -0.09
+    ],
+    [
+     -1.39,
+     0.84
+    ],
+    [
+     -1.39,
+     1.75
+    ],
+    [
+     -0.69,
+     -1.02
+    ],
+    [
+     -0.69,
+     -0.09
+    ],
+    [
+     -0.69,
+     0.84
+    ],
+    [
+     -0.69,
+     1.75
+    ],
+    [
+     0.0,
+     -1.02
+    ],
+    [
+     0.0,
+     0.84
+    ],
+    [
+     0.0,
+     1.75
+    ],
+    [
+     0.69,
+     -1.02
+    ],
+    [
+     0.69,
+     -0.09
+    ],
+    [
+     0.69,
+     0.84
+    ],
+    [
+     0.69,
+     1.75
+    ],
+    [
+     1.39,
+     -1.02
+    ],
+    [
+     1.39,
+     -0.09
+    ],
+    [
+     1.39,
+     0.84
+    ],
+    [
+     1.39,
+     1.75
+    ],
+    [
+     2.08,
+     -1.02
+    ],
+    [
+     2.08,
+     -0.09
+    ],
+    [
+     2.08,
+     0.84
+    ],
+    [
+     2.08,
+     1.75
+    ]
+   ],
+   "directions": true,
+   "instruments": [
+    {
+     "id": "b-oboe-1",
+     "name": "Oboe 1",
+     "family": "woodwinds",
+     "xz": [
+      -5.19,
+      -6.04
+     ],
+     "y": 0.15,
+     "az": 41
+    },
+    {
+     "id": "b-oboe-2",
+     "name": "Oboe 2",
+     "family": "woodwinds",
+     "xz": [
+      5.25,
+      -5.98
+     ],
+     "y": 0.15,
+     "az": -41
+    },
+    {
+     "id": "b-vn-a",
+     "name": "Violins · a",
+     "family": "strings",
+     "xz": [
+      -3.33,
+      -4.48
+     ],
+     "y": 0.0,
+     "az": 37
+    },
+    {
+     "id": "b-vn-b",
+     "name": "Violins · b",
+     "family": "strings",
+     "xz": [
+      -1.21,
+      -4.48
+     ],
+     "y": 0.0,
+     "az": 15
+    },
+    {
+     "id": "b-vn-c",
+     "name": "Violins · c",
+     "family": "strings",
+     "xz": [
+      1.14,
+      -4.48
+     ],
+     "y": 0.0,
+     "az": -14
+    },
+    {
+     "id": "b-vn-d",
+     "name": "Violins · d",
+     "family": "strings",
+     "xz": [
+      3.44,
+      -4.48
+     ],
+     "y": 0.0,
+     "az": -38
+    },
+    {
+     "id": "b-flute-1",
+     "name": "Flute 1",
+     "family": "woodwinds",
+     "xz": [
+      -2.4,
+      -4.31
+     ],
+     "y": 0.15,
+     "az": 29
+    },
+    {
+     "id": "b-flute-2",
+     "name": "Flute 2",
+     "family": "woodwinds",
+     "xz": [
+      2.21,
+      -4.36
+     ],
+     "y": 0.15,
+     "az": -27
+    },
+    {
+     "id": "b-trumpet-1",
+     "name": "Trumpet 1",
+     "family": "brass",
+     "xz": [
+      -3.18,
+      -3.19
+     ],
+     "y": 0.7,
+     "az": 45
+    },
+    {
+     "id": "b-trumpet-2",
+     "name": "Trumpet 2",
+     "family": "brass",
+     "xz": [
+      3.12,
+      -3.14
+     ],
+     "y": 0.7,
+     "az": -45
+    },
+    {
+     "id": "b-clarinet-1",
+     "name": "Clarinet 1",
+     "family": "woodwinds",
+     "xz": [
+      -3.37,
+      -1.02
+     ],
+     "y": 0.15,
+     "az": 73
+    },
+    {
+     "id": "b-clarinet-2",
+     "name": "Clarinet 2",
+     "family": "woodwinds",
+     "xz": [
+      3.48,
+      -1.18
+     ],
+     "y": 0.15,
+     "az": -71
+    },
+    {
+     "id": "b-viola-a",
+     "name": "Viola · a",
+     "family": "strings",
+     "xz": [
+      -3.46,
+      1.1
+     ],
+     "y": 0.0,
+     "az": 108
+    },
+    {
+     "id": "b-viola-b",
+     "name": "Viola · b",
+     "family": "strings",
+     "xz": [
+      3.4,
+      0.83
+     ],
+     "y": 0.0,
+     "az": -104
+    },
+    {
+     "id": "b-horn-1",
+     "name": "Horn 1",
+     "family": "brass",
+     "xz": [
+      -3.07,
+      3.06
+     ],
+     "y": 0.45,
+     "az": 135
+    },
+    {
+     "id": "b-horn-2",
+     "name": "Horn 2",
+     "family": "brass",
+     "xz": [
+      3.12,
+      3.0
+     ],
+     "y": 0.45,
+     "az": -134
+    },
+    {
+     "id": "b-bassoon-1",
+     "name": "Bassoon 1",
+     "family": "woodwinds",
+     "xz": [
+      -3.84,
+      4.96
+     ],
+     "y": 0.15,
+     "az": 142
+    },
+    {
+     "id": "b-bassoon-2",
+     "name": "Bassoon 2",
+     "family": "woodwinds",
+     "xz": [
+      3.75,
+      4.84
+     ],
+     "y": 0.15,
+     "az": -142
+    },
+    {
+     "id": "b-cello",
+     "name": "Cello",
+     "family": "strings",
+     "xz": [
+      2.98,
+      4.62
+     ],
+     "y": 0.0,
+     "az": -147
+    },
+    {
+     "id": "b-double-bass",
+     "name": "Double bass",
+     "family": "strings",
+     "xz": [
+      -0.06,
+      3.62
+     ],
+     "y": 0.0,
+     "az": 180
+    }
+   ],
+   "ambix": {
+    "url": "https://drive.google.com/file/d/1kC2bkAcngK3ZNxtQJmQND74XzoP5UVoD/view",
+    "size": "406 MB"
+   }
+  },
+  {
    "id": "elizabeth-kellys-delight",
    "title": "Elizabeth Kelly's Delight",
    "sub": "Jig for eight harps, rehearsal recording",
@@ -1715,29 +2076,6 @@
     "url": "https://drive.google.com/file/d/1o9XUOgNdbvMraNPCjwy0KfEXr9RHuOIh/view",
     "size": "136 MB"
    }
-  },
-  {
-   "id": "beethoven-7",
-   "title": "L. van Beethoven, Symphony no. 7",
-   "sub": "First movement, bars 1–53",
-   "parts": "Flutes, oboes, clarinets, bassoons, horns and trumpets in pairs, timpani, violins I and II, viola, cello, double bass",
-   "year": "2024–25",
-   "text": "Anechoic recordings of each instrument, placed in the room in three alternative seatings (scenarios A, B and C).",
-   "source": "Recordings: anechoic recordings by Aalto University; J. Pätynen, V. Pulkki, T. Lokki, “Anechoic recording system for symphony orchestra”, Acta Acustica united with Acustica 94(6), 856–865 (2008).",
-   "scenarios": [],
-   "audio": null,
-   "ready": false,
-   "seating": "open",
-   "cite": [
-    {
-     "label": "Pätynen, Pulkki, Lokki 2008 (doi:10.3813/AAA.918104)",
-     "url": "https://doi.org/10.3813/AAA.918104"
-    },
-    {
-     "label": "Aalto University: anechoic recordings",
-     "url": "https://research.cs.aalto.fi/acoustics/virtual-acoustics/research/acoustic-measurement-and-analysis/85-anechoic-recordings.html"
-    }
-   ]
   },
   {
    "id": "puccini-gianni-schicchi",

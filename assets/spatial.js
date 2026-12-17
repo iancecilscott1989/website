@@ -376,6 +376,12 @@
       amb.hidden = false;
       amb.innerHTML = `<a href="${esc(p.ambix.url)}" target="_blank" rel="noopener">Download the AmbiX master ↗</a> · third-order Ambisonics, 16 channels (ACN/SN3D), 48 kHz / 24 bit${p.ambix.size ? " · " + esc(p.ambix.size) : ""}. For your own decoder, Ambisonics plug-ins or loudspeaker array.`;
     } else if (amb) { amb.hidden = true; amb.innerHTML = ""; }
+    /* a warning before playing, when a work needs one (for example very wide dynamics) */
+    let warn = $(".spx-warn");
+    if (p.warn) {
+      if (!warn) { warn = document.createElement("p"); warn.className = "spx-warn mono"; au.before(warn); }
+      warn.hidden = false; warn.textContent = "Attention · " + p.warn;
+    } else if (warn) { warn.hidden = true; warn.textContent = ""; }
     syncPlaying(p.id, false);
     const hall = !!(p.room && HALLS[p.room]), dirs = hall || !!p.directions; /* Ambisonics works list a direction, not a loudspeaker */
     const th = root.querySelector(".spx-tbl th:nth-child(3)"); if (th) th.textContent = dirs ? "Direction" : "Nearest speaker";

@@ -1330,6 +1330,7 @@ def spatial_html():
     buttons = "".join(f'<button type="button" data-id="{E(p["id"])}"{' data-audio' if p.get("audio") else ''} aria-pressed="{"true" if p is first else "false"}">'
                       f'<b>{E(p["title"])}</b><span class="k">{E(p.get("sub", ""))}</span></button>' for p in ready)
     sn_extra = f'''<p class="what">The Black Box Theatre at TU Dublin with the sixteen-loudspeaker system installed for this research, and the Concert Hall of the same building for the spatial recordings. Choose a work to see the room and where each player sits.</p>
+ <p class="what spx-hp"><span class="mono">Headphones required for the full experience</span><br>The recordings are binaural: the sound surrounds you only in headphones, and it turns with the room as you drag it.</p>
  <div class="spx-list" role="group" aria-label="Works">{buttons}</div>
  <dl class="facts2"><dt class="k">System</dt><dd>16.1: sixteen Genelec 8020D and a 7040A subwoofer</dd>
  <dt class="k">Layout</dt><dd>Speaker 1 front centre, odd numbers on the left, even on the right, 16 at the rear</dd>
