@@ -2594,7 +2594,7 @@ def build_photo():
  <div class="stg">{"".join(slides)}<div class="vig" aria-hidden="true"></div><div class="grn" aria-hidden="true"></div>
   <div class="cap" aria-live="polite"><b>{E(PH[ORDER[0]][0])}</b><span class="mono">{E(PH[ORDER[0]][1])}</span></div>
   <button class="pz mono" type="button" aria-pressed="false">Pause</button></div>
- <p class="ixn">Click a photograph to see it full screen. Fine-art prints are available: <a href="about.html#contact-form">ask for sizes and prices</a>.</p>
+ <p class="ixn">Click a photograph to see it full screen.</p>
 </div></div></section>
 <section class="zine" id="zine"><div class="c"><div class="cell g">
  <div class="l"><button class="zcov" type="button" data-book aria-haspopup="dialog" aria-label="Read the book Structured structures"><span>Ian Cecil Scott</span><b>Structured structures</b><span>Book</span><img data-fb src="{ZINE_COVER}" alt=""></button></div>
