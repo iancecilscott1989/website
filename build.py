@@ -2329,8 +2329,50 @@ PH = {  # file: (title, series, alt, w, h)
     5: ("Larches", "Landscape", "A mountain face seen through tall larch trunks", 2000, 1333),
     6: ("Riverbed", "Landscape", "A stony mountain stream running down a wooded valley", 1333, 2000),
     7: ("Alpine hut", "Landscape", "A stone hut in a green alpine meadow under steep slopes", 1579, 2000),
+    8: ("Bench", "Landscape", "A wooden bench facing the sea under towering white clouds and a deep blue sky", 2000, 1229),
+    9: ("Facade", "Structures", "The ornate marble facade of Florence cathedral seen from below against dark clouds, in black and white", 1333, 2000),
+    10: ("Florence, dusk", "Landscape", "Florence at dusk from a hillside, the cathedral dome and the Palazzo Vecchio tower lit against violet hills", 2000, 1160),
+    11: ("Spiral", "Structures", "A concrete spiral stair in a dim hall under pools of light, in black and white", 2000, 1333),
+    12: ("Cove", "Landscape", "Turquoise sea breaking between two dark rocks onto a pale sandy beach", 2000, 1269),
+    13: ("Skylight grid", "Structures", "A grid of glass panes in a high ceiling, in black and white", 2000, 1284),
+    14: ("Accordion", "Street", "A street musician in a felt hat playing a battered accordion, eyes half closed", 2000, 1459),
+    15: ("Stair void", "Structures", "Looking up through a spiral stair: black curved shapes against a white opening", 2000, 1333),
+    16: ("Above the fog", "Landscape", "A fortified tower and farm buildings rising from a sea of fog, hills beyond", 2000, 1333),
+    17: ("Cape", "Street", "Close portrait of a smiling man in a black hat and cape in front of striped marble", 2000, 1333),
+    18: ("Windows", "Structures", "Looking up a tall hall where tilted window panes hang between dark beams, in black and white", 2000, 1333),
+    19: ("Rails", "Landscape", "A railway line running straight between trees in autumn gold", 2000, 1334),
+    20: ("Banner", "Street", "A costumed drum-and-banner procession in a narrow stone lane, in black and white", 1973, 2000),
+    21: ("Wheel", "Structures", "The London Eye framed against heavy clouds, in black and white", 2000, 1352),
+    22: ("Moon road", "Landscape", "A bright moon over a dark sea with a silver path of light on the water", 1333, 2000),
+    23: ("Sprint", "Street", "A race in a medieval-costume festival in a stone square, the runners in colour against a grey crowd", 2000, 1333),
+    24: ("Reflections", "Structures", "Rows of glass panels on a tower reflecting a neighbouring building, in black and white", 2000, 1291),
+    25: ("Gate", "Landscape", "A timber gate above the clouds at dusk, a small bright moon and a pink streak of sky", 2000, 1333),
+    26: ("Heart", "Street", "A street balloon artist making a red heart, the only colour in an otherwise grey frame", 2000, 1023),
+    27: ("Mirror", "Structures", "Faceted mirror panels reflecting a crowd and escalators, in black and white", 2000, 1409),
+    28: ("Slope", "Landscape", "A dark volcanic slope dotted with green tufts, a column of cloud spilling over the ridge", 2000, 1333),
+    29: ("Ducts", "Structures", "A facade of white tubes and ducts between horizontal beams, in black and white", 2000, 1369),
+    30: ("Long exposure", "Landscape", "A long-exposure beach under a turquoise sky, a headland and white houses in the distance", 2000, 1333),
+    31: ("Mirror and chalk", "Frames", "A round mirror reflecting a crowd and a pavement chalk artist in a straw hat", 2000, 1367),
+    32: ("First light", "Street", "Hikers in bright rainwear gathered near mountain huts at dawn", 2000, 1125),
+    33: ("Piano", "Frames", "Sheet music on an upright piano with window blinds behind, in black and white", 1334, 2000),
+    34: ("Mantua", "Landscape", "The skyline of a brick city and its castle across a calm lake", 2000, 1125),
+    35: ("Palace", "Structures", "The facade of a classical palace behind black and gold gates under storm clouds", 2000, 1206),
+    36: ("Oculus", "Structures", "A round opening of white sky in black concrete beside a patch of lit wall, in black and white", 2000, 1333),
+    37: ("Two chimneys", "Landscape", "Children paddling in shallow water in front of two tall striped chimneys, in black and white", 1500, 2000),
+    38: ("Taxis", "Street", "Rows of black taxis in front of a lit shopping arcade and a sale banner", 2000, 1334),
+    39: ("Low tide", "Landscape", "Divers carrying their kit across a muddy shore toward the water, in black and white", 2000, 1333),
+    40: ("Bubble", "Frames", "A soap bubble reflecting a town square against a black background", 2000, 1315),
+    41: ("Apse", "Structures", "The striped marble apse of a cathedral seen steeply from below against a pale sky", 2000, 1408),
+    42: ("Violet smoke", "Street", "Violet and pink smoke and flags in front of a Gothic church facade, a crowd below", 2000, 1342),
+    43: ("Skate", "Street", "A skateboarder in mid-air in a concrete underpass covered in graffiti", 2000, 1333),
+    44: ("Flames", "Frames", "Orange flames against black, crossed by a dark metal frame", 2000, 1333),
+    45: ("Tricolour smoke", "Landscape", "A wall of red, white and green smoke from fireworks above a hillside", 2000, 1182),
+    46: ("Smile", "Street", "Portrait of a smiling woman in a polka-dot headscarf with a painted cheek", 1532, 1307),
+    47: ("Pallets", "Structures", "A tower of stacked pallets in silhouette against a pink evening sky, a gull on a lamp post", 2000, 1333),
+    48: ("Glass tower", "Structures", "A glass tower rising into white mist, in black and white", 1333, 2000),
+    49: ("Toronto", "Frames", "A night skyline with the city's name set in thin white capitals across it", 2000, 710),
 }
-ORDER = [3, 2, 1, 4, 5, 6, 7]
+ORDER = [3, 2, 1, 4, 5, 6, 7] + list(range(8, 50))
 
 PHOTO_CSS = RESEARCH_CSS + """
 .pm .g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
@@ -2542,7 +2584,7 @@ def build_photo():
 <section class="pm"><div class="c"><div class="cell g">
  <div class="l"><div class="row1"><span class="mono">Archive / photography</span><span class="plus" aria-hidden="true">+</span></div>
   <h1>Photo</h1>
-  <p>Landscapes, structures and framed details. A short sequence, to be read in order, like the pages of a book.</p>
+  <p>Landscapes, structures, street scenes and framed details. A sequence, to be read in order, like the pages of a book.</p>
   <a class="bkn" href="#zine"><span class="bi"><img data-fb src="{ZINE_COVER}" alt=""></span><span class="bt"><span class="mono">Latest book</span><b>Structured structures</b></span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></div>
  <div class="r"><details class="toc"><summary><span class="mono">Contents</span><span class="mono">{len(ORDER):02d} photographs</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ol>{toc}</ol></details></div>
 </div></div></section>
