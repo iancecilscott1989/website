@@ -2256,6 +2256,10 @@ ABOUT_CSS = RESEARCH_CSS + """
 .con input,.con select,.con textarea{font:400 15px/23px var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:0;padding:10px 14px;width:100%;box-sizing:border-box}
 .con input:focus,.con select:focus,.con textarea:focus{outline:0;border-color:var(--prim)}
 .con .hint{font-size:13px;line-height:19px;color:var(--ink2);margin:0}
+.con .hint:empty{display:none}
+.con .hint.err{color:var(--red)}
+.con .hint.err a{text-decoration:underline;text-underline-offset:3px}
+.con form{position:relative}
 .con .acts{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
 .con button.btn{cursor:pointer}
 @media(max-width:1000px){.bio .l,.bio .r,.rec .l,.rec .r,.con .l,.con form{grid-column:span 12;border-right:0}.bio .r,.rec .r,.con form{border-top:1px solid var(--line)}.bio .portrait{min-height:360px}}
@@ -2263,11 +2267,17 @@ ABOUT_CSS = RESEARCH_CSS + """
 """
 
 ABOUT_JS = """<script>
-(function(){var f=document.getElementById('mail');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();
-if(!f.dataset.to){window.open(f.getAttribute('action'),'_blank','noopener');return}
-var d=new FormData(f),s=d.get('subject')+' — '+(d.get('name')||'');
-var b=(d.get('message')||'')+'\\n\\n'+(d.get('name')||'')+(d.get('email')?' <'+d.get('email')+'>':'');
-location.href='mailto:'+f.dataset.to+'?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent(b)})})();
+(function(){var f=document.getElementById('mail');if(!f)return;
+var st=document.getElementById('mailst'),btn=f.querySelector('button[type=submit]');
+function say(h,ok){st.innerHTML=h;st.className='hint '+(ok?'ok':'err')}
+f.addEventListener('submit',function(e){e.preventDefault();
+var d=new FormData(f);d.append('_subject','Website enquiry: '+d.get('subject')+' - '+(d.get('name')||''));
+btn.disabled=true;say('Sending…',true);
+fetch(f.dataset.endpoint,{method:'POST',body:d,headers:{'Accept':'application/json'}})
+.then(function(r){return r.json()})
+.then(function(j){if(j&&(j.success===true||j.success==='true')){f.reset();say('Thank you, your message has been sent.',true)}else{throw new Error('not sent')}})
+.catch(function(){say('Sorry, the message could not be sent. Please write to <a href="mailto:'+f.dataset.to+'">'+f.dataset.to+'</a>.',false)})
+.then(function(){btn.disabled=false})})})();
 </script>"""
 
 
@@ -2300,13 +2310,15 @@ def build_about():
    <div><dt class="mono">ORCID</dt><dd><a href="https://orcid.org/0000-0003-2292-9382" target="_blank" rel="noopener me">0000-0003-2292-9382</a></dd></div>
    <div><dt class="mono">LinkedIn</dt><dd><a href="https://www.linkedin.com/in/ian-cecil-scott-2663424b" target="_blank" rel="noopener">Ian Cecil Scott</a></dd></div>
    <div><dt class="mono">Instagram</dt><dd><a href="https://www.instagram.com/ianc.scott" target="_blank" rel="noopener">@ianc.scott</a></dd></div></dl></div>
- <form id="mail" data-to="{EMAIL}" action="{FORM}" target="_blank">
+ <form id="mail" data-to="{EMAIL}" data-endpoint="https://formsubmit.co/ajax/{EMAIL}" action="https://formsubmit.co/{EMAIL}" method="POST">
+  <input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false">
+  <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
   <div class="two"><label><span class="mono">Name</span><input name="name" autocomplete="name" required></label>
    <label><span class="mono">Email</span><input name="email" type="email" autocomplete="email" required></label></div>
   <label><span class="mono">Subject</span><select name="subject"><option>Commission</option><option>Score request</option><option>Research collaboration</option><option>Teaching</option><option>Open Lab</option><option>Photographic prints</option><option>Other</option></select></label>
   <label><span class="mono">Message</span><textarea name="message" rows="6" required></textarea></label>
-  <div class="acts"><button class="btn p" type="submit">Write the email {AR}</button><a class="more" href="{FORM}" target="_blank" rel="noopener">Or use the contact form {AR}</a></div>
-  <p class="hint">This opens your email app with the message ready to send.</p>
+  <div class="acts"><button class="btn p" type="submit">Send {AR}</button></div>
+  <p class="hint" id="mailst" role="status" aria-live="polite"></p>
  </form>
 </div></div></section>
 </main>
