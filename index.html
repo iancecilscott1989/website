@@ -138,6 +138,69 @@
 @media(max-width:1000px){.latest .p,.latest .b{grid-column:span 12;border-right:0}.latest .b{border-top:1px solid var(--line)}}
 @media(max-width:760px){.latest .p,.latest .b{padding:24px 20px}.latest h2{font-size:22px;line-height:28px}}
 
+.spx .sc{background:var(--lowest)}
+.spx-stage{position:relative;border-bottom:1px solid var(--line)}
+.spx-canvas{display:none;width:100%;height:min(64vh,620px);min-height:380px;outline:none;cursor:grab}
+.spx-canvas:active{cursor:grabbing}
+.spx-canvas:focus-visible{outline:2px solid var(--prim);outline-offset:-3px}
+.spx-on .spx-canvas{display:block}.spx-on .spx-fb{display:none}
+.spx-fb{display:block;width:100%;height:auto}
+.spx-tools{position:absolute;left:16px;bottom:16px;display:none;gap:6px;flex-wrap:wrap}
+.spx-on .spx-tools,.spx-on .spx-hint{display:flex}
+.spx-tools button{min-height:36px;min-width:36px;padding:0 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 11px/16px var(--mono);letter-spacing:.6px;text-transform:uppercase;cursor:pointer}
+.spx-tools button:hover{border-color:var(--outline)}
+.spx-tools button[aria-pressed=true]{background:var(--prim);color:var(--onprim);border-color:var(--prim)}
+.spx-hint{display:none;position:absolute;right:16px;top:14px;pointer-events:none}
+.spx-info{padding:28px 32px 32px;display:flex;flex-direction:column;gap:12px}
+.spx-info h3{font:600 26px/30px var(--disp);letter-spacing:-.4px;margin:0;text-wrap:balance}
+.spx-text{margin:0;max-width:62ch;color:var(--ink2)}
+.spx-audio{display:flex;flex-direction:column;gap:8px}.spx-audio[hidden]{display:none}.spx-audio audio{width:100%;max-width:560px}
+.spx-turn{display:flex;align-items:center;gap:12px;max-width:560px}.spx-turn-play{flex:none;width:40px;height:40px;border:1px solid var(--accent);border-radius:50%;background:none;color:var(--accent);font-size:14px;cursor:pointer}.spx-turn-play:hover{background:var(--accent);color:var(--bg,#fff)}
+.spx-turn-bar{flex:1;accent-color:var(--accent);min-width:0}.spx-turn-time{flex:none;font-size:12px;color:var(--ink2)}.spx-turn-state{font-size:11px;color:var(--ink2);min-height:1em}
+.spx-legend{display:flex;flex-wrap:wrap;gap:8px 18px;list-style:none;padding:0;margin:4px 0 0;font:400 12px/16px var(--mono);letter-spacing:.6px;text-transform:uppercase;color:var(--ink2)}
+.gl{display:inline-block;width:10px;height:10px;margin-right:7px;vertical-align:-1px;box-sizing:border-box}
+.gl{border-radius:50%}.gl.strings{background:#D85A30}.gl.woodwinds{background:#1D9E75}.gl.brass{background:#BA7517}.gl.percussion{background:#7F77DD}.gl.voice{background:#D4537E}.gl.harp{background:#A8652E}.gl.speaker{background:#5E5E5E;border-radius:0}.gl.seat{background:#8C857B;border-radius:0}
+.spx-note,.spx-src{margin:0;font-size:13px;line-height:20px;color:var(--ink2)}
+.spx-src a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.spx-ambix{margin:0;font-size:12px;line-height:18px;letter-spacing:.4px;color:var(--ink2)}.spx-ambix[hidden]{display:none}.spx-ambix a{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
+.spx-photo{margin:4px 0 0;max-width:560px}.spx-photo[hidden]{display:none}.spx-photo img{display:block;width:100%;height:auto;filter:grayscale(1);transition:filter .3s}.spx-photo:hover img{filter:none}.spx-photo figcaption{margin-top:6px;font-size:11px;color:var(--ink2)}
+.spx-tbl summary{cursor:pointer;font:600 13px/18px var(--body);letter-spacing:1.6px;text-transform:uppercase;padding:6px 0}
+.spx-tbl table{width:100%;max-width:560px;border-collapse:collapse;font-size:14px;line-height:20px;margin-top:8px}
+.spx-tbl th,.spx-tbl td{text-align:left;padding:6px 12px 6px 0;border-bottom:1px solid var(--line)}
+.spx-tbl th{font:400 12px/16px var(--mono);letter-spacing:.6px;text-transform:uppercase;color:var(--ink2)}
+.spx-list{display:flex;flex-direction:column;width:100%;margin-top:14px;border-top:1px solid var(--line)}
+.spx-list button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:2px;padding:12px 0 12px 22px;border-bottom:1px solid var(--line);position:relative}
+.spx-list button b{font:600 16px/21px var(--disp)}
+.spx-list button::before{content:"";position:absolute;left:0;top:18px;width:9px;height:9px;border:1px solid var(--outline)}
+.spx-list button[aria-pressed=true]::before{background:var(--accent);border-color:var(--accent)}
+.spx-list button[data-audio]::before{top:17px;width:0;height:0;border:none;border-left:11px solid var(--outline);border-top:7px solid transparent;border-bottom:7px solid transparent;background:none}
+.spx-list button[data-audio][aria-pressed=true]::before,.spx-list button[data-audio]:hover::before{border-left-color:var(--accent);background:none}
+.spx-list button[data-audio][data-playing]::before{top:18px;width:4px;height:13px;border:none;border-left:4px solid var(--accent);border-right:4px solid var(--accent);background:none}
+.spx-list button[aria-pressed=true] b,.spx-list button:hover b{color:var(--red)}
+.spx-list button:focus-visible{outline:2px solid var(--prim);outline-offset:2px}
+.spx .facts2{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:14px 0 0;font-size:14px;line-height:20px;width:100%}
+.spx .facts2 dd{margin:0}
+.spx .k{font:400 12px/16px var(--mono);letter-spacing:.6px;text-transform:uppercase;color:var(--ink2)}
+@media(max-width:760px){.spx .facts2{grid-template-columns:1fr;gap:2px}.spx .facts2 dd{margin-bottom:8px}.spx-canvas{height:420px;min-height:0}.spx-info{padding:20px}.spx-tools{left:10px;bottom:10px}.spx-hint{right:10px;top:10px}}
+
+.hero .plate{position:relative}
+.room-play{position:absolute;left:16px;bottom:16px;z-index:2;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border:1px solid var(--prim);background:var(--prim);color:var(--onprim);font:600 13px/18px var(--body);letter-spacing:.8px;text-transform:uppercase;cursor:pointer;transition:background .12s}
+.room-play:hover{background:var(--accent);border-color:var(--accent)}.room-play[hidden]{display:none}.room-play:disabled{cursor:progress;opacity:.85}
+.room-play small{font:400 11px/16px var(--mono);letter-spacing:.6px;text-transform:none;opacity:.85}
+.hero [data-spx] .spx-stage{height:100%;border:0}
+.hero [data-spx] .spx-canvas{height:100%;min-height:0}
+.hero [data-spx] .spx-tools{left:12px;bottom:12px}.hero [data-spx] .spx-hint{right:12px;top:10px}
+.room-ui{display:flex;flex-direction:column;gap:10px}.room-ui[hidden]{display:none}
+.room-ui .spx-list{flex-direction:row;flex-wrap:wrap;gap:6px;margin:0;border:0}
+.room-ui .spx-list button{padding:7px 12px 7px 28px;border:1px solid var(--line);background:var(--bg)}
+.room-ui .spx-list button::before{left:11px;top:12px}.room-ui .spx-list button[data-audio]::before{top:11px}.room-ui .spx-list button[data-audio][data-playing]::before{top:12px;height:11px}
+.room-ui .spx-list button b{font:600 14px/18px var(--disp)}
+.room-ui .spx-list button[aria-pressed=true]{border-color:var(--accent)}
+.room-ui .spx-audio>.mono{display:none}
+.room-ui .spx-ambix,.room-ui .spx-photo{display:none!important}
+.room-ui .spx-warn{margin:0;font-size:11px;color:var(--ink2)}
+.room-ui .row1{border:0;padding:0;gap:16px;flex-wrap:wrap}
+
 </style>
 </head>
 <body>
@@ -162,10 +225,19 @@
    </div>
    <div class="disc"><div><span class="mono">01</span><b>Composition</b></div><div><span class="mono">02</span><b>Spatial VR</b></div><div><span class="mono">03</span><b>Photography</b></div></div>
   </div>
-  <figure class="r">
+  <figure class="r" data-spx>
    <div class="row1" style="border:0;padding:0"><span class="mono">Plate I — The 16.1 room</span><span class="mono">Arch. 01</span></div>
-   <div class="plate reg"><a href="research.html#spatial" class="room-link" aria-label="Open the interactive 3D room in Research"><img class="room-lt" src="img/room-light.jpg" width="1650" height="1100" alt="3D model of the Black Box Theatre at TU Dublin: sixteen loudspeakers on a ring around the audience, the players of I Am Legend as coloured spheres, stairs and a raised platform"><img class="room-dk" src="img/room-dark.jpg" width="1650" height="1100" alt="" aria-hidden="true"></a></div>
-   <figcaption class="cap mono"><span>Black Box Theatre, TU Dublin: sixteen loudspeakers, I Am Legend</span><span>Spatial audio</span></figcaption>
+   <div class="plate reg"><a href="research.html#spatial" class="room-link" aria-label="Open the interactive 3D room in Research"><img class="room-lt" src="img/room-light.jpg" width="1650" height="1100" alt="3D model of the Black Box Theatre at TU Dublin: sixteen loudspeakers on a ring around the audience, the players as coloured spheres, stairs and a raised platform"><img class="room-dk" src="img/room-dark.jpg" width="1650" height="1100" alt="" aria-hidden="true"></a><button type="button" class="room-play" hidden><svg class="ar" viewBox="0 0 24 24" aria-hidden="true" style="stroke:none;fill:currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg>Play the room <small>headphones</small></button><template id="room-tpl"><div class="spx-stage">
+  <canvas class="spx-canvas" tabindex="0" role="img" aria-label="Interactive 3D model of the room used by the selected work. Drag, or use the arrow keys, to turn it: in headphones the sound turns with it."></canvas>
+  <span class="mono spx-hint">Drag to turn</span>
+  <div class="spx-tools"><button type="button" data-view="3d">3D</button><button type="button" data-view="top">Top</button><button type="button" data-view="inside" aria-label="Inside: look around from the listening point">Inside</button></div>
+ </div></template></div>
+   <div class="room-ui" hidden>
+    <div class="spx-list" role="group" aria-label="Choose a work to hear in the room"><button type="button" data-id="mahler-1" data-audio aria-pressed="true" aria-label="G. Mahler, Symphony no. 1"><b>Mahler 1</b></button><button type="button" data-id="mozart-don-giovanni" data-audio aria-pressed="false" aria-label="W. A. Mozart, Don Giovanni"><b>Don Giovanni</b></button><button type="button" data-id="beethoven-7" data-audio aria-pressed="false" aria-label="L. van Beethoven, Symphony no. 7"><b>Beethoven 7</b></button><button type="button" data-id="elizabeth-kellys-delight" data-audio aria-pressed="false" aria-label="Elizabeth Kelly&#x27;s Delight"><b>Elizabeth Kelly&#x27;s Delight</b></button><button type="button" data-id="lady-keiths-lament" data-audio aria-pressed="false" aria-label="Lady Keith&#x27;s Lament"><b>Lady Keith&#x27;s Lament</b></button></div>
+    <div class="spx-audio" hidden></div>
+    <div class="row1"><span class="mono">Headphones on · drag the room, the sound turns with it</span><a class="more" href="research.html#spatial">Full room &amp; notes <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
+   </div>
+   <figcaption class="cap mono"><span>Black Box Theatre, TU Dublin · 16.1</span><span>Spatial audio</span></figcaption>
   </figure>
  </div></div>
 </section>
@@ -181,6 +253,32 @@
 </div></div></section>
 <script>document.querySelectorAll('.latest img[data-fb]').forEach(function(i){function k(){i.remove()}if(i.complete&&!i.naturalWidth)k();else i.addEventListener('error',k)});</script>
 
+<script>
+/* Home: "Play the room" swaps the picture for the real 3D room. three.js, the room data and the audio load only after the press. */
+(function () {
+  const fig = document.querySelector("[data-spx]"), btn = fig && fig.querySelector(".room-play"), tpl = document.getElementById("room-tpl");
+  const gl = (() => { try { return !!document.createElement("canvas").getContext("webgl"); } catch (e) { return false; } })();
+  if (!btn || !tpl || !gl || !window.fetch) return; /* no WebGL: the picture keeps linking to the room in Research */
+  btn.hidden = false;
+  const load = src => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.async = false; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+  btn.addEventListener("click", async () => {
+    btn.disabled = true; btn.lastChild.textContent = ""; btn.childNodes[1].textContent = "Loading the room…";
+    try {
+      const data = await fetch("spatial.json?v=ac3f4d5a").then(r => { if (!r.ok) throw r; return r.text(); });
+      const d = document.createElement("script"); d.type = "application/json"; d.id = "spx-data"; d.textContent = data; document.body.appendChild(d);
+      await load("assets/vendor/three.r128.min.js"); await load("assets/vendor/OrbitControls.r128.js");
+      await load("assets/spatial-rotate.js?v=a14681a3");
+      const plate = btn.parentNode;
+      plate.querySelector(".room-link").remove(); btn.remove();
+      plate.appendChild(tpl.content.cloneNode(true)); tpl.remove();
+      fig.querySelector(".room-ui").hidden = false;
+      await load("assets/spatial.js?v=a14681a3");
+      const c = fig.querySelector(".spx-canvas"); if (c) c.focus({ preventScroll: true });
+    } catch (e) { location.href = "research.html#spatial"; }
+  });
+})();
+</script>
+
 
 
 <section class="works" id="music">
@@ -194,7 +292,7 @@
    <article class="card" id="research"><div><div class="top"><span class="mono">02 / Research</span><span class="plus" aria-hidden="true">+</span></div>
     <div class="im"><canvas id="sphere" aria-label="A turning sphere of points: the shape of a three-dimensional sound field"></canvas></div>
     <div class="tx"><h3>3D orchestration &amp; acoustics</h3><p>Virtual-reality spatialisation software, pitch-class navigation and sound-separation research.</p></div></div>
-    <div class="ft"><a href="research.html#spatial">View research <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div></article>
+    <div class="ft"><a href="research.html">View research <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div></article>
    <article class="card" id="media"><div><div class="top"><span class="mono">03 / Screen &amp; media</span><span class="plus" aria-hidden="true">+</span></div>
     <div class="im mtile"><span class="mono">Film · TV spots · Campaigns · Games</span><b>179</b><span class="mono">Credits, 2012–2026</span></div>
     <div class="tx"><h3>Film, spots &amp; games</h3><p>Music for documentaries, brand campaigns, more than a hundred TV spots, television formats and games.</p></div></div>

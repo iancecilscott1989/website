@@ -321,7 +321,11 @@ def build_home():
     src = (ROOT / "home.part.html").read_text()
     style = "\n".join(re.findall(r"<style>(.*?)</style>", src, re.S))
     body = re.sub(r"<style>.*?</style>", "", src, flags=re.S)
-    style += LATEST_CSS
+    style += LATEST_CSS + SPATIAL_CSS + HOME_ROOM_CSS
+    tpl, ui = home_room_html()
+    spx_data_ver = _h.sha1((ROOT / "spatial.json").read_bytes()).hexdigest()[:8]
+    body = (body.replace("<!--ROOM-TPL-->", tpl).replace("<!--ROOM-UI-->", ui)
+                .replace("{SPX_VER}", SPX_VER).replace("{SPX_DATA_VER}", spx_data_ver))
     body = body.replace("<!--LATEST-->", re.sub(r"<style>.*?</style>", "", latest_html(), flags=re.S))
     page("index.html", "home", "Ian Cecil Scott, composer and researcher",
          "Ian Cecil Scott, composer and researcher in spatial and immersive audio, Belfast. PhD, TU Dublin: concert works, music for film and advertising, research, podcast.",
@@ -1360,6 +1364,45 @@ def spatial_html():
  <script src="assets/spatial-rotate.js?v={SPX_VER}" defer></script>
  <script src="assets/spatial.js?v={SPX_VER}" defer></script>'''
     return sn_extra, inner
+
+# ---------------------------------------------------------------- the playable room on Home
+# The Home picture of the room turns into the real 3D room when "Play the room" is pressed. Nothing heavy
+# (three.js, the room data, the audio) loads before that press. The full room stays at research.html#spatial.
+HOME_ROOM_SHORT = {"mahler-1": "Mahler 1", "mozart-don-giovanni": "Don Giovanni", "beethoven-7": "Beethoven 7"}
+HOME_ROOM_CSS = """
+.hero .plate{position:relative}
+.room-play{position:absolute;left:16px;bottom:16px;z-index:2;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border:1px solid var(--prim);background:var(--prim);color:var(--onprim);font:600 13px/18px var(--body);letter-spacing:.8px;text-transform:uppercase;cursor:pointer;transition:background .12s}
+.room-play:hover{background:var(--accent);border-color:var(--accent)}.room-play[hidden]{display:none}.room-play:disabled{cursor:progress;opacity:.85}
+.room-play small{font:400 11px/16px var(--mono);letter-spacing:.6px;text-transform:none;opacity:.85}
+.hero [data-spx] .spx-stage{height:100%;border:0}
+.hero [data-spx] .spx-canvas{height:100%;min-height:0}
+.hero [data-spx] .spx-tools{left:12px;bottom:12px}.hero [data-spx] .spx-hint{right:12px;top:10px}
+.room-ui{display:flex;flex-direction:column;gap:10px}.room-ui[hidden]{display:none}
+.room-ui .spx-list{flex-direction:row;flex-wrap:wrap;gap:6px;margin:0;border:0}
+.room-ui .spx-list button{padding:7px 12px 7px 28px;border:1px solid var(--line);background:var(--bg)}
+.room-ui .spx-list button::before{left:11px;top:12px}.room-ui .spx-list button[data-audio]::before{top:11px}.room-ui .spx-list button[data-audio][data-playing]::before{top:12px;height:11px}
+.room-ui .spx-list button b{font:600 14px/18px var(--disp)}
+.room-ui .spx-list button[aria-pressed=true]{border-color:var(--accent)}
+.room-ui .spx-audio>.mono{display:none}
+.room-ui .spx-ambix,.room-ui .spx-photo{display:none!important}
+.room-ui .spx-warn{margin:0;font-size:11px;color:var(--ink2)}
+.room-ui .row1{border:0;padding:0;gap:16px;flex-wrap:wrap}
+"""
+ROOM_TPL = """<template id="room-tpl"><div class="spx-stage">
+  <canvas class="spx-canvas" tabindex="0" role="img" aria-label="Interactive 3D model of the room used by the selected work. Drag, or use the arrow keys, to turn it: in headphones the sound turns with it."></canvas>
+  <span class="mono spx-hint">Drag to turn</span>
+  <div class="spx-tools"><button type="button" data-view="3d">3D</button><button type="button" data-view="top">Top</button><button type="button" data-view="inside" aria-label="Inside: look around from the listening point">Inside</button></div>
+ </div></template>"""
+def home_room_html():
+    ready = [p for p in SPATIAL["presets"] if p.get("ready")]
+    first = ready[0]
+    buttons = "".join(f'<button type="button" data-id="{E(p["id"])}"{" data-audio" if p.get("audio") else ""} aria-pressed="{"true" if p is first else "false"}" aria-label="{E(p["title"])}"><b>{E(p.get("short") or HOME_ROOM_SHORT.get(p["id"]) or p["title"])}</b></button>' for p in ready)
+    ui = f"""<div class="room-ui" hidden>
+    <div class="spx-list" role="group" aria-label="Choose a work to hear in the room">{buttons}</div>
+    <div class="spx-audio" hidden></div>
+    <div class="row1"><span class="mono">Headphones on · drag the room, the sound turns with it</span><a class="more" href="research.html#spatial">Full room &amp; notes <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
+   </div>"""
+    return ROOM_TPL, ui
 
 def build_research():
     pf = []

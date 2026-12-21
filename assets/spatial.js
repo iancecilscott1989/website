@@ -1,9 +1,9 @@
-/* Ian Cecil Scott — the 16.1 room in 3D (Research page).
+/* Ian Cecil Scott — the 16.1 room in 3D (Research page, and the playable preview on Home).
    Reads the room and the works from <script id="spx-data">, draws the Black Box Theatre with its sixteen
    loudspeakers, and moves the instruments to their places when a work is chosen.
    Needs three.js r128 and OrbitControls (assets/vendor). Renders only when something changes. */
 (function () {
-  const root = document.getElementById("spatial");
+  const root = document.querySelector("[data-spx]") || document.getElementById("spatial"); /* Home: the preview marks its box with data-spx */
   const dataEl = document.getElementById("spx-data");
   const canvas = root && root.querySelector(".spx-canvas");
   if (!root || !dataEl || !canvas || !window.THREE || !THREE.OrbitControls) return;
@@ -349,6 +349,7 @@
 
   /* the text beside the room, the positions table and the buttons */
   const $ = s => root.querySelector(s);
+  const put = (s, k, v) => { const el = $(s); if (el) el[k] = v; }; /* the Home preview has only some of these parts */
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   function nearest(xz) {
     let best = null, d = 1e9;
@@ -356,11 +357,11 @@
     return best;
   }
   function describe(p) {
-    $(".spx-title").textContent = p.title;
-    $(".spx-sub").textContent = [p.sub, p.year].filter(Boolean).join(" · ");
-    $(".spx-text").textContent = p.text || "";
+    put(".spx-title", "textContent", p.title);
+    put(".spx-sub", "textContent", [p.sub, p.year].filter(Boolean).join(" · "));
+    put(".spx-text", "textContent", p.text || "");
     /* the source line, with links to the paper and the dataset when the work gives them */
-    $(".spx-src").innerHTML = esc(p.source || "") + ((p.cite || []).length ? " · " + p.cite.map(c => `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.label)}</a>`).join(" · ") : "");
+    put(".spx-src", "innerHTML", esc(p.source || "") + ((p.cite || []).length ? " · " + p.cite.map(c => `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.label)}</a>`).join(" · ") : ""));
     const au = $(".spx-audio");
     engines.forEach(e => e.pause());
     if (turning(p)) turnPlayer(p, au);
@@ -388,7 +389,7 @@
     const sm = root.querySelector(".spx-tbl summary"); if (sm) sm.textContent = hall ? "Players and microphones" : dirs ? "Players and directions" : "Players and loudspeakers";
     const nt = $(".spx-note"); if (nt) nt.textContent = hall ? (HALLS[p.room].note || "") : (ROOM.note || "");
     const deg = a => a === 0 ? "front" : `${Math.abs(a)}° ${a > 0 ? "left" : "right"}`;
-    $(".spx-rows").innerHTML = p.instruments.map(i => `<tr><td>${esc(i.name)}</td><td>${esc(i.family)}</td><td>${dirs ? deg(i.az || 0) : nearest(i.xz)}</td></tr>`).join("");
+    put(".spx-rows", "innerHTML", p.instruments.map(i => `<tr><td>${esc(i.name)}</td><td>${esc(i.family)}</td><td>${dirs ? deg(i.az || 0) : nearest(i.xz)}</td></tr>`).join(""));
     let ph = $(".spx-photo");
     if (p.photo) {
       if (!ph) { ph = document.createElement("figure"); ph.className = "spx-photo"; ($(".spx-ambix") || $(".spx-audio")).after(ph); }

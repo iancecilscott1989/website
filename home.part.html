@@ -27,14 +27,41 @@
    </div>
    <div class="disc"><div><span class="mono">01</span><b>Composition</b></div><div><span class="mono">02</span><b>Spatial VR</b></div><div><span class="mono">03</span><b>Photography</b></div></div>
   </div>
-  <figure class="r">
+  <figure class="r" data-spx>
    <div class="row1" style="border:0;padding:0"><span class="mono">Plate I — The 16.1 room</span><span class="mono">Arch. 01</span></div>
-   <div class="plate reg"><a href="research.html#spatial" class="room-link" aria-label="Open the interactive 3D room in Research"><img class="room-lt" src="img/room-light.jpg" width="1650" height="1100" alt="3D model of the Black Box Theatre at TU Dublin: sixteen loudspeakers on a ring around the audience, the players of I Am Legend as coloured spheres, stairs and a raised platform"><img class="room-dk" src="img/room-dark.jpg" width="1650" height="1100" alt="" aria-hidden="true"></a></div>
-   <figcaption class="cap mono"><span>Black Box Theatre, TU Dublin: sixteen loudspeakers, I Am Legend</span><span>Spatial audio</span></figcaption>
+   <div class="plate reg"><a href="research.html#spatial" class="room-link" aria-label="Open the interactive 3D room in Research"><img class="room-lt" src="img/room-light.jpg" width="1650" height="1100" alt="3D model of the Black Box Theatre at TU Dublin: sixteen loudspeakers on a ring around the audience, the players as coloured spheres, stairs and a raised platform"><img class="room-dk" src="img/room-dark.jpg" width="1650" height="1100" alt="" aria-hidden="true"></a><button type="button" class="room-play" hidden><svg class="ar" viewBox="0 0 24 24" aria-hidden="true" style="stroke:none;fill:currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg>Play the room <small>headphones</small></button><!--ROOM-TPL--></div>
+   <!--ROOM-UI-->
+   <figcaption class="cap mono"><span>Black Box Theatre, TU Dublin · 16.1</span><span>Spatial audio</span></figcaption>
   </figure>
  </div></div>
 </section>
 <!--LATEST-->
+<script>
+/* Home: "Play the room" swaps the picture for the real 3D room. three.js, the room data and the audio load only after the press. */
+(function () {
+  const fig = document.querySelector("[data-spx]"), btn = fig && fig.querySelector(".room-play"), tpl = document.getElementById("room-tpl");
+  const gl = (() => { try { return !!document.createElement("canvas").getContext("webgl"); } catch (e) { return false; } })();
+  if (!btn || !tpl || !gl || !window.fetch) return; /* no WebGL: the picture keeps linking to the room in Research */
+  btn.hidden = false;
+  const load = src => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.async = false; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+  btn.addEventListener("click", async () => {
+    btn.disabled = true; btn.lastChild.textContent = ""; btn.childNodes[1].textContent = "Loading the room…";
+    try {
+      const data = await fetch("spatial.json?v={SPX_DATA_VER}").then(r => { if (!r.ok) throw r; return r.text(); });
+      const d = document.createElement("script"); d.type = "application/json"; d.id = "spx-data"; d.textContent = data; document.body.appendChild(d);
+      await load("assets/vendor/three.r128.min.js"); await load("assets/vendor/OrbitControls.r128.js");
+      await load("assets/spatial-rotate.js?v={SPX_VER}");
+      const plate = btn.parentNode;
+      plate.querySelector(".room-link").remove(); btn.remove();
+      plate.appendChild(tpl.content.cloneNode(true)); tpl.remove();
+      fig.querySelector(".room-ui").hidden = false;
+      await load("assets/spatial.js?v={SPX_VER}");
+      const c = fig.querySelector(".spx-canvas"); if (c) c.focus({ preventScroll: true });
+    } catch (e) { location.href = "research.html#spatial"; }
+  });
+})();
+</script>
+
 
 <style>
 @media(max-width:380px){.disc b{font-size:10px;letter-spacing:0}}@media(max-width:340px){.disc{grid-template-columns:repeat(3,minmax(0,1fr))}.disc b{overflow-wrap:anywhere}}
@@ -83,7 +110,7 @@
    <article class="card" id="research"><div><div class="top"><span class="mono">02 / Research</span><span class="plus" aria-hidden="true">+</span></div>
     <div class="im"><canvas id="sphere" aria-label="A turning sphere of points: the shape of a three-dimensional sound field"></canvas></div>
     <div class="tx"><h3>3D orchestration &amp; acoustics</h3><p>Virtual-reality spatialisation software, pitch-class navigation and sound-separation research.</p></div></div>
-    <div class="ft"><a href="research.html#spatial">View research <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div></article>
+    <div class="ft"><a href="research.html">View research <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div></article>
    <article class="card" id="media"><div><div class="top"><span class="mono">03 / Screen &amp; media</span><span class="plus" aria-hidden="true">+</span></div>
     <div class="im mtile"><span class="mono">Film · TV spots · Campaigns · Games</span><b>179</b><span class="mono">Credits, 2012–2026</span></div>
     <div class="tx"><h3>Film, spots &amp; games</h3><p>Music for documentaries, brand campaigns, more than a hundred TV spots, television formats and games.</p></div></div>
