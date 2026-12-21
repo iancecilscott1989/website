@@ -2058,7 +2058,7 @@ LAB = [
     dict(id="fotosintetizzatore", name="Il Fotosintetizzatore", year="2026", status="Live",
          what="A playful simulator of the gadgets that clip onto leaves and turn a plant’s conductance into music. Made for the Scientificast podcast.",
          steps=["Press Play: the plant starts to “sing”.", "Choose another plant with the arrows, or water it and dry it: the music changes.", "Pick the instruments, the scale and the tempo."],
-         who="Ian Cecil Scott for Scientificast, episode 645 · the interface is in Italian", links=[("Open full screen", FOTO_FULL), ("Scientificast", "https://www.scientificast.it")],
+         who="Ian Cecil Scott for Scientificast, episode 645 · the interface is in Italian", links=[("Open full screen", FOTO_FULL), ("Listen to episode 645", "https://www.spreaker.com/episode/intelligenze-artificiali-extradimensionali--77154591")],
          src="foto", note="",
          oss="Use it here, or full screen online. The original synthesiser behind it is free to download, in Python: two generative handpans, a drunken walk over the minor pentatonic, delay and reverb. It plays in a loop, or saves a WAV file.",
          extra=[("Download the Python synth (.py)", "lab/PhotoSynth.py")]),

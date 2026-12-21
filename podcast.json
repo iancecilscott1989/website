@@ -109,6 +109,27 @@
         ["Google Experiments, Morse", "https://experiments.withgoogle.com/collection/morse"],
         ["Intel, ACAT assistive context-aware toolkit", "https://www.intel.com/content/www/us/en/developer/tools/open/acat/overview.html"]
       ]
+    },
+    {
+      "n": 7, "ep": 645, "date": "2026-12-20",
+      "ep_title": "Intelligenze artificiali extradimensionali!",
+      "topic": "Do plants talk… or fart? Sounds, clicks and myths to debunk",
+      "summary": "Singing fig trees, talking tomatoes, flowers that play like a synthesizer. With Ilaria Zanardi, a journey into research on the sounds and communication of plants, and into the market of gadgets that let us hear their “music”. So… should plants be watered, or tuned? With Il Fotosintetizzatore, the open-source plant-music simulator made for this episode.",
+      "with": "Ilaria Zanardi",
+      "link": "https://www.spreaker.com/episode/intelligenze-artificiali-extradimensionali--77154591",
+      "mp3": "https://api.spreaker.com/download/episode/77154591/mixata.mp3",
+      "dur": 3093, "start": null,
+      "refs": [
+        ["Khait, Lewin-Epstein, Sharon et al. & Hadany, Sounds emitted by plants under stress are airborne and informative, Cell 186 (2023)", "https://doi.org/10.1016/j.cell.2023.03.009"],
+        ["Gagliano, Grimonprez, Depczynski & Renton, Tuned in: plant roots use sound to locate water, Oecologia 184 (2017)", "https://doi.org/10.1007/s00442-017-3862-z"],
+        ["Il Fotosintetizzatore, the plant-music simulator made for this episode (open source)", "https://fotosintetizzatore.netlify.app"],
+        ["PlantWave, official FAQ (what is measured, the lie-detector circuit, no peer-reviewed studies)", "https://www.plantwave.com/en-gb/pages/faq"],
+        ["Data Garden, Introducing PlantWave (2021)", "https://datagarden.org/post/2021/01/11/introducing-plantwave"],
+        ["Mamoru Fujieda, Patterns of Plants (Kyushu University)", "https://www.kyushu-u.ac.jp/en/research/information/design/2019/design29"],
+        ["Mamoru Fujieda, Patterns of Plants (listen)", "https://www.youtube.com/watch?v=EM1sxYbzoo8&list=PLlejadiWnEsiXX5bbuDAewo3nHVavL_66"],
+        ["Yūji Dōgane & Mamoru Fujieda, Ecological Plantron (1994)", "https://www.youtube.com/watch?v=IPLYSc6bKFQ"],
+        ["Modern Biology (Tarun Nayar), Photosynthesis, live at the Bloedel Conservatory", "https://www.youtube.com/watch?v=CIMEvGV9iZM"]
+      ]
     }
   ]
 }
