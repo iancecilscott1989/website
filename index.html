@@ -268,7 +268,7 @@
   btn.addEventListener("click", async () => {
     btn.disabled = true; btn.lastChild.textContent = ""; btn.childNodes[1].textContent = "Loading the room…";
     try {
-      const data = await fetch("spatial.json?v=ac3f4d5a").then(r => { if (!r.ok) throw r; return r.text(); });
+      const data = await fetch("spatial.json?v=5423b9ac").then(r => { if (!r.ok) throw r; return r.text(); });
       const d = document.createElement("script"); d.type = "application/json"; d.id = "spx-data"; d.textContent = data; document.body.appendChild(d);
       await load("assets/vendor/three.r128.min.js"); await load("assets/vendor/OrbitControls.r128.js");
       await load("assets/spatial-rotate.js?v=a14681a3");

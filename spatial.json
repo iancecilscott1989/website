@@ -1518,7 +1518,7 @@
    "year": "2024–26",
    "text": "Anechoic recordings of each instrument, placed around the audience as in scenario A of the thesis: violins, flutes, oboes and trumpets in front, clarinets and violas on the sides, horns, bassoons, cello and double bass behind. Each player is set at the distance of the nearest loudspeaker of the Black Box: the farther players, in the corners, are softer, with more reverberation and less high end. A hall reverberation and short reflections are added in Ambisonics, so they surround the listener too. The solos of the introduction pass around the room: oboe, clarinets, flutes, horns.",
    "source": "Recordings: anechoic recordings by Aalto University (then Helsinki University of Technology), each instrument recorded one by one; J. Pätynen, V. Pulkki, T. Lokki, “Anechoic recording system for symphony orchestra”, Acta Acustica united with Acustica 94(6), 856–865 (2008). Used for academic research, as the authors allow. Spatial mix in third-order Ambisonics and positions (scenario A of the thesis): Ian Cecil Scott.",
-   "audio": "audio/beethoven-7-a-binaural.mp3",
+   "audio": "audio/beethoven-7-a-binaural-v2.mp3",
    "ready": true,
    "seating": "closed",
    "cite": [
@@ -1532,7 +1532,7 @@
     }
    ],
    "warn": "Very wide dynamics, as in the hall: loud tutti and very soft passages, with no compression. Set the volume on the opening chord.",
-   "rotate": "audio/beethoven-7-a-rotate.opus",
+   "rotate": "audio/beethoven-7-a-rotate-v2.opus",
    "audience": [
     [
      -2.08,
@@ -1865,11 +1865,7 @@
      "y": 0.0,
      "az": 180
     }
-   ],
-   "ambix": {
-    "url": "https://drive.google.com/file/d/1kC2bkAcngK3ZNxtQJmQND74XzoP5UVoD/view",
-    "size": "406 MB"
-   }
+   ]
   },
   {
    "id": "elizabeth-kellys-delight",

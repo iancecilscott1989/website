@@ -860,8 +860,6 @@ ROOM_SCHEMA = [
     ("Soloist", "Concerto soloist or singer", "Centre", "The focus of the space, with the conductor on the edge."),
 ]
 ROOM_AUDIO = [
-    ("Mozart, Don Giovanni: aria of Donna Elvira", ["1ENvH1ubWMG88Fr_xowP3LIg-bSBmoW1H", "1l4R2wbh8b6k-xSi05h4G5qX0D5SVR3ue", "1jlQk-M6vh2vdtrxIuEUQVlfx7Zn8oJqh"]),
-    ("Beethoven, Symphony No. 7, I, bars 1–53", ["1Df9SJipsRQ7Q1AX-78aYFkcOrGipac5_", "1bFJdnfnYloM3RsavqYtcLFH0Ux1j_oym", "15YawclZoahwjQq8-gH0Bt0w904LAsFuj"]),
     ("Puccini, Gianni Schicchi: “O mio babbino caro”", ["1Gis08C8LSd_eUIipFpisqSUdL7eGkV0N", "1waGnytFNuIB-gk2iwcdBaTDiH3Apaczl", "1SX56OJ1ymBWxOs8PZPe4m-IpBcw9I_Gf"]),
     ("Verdi, Il Trovatore: “Di tale amor”", ["1eMeu8C74bMf3xOy0-wKEGaGoTPH6LZu6", "1fx7b6H6Bs9ucsN68-cWY8DtGtNnnzX23"]),
     ("Mahler, Symphony No. 1, IV, bars 1–85 (5.1)", ["1TLvm0tMIEswhaf21sHGSnPA8fz4vRuiQ"]),
