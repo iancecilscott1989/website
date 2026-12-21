@@ -2055,7 +2055,7 @@ LAB = [
          what="An ambient sound separator: it isolates single sources from a recording of a room.",
          steps=["Record a room.", "Choose the sources to keep.", "Export each one as a separate track."],
          who="Ian Cecil Scott", links=[("Watch the demonstration (video)", "https://drive.google.com/file/d/1rT2yvlIYKTK42OYd6futQPrT8TCXsBo6/view")], src="", note=""),
-    dict(id="fotosintetizzatore", name="Il Fotosintetizzatore", year="2026", status="Live",
+    dict(id="fotosintetizzatore", name="Il Fotosintetizzatore (The Photosynthesizer)", year="2026", status="Live",
          what="A playful simulator of the gadgets that clip onto leaves and turn a plant’s conductance into music. Made for the Scientificast podcast.",
          steps=["Press Play: the plant starts to “sing”.", "Choose another plant with the arrows, or water it and dry it: the music changes.", "Pick the instruments, the scale and the tempo."],
          who="Ian Cecil Scott for Scientificast, episode 645 · the interface is in Italian", links=[("Open full screen", FOTO_FULL), ("Listen to episode 645", "https://www.spreaker.com/episode/intelligenze-artificiali-extradimensionali--77154591")],
@@ -2120,7 +2120,7 @@ def build_lab():
         elif t["src"] == "beat":
             screen = f'<div class="screen app mid"><iframe src="{_lv("lab/beat-frequency.html")}" title="Beat Frequency Calculator, interactive" loading="lazy"></iframe></div>'
         elif t["src"] == "foto":
-            screen = (f'<div class="screen app tall"><iframe src="{_lv("lab/fotosintetizzatore.html")}" title="Il Fotosintetizzatore, interactive" loading="lazy" allow="autoplay"></iframe>'
+            screen = (f'<div class="screen app tall"><iframe src="{_lv("lab/fotosintetizzatore.html")}" title="Il Fotosintetizzatore (The Photosynthesizer), interactive" loading="lazy" allow="autoplay"></iframe>'
                       f'<a class="fsb mono" href="{FOTO_FULL}"{" target=_blank rel=noopener" if FOTO_FULL.startswith("http") else ""}>Open full screen {AR}</a></div>')
         else:
             screen = f'<div class="screen ph"><span class="mono">{E(t["note"])}</span></div>'

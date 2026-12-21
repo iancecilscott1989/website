@@ -221,7 +221,7 @@
       "date": "2026-12-20",
       "ep_title": "Intelligenze artificiali extradimensionali!",
       "topic": "Do plants talk… or fart? Sounds, clicks and myths to debunk",
-      "summary": "Singing fig trees, talking tomatoes, flowers that play like a synthesizer. With Ilaria Zanardi, a journey into research on the sounds and communication of plants, and into the market of gadgets that let us hear their “music”. So… should plants be watered, or tuned? With Il Fotosintetizzatore, the open-source plant-music simulator made for this episode.",
+      "summary": "Singing fig trees, talking tomatoes, flowers that play like a synthesizer. With Ilaria Zanardi, a journey into research on the sounds and communication of plants, and into the market of gadgets that let us hear their “music”. So… should plants be watered, or tuned? With Il Fotosintetizzatore (The Photosynthesizer), the open-source plant-music simulator made for this episode.",
       "with": "Ilaria Zanardi",
       "link": "https://www.spreaker.com/episode/intelligenze-artificiali-extradimensionali--77154591",
       "mp3": "https://api.spreaker.com/download/episode/77154591/mixata.mp3",
@@ -237,8 +237,12 @@
           "https://doi.org/10.1007/s00442-017-3862-z"
         ],
         [
-          "Il Fotosintetizzatore, the plant-music simulator made for this episode (open source)",
+          "Il Fotosintetizzatore (The Photosynthesizer), the plant-music simulator made for this episode",
           "https://fotosintetizzatore.netlify.app"
+        ],
+        [
+          "The Photosynthesizer on Open Lab: open-source code and Python synth to download (MIT)",
+          "https://www.iancecilscott.com/lab.html#fotosintetizzatore"
         ],
         [
           "PlantWave, official FAQ (what is measured, the lie-detector circuit, no peer-reviewed studies)",
