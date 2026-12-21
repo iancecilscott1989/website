@@ -1387,6 +1387,10 @@ HOME_ROOM_CSS = """
 .room-ui .spx-ambix,.room-ui .spx-photo{display:none!important}
 .room-ui .spx-warn{margin:0;font-size:11px;color:var(--ink2)}
 .room-ui .row1{border:0;padding:0;gap:16px;flex-wrap:wrap}
+@media(max-width:760px){.hero [data-spx] .plate{height:320px}.hero [data-spx] .spx-hint{display:none!important}
+.room-ui .spx-list{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:0 -20px;padding:0 20px;scroll-padding:0 20px}
+.room-ui .spx-list::-webkit-scrollbar{display:none}.room-ui .spx-list button{flex:none;white-space:nowrap}
+.room-ui .row1>.mono{display:none}}
 """
 ROOM_TPL = """<template id="room-tpl"><div class="spx-stage">
   <canvas class="spx-canvas" tabindex="0" role="img" aria-label="Interactive 3D model of the room used by the selected work. Drag, or use the arrow keys, to turn it: in headphones the sound turns with it."></canvas>
